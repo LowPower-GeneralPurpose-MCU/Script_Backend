@@ -37,8 +37,22 @@ done
 # nao.  Chia deck theo lop, moi nhom mot lan Calibre rieng chi chon rule cua
 # nhom (DRC SELECT CHECK): Calibre chi doc / tinh cac lop nhom do can, RAM tra
 # lai giua hai nhom, nhom bi giet khong lam mat nhom da xong.
-ALL_GROUPS="feol m1_m3 m4_m5 m6_m7 m8_m9"
+#
+# Nhom aux4 (M4-M7.AUX.4, "canh metal rong khong cham track") KHONG chay mac
+# dinh.  Lan 2026-10-29: m4_m5 xong 34/36 rule trong 17 h roi kernel OOM giet
+# Calibre (total-vm 72.5 GB = 12 GB RAM + 59.6 GB swap) - con dung M4.AUX.4 va
+# M5.AUX.4.  Hai rule nay can lop M*_1X_STRIPES, trong do M*_1X_EXGAP la
+# ENCLOSURE moi day track toi canh EXTENT cua lop "< 1000" um REGION: deck
+# viet cho o test.gds nho, tren chip 1000 um la ca die nen moi day sinh mot
+# polygon dai toi bien chip.  Tach rieng thi Calibre khong tinh cac lop do khi
+# chay nhom khac (SELECT CHECK chi dung lop rule duoc chon can).  Tom tat se
+# bao aux4 CHUA CHAY (DRC FAIL) cho toi khi chay: make drc DRC_GROUPS=aux4.
+ALL_GROUPS="feol m1_m3 m4_m5 m6_m7 m8_m9 aux4"
+DEFAULT_GROUPS="feol m1_m3 m4_m5 m6_m7 m8_m9"
 rule_group() {
+    case $1 in
+        M[4-7].AUX.4)       echo aux4; return ;;
+    esac
     case ${1%%.*} in
         GEOMETRY|WELL|FIN|GATE|ACTIVE|SRAM|GCUT|NSELECT|PSELECT|SLVT|LVT|SRAMVT|VT|DUMMY|SDT|LISD|LIG|V0)
                             echo feol ;;
@@ -78,7 +92,7 @@ for g in $ALL_GROUPS; do
 done
 echo "INFO: $(wc -l < rules.all) rule: $(tr '\n' ' ' < groups.list)"
 
-groups=${DRC_GROUPS:-$ALL_GROUPS}
+groups=${DRC_GROUPS:-$DEFAULT_GROUPS}
 for g in $groups; do
     if [ ! -f rules_$g.list ]; then
         echo "ERROR: DRC_GROUPS co nhom '$g' khong ton tai (co: $ALL_GROUPS)"

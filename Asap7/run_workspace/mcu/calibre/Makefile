@@ -11,8 +11,9 @@
 #     make drc CAL_HYPER=0          bo -hyper (mac dinh bat: -turbo 4 -hyper la lenh
 #                                   duy nhat da lay duoc license, xem project_setup.tcl)
 #     make drc DRC_GROUPS="m6_m7"   chi chay cac nhom rule nay, giu ket qua nhom khac
-#                                   trong run_drc/ (nhom: feol m1_m3 m4_m5 m6_m7 m8_m9,
-#                                   mac dinh ca 5 lan luot, xem run_drc.sh)
+#                                   trong run_drc/ (nhom: feol m1_m3 m4_m5 m6_m7 m8_m9 aux4,
+#                                   mac dinh 5 nhom dau lan luot; aux4 = M4-M7.AUX.4
+#                                   an > 70 GB RAM, chi chay khi goi ten, xem run_drc.sh)
 #     make drc DRC_MAX_RESULTS=ALL  so ket qua toi da / rule trong DB (mac dinh 1000)
 #     make drc VAR_M4_YOFFSET=-90   ghi de offset luat track (0.1 nm); mac dinh
 #                                   tinh tu TRACKS cua innovus/outputs/top_soc_pnr.def
