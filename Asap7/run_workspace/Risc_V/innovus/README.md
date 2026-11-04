@@ -28,14 +28,14 @@ Run Genus first from `../genus`. Innovus reads these files directly:
 From `Asap7/run_workspace/Risc_V/innovus`:
 
 ```bash
-innovus -stylus -files innovus.tcl
+innovus -files tcl/innovus.tcl
 ```
 
 For manual hierarchy-floorplan review:
 
 ```bash
-INNOVUS_STAGE=hierfp innovus -stylus -files innovus.tcl
-INNOVUS_STAGE=pnr    innovus -stylus -files innovus.tcl
+INNOVUS_STAGE=hierfp innovus -files tcl/innovus.tcl
+INNOVUS_STAGE=pnr    innovus -files tcl/innovus.tcl
 ```
 
 `INNOVUS_STAGE=all` is the default and runs both stages in one session.

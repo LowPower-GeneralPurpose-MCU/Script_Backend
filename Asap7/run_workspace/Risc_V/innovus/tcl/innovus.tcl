@@ -2,7 +2,9 @@
 ## RISC-V ASAP7 Innovus step-by-step master flow
 ##
 ## One-command run:
-##   innovus -stylus -files tcl/innovus.tcl -log innovus -overwrite
+##   innovus -files tcl/innovus.tcl -log innovus -overwrite
+##   (legacy UI - NOT -stylus: the steps use setDesignMode/floorPlan/addRing,
+##   which do not exist under Stylus -> IMPSE-110 invalid command name)
 ##
 ## Manual paste/debug run:
 ##   source ./tcl/steps/00_setup.tcl

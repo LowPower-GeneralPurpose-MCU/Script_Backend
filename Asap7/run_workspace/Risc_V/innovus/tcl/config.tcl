@@ -190,7 +190,9 @@ set M67_OFFSET     [riscv_len 4.320]
 # Top-level signal pins (pins.tcl): M6/M7 minimum width.
 set PIN_WIDTH      [riscv_len 0.032]
 set PIN_DEPTH      [riscv_len 0.072]
-set PIN_CORNER_GAP [riscv_len 2.000]
+# setPinConstraint -corner_to_pin_distance takes an INTEGER (um): "2.0" stops
+# step 03 with IMPTCM-4 / IMPPTN-1599.  2 um at 1x, 8 um at 4x (old value).
+set PIN_CORNER_GAP [expr {int(round([riscv_len 2.000]))}]
 
 # PG pin drawn on the left M9 ring (02_pnr_context.tcl).
 set PG_PIN_LENGTH     [riscv_len 0.480]
