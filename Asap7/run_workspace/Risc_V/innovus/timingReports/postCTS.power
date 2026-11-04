@@ -2,7 +2,7 @@
 *	Innovus 23.14-s088_1 (64bit) 02/28/2025 12:25 (Linux 3.10.0-693.el7.x86_64)
 *	
 *
-* 	Date & Time:	2026-Aug-12 15:57:20 (2026-Aug-12 06:57:20 GMT)
+* 	Date & Time:	2026-Nov-04 15:35:09 (2026-Nov-04 06:35:09 GMT)
 *
 *----------------------------------------------------------------------------------------
 *
@@ -52,39 +52,39 @@
 
 Total Power 
 -----------------------------------------------------------------------------------------
-Total Internal Power:        0.89311891 	   66.7326%
-Total Switching Power:       0.44121148 	   32.9667%
-Total Leakage Power:         0.00402533 	    0.3008%
-Total Power:                 1.33835572 
+Total Internal Power:        0.89207696 	   65.2611%
+Total Switching Power:       0.47077441 	   34.4401%
+Total Leakage Power:         0.00408384 	    0.2988%
+Total Power:                 1.36693521 
 -----------------------------------------------------------------------------------------
 
 
 Group                           Internal   Switching     Leakage       Total  Percentage 
                                 Power      Power         Power         Power  (%)        
 -----------------------------------------------------------------------------------------
-Sequential                        0.7523     0.06933    0.001728      0.8233       61.52 
+Sequential                        0.7492     0.07448    0.001728      0.8254       60.39 
 Macro                                  0           0           0           0           0 
 IO                                     0           0           0           0           0 
-Combinational                     0.1161      0.1941    0.001995      0.3121       23.32 
-Clock (Combinational)            0.02481      0.1778   0.0003029      0.2029       15.16 
+Combinational                     0.1153      0.2064    0.002016      0.3237       23.68 
+Clock (Combinational)            0.02752      0.1899   0.0003404      0.2178       15.93 
 Clock (Sequential)                     0           0           0           0           0 
 -----------------------------------------------------------------------------------------
-Total                             0.8931      0.4412    0.004025       1.338         100 
+Total                             0.8921      0.4708    0.004084       1.367         100 
 -----------------------------------------------------------------------------------------
 
 
 Rail                  Voltage   Internal   Switching     Leakage       Total  Percentage 
                                 Power      Power         Power         Power  (%)        
 -----------------------------------------------------------------------------------------
-VDD                       0.7     0.8931      0.4412    0.004025       1.338         100 
+VDD                       0.7     0.8921      0.4708    0.004084       1.367         100 
 
 
 Clock                           Internal   Switching     Leakage       Total  Percentage 
                                 Power      Power         Power         Power  (%)        
 -----------------------------------------------------------------------------------------
-CLK                              0.02481      0.1778   0.0003029      0.2029       15.16 
+CLK                              0.02752      0.1899   0.0003404      0.2178       15.93 
 -----------------------------------------------------------------------------------------
-Total (excluding duplicates)     0.02481      0.1778   0.0003029      0.2029       15.16 
+Total (excluding duplicates)     0.02752      0.1899   0.0003404      0.2178       15.93 
 -----------------------------------------------------------------------------------------
 Clock: CLK
 Clock Period: 0.010000 usec 
@@ -95,21 +95,22 @@ Clock Static Probability:  0.5000
 
 -----------------------------------------------------------------------------------------
 *	Power Distribution Summary: 
-*                Highest Average Power:       CTS_ccl_a_buf_00010 (BUFx12_ASAP7_75t_L):          0.00342 
-*                Highest Leakage Power: FE_PHC10705_FE_OFN4804_icache_addr_13 (BUFx12f_ASAP7_75t_L):         8.05e-06 
-*          Total Cap:      7.25897e-11 F
-*          Total instances in design: 36384
+*                Highest Average Power:       CTS_ccl_a_buf_00008 (BUFx12_ASAP7_75t_L):         0.003831 
+*                Highest Leakage Power: EX_MEM/FE_PHC9151_ex_mem_csr_write_data_22 (BUFx16f_ASAP7_75t_L):        1.006e-05 
+*          Total Cap:      7.82202e-11 F
+*          Total instances in design: 36203
 *          Total instances in design with no power:     0
 *          Total instances in design with no activity:     0
 *          Total Fillers and Decap:     0
 -----------------------------------------------------------------------------------------
 
-Total leakage power = 0.00402533 mW
+Total leakage power = 0.00408384 mW
 Cell usage statistics:  
-Library asap7sc7p5t_INVBUF_LVT_TT_ccs_211120 , 75 cells ( 0.206135%) , 0.000336134 mW ( 8.350472%  ) 
-Library asap7sc7p5t_SIMPLE_LVT_TT_ccs_211120 , 11 cells ( 0.030233%) , 1.38217e-05 mW ( 0.343369%  ) 
-Library asap7sc7p5t_OA_RVT_TT_ccs_211120 , 754 cells ( 2.072340%) , 6.16223e-05 mW ( 1.530863%  ) 
-Library asap7sc7p5t_AO_RVT_TT_ccs_211120 , 13502 cells ( 37.109718%) , 0.000850817 mW ( 21.136593%  ) 
-Library asap7sc7p5t_SEQ_RVT_TT_ccs_220123 , 6114 cells ( 16.804090%) , 0.00172759 mW ( 42.918005%  ) 
-Library asap7sc7p5t_INVBUF_RVT_TT_ccs_211120 , 10235 cells ( 28.130495%) , 0.000410683 mW ( 10.202475%  ) 
-Library asap7sc7p5t_SIMPLE_RVT_TT_ccs_211120 , 5693 cells ( 15.646988%) , 0.00062466 mW ( 15.518222%  ) 
+Library asap7sc7p5t_OA_LVT_TT_ccs_211120 , 1 cells ( 0.002762%) , 1.0312e-06 mW ( 0.025251%  ) 
+Library asap7sc7p5t_INVBUF_LVT_TT_ccs_211120 , 75 cells ( 0.207165%) , 0.000411547 mW ( 10.077437%  ) 
+Library asap7sc7p5t_SIMPLE_LVT_TT_ccs_211120 , 13 cells ( 0.035909%) , 4.05109e-06 mW ( 0.099198%  ) 
+Library asap7sc7p5t_OA_RVT_TT_ccs_211120 , 753 cells ( 2.079938%) , 6.15516e-05 mW ( 1.507198%  ) 
+Library asap7sc7p5t_AO_RVT_TT_ccs_211120 , 13502 cells ( 37.295254%) , 0.000850817 mW ( 20.833742%  ) 
+Library asap7sc7p5t_SEQ_RVT_TT_ccs_220123 , 6114 cells ( 16.888103%) , 0.00172759 mW ( 42.303063%  ) 
+Library asap7sc7p5t_INVBUF_RVT_TT_ccs_211120 , 10054 cells ( 27.771177%) , 0.000402269 mW ( 9.850252%  ) 
+Library asap7sc7p5t_SIMPLE_RVT_TT_ccs_211120 , 5691 cells ( 15.719692%) , 0.000624986 mW ( 15.303859%  ) 
