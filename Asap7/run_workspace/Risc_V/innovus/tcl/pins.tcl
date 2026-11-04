@@ -64,20 +64,21 @@ foreach design_pin $design_pin_names {
 setPinAssignMode -pinEditInBatch true
 
 # Bottom/top use vertical M7 shapes.  Left/right use horizontal M6 shapes.
-# 0.128 x 0.288 um is on-grid and satisfies the scaled minimum area/length.
-editPin -pinWidth 0.128 -pinDepth 0.288 -fixOverlap 1 \
+# PIN_WIDTH x PIN_DEPTH (config.tcl) = 0.032 x 0.072 um at 1x: M6/M7 minimum
+# width, area 0.002304 >= LEF AREA 0.0021875.
+editPin -pinWidth $PIN_WIDTH -pinDepth $PIN_DEPTH -fixOverlap 1 \
     -spreadType side -spreadDirection counterclockwise \
     -side BOTTOM -layer M7 -honorConstraint 1 -pin $bottom_pins
 
-editPin -pinWidth 0.128 -pinDepth 0.288 -fixOverlap 1 \
+editPin -pinWidth $PIN_WIDTH -pinDepth $PIN_DEPTH -fixOverlap 1 \
     -spreadType side -spreadDirection counterclockwise \
     -side LEFT -layer M6 -honorConstraint 1 -pin $left_pins
 
-editPin -pinWidth 0.128 -pinDepth 0.288 -fixOverlap 1 \
+editPin -pinWidth $PIN_WIDTH -pinDepth $PIN_DEPTH -fixOverlap 1 \
     -spreadType side -spreadDirection counterclockwise \
     -side RIGHT -layer M6 -honorConstraint 1 -pin $right_pins
 
-editPin -pinWidth 0.128 -pinDepth 0.288 -fixOverlap 1 \
+editPin -pinWidth $PIN_WIDTH -pinDepth $PIN_DEPTH -fixOverlap 1 \
     -spreadType side -spreadDirection counterclockwise \
     -side TOP -layer M7 -honorConstraint 1 -pin $top_pins
 

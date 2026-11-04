@@ -3,12 +3,19 @@
 # run.lvs.cal + INCLUDE deck.  Chay trong run_lvs/ sau scripts/v2lvs.tcl.
 source ../scripts/sourceme
 
-for f in "$DESIGN.source.net" hcell.list lvs_box.list; do
+for f in "$DESIGN.source.net" hcell.list; do
     if [ ! -s "$f" ]; then
         echo "ERROR: thieu run_lvs/$f - v2lvs.tcl hong, doc ../logs/calibre_v2lvs.log"
         exit 1
     fi
 done
+# lvs_box.list phai CO (v2lvs.tcl luon ghi) nhung duoc rong: riscv_pipeline
+# khong co SRAM nen khong box gi -> bo han dong LVS BOX o header.
+if [ ! -e lvs_box.list ]; then
+    echo "ERROR: thieu run_lvs/lvs_box.list - v2lvs.tcl hong, doc ../logs/calibre_v2lvs.log"
+    exit 1
+fi
+lvs_box=$(tr -s '[:space:]' ' ' < lvs_box.list | sed 's/^ //; s/ $//')
 # Deck LVS khong khai LAYOUT PRECISION nen Calibre lay bang precision 4000 cua
 # deck, khac 2000 dbu/um cua GDS -> loi nhu DRC 2026-10-21.  Khai o header theo
 # ban ghi UNITS cua GDS (gen_env.tcl).  LAYOUT PRECISION chi la don vi, KHONG
@@ -61,7 +68,9 @@ echo "ERC RESULTS DATABASE \"$DESIGN.erc.db\" ASCII"   >> $cal
 echo "ERC SUMMARY REPORT \"$DESIGN.lvs.summary\" REPLACE HIER" >> $cal
 echo "LVS POWER NAME \"VDD\" \"vdd!\" \"VDD!\""        >> $cal
 echo "LVS GROUND NAME \"VSS\" \"VSS!\" \"vss!\""       >> $cal
-echo "LVS BOX $(tr '\n' ' ' < lvs_box.list)"           >> $cal
+if [ -n "$lvs_box" ]; then
+    echo "LVS BOX $lvs_box"                            >> $cal
+fi
 echo "LVS RECOGNIZE GATES ${LVS_RECOGNIZE_GATES:-ALL}"  >> $cal
 
 # include main rule file

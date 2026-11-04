@@ -52,6 +52,30 @@ INNOVUS_STAGE=pnr    innovus -stylus -files innovus.tcl
 - `outputs/riscv_pipeline_pnr_sta.v`
 - `outputs/riscv_pipeline_pnr_pg.v`
 
+## Scale (1x since 2026-11-04)
+
+The flow runs at real 7 nm size (`RISCV_SCALE=1`, default) with the same
+collateral as `mcu/`: the repo tech LEF
+`Asap7/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_1x_201209.fixed.lef`,
+1x cell LEFs, QRC `qrcTechFile_typ03_unscaledV02`, GDS units 2000.  Every
+length in `tcl/config.tcl` and the steps is written in 1x um through
+`riscv_len`; `RISCV_SCALE=4` reproduces the old 4x numbers exactly (comparison
+only, its GDS cannot go through Calibre).  The outputs in `outputs/` dated
+2026-08-12 are from the 4x run.  `tcl/innovus_PnR.tcl` is the old monolithic
+script, not used by `tcl/innovus.tcl`, and is still 4x.
+
+## Calibre
+
+After `steps/08_export.tcl`:
+
+```bash
+cd ../calibre && make drc
+```
+
+`../calibre` reuses `mcu/calibre` (Makefile + scripts) with its own
+`project_setup.tcl`; reports go to `../calibre/reports`.  It runs all six rule
+groups, aux4 included, and refuses a 4x DEF/GDS.
+
 ## Notes
 
 The current Genus result maps BPU, BTB/BHT, and the register file into

@@ -58,7 +58,13 @@ cd "$OUT_DIR"
 
 # Danh sach RTL: moi .v duoi rtl/ TRU cac ban sao luu, cong them mo hinh hanh vi
 # cua macro SRAM (trong luong that no la hard macro doc tu .lib/.lef).
-find "$RTL" -name '*.v' ! -path '*/core.bak*' ! -path '*/tests/*' | sort > rtl_files.f
+# Bo ba file DMA v2 (dma_channel.v, dma_align.v, dma_iopmp.v): v2 de danh tai su
+# dung, SoC dung DMA GOC trong dma_core.v.  dma_channel.v trung ten module voi
+# ban goc, truoc day chi "dung" nho thu tu sort (VRFC 10-3609).  Che do `dma`
+# van test v2 bang danh sach file rieng.
+find "$RTL" -name '*.v' ! -path '*/core.bak*' ! -path '*/tests/*' \
+    ! -path '*/interrupt/dma/dma_channel.v' ! -path '*/interrupt/dma/dma_align.v' \
+    ! -path '*/interrupt/dma/dma_iopmp.v' | sort > rtl_files.f
 echo "$RTL/tests/models/srambank_256x4x32_6t122.v" >> rtl_files.f
 echo "$RTL/tests/models/srambank_128x4x20_6t122.v" >> rtl_files.f   # tag cache
 

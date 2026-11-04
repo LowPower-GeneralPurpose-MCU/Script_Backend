@@ -23,7 +23,7 @@ globalNetConnect VSS -type tielo -inst * -module {} -override
 applyGlobalNets
 
 set vss_ring_offset [expr {$RING_OFFSET + $RING_WIDTH + $RING_SPACING}]
-set ring_guard_span [expr {$vss_ring_offset + $RING_WIDTH + 0.160}]
+set ring_guard_span [expr {$vss_ring_offset + $RING_WIDTH + $RING_GUARD}]
 
 set die_core_margin_left [expr {$core_llx - $power_die_llx}]
 set die_core_margin_bottom [expr {$core_lly - $power_die_lly}]
@@ -84,7 +84,7 @@ addStripe -nets {VDD VSS} \
 editTrim -nets {VDD VSS}
 clearDrc
 
-setPinConstraint -cell $TOP -corner_to_pin_distance 8
+setPinConstraint -cell $TOP -corner_to_pin_distance $PIN_CORNER_GAP
 source ./tcl/pins.tcl
 
 verifyConnectivity -type special -net {VDD VSS} -noUnroutedNet \

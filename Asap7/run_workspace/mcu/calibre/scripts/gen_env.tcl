@@ -7,7 +7,15 @@
 ############################################################
 
 set SCRIPT_DIR [file dirname [file normalize [info script]]]
-set CAL_ROOT   [file dirname $SCRIPT_DIR]
+# CAL_ROOT = thu muc chay: project_setup.tcl, scripts/sourceme, reports/, logs/,
+# run_*/.  Mac dinh la cha cua scripts/ (mcu/calibre).  Risc_V/calibre/Makefile
+# dat CAL_ROOT (qua Makefile nay) de dung chung bo script ma khong de len
+# reports/ cua top_soc.
+if {[info exists ::env(CAL_ROOT)] && $::env(CAL_ROOT) ne ""} {
+    set CAL_ROOT [file normalize $::env(CAL_ROOT)]
+} else {
+    set CAL_ROOT [file dirname $SCRIPT_DIR]
+}
 set STEP       [lindex $argv 0]
 
 proc gen_fail {msg} {
@@ -17,7 +25,8 @@ proc gen_fail {msg} {
         file mkdir [file join $CAL_ROOT reports]
         set f [open [file join $CAL_ROOT reports ${STEP}_summary.rpt] w]
         puts $f FAIL
-        puts $f "Calibre [string toupper $STEP] top_soc: dung o buoc chuan bi (scripts/gen_env.tcl),\
+        set design [expr {[info exists ::HGVAR_DESIGN] ? $::HGVAR_DESIGN : [file tail [file dirname $CAL_ROOT]]}]
+        puts $f "Calibre [string toupper $STEP] $design: dung o buoc chuan bi (scripts/gen_env.tcl),\
  Calibre chua chay."
         puts $f "  $msg"
         close $f
@@ -261,7 +270,9 @@ if {$STEP in {drc lvs}} {
 }
 
 # ---- Ghi sourceme -------------------------------------------------------------
-set out [file join $SCRIPT_DIR sourceme]
+# run_drc.sh / run_lvs.sh doc ../scripts/sourceme tu run_<buoc>/ cua CAL_ROOT.
+file mkdir [file join $CAL_ROOT scripts]
+set out [file join $CAL_ROOT scripts sourceme]
 set f [open $out w]
 puts $f "# Sinh boi scripts/gen_env.tcl tu project_setup.tcl - dung sua tay."
 foreach {name value} [list \

@@ -30,7 +30,13 @@
 SUMMARY_DRC := reports/drc_summary.rpt
 SUMMARY_LVS := reports/lvs_summary.rpt
 
-export CAL_CORES CAL_HYPER CALIBRE V2LVS V2LVS_OPTS DRC_MAX_RESULTS DRC_GROUPS LVS_BOX_PHYS LVS_RECOGNIZE_GATES
+# Bo script dung chung.  Risc_V/calibre/Makefile dat CAL_SCRIPTS (tro ve day)
+# roi include file nay; CAL_ROOT = thu muc goi make (project_setup.tcl,
+# scripts/sourceme, reports/, logs/, run_*/ cua thiet ke do).
+CAL_SCRIPTS ?= $(CURDIR)/scripts
+export CAL_ROOT := $(CURDIR)
+
+export CAL_CORES CAL_HYPER CALIBRE V2LVS V2LVS_OPTS DRC_MAX_RESULTS DRC_GROUPS DRC_DEFAULT_GROUPS LVS_BOX_PHYS LVS_RECOGNIZE_GATES
 export CAL_GDS CAL_NETLIST CAL_DEF CAL_DRC_DECK CAL_LVS_DECK CAL_CDL_DIR
 export VAR_M4_YOFFSET VAR_M5_XOFFSET VAR_M6_YOFFSET VAR_M7_XOFFSET
 
@@ -39,7 +45,7 @@ export VAR_M4_YOFFSET VAR_M5_XOFFSET VAR_M6_YOFFSET VAR_M7_XOFFSET
 .PHONY: setup drc drc_lic lvs all clean
 
 setup:
-	@tclsh scripts/gen_env.tcl
+	@tclsh $(CAL_SCRIPTS)/gen_env.tcl
 
 # Ma thoat cua calibre khong dung lam ket luan (bo qua bang dau '-'); ket luan
 # la dong dau cua file tom tat do summarize.tcl ghi tu bao cao Calibre.
@@ -50,10 +56,10 @@ drc:
 	@/bin/echo "INFO: Running Calibre DRC"
 	@/bin/mkdir -p logs reports
 	/bin/rm -rf $(if $(DRC_GROUPS),,run_$@) $(SUMMARY_DRC)
-	tclsh scripts/gen_env.tcl $@
+	tclsh $(CAL_SCRIPTS)/gen_env.tcl $@
 	/bin/mkdir -p run_$@
-	-cd run_$@ && /bin/bash ../scripts/run_drc.sh 2>&1 | tee calibre_$@.log
-	tclsh scripts/summarize.tcl $@
+	-cd run_$@ && /bin/bash $(CAL_SCRIPTS)/run_drc.sh 2>&1 | tee calibre_$@.log
+	tclsh $(CAL_SCRIPTS)/summarize.tcl $@
 	@head -n 1 $(SUMMARY_DRC) | grep -qx PASS || { echo "DRC KHONG DAT - xem $(SUMMARY_DRC)"; exit 1; }
 
 # Thu license (vai phut, khong chay rule nao, khong dung run_drc/ va reports/):
@@ -61,20 +67,20 @@ drc:
 # Can run_drc/ cua mot lan make drc truoc (dung o license cung duoc).
 drc_lic:
 	@/bin/mkdir -p logs
-	tclsh scripts/gen_env.tcl
+	tclsh $(CAL_SCRIPTS)/gen_env.tcl
 	/bin/rm -rf run_lic
 	/bin/mkdir -p run_lic
-	-cd run_lic && /bin/bash ../scripts/lic_probe.sh 2>&1 | tee ../logs/lic_probe.log
+	-cd run_lic && /bin/bash $(CAL_SCRIPTS)/lic_probe.sh 2>&1 | tee ../logs/lic_probe.log
 
 lvs:
 	@/bin/echo "INFO: Running Calibre V2LVS + LVS"
 	@/bin/mkdir -p logs reports
 	/bin/rm -rf run_$@ $(SUMMARY_LVS)
-	tclsh scripts/gen_env.tcl $@
+	tclsh $(CAL_SCRIPTS)/gen_env.tcl $@
 	/bin/mkdir -p run_$@
-	-cd run_$@ && tclsh ../scripts/v2lvs.tcl 2>&1 | tee calibre_v2lvs.log
-	-cd run_$@ && /bin/bash ../scripts/run_lvs.sh 2>&1 | tee calibre_$@.log
-	tclsh scripts/summarize.tcl $@
+	-cd run_$@ && tclsh $(CAL_SCRIPTS)/v2lvs.tcl 2>&1 | tee calibre_v2lvs.log
+	-cd run_$@ && /bin/bash $(CAL_SCRIPTS)/run_lvs.sh 2>&1 | tee calibre_$@.log
+	tclsh $(CAL_SCRIPTS)/summarize.tcl $@
 	@head -n 1 $(SUMMARY_LVS) | grep -qx PASS || { echo "LVS KHONG DAT - xem $(SUMMARY_LVS)"; exit 1; }
 
 # make -k all: chay LVS ca khi DRC khong dat.

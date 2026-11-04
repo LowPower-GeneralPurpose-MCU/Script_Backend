@@ -48,7 +48,9 @@ done
 # chay nhom khac (SELECT CHECK chi dung lop rule duoc chon can).  Tom tat se
 # bao aux4 CHUA CHAY (DRC FAIL) cho toi khi chay: make drc DRC_GROUPS=aux4.
 ALL_GROUPS="feol m1_m3 m4_m5 m6_m7 m8_m9 aux4"
-DEFAULT_GROUPS="feol m1_m3 m4_m5 m6_m7 m8_m9"
+# DRC_DEFAULT_GROUPS (Makefile) doi bo mac dinh: Risc_V/calibre chay ca aux4
+# vi die ~92 um, khong co van de RAM nhu top_soc.
+DEFAULT_GROUPS=${DRC_DEFAULT_GROUPS:-"feol m1_m3 m4_m5 m6_m7 m8_m9"}
 rule_group() {
     case $1 in
         M[4-7].AUX.4)       echo aux4; return ;;

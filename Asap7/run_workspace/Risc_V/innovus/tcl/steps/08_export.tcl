@@ -35,7 +35,7 @@ setStreamOutMode \
 streamOut ./outputs/${TOP}.gds \
     -mapFile $STREAM_MAP \
     -merge $GDS_MERGE \
-    -units 4000 \
+    -units $GDS_UNITS \
     -dieAreaAsBoundary \
     -outputMacros
 

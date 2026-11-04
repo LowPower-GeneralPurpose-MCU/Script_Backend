@@ -75,6 +75,8 @@ puts "\[sim_mem\] repo    : $REPO"
 set rtl_files {}
 foreach f [glob -nocomplain -directory $RTL -types f *.v */*.v */*/*.v] {
     if {[string match "*/tests/*" $f] || [string match "*core.bak*" $f]} { continue }
+    # DMA v2 de danh tai su dung; SoC dung DMA goc (dma_core.v).  Xem run_soc_sim.sh.
+    if {[lsearch -exact {dma_channel.v dma_align.v dma_iopmp.v} [file tail $f]] >= 0} { continue }
     lappend rtl_files $f
 }
 # Header `include cua CLINT / DMA / PLIC - khong nam trong danh sach 58 file

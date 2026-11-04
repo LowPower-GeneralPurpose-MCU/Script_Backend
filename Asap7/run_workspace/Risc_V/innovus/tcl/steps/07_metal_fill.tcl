@@ -33,53 +33,57 @@ if {$RUN_LEGACY_METAL_FILL} {
         }
     }
 
-    # M1-M3: width table starts at 0.072um.
+    # Lengths are 1x um through riscv_len (config.tcl); densities are percent.
+    # The 1x numbers are the old 4x ones divided by 4, and equal the mcu
+    # SOC_FILL_LAYERS_1X rows for M1-M7 and Pad.
+
+    # M1-M3: width table starts at 0.018um (1x).
     setMetalFill -layer { M1 M2 M3 } \
-        -maxWidth 0.936 \
-        -minWidth 0.072 \
-        -maxLength 5.0 \
-        -minLength 0.148 \
-        -decrement 0.288 \
-        -activeSpacing 0.144 \
-        -gapSpacing 0.144 \
+        -maxWidth      [riscv_len 0.234] \
+        -minWidth      [riscv_len 0.018] \
+        -maxLength     [riscv_len 1.25] \
+        -minLength     [riscv_len 0.037] \
+        -decrement     [riscv_len 0.072] \
+        -activeSpacing [riscv_len 0.036] \
+        -gapSpacing    [riscv_len 0.036] \
         -maxDensity 60 \
         -minDensity 25 \
         -preferredDensity 40
 
-    # M4-M5: width table starts at 0.096um.
+    # M4-M5: width table starts at 0.024um (1x).
     setMetalFill -layer { M4 M5 } \
-        -maxWidth 1.248 \
-        -minWidth 0.096 \
-        -maxLength 5.0 \
-        -minLength 0.384 \
-        -decrement 0.384 \
-        -activeSpacing 0.192 \
-        -gapSpacing 0.192 \
+        -maxWidth      [riscv_len 0.312] \
+        -minWidth      [riscv_len 0.024] \
+        -maxLength     [riscv_len 1.25] \
+        -minLength     [riscv_len 0.096] \
+        -decrement     [riscv_len 0.096] \
+        -activeSpacing [riscv_len 0.048] \
+        -gapSpacing    [riscv_len 0.048] \
         -maxDensity 35 \
         -minDensity 10 \
         -preferredDensity 25
 
     # M6-M7: keep fill away from the PG mesh with the wider spacing.
     setMetalFill -layer { M6 M7 } \
-        -maxWidth 1.664 \
-        -minWidth 0.128 \
-        -maxLength 5.0 \
-        -minLength 0.512 \
-        -decrement 0.512 \
-        -activeSpacing 0.300 \
-        -gapSpacing 0.300 \
+        -maxWidth      [riscv_len 0.416] \
+        -minWidth      [riscv_len 0.032] \
+        -maxLength     [riscv_len 1.25] \
+        -minLength     [riscv_len 0.128] \
+        -decrement     [riscv_len 0.128] \
+        -activeSpacing [riscv_len 0.075] \
+        -gapSpacing    [riscv_len 0.075] \
         -maxDensity 55 \
         -minDensity 25 \
         -preferredDensity 40
 
     # M8-M9: use min-width-only fill first; widen only if density is still low.
     setMetalFill -layer { M8 M9 } \
-        -maxWidth 0.160 \
-        -minWidth 0.160 \
-        -maxLength 5.0 \
-        -minLength 0.960 \
-        -activeSpacing 0.320 \
-        -gapSpacing 0.320 \
+        -maxWidth      [riscv_len 0.040] \
+        -minWidth      [riscv_len 0.040] \
+        -maxLength     [riscv_len 1.25] \
+        -minLength     [riscv_len 0.240] \
+        -activeSpacing [riscv_len 0.080] \
+        -gapSpacing    [riscv_len 0.080] \
         -maxDensity 55 \
         -minDensity 25 \
         -preferredDensity 40
@@ -88,13 +92,13 @@ if {$RUN_LEGACY_METAL_FILL} {
         puts "INFO: Pad metal fill enabled by INNOVUS_RUN_PAD_FILL=1."
 
         setMetalFill -layer { Pad } \
-            -maxWidth 8.0 \
-            -minWidth 0.8 \
-            -maxLength 8.96 \
-            -minLength 8.96 \
-            -decrement 0.160 \
-            -activeSpacing 8.16 \
-            -gapSpacing 8.16 \
+            -maxWidth      [riscv_len 2.0] \
+            -minWidth      [riscv_len 0.2] \
+            -maxLength     [riscv_len 2.24] \
+            -minLength     [riscv_len 2.24] \
+            -decrement     [riscv_len 0.040] \
+            -activeSpacing [riscv_len 2.04] \
+            -gapSpacing    [riscv_len 2.04] \
             -maxDensity 30 \
             -minDensity 10 \
             -preferredDensity 25

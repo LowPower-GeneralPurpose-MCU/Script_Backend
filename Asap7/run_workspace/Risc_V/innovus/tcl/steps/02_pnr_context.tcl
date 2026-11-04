@@ -157,7 +157,7 @@ proc create_left_m9_ring_pg_pins {core_llx core_lly core_ury} {
     catch {deletePGPin -net VDD}
     catch {deletePGPin -net VSS}
 
-    set pg_pin_length [expr {6.0 * 0.320}]
+    set pg_pin_length $::PG_PIN_LENGTH
     set pg_pin_center_y [expr {($core_lly + $core_ury) / 2.0}]
 
     foreach net {VDD VSS} {
@@ -167,7 +167,7 @@ proc create_left_m9_ring_pg_pins {core_llx core_lly core_ury} {
 
         set pg_pin_lly [expr {max($ring_lly, $pg_pin_center_y - $pg_pin_length / 2.0)}]
         set pg_pin_ury [expr {min($ring_ury, $pg_pin_center_y + $pg_pin_length / 2.0)}]
-        if {$pg_pin_ury - $pg_pin_lly < 0.320} {
+        if {$pg_pin_ury - $pg_pin_lly < $::PG_PIN_MIN_LENGTH} {
             error "Left M9 ring segment for $net is too short for a PG pin"
         }
 

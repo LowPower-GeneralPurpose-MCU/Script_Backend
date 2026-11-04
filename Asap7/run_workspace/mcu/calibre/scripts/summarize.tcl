@@ -7,7 +7,12 @@
 ############################################################
 
 set SCRIPT_DIR [file dirname [file normalize [info script]]]
-set CAL_ROOT   [file dirname $SCRIPT_DIR]
+# CAL_ROOT: xem gen_env.tcl (Risc_V/calibre dung chung bo script nay).
+if {[info exists ::env(CAL_ROOT)] && $::env(CAL_ROOT) ne ""} {
+    set CAL_ROOT [file normalize $::env(CAL_ROOT)]
+} else {
+    set CAL_ROOT [file dirname $SCRIPT_DIR]
+}
 set STEP       [lindex $argv 0]
 cd $CAL_ROOT
 file mkdir reports logs
