@@ -1,0 +1,285 @@
+X co tu truoc cua so tai u_axi_interconnect.g267156.B1 (net u_axi_interconnect.n_14421): chay lai voi NS_XWIN bat dau som hon
+che do   : func
+netlist  : /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/innovus/outputs/top_soc_pnr.v
+vcd      : /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/netsim/run_func/xwin.vcd (cua so 380000-434692 ps)
+bat dau  : pad_out[0] thanh X o t=434692 ps
+doc      : moi buoc = net <- cell lai net do; 'chan vao X' = chan@luc thanh X (ps),
+           '~' = khong X dung luc do nhung tung X trong 4000 ps truoc (flop chot o canh truoc)
+
+  0  t=434692    pad_out[0]
+       <- FE_OFC1149_pad_out_0.Y  (INVx2_ASAP7_75t_L)
+          chan vao X: A@434640
+  1  t=434640    FE_OFN1542_pad_out_0
+       <- FE_OFC1148_pad_out_0.Y  (INVxp67_ASAP7_75t_L)
+          chan vao X: A@434611
+  2  t=434611    FE_OFN1541_pad_out_0
+       <- g202823.Y  (OAI22xp33_ASAP7_75t_R)
+          chan vao X: A2@434610, A1@434573, B2@430948
+  3  t=434610    n_22275
+       <- g202828.Y  (AOI22xp33_ASAP7_75t_R)
+          chan vao X: A2@434579, B1@430964
+  4  t=434579    u_pinmux_afsel[0]
+       <- u_pinmux_afsel_reg[0].QN  (DFFASRHQNx1_ASAP7_75t_R)
+          chan vao X: CLK@434474, D@426821
+  5  t=434474    CTS_366
+       <- CTS_ccl_a_buf_00455.Y  (BUFx16f_ASAP7_75t_R)
+          chan vao X: A@434432
+  6  t=434432    CTS_367
+       <- u_pinmux_cg_icg__RC_CG_HIER_INST37.RC_CGIC_INST.GCLK  (ICGx1_ASAP7_75t_R)
+          chan vao X: ENA@430775
+  7  t=430775    n_10863
+       <- g204105.Y  (NOR2xp33_ASAP7_75t_R)
+          chan vao X: B@430738, A@426728
+  8  t=430738    n_10856
+       <- g204389.Y  (NAND3xp33_ASAP7_75t_R)
+          chan vao X: A@430669, B@426786, C@426576
+  9  t=430669    n_10114
+       <- g205093.Y  (NOR3xp33_ASAP7_75t_R)
+          chan vao X: B@430627, A@426753
+ 10  t=430627    n_9840
+       <- g208584.Y  (NAND2x1p5_ASAP7_75t_L)
+          chan vao X: A@430588, B@426595
+ 11  t=430588    apb_penable
+       <- FE_PHC25591_apb_penable.Y  (HB1xp67_ASAP7_75t_L)
+          chan vao X: A@430532
+ 12  t=430532    FE_PHN25591_apb_penable
+       <- u_axi_to_apb_m_apb_penable_reg.QN  (DFFASRHQNx1_ASAP7_75t_R)
+          chan vao X: D@426673
+ 13  t=426673    n_9369
+       <- g1.Y  (AOI21xp33_ASAP7_75t_R)
+          chan vao X: B@426655
+ 14  t=426655    n_9368
+       <- g166699.Y  (INVxp33_ASAP7_75t_R)
+          chan vao X: A@426629
+ 15  t=426629    n_9365
+       <- g166802.Y  (NAND2xp33_ASAP7_75t_R)
+          chan vao X: A@426598
+ 16  t=426598    u_axi_to_apb_apb_fsm[0]
+       <- FE_PHC24919_u_axi_to_apb_apb_fsm_0.Y  (HB2xp67_ASAP7_75t_R)
+          chan vao X: A@426535
+ 17  t=426535    FE_PHN24919_u_axi_to_apb_apb_fsm_0
+       <- u_axi_to_apb_apb_fsm_reg[0].QN  (DFFASRHQNx1_ASAP7_75t_R)
+          chan vao X: D@422794
+ 18  t=422794    n_9361
+       <- g165062.Y  (AOI21xp33_ASAP7_75t_R)
+          chan vao X: B@422775, A1@422752
+ 19  t=422775    n_9360
+       <- g165102.Y  (NOR2xp33_ASAP7_75t_R)
+          chan vao X: B@422752
+ 20  t=422752    n_9355
+       <- g165994.Y  (NOR2xp33_ASAP7_75t_R)
+          chan vao X: A@422715
+ 21  t=422715    n_9353
+       <- g168099.Y  (INVx1_ASAP7_75t_L)
+          chan vao X: A@422670
+ 22  t=422670    n_9826
+       <- g206051.Y  (OAI211xp5_ASAP7_75t_R)
+          chan vao X: A2@422620
+ 23  t=422620    n_15361
+       <- g207275.Y  (XOR2xp5_ASAP7_75t_R)
+          chan vao X: A@422566
+ 24  t=422566    u_axi_to_apb_u_cmd_fifo_wr_ptr[0]
+       <- u_axi_to_apb_u_cmd_fifo_wr_ptr_reg[0].QN  (DFFASRHQNx1_ASAP7_75t_R)
+          chan vao X: D@418678
+ 25  t=418678    n_15365
+       <- FE_PHC22296_n_15365.Y  (HB2xp67_ASAP7_75t_L)
+          chan vao X: A@418637
+ 26  t=418637    FE_PHN22296_n_15365
+       <- g166601.Y  (XNOR2xp5_ASAP7_75t_R)
+          chan vao X: B@418614
+ 27  t=418614    n_15364
+       <- g168095.Y  (INVxp33_ASAP7_75t_R)
+          chan vao X: A@418564
+ 28  t=418564    n_9372
+       <- g205876.Y  (NAND2xp33_ASAP7_75t_R)
+          chan vao X: A@418533
+ 29  t=418533    u_axi_to_apb_cmd_fifo_wr
+       <- u_axi_to_apb_cmd_fifo_wr_reg.QN  (DFFASRHQNx1_ASAP7_75t_R)
+          chan vao X: D@414660
+ 30  t=414660    n_15351
+       <- g206383.Y  (NAND2xp33_ASAP7_75t_R)
+          chan vao X: A@414625
+ 31  t=414625    n_15353
+       <- g208465.Y  (NOR2xp33_ASAP7_75t_R)
+          chan vao X: B@414598
+ 32  t=414598    n_15349
+       <- g208671.Y  (INVxp33_ASAP7_75t_R)
+          chan vao X: A@414573
+ 33  t=414573    FE_PHN24866_u_axi_to_apb_arb_state_0
+       <- FE_PHC24866_u_axi_to_apb_arb_state_0.Y  (HB2xp67_ASAP7_75t_L)
+          chan vao X: A@414533
+ 34  t=414533    u_axi_to_apb_arb_state[0]
+       <- u_axi_to_apb_arb_state_reg[0].QN  (DFFASRHQNx1_ASAP7_75t_R)
+          chan vao X: D@410745
+ 35  t=410745    n_9411
+       <- g164899.Y  (AOI22xp33_ASAP7_75t_R)
+          chan vao X: A2@410718
+ 36  t=410718    n_9409
+       <- g165344.Y  (NAND3xp33_ASAP7_75t_R)
+          chan vao X: C@410685
+ 37  t=410685    n_9415
+       <- g166001.Y  (OAI211xp5_ASAP7_75t_R)
+          chan vao X: A2@410647
+ 38  t=410647    n_9379
+       <- FE_OFC10916_u_axi_to_apb_r_state_0.Y  (INVx1_ASAP7_75t_L)
+          chan vao X: A@410615
+ 39  t=410615    FE_OFN25001_u_axi_to_apb_r_state_0
+       <- FE_OFC10915_u_axi_to_apb_r_state_0.Y  (INVx1_ASAP7_75t_L)
+          chan vao X: A@410581
+ 40  t=410581    u_axi_to_apb_r_state[0]
+       <- u_axi_to_apb_r_state_reg[0].QN  (DFFASRHQNx1_ASAP7_75t_R)
+          chan vao X: D@406747
+ 41  t=406747    n_9396
+       <- FE_PHC26240_n_9396.Y  (HB2xp67_ASAP7_75t_R)
+          chan vao X: A@406693
+ 42  t=406693    FE_PHN26240_n_9396
+       <- g165271.Y  (AOI21xp33_ASAP7_75t_R)
+          chan vao X: B@406674, A1@406652
+ 43  t=406674    n_9395
+       <- g165829.Y  (O2A1O1Ixp33_ASAP7_75t_R)
+          chan vao X: C@406652, A1@380000
+ 44  t=406652    n_9377
+       <- g166336.Y  (AND2x2_ASAP7_75t_R)
+          chan vao X: A@406619
+ 45  t=406619    n_9387
+       <- g207016.Y  (OR2x2_ASAP7_75t_R)
+          chan vao X: A@406574
+ 46  t=406574    n_9376
+       <- g208472.Y  (NAND2xp33_ASAP7_75t_R)
+          chan vao X: A@406545
+ 47  t=406545    s_axi_arvalid[4]
+       <- u_axi_interconnect.SA_GEN[4].genblk1.slave_arbitration_AR_channel_slv_skid_buffer_FWD_REGISTERED.valid_reg_reg.QN  (DFFASRHQNx1_ASAP7_75t_R)
+          chan vao X: D@402652
+ 48  t=402652    u_axi_interconnect.n_16528
+       <- u_axi_interconnect.g288192.Y  (NOR2xp33_ASAP7_75t_R)
+          chan vao X: B@402611
+ 49  t=402611    u_axi_interconnect.SA_GEN[4].genblk1.slave_arbitration_AR_channel_AxVALID_o_r
+       <- u_axi_interconnect.FE_PHC29992_SA_GEN_4_genblk1_slave_arbitration_AR_channel_AxVALID_o_r.Y  (HB3xp67_ASAP7_75t_R)
+          chan vao X: A@402534
+ 50  t=402534    u_axi_interconnect.FE_PHN29992_SA_GEN_4_genblk1_slave_arbitration_AR_channel_AxVALID_o_r
+       <- u_axi_interconnect.SA_GEN[4].genblk1.slave_arbitration_AR_channel_AxVALID_o_r_reg.QN  (DFFHQNx1_ASAP7_75t_R)
+          chan vao X: D@398884
+ 51  t=398884    u_axi_interconnect.n_16496
+       <- u_axi_interconnect.g288167.Y  (OAI21xp33_ASAP7_75t_R)
+          chan vao X: A1@398863
+ 52  t=398863    u_axi_interconnect.n_15961
+       <- u_axi_interconnect.g83051.Y  (INVxp33_ASAP7_75t_R)
+          chan vao X: A@398846
+ 53  t=398846    u_axi_interconnect.SA_GEN[4].genblk1.slave_arbitration_AR_channel_n_268
+       <- u_axi_interconnect.g282371.Y  (OR2x2_ASAP7_75t_R)
+          chan vao X: B@398805
+ 54  t=398805    u_axi_interconnect.n_7015
+       <- u_axi_interconnect.g282592.Y  (NOR4xp25_ASAP7_75t_R)
+          chan vao X: A@398763
+ 55  t=398763    u_axi_interconnect.SA_GEN[4].genblk1.slave_arbitration_AR_channel_arb_req[0]
+       <- u_axi_interconnect.g83465.Y  (NAND2xp5_ASAP7_75t_L)
+          chan vao X: B@398692
+ 56  t=398692    u_axi_interconnect.n_15800
+       <- u_axi_interconnect.g83477.Y  (NOR2xp33_ASAP7_75t_R)
+          chan vao X: B@398664
+ 57  t=398664    u_axi_interconnect.n_15780
+       <- u_axi_interconnect.g83506.Y  (XOR2xp5_ASAP7_75t_R)
+          chan vao X: A@398607
+ 58  t=398607    u_axi_interconnect.SA_GEN[4].genblk1.slave_arbitration_AR_channel_MST_FIFO[0].fifo_Ax_channel_wr_ptr[0]
+       <- u_axi_interconnect.FE_PHC25729_SA_GEN_4_genblk1_slave_arbitration_AR_channel_MST_FIFO_0_fifo_Ax_channel_wr_ptr_0.Y  (HB2xp67_ASAP7_75t_R)
+          chan vao X: A@398518
+ 59  t=398518    u_axi_interconnect.FE_PHN25729_SA_GEN_4_genblk1_slave_arbitration_AR_channel_MST_FIFO_0_fifo_Ax_channel_wr_ptr_0
+       <- u_axi_interconnect.SA_GEN[4].genblk1.slave_arbitration_AR_channel_MST_FIFO[0].fifo_Ax_channel_wr_ptr_reg[0].QN  (DFFASRHQNx1_ASAP7_75t_R)
+          chan vao X: CLK@398439
+ 60  t=398439    u_axi_interconnect.SA_GEN[4].genblk1.slave_arbitration_AR_channel_MST_FIFO[0].fifo_Ax_channel_cg_icg__rc_gclk_600
+       <- u_axi_interconnect.SA_GEN[4].genblk1.slave_arbitration_AR_channel_MST_FIFO[0].fifo_Ax_channel_cg_icg__RC_CG_HIER_INST1607.RC_CGIC_INST.GCLK  (ICGx1_ASAP7_75t_R)
+          chan vao X: ENA@394700
+ 61  t=394700    u_axi_interconnect.SA_GEN[4].genblk1.slave_arbitration_AR_channel_dsp_handshake_occur[0]
+       <- u_axi_interconnect.g274919.Y  (NOR2xp33_ASAP7_75t_R)
+          chan vao X: A@394648, B@382877
+ 62  t=394648    u_axi_interconnect.n_26201
+       <- u_axi_interconnect.g146.Y  (AO21x2_ASAP7_75t_L)
+          chan vao X: A1@394590, B@390955
+ 63  t=394590    u_axi_interconnect.n_26198
+       <- u_axi_interconnect.g297603.Y  (XNOR2xp5_ASAP7_75t_R)
+          chan vao X: A@394564
+ 64  t=394564    u_axi_interconnect.DSP_GEN[0].dispatcher_read_channel_AR_channel_mst_skid_buffer_BWD_REGISTERED.wr_ptr[1]
+       <- u_axi_interconnect.DSP_GEN[0].dispatcher_read_channel_AR_channel_mst_skid_buffer_BWD_REGISTERED.wr_ptr_reg[1].QN  (DFFASRHQNx1_ASAP7_75t_R)
+          chan vao X: D@390928
+ 65  t=390928    u_axi_interconnect.FE_PHN26496_n_4414
+       <- u_axi_interconnect.FE_PHC26496_n_4414.Y  (HB2xp67_ASAP7_75t_L)
+          chan vao X: A@390883
+ 66  t=390883    u_axi_interconnect.n_4414
+       <- u_axi_interconnect.g101603.Y  (AOI22xp33_ASAP7_75t_R)
+          chan vao X: A2@390846, B2@390773
+ 67  t=390846    u_axi_interconnect.n_1499
+       <- u_axi_interconnect.g105527.Y  (INVxp33_ASAP7_75t_R)
+          chan vao X: A@390773
+ 68  t=390773    u_axi_interconnect.n_15979
+       <- u_axi_interconnect.g282388.Y  (NAND2xp5_ASAP7_75t_L)
+          chan vao X: A@390698
+ 69  t=390698    ic_arvalid
+       <- u_icache.g62268.Y  (INVx1_ASAP7_75t_L)
+          chan vao X: A@390652
+ 70  t=390652    u_icache.n_5175
+       <- u_icache.g84589.Y  (OR2x2_ASAP7_75t_R)
+          chan vao X: A@390616, B@390608
+ 71  t=390616    u_icache.n_3255
+       <- u_icache.g84754.Y  (INVxp33_ASAP7_75t_R)
+          chan vao X: A@390563
+ 72  t=390563    u_icache.state[1]
+       <- u_icache.state_reg[1].QN  (DFFASRHQNx1_ASAP7_75t_R)
+          chan vao X: CLK@390459
+ 73  t=390459    u_icache.cg_icg__rc_gclk
+       <- u_icache.cg_icg__RC_CG_HIER_INST430.RC_CGIC_INST.GCLK  (ICGx1_ASAP7_75t_R)
+          chan vao X: ENA@386696
+ 74  t=386696    u_icache.n_5060
+       <- u_icache.g62310.Y  (NAND4xp25_ASAP7_75t_R)
+          chan vao X: C@386670
+ 75  t=386670    u_icache.n_4525
+       <- u_icache.g84188.Y  (A2O1A1Ixp33_ASAP7_75t_R)
+          chan vao X: A2@386629, A1@380000
+ 76  t=386629    m_axi_rvalid[0]
+       <- u_axi_interconnect.DSP_GEN[0].dispatcher_read_channel_R_channel_mst_skid_buffer_FWD_REGISTERED.valid_reg_reg.QN  (DFFASRHQNx1_ASAP7_75t_R)
+          chan vao X: D@383281
+ 77  t=383281    u_axi_interconnect.n_16512
+       <- u_axi_interconnect.g288176.Y  (AND2x2_ASAP7_75t_R)
+          chan vao X: A@383223
+ 78  t=383223    u_axi_interconnect.n_16031
+       <- u_axi_interconnect.g267156.Y  (OAI32xp33_ASAP7_75t_R)
+          chan vao X: B1@383160
+ 79  t=383160    u_axi_interconnect.n_14421
+       <- u_axi_interconnect.g267894.Y  (OA331x1_ASAP7_75t_R)
+          chan vao X: C1@383093
+ 80  t=383093    u_axi_interconnect.n_14130
+       <- u_axi_interconnect.g268249.Y  (AOI31xp33_ASAP7_75t_R)
+          chan vao X: A2@383055
+ 81  t=383055    u_axi_interconnect.n_6340
+       <- u_axi_interconnect.g283666.Y  (XOR2xp5_ASAP7_75t_R)
+          chan vao X: A@383021
+ 82  t=383021    u_axi_interconnect.DSP_GEN[0].dispatcher_read_channel_R_channel_SLV_FIFO[0].fifo_rdata_rd_ptr[0]
+       <- u_axi_interconnect.DSP_GEN[0].dispatcher_read_channel_R_channel_SLV_FIFO[0].fifo_rdata_rd_ptr_reg[0].QN  (DFFASRHQNx1_ASAP7_75t_R)
+          chan vao X: D@383021, CLK@382450
+ 83  t=383021    u_axi_interconnect.n_4600
+       <- u_axi_interconnect.g101206.Y  (XNOR2xp5_ASAP7_75t_R)
+          chan vao X: B@382994
+ 84  t=382994    u_axi_interconnect.n_4305
+       <- u_axi_interconnect.g102483.Y  (NOR2xp33_ASAP7_75t_R)
+          chan vao X: B@382955
+ 85  t=382955    u_axi_interconnect.n_4014
+       <- u_axi_interconnect.g102512.Y  (INVxp33_ASAP7_75t_R)
+          chan vao X: A@382934
+ 86  t=382934    u_axi_interconnect.n_4013
+       <- u_axi_interconnect.g102907.Y  (NOR2xp33_ASAP7_75t_R)
+          chan vao X: B@382911
+ 87  t=382911    u_axi_interconnect.n_3176
+       <- u_axi_interconnect.g103753.Y  (INVxp33_ASAP7_75t_R)
+          chan vao X: A@382888
+ 88  t=382888    u_axi_interconnect.n_3175
+       <- u_axi_interconnect.g104008.Y  (NOR2xp33_ASAP7_75t_R)
+          chan vao X: B@382848
+ 89  t=382848    u_axi_interconnect.DSP_GEN[0].dispatcher_read_channel_R_channel_m_handshake_occur
+       <- u_axi_interconnect.g267053.Y  (NAND2xp5_ASAP7_75t_R)
+          chan vao X: B@382795
+ 90  t=382795    u_axi_interconnect.n_14867
+       <- u_axi_interconnect.g267113.Y  (INVxp33_ASAP7_75t_R)
+          chan vao X: A@382753
+ 91  t=382753    u_axi_interconnect.n_16031
+       <- u_axi_interconnect.g267156.Y  (OAI32xp33_ASAP7_75t_R)
+          chan vao X: B1@380000
+     -> u_axi_interconnect.g267156.B1 da X tu dau cua so (t0=380000 ps)
