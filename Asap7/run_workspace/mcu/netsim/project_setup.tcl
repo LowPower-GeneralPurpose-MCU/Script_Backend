@@ -46,12 +46,16 @@ set NS_CELL_VERILOG_DIR [file normalize [ns_env NS_CELL_VERILOG_DIR [file join $
 set NS_VT_LIST      [ns_env NS_VT_LIST {RVT LVT}]
 set NS_CELL_FAMILIES {AO INVBUF OA SEQ SIMPLE}
 
-# Model hanh vi cua 2 master SRAM: cung ban mo phong RTL dang dung
-# (genus/rtl/tests/run_soc_sim.sh), khong co specify -> SDF khong annotate SRAM.
+# Model hanh vi cua 2 master SRAM: ban rieng cho netsim (tb/models/), cung chuc
+# nang voi ban mo phong RTL (genus/rtl/tests/models/) nhung co specify
+# posedge clk -> dataout (mac dinh 0.3 ns, SDF annotate de len).  Ban RTL doi
+# dataout ngay canh clk: voi clock skew that cua netlist PnR, flop doc dataout
+# co the chot du lieu moi cung canh (xem dau tb/models/*.v).  Dung ban cu:
+#     make func NS_SRAM_MODELS="<duong dan ban RTL> <...>"
 set NS_RTL_ROOT [file join $MCU_DIR genus rtl]
 set NS_SRAM_MODELS [ns_env NS_SRAM_MODELS [list \
-    [file join $NS_RTL_ROOT tests models "$SRAM_MASTER.v"] \
-    [file join $NS_RTL_ROOT tests models "$SRAM_TAG_MASTER.v"]]]
+    [file join $NS_DIR tb models "$SRAM_MASTER.v"] \
+    [file join $NS_DIR tb models "$SRAM_TAG_MASTER.v"]]]
 
 set NS_TB_DIR      [file join $NS_DIR tb]
 set NS_TB_FILES    [list \
