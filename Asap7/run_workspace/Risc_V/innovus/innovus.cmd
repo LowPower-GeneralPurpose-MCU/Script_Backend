@@ -1,7 +1,7 @@
 #######################################################
 #                                                     
 #  Innovus Command Logging File                     
-#  Created on Wed Nov  4 15:13:41 2026                
+#  Created on Wed Nov  4 15:58:51 2026                
 #                                                     
 #######################################################
 
@@ -19,7 +19,7 @@ getVersion
 getVersion
 getVersion
 set enc_source_continue_on_error false
-set auto_file_dir /tmp/user1/innovus_riscv_1417248
+set auto_file_dir /tmp/user1/innovus_riscv_1641500
 setDesignMode -process 7
 setMultiCpuUsage -acquireLicense 8
 setMultiCpuUsage -localCpu 8
@@ -62,33 +62,6 @@ report_timing > ./reports/timing_hierFP.rpt
 setMultiColorsHier
 all_constraint_modes
 set_interactive_constraint_modes [all_constraint_modes]
-setAddStripeMode -reset
-setAddStripeMode -allow_jog none
-setAddStripeMode -trim_antenna_back_to_shape core_ring
-setAddStripeMode -split_vias true
-setAddStripeMode -via_using_exact_crossover_size false
-clearGlobalNets
-deleteAllPowerPreroutes
-globalNetConnect VDD -type pgpin -pin VDD -inst * -module {} -override
-globalNetConnect VSS -type pgpin -pin VSS -inst * -module {} -override
-globalNetConnect VDD -type tiehi -inst * -module {} -override
-globalNetConnect VSS -type tielo -inst * -module {} -override
-applyGlobalNets
-addRing -nets VDD -type core_rings -follow core -layer {top M8 bottom M8 left M9 right M9} -width 0.12 -spacing 0.12 -offset 0.048 -snap_wire_center_to_grid Grid
-addRing -nets VSS -type core_rings -follow core -layer {top M8 bottom M8 left M9 right M9} -width 0.12 -spacing 0.12 -offset 0.288 -snap_wire_center_to_grid Grid
-deletePGPin -net VDD
-deletePGPin -net VSS
-createPGPin VDD -geom M9 0.776 45.750 0.896 46.230 -net VDD
-createPGPin VSS -geom M9 0.536 45.750 0.656 46.230 -net VSS
-setAddStripeMode -stacked_via_bottom_layer M7 -stacked_via_top_layer M8
-addStripe -nets {VDD VSS} -layer M7 -direction vertical -width 0.16 -spacing 0.072 -set_to_set_distance 8.64 -start_from left -start_offset 4.32 -snap_wire_center_to_grid grid
-setAddStripeMode -reset
-setAddStripeMode -allow_jog none -split_vias true -via_using_exact_crossover_size false -stacked_via_bottom_layer M6 -stacked_via_top_layer M7
-addStripe -nets {VDD VSS} -layer M6 -direction horizontal -width 0.16 -spacing 0.072 -set_to_set_distance 8.64 -start_from bottom -start_offset 4.32 -snap_wire_center_to_grid grid
-editTrim -nets {VDD VSS}
-clearDrc
-setPinConstraint -cell riscv_pipeline -corner_to_pin_distance 2.0
-win
 setAddStripeMode -reset
 setAddStripeMode -allow_jog none
 setAddStripeMode -trim_antenna_back_to_shape core_ring
@@ -188,3 +161,12 @@ setDelayCalMode -SIAware true -equivalent_waveform_model propagation
 setExtractRCMode -engine postRoute -effortLevel medium
 optDesign -prefix postRoute -postRoute -setup -hold
 optDesign -prefix postRouteDRV -postRoute -drv
+setNanoRouteMode -quiet -route_with_timing_driven false -route_with_si_driven false
+ecoRoute -fix_drc
+report_timing > ./reports/timing_postRoute.rpt
+report_area > ./reports/area_postRoute.rpt
+report_power > ./reports/power_postRoute.rpt
+saveDesign ./saved/riscv_pipeline_postRoute.enc
+verify_drc -report ./verify_rpt/drc_after_route.rpt
+verifyConnectivity -type all -error 1000 -warning 100 -report ./verify_rpt/connectivity_after_route.rpt
+win
