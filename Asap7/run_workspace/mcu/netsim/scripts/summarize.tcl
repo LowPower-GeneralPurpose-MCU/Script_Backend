@@ -177,7 +177,8 @@ if {$SDF_MODE} {
         foreach c [lrange $sdfw 0 9] {
             lappend lines [format "    *W,%-10s %d" [lindex $c 0] [lindex $c 1]]
         }
-        lappend lines "    (macro SRAM khong co specify -> canh bao o 84 instance SRAM la binh thuong)"
+        lappend lines "    (model SRAM tb/models chi co IOPATH clk->dataout -> canh bao TIMINGCHECK o 84 instance SRAM la binh thuong;"
+        lappend lines "     SDFNSB con xuat hien nghia la dang dung model SRAM khong co specify)"
     }
 }
 if {[llength $errors]} {
