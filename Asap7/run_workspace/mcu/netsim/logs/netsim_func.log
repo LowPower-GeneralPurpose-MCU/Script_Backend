@@ -1,6 +1,6 @@
 xmsdfc(64): 24.09-s006: (c) Copyright 1995-2025 Cadence Design Systems, Inc.
 	Reading SDF file from location "/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/innovus/outputs/top_soc_pnr_ss.sdf"
-TOOL:	xrun(64)	24.09-s006: Started on Nov 30, 2026 at 23:45:33 JST
+TOOL:	xrun(64)	24.09-s006: Started on Dec 01, 2026 at 00:08:13 JST
 xrun(64): 24.09-s006: (c) Copyright 1995-2025 Cadence Design Systems, Inc.
 DEFINE std       ./STD
 |
@@ -13671,8 +13671,8 @@ xmvlog_cg: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,15): cds.lib
 			streams:   0, words:     0
 		worklib.top_soc:v <0x17a38294>
 			streams:   0, words:     0
-		worklib.tb_netsim:sv <0x618c892b>
-			streams:  21, words: 23937
+		worklib.tb_netsim:sv <0x5f5aa37d>
+			streams:  21, words: 24406
 		worklib.spi_flash_model:v <0x551a9fc3>
 			streams:   7, words:  8343
 		srambank_256x4x32_6t122.srambank_256x4x32_6t122:v <0x58334497>
@@ -13754,9 +13754,9 @@ xcelium> run
 [FLASH] nap flash.hex: header 4255434d
 [NETSIM] timeout 400 us
 [NETSIM] t=100000 nha rst_n / trst_n
-[NETSIM] t=380000 mo xwin.shm (toi 440 ns)
+[NETSIM] t=380000 mo xwin.shm + xwin.vcd (toi 440 ns)
 [NETSIM][RESULT] FAIL: PA0 (UART0_TX) = x (t=435000, UART 0/10 byte, flash doc 0 lan)
 Simulation complete via $finish(1) at time 434692 PS + 0
-../tb/tb_netsim.sv:130         $finish;
+../tb/tb_netsim.sv:140         $finish;
 xcelium> exit
-TOOL:	xrun(64)	24.09-s006: Exiting on Nov 30, 2026 at 23:45:54 JST  (total: 00:00:21)
+TOOL:	xrun(64)	24.09-s006: Exiting on Dec 01, 2026 at 00:08:40 JST  (total: 00:00:27)
