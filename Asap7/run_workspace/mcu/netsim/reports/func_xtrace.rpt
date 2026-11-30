@@ -1,7 +1,7 @@
 X co tu truoc cua so tai u_axi_interconnect.g267156.B1 (net u_axi_interconnect.n_14421): chay lai voi NS_XWIN bat dau som hon
 che do   : func
 netlist  : /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/innovus/outputs/top_soc_pnr.v
-vcd      : /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/netsim/run_func/xwin.vcd (cua so 380000-434692 ps)
+vcd      : /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/netsim/run_func/xwin.vcd (cua so 100000-434692 ps)
 bat dau  : pad_out[0] thanh X o t=434692 ps
 doc      : moi buoc = net <- cell lai net do; 'chan vao X' = chan@luc thanh X (ps),
            '~' = khong X dung luc do nhung tung X trong 4000 ps truoc (flop chot o canh truoc)
@@ -137,7 +137,7 @@ doc      : moi buoc = net <- cell lai net do; 'chan vao X' = chan@luc thanh X (p
           chan vao X: B@406674, A1@406652
  43  t=406674    n_9395
        <- g165829.Y  (O2A1O1Ixp33_ASAP7_75t_R)
-          chan vao X: C@406652, A1@380000
+          chan vao X: C@406652, A1@100000
  44  t=406652    n_9377
        <- g166336.Y  (AND2x2_ASAP7_75t_R)
           chan vao X: A@406619
@@ -233,7 +233,7 @@ doc      : moi buoc = net <- cell lai net do; 'chan vao X' = chan@luc thanh X (p
           chan vao X: C@386670
  75  t=386670    u_icache.n_4525
        <- u_icache.g84188.Y  (A2O1A1Ixp33_ASAP7_75t_R)
-          chan vao X: A2@386629, A1@380000
+          chan vao X: A2@386629, A1@100000
  76  t=386629    m_axi_rvalid[0]
        <- u_axi_interconnect.DSP_GEN[0].dispatcher_read_channel_R_channel_mst_skid_buffer_FWD_REGISTERED.valid_reg_reg.QN  (DFFASRHQNx1_ASAP7_75t_R)
           chan vao X: D@383281
@@ -242,13 +242,13 @@ doc      : moi buoc = net <- cell lai net do; 'chan vao X' = chan@luc thanh X (p
           chan vao X: A@383223
  78  t=383223    u_axi_interconnect.n_16031
        <- u_axi_interconnect.g267156.Y  (OAI32xp33_ASAP7_75t_R)
-          chan vao X: B1@383160
+          chan vao X: B1@383160, B2@100000~
  79  t=383160    u_axi_interconnect.n_14421
        <- u_axi_interconnect.g267894.Y  (OA331x1_ASAP7_75t_R)
-          chan vao X: C1@383093
+          chan vao X: C1@383093, A1@100000~, A2@100000~, B1@100000~
  80  t=383093    u_axi_interconnect.n_14130
        <- u_axi_interconnect.g268249.Y  (AOI31xp33_ASAP7_75t_R)
-          chan vao X: A2@383055
+          chan vao X: A2@383055, A1@100000~, B@100000~
  81  t=383055    u_axi_interconnect.n_6340
        <- u_axi_interconnect.g283666.Y  (XOR2xp5_ASAP7_75t_R)
           chan vao X: A@383021
@@ -260,19 +260,19 @@ doc      : moi buoc = net <- cell lai net do; 'chan vao X' = chan@luc thanh X (p
           chan vao X: B@382994
  84  t=382994    u_axi_interconnect.n_4305
        <- u_axi_interconnect.g102483.Y  (NOR2xp33_ASAP7_75t_R)
-          chan vao X: B@382955
+          chan vao X: B@382955, A@100000~
  85  t=382955    u_axi_interconnect.n_4014
        <- u_axi_interconnect.g102512.Y  (INVxp33_ASAP7_75t_R)
           chan vao X: A@382934
  86  t=382934    u_axi_interconnect.n_4013
        <- u_axi_interconnect.g102907.Y  (NOR2xp33_ASAP7_75t_R)
-          chan vao X: B@382911
+          chan vao X: B@382911, A@100000~
  87  t=382911    u_axi_interconnect.n_3176
        <- u_axi_interconnect.g103753.Y  (INVxp33_ASAP7_75t_R)
           chan vao X: A@382888
  88  t=382888    u_axi_interconnect.n_3175
        <- u_axi_interconnect.g104008.Y  (NOR2xp33_ASAP7_75t_R)
-          chan vao X: B@382848
+          chan vao X: B@382848, A@100000~
  89  t=382848    u_axi_interconnect.DSP_GEN[0].dispatcher_read_channel_R_channel_m_handshake_occur
        <- u_axi_interconnect.g267053.Y  (NAND2xp5_ASAP7_75t_R)
           chan vao X: B@382795
@@ -281,5 +281,5 @@ doc      : moi buoc = net <- cell lai net do; 'chan vao X' = chan@luc thanh X (p
           chan vao X: A@382753
  91  t=382753    u_axi_interconnect.n_16031
        <- u_axi_interconnect.g267156.Y  (OAI32xp33_ASAP7_75t_R)
-          chan vao X: B1@380000
-     -> u_axi_interconnect.g267156.B1 da X tu dau cua so (t0=380000 ps)
+          chan vao X: B1@100000, B2@100000~
+     -> u_axi_interconnect.g267156.B1 da X tu dau cua so (t0=100000 ps)
