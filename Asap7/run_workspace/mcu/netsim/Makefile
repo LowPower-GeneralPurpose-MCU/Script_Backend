@@ -31,6 +31,12 @@
 #                                       netlist; PASS ca 0 lan 1 -> X chi la bi quan cua cong
 #     make func NS_XRUN_OPTS="-gui"     them option cho xrun
 #     make func XRUN=irun XMSDFC=ncsdfc Incisive thay cho Xcelium
+#
+# Truy X tu dong (khong can SimVision): NS_XWIN con ghi run_<che do>/xwin.vcd,
+#     make func NS_XWIN=380:440 ; make xtrace_func     -> reports/func_xtrace.rpt
+# (= python3 scripts/xtrace.py func; --signal/--at/--lookback xem --help).
+# Dong dau report la ket luan: NGUON X <cell>, hoac "X co tu truoc cua so" ->
+# chay lai NS_XWIN bat dau som hon.
 
 MODES := rtl syn func sdf_max sdf_min
 
@@ -58,6 +64,9 @@ all: $(MODES)
 
 image:
 	python3 scripts/gen_flash_image.py
+
+xtrace_%:
+	python3 scripts/xtrace.py $*
 
 clean_%:
 	/bin/rm -rf run_$*

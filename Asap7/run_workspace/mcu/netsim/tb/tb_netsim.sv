@@ -107,12 +107,22 @@ module tb_netsim;
         if (!$value$plusargs("XWIN_START_NS=%d", t0)) t0 = 350;
         if (!$value$plusargs("XWIN_STOP_NS=%d", t1))  t1 = 440;
         #(t0);
+`ifndef NS_NO_SHM
         $shm_open("xwin.shm");
         $shm_probe(tb_netsim, "AS");
-        $display("[NETSIM] t=%0t mo xwin.shm (toi %0d ns)", $time, t1);
+`endif
+        // Cung cua so ra VCD cho scripts/xtrace.py (truy X tu dong, chay duoc ngoai
+        // SimVision).  NS_NO_SHM: simulator khong co $shm_* (XSim, dung de thu xtrace).
+        $dumpfile("xwin.vcd");
+        $dumpvars(0, tb_netsim.uut);
+        $display("[NETSIM] t=%0t mo xwin.shm + xwin.vcd (toi %0d ns)", $time, t1);
         #(t1 - t0);
+        $dumpoff;
+        $dumpflush;
+`ifndef NS_NO_SHM
         $shm_close;
-        $display("[NETSIM] t=%0t dong xwin.shm", $time);
+`endif
+        $display("[NETSIM] t=%0t dong xwin.shm + xwin.vcd", $time);
     end
 `elsif NS_WAVES
     // Chi cong cua uut + tin hieu tb: probe ca netlist cho vai chuc us la hang GB.
