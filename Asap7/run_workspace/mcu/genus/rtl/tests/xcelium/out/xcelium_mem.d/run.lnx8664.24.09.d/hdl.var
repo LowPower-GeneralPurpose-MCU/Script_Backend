@@ -1,8 +1,0 @@
-define XMSIMRC	( /Cadence/XCELIUM/tools/xcelium/files/xmsimrc, ~/.xmsimrc )
-define AMSRC	( /Cadence/XCELIUM/tools/xcelium/files/amsrc, ~/.amsrc )
-include ./hdlrun.var
-define SNAPSHOT worklib.apb_async_bridge:v
-DEFINE RUNMODEDEFAULT 1
-DEFINE LIB_MAP ( + => worklib )
-define ELAB_SNAPSHOT
-define SNAPSHOT worklib.tb_mem_paths:sv

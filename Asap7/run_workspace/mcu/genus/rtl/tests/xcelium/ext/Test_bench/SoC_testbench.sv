@@ -225,8 +225,8 @@ module SoC_testbench;
     endtask
 
     task automatic init_inputs();
-        rst_n            = 1'b1;
-        trst_n           = 1'b1;
+        rst_n            = 1'b0;   // giu reset tu t=0: tranh SVA PD_ACC bao X truoc apply_reset
+        trst_n           = 1'b0;
         tms              = 1'b1;
         tdi              = 1'b0;
         uart_rx          = 1'b1;
