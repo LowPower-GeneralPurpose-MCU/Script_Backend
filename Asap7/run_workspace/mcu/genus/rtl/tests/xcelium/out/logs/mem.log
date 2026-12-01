@@ -1,0 +1,991 @@
+xrun(64): 24.09-s006: (c) Copyright 1995-2025 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	24.09-s006: Started on Dec 01, 2026 at 18:07:52 JST
+xrun
+	-64bit
+	-sv
+	-timescale 1ns/1ps
+	-access +r
+	-xmlibdirname /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/tests/xcelium/out/xcelium_mem.d
+	-coverage all
+	-covfile ccf/mem.ccf
+	-covworkdir /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/tests/xcelium/out/cov_work
+	-covscope mcu
+	-covtest mem
+	-covoverwrite
+	-top tb_mem_paths
+	-l logs/mem.log
+	-incdir /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl
+	-incdir /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/interrupt/CLINT
+	-incdir /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/interrupt/dma
+	-incdir /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/interrupt/plic
+	-incdir /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/memory
+	-f rtl_files.f
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/apb_ascon/apb_ascon.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/apb_ascon/ascon_core.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/apb_ascon/ro_puf.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/apb_ascon/trng_128b.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/bus/apb_interconnect/apb_async_bridge.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/bus/apb_interconnect/apb_interconnect.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/bus/axi_interconnect/axi_async_bridge.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/bus/axi_interconnect/axi_dispatcher_channel.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/bus/axi_interconnect/axi_interconnect.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/bus/axi_interconnect/axi_slave_arbitration.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/bus/axi_to_apb_bridge.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/core/block_unit/branch_prediction_unit.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/core/block_unit/control_unit.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/core/block_unit/floating_point_unit.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/core/block_unit/forwarding_unit.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/core/block_unit/multiplier_divider_unit.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/core/block_unit/pipeline_control_unit.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/core/block_unit/pmp_unit.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/core/pipeline_register/pipeline_register.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/core/pipeline_stage/pipeline_stage.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/core/register_file/register_file.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/core/riscv_pipeline.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/debug/dtm_axi_master.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/debug/rv_debug_module_sba.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/debug/rv_jtag_dtm.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/interrupt/clic/clic.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/interrupt/CLINT/clint_core.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/interrupt/CLINT/clint_reg_bus.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/interrupt/CLINT/clint.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/interrupt/dma/dma_axi_master.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/interrupt/dma/dma_core.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/interrupt/dma/dma.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/interrupt/plic/plic_core.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/interrupt/plic/plic_reg_bus.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/interrupt/plic/plic.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/memory/asap7_sram_1rw.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/memory/axi_ram.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/memory/axi_rom.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/memory/axi_sdram_controller.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/memory/axi_spi_flash.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/memory/cache_sram_array.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/memory/dcache.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/memory/icache.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/memory/tcm.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/peripheral/apb_cordic.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/peripheral/apb_gpio.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/peripheral/apb_i2c.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/peripheral/apb_pinmux.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/peripheral/apb_pwm.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/peripheral/apb_spi.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/peripheral/apb_syscon.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/peripheral/apb_timer.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/peripheral/apb_uart.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/peripheral/apb_watchdog.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/peripheral/pd_acc.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/top_soc.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/utils/bin_gray_convert.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/utils/cdc_bridge.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/utils/clock_gate.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/utils/fifo_async.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/utils/fifo_sync.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/utils/pd_iso_cell.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/utils/pd_power_switch.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/utils/pmu_pd_ctrl.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/utils/ROB.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/utils/utils_axi_interconnect.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/utils/utils_dma.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/tests/models/srambank_256x4x32_6t122.v
+		/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/tests/models/srambank_128x4x20_6t122.v
+	/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/tests/tb_mem_paths.sv
+DEFINE std       ./STD
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,1): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/STD' (cds.lib command ignored).
+DEFINE synopsys  ./SYNOPSYS
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,2): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/SYNOPSYS' (cds.lib command ignored).
+DEFINE ieee      ./IEEE
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,3): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/IEEE' (cds.lib command ignored).
+DEFINE ambit     ./AMBIT
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,4): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/AMBIT' (cds.lib command ignored).
+DEFINE vital_memory ./VITAL_MEMORY
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,5): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/VITAL_MEMORY' (cds.lib command ignored).
+DEFINE ncutils ./NCUTILS
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,6): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/NCUTILS' (cds.lib command ignored).
+DEFINE ncinternal ./NCINTERNAL
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,7): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/NCINTERNAL' (cds.lib command ignored).
+DEFINE ncmodels ./NCMODELS
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,8): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/NCMODELS' (cds.lib command ignored).
+DEFINE xmutils ./XMUTILS
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,9): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/XMUTILS' (cds.lib command ignored).
+DEFINE xminternal ./XMINTERNAL
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,10): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/XMINTERNAL' (cds.lib command ignored).
+DEFINE xmmodels ./XMMODELS
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,11): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/XMMODELS' (cds.lib command ignored).
+DEFINE cds_assertions ./CDS_ASSERTIONS
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,12): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/CDS_ASSERTIONS' (cds.lib command ignored).
+DEFINE cds_inhconn ./CDS_INHCONN
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,13): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/CDS_INHCONN' (cds.lib command ignored).
+DEFINE cds_spicelib ./CDS_SPICELIB
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,14): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/CDS_SPICELIB' (cds.lib command ignored).
+DEFINE cds_amsfunctions ./CDS_AMSFUNCTIONS
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,15): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/CDS_AMSFUNCTIONS' (cds.lib command ignored).
+DEFINE std       ./STD
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,1): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/STD' (cds.lib command ignored).
+DEFINE synopsys  ./SYNOPSYS
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,2): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/SYNOPSYS' (cds.lib command ignored).
+DEFINE ieee      ./IEEE
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,3): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/IEEE' (cds.lib command ignored).
+DEFINE ambit     ./AMBIT
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,4): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/AMBIT' (cds.lib command ignored).
+DEFINE vital_memory ./VITAL_MEMORY
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,5): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/VITAL_MEMORY' (cds.lib command ignored).
+DEFINE ncutils ./NCUTILS
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,6): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/NCUTILS' (cds.lib command ignored).
+DEFINE ncinternal ./NCINTERNAL
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,7): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/NCINTERNAL' (cds.lib command ignored).
+DEFINE ncmodels ./NCMODELS
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,8): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/NCMODELS' (cds.lib command ignored).
+DEFINE xmutils ./XMUTILS
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,9): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/XMUTILS' (cds.lib command ignored).
+DEFINE xminternal ./XMINTERNAL
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,10): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/XMINTERNAL' (cds.lib command ignored).
+DEFINE xmmodels ./XMMODELS
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,11): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/XMMODELS' (cds.lib command ignored).
+DEFINE cds_assertions ./CDS_ASSERTIONS
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,12): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/CDS_ASSERTIONS' (cds.lib command ignored).
+DEFINE cds_inhconn ./CDS_INHCONN
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,13): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/CDS_INHCONN' (cds.lib command ignored).
+DEFINE cds_spicelib ./CDS_SPICELIB
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,14): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/CDS_SPICELIB' (cds.lib command ignored).
+DEFINE cds_amsfunctions ./CDS_AMSFUNCTIONS
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,15): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/CDS_AMSFUNCTIONS' (cds.lib command ignored).
+DEFINE std       ./STD
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,1): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/STD' (cds.lib command ignored).
+DEFINE synopsys  ./SYNOPSYS
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,2): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/SYNOPSYS' (cds.lib command ignored).
+DEFINE ieee      ./IEEE
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,3): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/IEEE' (cds.lib command ignored).
+DEFINE ambit     ./AMBIT
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,4): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/AMBIT' (cds.lib command ignored).
+DEFINE vital_memory ./VITAL_MEMORY
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,5): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/VITAL_MEMORY' (cds.lib command ignored).
+DEFINE ncutils ./NCUTILS
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,6): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/NCUTILS' (cds.lib command ignored).
+DEFINE ncinternal ./NCINTERNAL
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,7): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/NCINTERNAL' (cds.lib command ignored).
+DEFINE ncmodels ./NCMODELS
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,8): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/NCMODELS' (cds.lib command ignored).
+DEFINE xmutils ./XMUTILS
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,9): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/XMUTILS' (cds.lib command ignored).
+DEFINE xminternal ./XMINTERNAL
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,10): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/XMINTERNAL' (cds.lib command ignored).
+DEFINE xmmodels ./XMMODELS
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,11): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/XMMODELS' (cds.lib command ignored).
+DEFINE cds_assertions ./CDS_ASSERTIONS
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,12): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/CDS_ASSERTIONS' (cds.lib command ignored).
+DEFINE cds_inhconn ./CDS_INHCONN
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,13): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/CDS_INHCONN' (cds.lib command ignored).
+DEFINE cds_spicelib ./CDS_SPICELIB
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,14): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/CDS_SPICELIB' (cds.lib command ignored).
+DEFINE cds_amsfunctions ./CDS_AMSFUNCTIONS
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,15): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/CDS_AMSFUNCTIONS' (cds.lib command ignored).
+DEFINE std       ./STD
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,1): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/STD' (cds.lib command ignored).
+DEFINE synopsys  ./SYNOPSYS
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,2): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/SYNOPSYS' (cds.lib command ignored).
+DEFINE ieee      ./IEEE
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,3): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/IEEE' (cds.lib command ignored).
+DEFINE ambit     ./AMBIT
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,4): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/AMBIT' (cds.lib command ignored).
+DEFINE vital_memory ./VITAL_MEMORY
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,5): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/VITAL_MEMORY' (cds.lib command ignored).
+DEFINE ncutils ./NCUTILS
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,6): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/NCUTILS' (cds.lib command ignored).
+DEFINE ncinternal ./NCINTERNAL
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,7): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/NCINTERNAL' (cds.lib command ignored).
+DEFINE ncmodels ./NCMODELS
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,8): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/NCMODELS' (cds.lib command ignored).
+DEFINE xmutils ./XMUTILS
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,9): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/XMUTILS' (cds.lib command ignored).
+DEFINE xminternal ./XMINTERNAL
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,10): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/XMINTERNAL' (cds.lib command ignored).
+DEFINE xmmodels ./XMMODELS
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,11): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/XMMODELS' (cds.lib command ignored).
+DEFINE cds_assertions ./CDS_ASSERTIONS
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,12): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/CDS_ASSERTIONS' (cds.lib command ignored).
+DEFINE cds_inhconn ./CDS_INHCONN
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,13): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/CDS_INHCONN' (cds.lib command ignored).
+DEFINE cds_spicelib ./CDS_SPICELIB
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,14): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/CDS_SPICELIB' (cds.lib command ignored).
+DEFINE cds_amsfunctions ./CDS_AMSFUNCTIONS
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,15): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/CDS_AMSFUNCTIONS' (cds.lib command ignored).
+Recompiling... reason: file './ccf/mem.ccf' is newer than expected.
+	expected: Tue Dec  1 18:04:33 2026
+	actual:   Tue Dec  1 18:07:52 2026
+DEFINE std       ./STD
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,1): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/STD' (cds.lib command ignored).
+DEFINE synopsys  ./SYNOPSYS
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,2): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/SYNOPSYS' (cds.lib command ignored).
+DEFINE ieee      ./IEEE
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,3): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/IEEE' (cds.lib command ignored).
+DEFINE ambit     ./AMBIT
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,4): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/AMBIT' (cds.lib command ignored).
+DEFINE vital_memory ./VITAL_MEMORY
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,5): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/VITAL_MEMORY' (cds.lib command ignored).
+DEFINE ncutils ./NCUTILS
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,6): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/NCUTILS' (cds.lib command ignored).
+DEFINE ncinternal ./NCINTERNAL
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,7): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/NCINTERNAL' (cds.lib command ignored).
+DEFINE ncmodels ./NCMODELS
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,8): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/NCMODELS' (cds.lib command ignored).
+DEFINE xmutils ./XMUTILS
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,9): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/XMUTILS' (cds.lib command ignored).
+DEFINE xminternal ./XMINTERNAL
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,10): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/XMINTERNAL' (cds.lib command ignored).
+DEFINE xmmodels ./XMMODELS
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,11): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/XMMODELS' (cds.lib command ignored).
+DEFINE cds_assertions ./CDS_ASSERTIONS
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,12): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/CDS_ASSERTIONS' (cds.lib command ignored).
+DEFINE cds_inhconn ./CDS_INHCONN
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,13): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/CDS_INHCONN' (cds.lib command ignored).
+DEFINE cds_spicelib ./CDS_SPICELIB
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,14): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/CDS_SPICELIB' (cds.lib command ignored).
+DEFINE cds_amsfunctions ./CDS_AMSFUNCTIONS
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,15): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/CDS_AMSFUNCTIONS' (cds.lib command ignored).
+DEFINE std       ./STD
+|
+xmvlog: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,1): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/STD' (cds.lib command ignored).
+DEFINE synopsys  ./SYNOPSYS
+|
+xmvlog: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,2): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/SYNOPSYS' (cds.lib command ignored).
+DEFINE ieee      ./IEEE
+|
+xmvlog: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,3): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/IEEE' (cds.lib command ignored).
+DEFINE ambit     ./AMBIT
+|
+xmvlog: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,4): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/AMBIT' (cds.lib command ignored).
+DEFINE vital_memory ./VITAL_MEMORY
+|
+xmvlog: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,5): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/VITAL_MEMORY' (cds.lib command ignored).
+DEFINE ncutils ./NCUTILS
+|
+xmvlog: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,6): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/NCUTILS' (cds.lib command ignored).
+DEFINE ncinternal ./NCINTERNAL
+|
+xmvlog: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,7): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/NCINTERNAL' (cds.lib command ignored).
+DEFINE ncmodels ./NCMODELS
+|
+xmvlog: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,8): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/NCMODELS' (cds.lib command ignored).
+DEFINE xmutils ./XMUTILS
+|
+xmvlog: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,9): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/XMUTILS' (cds.lib command ignored).
+DEFINE xminternal ./XMINTERNAL
+|
+xmvlog: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,10): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/XMINTERNAL' (cds.lib command ignored).
+DEFINE xmmodels ./XMMODELS
+|
+xmvlog: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,11): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/XMMODELS' (cds.lib command ignored).
+DEFINE cds_assertions ./CDS_ASSERTIONS
+|
+xmvlog: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,12): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/CDS_ASSERTIONS' (cds.lib command ignored).
+DEFINE cds_inhconn ./CDS_INHCONN
+|
+xmvlog: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,13): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/CDS_INHCONN' (cds.lib command ignored).
+DEFINE cds_spicelib ./CDS_SPICELIB
+|
+xmvlog: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,14): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/CDS_SPICELIB' (cds.lib command ignored).
+DEFINE cds_amsfunctions ./CDS_AMSFUNCTIONS
+|
+xmvlog: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,15): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/CDS_AMSFUNCTIONS' (cds.lib command ignored).
+file: /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/interrupt/dma/dma_axi_master.v
+`define AXI_DATA_W   32          // data width — co dinh cho thu vien nay
+                                               |
+xmvlog: *W,NONPRT (/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/interrupt/dma/dma_defines.vh,17|47): non-printable character (0xe2) ignored.
+`define AXI_DATA_W   32          // data width — co dinh cho thu vien nay
+                                                |
+xmvlog: *W,NONPRT (/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/interrupt/dma/dma_defines.vh,17|48): non-printable character (0x80) ignored.
+`define AXI_DATA_W   32          // data width — co dinh cho thu vien nay
+                                                 |
+xmvlog: *W,NONPRT (/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/interrupt/dma/dma_defines.vh,17|49): non-printable character (0x94) ignored.
+file: /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/interrupt/dma/dma_core.v
+`define AXI_DATA_W   32          // data width — co dinh cho thu vien nay
+                                               |
+xmvlog: *W,NONPRT (/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/interrupt/dma/dma_defines.vh,17|47): non-printable character (0xe2) ignored.
+`define AXI_DATA_W   32          // data width — co dinh cho thu vien nay
+                                                |
+xmvlog: *W,NONPRT (/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/interrupt/dma/dma_defines.vh,17|48): non-printable character (0x80) ignored.
+`define AXI_DATA_W   32          // data width — co dinh cho thu vien nay
+                                                 |
+xmvlog: *W,NONPRT (/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/interrupt/dma/dma_defines.vh,17|49): non-printable character (0x94) ignored.
+file: /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/interrupt/dma/dma.v
+`define AXI_DATA_W   32          // data width — co dinh cho thu vien nay
+                                               |
+xmvlog: *W,NONPRT (/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/interrupt/dma/dma_defines.vh,17|47): non-printable character (0xe2) ignored.
+`define AXI_DATA_W   32          // data width — co dinh cho thu vien nay
+                                                |
+xmvlog: *W,NONPRT (/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/interrupt/dma/dma_defines.vh,17|48): non-printable character (0x80) ignored.
+`define AXI_DATA_W   32          // data width — co dinh cho thu vien nay
+                                                 |
+xmvlog: *W,NONPRT (/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/interrupt/dma/dma_defines.vh,17|49): non-printable character (0x94) ignored.
+	Total errors/warnings found outside modules and primitives:
+		errors: 0, warnings: 24
+DEFINE std       ./STD
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,1): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/STD' (cds.lib command ignored).
+DEFINE synopsys  ./SYNOPSYS
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,2): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/SYNOPSYS' (cds.lib command ignored).
+DEFINE ieee      ./IEEE
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,3): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/IEEE' (cds.lib command ignored).
+DEFINE ambit     ./AMBIT
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,4): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/AMBIT' (cds.lib command ignored).
+DEFINE vital_memory ./VITAL_MEMORY
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,5): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/VITAL_MEMORY' (cds.lib command ignored).
+DEFINE ncutils ./NCUTILS
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,6): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/NCUTILS' (cds.lib command ignored).
+DEFINE ncinternal ./NCINTERNAL
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,7): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/NCINTERNAL' (cds.lib command ignored).
+DEFINE ncmodels ./NCMODELS
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,8): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/NCMODELS' (cds.lib command ignored).
+DEFINE xmutils ./XMUTILS
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,9): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/XMUTILS' (cds.lib command ignored).
+DEFINE xminternal ./XMINTERNAL
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,10): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/XMINTERNAL' (cds.lib command ignored).
+DEFINE xmmodels ./XMMODELS
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,11): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/XMMODELS' (cds.lib command ignored).
+DEFINE cds_assertions ./CDS_ASSERTIONS
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,12): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/CDS_ASSERTIONS' (cds.lib command ignored).
+DEFINE cds_inhconn ./CDS_INHCONN
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,13): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/CDS_INHCONN' (cds.lib command ignored).
+DEFINE cds_spicelib ./CDS_SPICELIB
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,14): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/CDS_SPICELIB' (cds.lib command ignored).
+DEFINE cds_amsfunctions ./CDS_AMSFUNCTIONS
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,15): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/CDS_AMSFUNCTIONS' (cds.lib command ignored).
+DEFINE std       ./STD
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,1): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/STD' (cds.lib command ignored).
+DEFINE synopsys  ./SYNOPSYS
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,2): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/SYNOPSYS' (cds.lib command ignored).
+DEFINE ieee      ./IEEE
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,3): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/IEEE' (cds.lib command ignored).
+DEFINE ambit     ./AMBIT
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,4): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/AMBIT' (cds.lib command ignored).
+DEFINE vital_memory ./VITAL_MEMORY
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,5): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/VITAL_MEMORY' (cds.lib command ignored).
+DEFINE ncutils ./NCUTILS
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,6): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/NCUTILS' (cds.lib command ignored).
+DEFINE ncinternal ./NCINTERNAL
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,7): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/NCINTERNAL' (cds.lib command ignored).
+DEFINE ncmodels ./NCMODELS
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,8): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/NCMODELS' (cds.lib command ignored).
+DEFINE xmutils ./XMUTILS
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,9): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/XMUTILS' (cds.lib command ignored).
+DEFINE xminternal ./XMINTERNAL
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,10): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/XMINTERNAL' (cds.lib command ignored).
+DEFINE xmmodels ./XMMODELS
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,11): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/XMMODELS' (cds.lib command ignored).
+DEFINE cds_assertions ./CDS_ASSERTIONS
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,12): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/CDS_ASSERTIONS' (cds.lib command ignored).
+DEFINE cds_inhconn ./CDS_INHCONN
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,13): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/CDS_INHCONN' (cds.lib command ignored).
+DEFINE cds_spicelib ./CDS_SPICELIB
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,14): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/CDS_SPICELIB' (cds.lib command ignored).
+DEFINE cds_amsfunctions ./CDS_AMSFUNCTIONS
+|
+xrun: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,15): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/CDS_AMSFUNCTIONS' (cds.lib command ignored).
+DEFINE std       ./STD
+|
+xmelab: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,1): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/STD' (cds.lib command ignored).
+DEFINE synopsys  ./SYNOPSYS
+|
+xmelab: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,2): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/SYNOPSYS' (cds.lib command ignored).
+DEFINE ieee      ./IEEE
+|
+xmelab: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,3): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/IEEE' (cds.lib command ignored).
+DEFINE ambit     ./AMBIT
+|
+xmelab: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,4): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/AMBIT' (cds.lib command ignored).
+DEFINE vital_memory ./VITAL_MEMORY
+|
+xmelab: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,5): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/VITAL_MEMORY' (cds.lib command ignored).
+DEFINE ncutils ./NCUTILS
+|
+xmelab: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,6): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/NCUTILS' (cds.lib command ignored).
+DEFINE ncinternal ./NCINTERNAL
+|
+xmelab: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,7): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/NCINTERNAL' (cds.lib command ignored).
+DEFINE ncmodels ./NCMODELS
+|
+xmelab: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,8): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/NCMODELS' (cds.lib command ignored).
+DEFINE xmutils ./XMUTILS
+|
+xmelab: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,9): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/XMUTILS' (cds.lib command ignored).
+DEFINE xminternal ./XMINTERNAL
+|
+xmelab: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,10): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/XMINTERNAL' (cds.lib command ignored).
+DEFINE xmmodels ./XMMODELS
+|
+xmelab: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,11): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/XMMODELS' (cds.lib command ignored).
+DEFINE cds_assertions ./CDS_ASSERTIONS
+|
+xmelab: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,12): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/CDS_ASSERTIONS' (cds.lib command ignored).
+DEFINE cds_inhconn ./CDS_INHCONN
+|
+xmelab: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,13): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/CDS_INHCONN' (cds.lib command ignored).
+DEFINE cds_spicelib ./CDS_SPICELIB
+|
+xmelab: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,14): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/CDS_SPICELIB' (cds.lib command ignored).
+DEFINE cds_amsfunctions ./CDS_AMSFUNCTIONS
+|
+xmelab: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,15): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/CDS_AMSFUNCTIONS' (cds.lib command ignored).
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+    ) u_icache (
+             |
+xmelab: *W,CUVWSP (/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/top_soc.v,833|13): 20 output ports were not connected:
+xmelab: (/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/memory/icache.v,58): m_axi_awid
+xmelab: (/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/memory/icache.v,59): m_axi_awaddr
+xmelab: (/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/memory/icache.v,60): m_axi_awlen
+xmelab: (/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/memory/icache.v,61): m_axi_awsize
+xmelab: (/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/memory/icache.v,62): m_axi_awburst
+xmelab: (/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/memory/icache.v,63): m_axi_awlock
+xmelab: (/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/memory/icache.v,64): m_axi_awcache
+xmelab: (/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/memory/icache.v,65): m_axi_awprot
+xmelab: (/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/memory/icache.v,66): m_axi_awqos
+xmelab: (/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/memory/icache.v,67): m_axi_awregion
+xmelab: (/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/memory/icache.v,68): m_axi_awvalid
+xmelab: (/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/memory/icache.v,70): m_axi_wdata
+xmelab: (/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/memory/icache.v,71): m_axi_wstrb
+xmelab: (/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/memory/icache.v,72): m_axi_wlast
+xmelab: (/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/memory/icache.v,73): m_axi_wvalid
+xmelab: (/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/memory/icache.v,78): m_axi_bready
+xmelab: (/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/memory/icache.v,84): m_axi_arlock
+xmelab: (/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/memory/icache.v,85): m_axi_arcache
+xmelab: (/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/memory/icache.v,87): m_axi_arqos
+xmelab: (/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/memory/icache.v,88): m_axi_arregion
+
+    ) u_dcache (
+             |
+xmelab: *W,CUVWSP (/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/top_soc.v,892|13): 8 output ports were not connected:
+xmelab: (/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/memory/dcache.v,127): m_axi_awlock
+xmelab: (/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/memory/dcache.v,128): m_axi_awcache
+xmelab: (/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/memory/dcache.v,130): m_axi_awqos
+xmelab: (/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/memory/dcache.v,131): m_axi_awregion
+xmelab: (/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/memory/dcache.v,148): m_axi_arlock
+xmelab: (/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/memory/dcache.v,149): m_axi_arcache
+xmelab: (/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/memory/dcache.v,151): m_axi_arqos
+xmelab: (/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/memory/dcache.v,152): m_axi_arregion
+
+	Top level design units:
+		tb_mem_paths
+
+	Extracting FSMs for coverage:
+		worklib.reset_sync
+		worklib.cdc_sync_bit
+		worklib.clock_gate
+		worklib.riscv_c_decompressor
+		worklib.instruction_fetch
+			FSM extracted for state register rl_state
+		worklib.if_id_register
+		worklib.main_control_unit
+		worklib.alu_control_unit
+		worklib.instruction_decode
+		worklib.csr_register_file
+		worklib.pmp_unit
+		worklib.register_file
+		worklib.id_ex_register
+		worklib.forwarding_unit
+		worklib.multiplier
+			FSM extracted for state register state
+		worklib.divider
+			FSM extracted for state register state
+		worklib.execute
+		worklib.ex_mem_register
+		worklib.memory_access
+		worklib.mem_wb_register
+		worklib.write_back
+		worklib.pipeline_control_unit
+		worklib.branch_target_buffer
+		worklib.branch_history_table
+		worklib.branch_prediction_unit
+		worklib.riscv_pipeline
+		worklib.asap7_sram_1rw
+		worklib.cache_data_array
+		worklib.asap7_sram_tag_512x20
+		worklib.cache_tag_array
+		worklib.instruction_cache
+			FSM extracted for state register state
+		worklib.data_cache
+			FSM extracted for state register state
+			FSM extracted for state register sb_state
+		worklib.rv_jtag_dtm
+			FSM extracted for state register state
+		worklib.rv_debug_module_sba
+			FSM extracted for state register state
+		worklib.dtm_axi_master
+			FSM extracted for state register state
+		worklib.tcm
+			FSM extracted for state register state
+		worklib.sync_fifo
+		worklib.skid_buffer
+		worklib.dsp_Ax_channel
+		worklib.onehot_decoder
+		worklib.dsp_W_channel
+		worklib.dsp_B_channel
+		worklib.dsp_write_channel
+		worklib.dsp_R_channel
+		worklib.dsp_read_channel
+		worklib.ai_dispatcher
+		worklib.splitting_4kb_masker
+		worklib.arbiter_iwrr_1cycle
+		worklib.onehot_encoder
+		worklib.sa_Ax_channel
+		worklib.sa_W_channel
+		worklib.sa_B_channel
+		worklib.sa_R_channel
+		worklib.ai_slave_arbitration
+		worklib.axi_interconnect
+		worklib.axi_rom
+			FSM extracted for state register w_state
+			FSM extracted for state register r_state
+		worklib.axi_ram
+			FSM extracted for state register state
+		worklib.axi_spi_flash
+			FSM extracted for state register w_state
+			FSM extracted for state register r_state
+		worklib.axi_sdram_controller
+			FSM extracted for state register state
+		worklib.axi_to_apb_bridge
+			FSM extracted for state register w_state
+			FSM extracted for state register r_state
+			FSM extracted for state register arb_state
+			FSM extracted for state register apb_fsm
+		worklib.clint_axi4_slave
+			FSM extracted for state register wr_state
+			FSM extracted for state register rd_state
+		worklib.clint_regfile
+		worklib.clint_timer
+		worklib.clint_irq_gen
+		worklib.axi_clint
+		worklib.apb_interconnect
+		worklib.baud_gen
+		worklib.uart_tx
+			FSM extracted for state register state
+		worklib.uart_rx
+			FSM extracted for state register state
+		worklib.apb_uart
+		worklib.apb_gpio
+		worklib.apb_pwm
+		worklib.apb_spi
+			FSM extracted for state register state
+		worklib.apb_i2c
+			FSM extracted for state register state
+		worklib.apb_watchdog
+		worklib.pmu_pd_ctrl
+			FSM extracted for state register state
+		worklib.pd_power_switch
+		worklib.apb_cordic
+			FSM extracted for state register state
+		worklib.xilinx_primitive_nand
+		worklib.xilinx_nand
+		worklib.xilinx_primitive_not
+		worklib.xilinx_not
+		worklib.RingOscillator
+		worklib.RingGenerator
+		worklib.trng_128b
+		worklib.puf_nand
+		worklib.puf_not
+		worklib.puf_ro_cell
+		worklib.puf_counter
+		worklib.ro_puf
+			FSM extracted for state register st
+		worklib.ascon_core
+			FSM extracted for state register fsm_state
+		worklib.apb_ascon
+		worklib.pd_acc
+		worklib.pd_iso_cell
+		worklib.apb_syscon
+			FSM extracted for state register dbg_state_q
+		worklib.clic
+		worklib.apb_timer
+		worklib.apb_pinmux
+		worklib.sync_ff
+		worklib.dma_channel
+			FSM extracted for state register state
+		worklib.onehot_mux
+		worklib.timeout_cnt
+		worklib.axi4_master_rd
+		worklib.axi4_master_wr
+		worklib.dma_engine
+		worklib.axi_apb_dma
+		worklib.top_soc
+	Total FSMs extracted = 32
+	Building instance overlay tables: 
+xmelab: *W,COVFDP: FSM description matching across instance of a module for "COVFDM" warning has been moved from elaboration to simulation dumping. To restore old matching behavior, use "set_backward_compat -COVFDM_during_elab". Also, it is recommended to use set_parameterized_module_coverage CCF command to avoid coverage loss due to FSM description difference across instances of a module.
+xmelab: *W,COVFHT: FSM hold transitions (transitions to the current state) are not extracted for any FSM in default mode.
+.................... Done
+	Enabling instrumentation for coverage types: block expression FSM toggle functional
+xmelab: *W,COVDCL: By default expression coverage is scored only for Verilog logical operators (|| and &&) and VHDL logical operators (OR, AND, NOR, and NAND), and is scored only in condition expressions. To score coverage for other operators and for expressions in other statements, use the "set_expr_coverable_operators" and "set_expr_coverable_statements" coverage configuration file commands with suitable options at elaboration.
+    integer idx;
+              |
+xmelab: *W,COVUTA (/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/utils/utils_axi_interconnect.v,243|14): Toggle coverage is not supported for SystemVerilog integer, real array, string, dynamic array, sparse memory and reference ports. It is also not supported for VHDL multi-dimensional array and array of record. There may also be other such objects in the design.
+    wire [31:0] bank_rdata [0:NUM_BANKS-1];
+                         |
+xmelab: *W,COVMDD (/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/memory/asap7_sram_1rw.v,59|25): Toggle coverage for bit, logic, reg, wire, enum and struct multi-dimensional static arrays and vectors is not supported by default. To enable toggle coverage for enum multi-dimensional static arrays specify 'set_toggle_scoring -sv_enum enable_mda' and for other multi-dimensional static arrays, specify 'set_toggle_scoring -sv_mda [<max_bit_base2_exponent>] [-sv_mda_of_struct]' ccf command in the coverage configuration file.
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                    Instances  Unique
+		Modules:                2,700     110
+		Primitives:                 2       1
+		Registers:             15,461   1,304
+		Scalar wires:          10,307       -
+		Expanded wires:        15,420   1,674
+		Vectored wires:         5,476       -
+		Named events:               8       8
+		Always blocks:          2,800     239
+		Initial blocks:         1,808      18
+		Parallel blocks:            1       1
+		Cont. assignments:      9,951   1,602
+		Pseudo assignments:       438       -
+		Assertions:                 8       8
+		Process Clocks:         2,630   1,818
+		Simulation timescale:     1ps
+	Writing initial simulation snapshot: worklib.tb_mem_paths:sv
+DEFINE std       ./STD
+|
+xmsim: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,1): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/STD' (cds.lib command ignored).
+DEFINE synopsys  ./SYNOPSYS
+|
+xmsim: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,2): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/SYNOPSYS' (cds.lib command ignored).
+DEFINE ieee      ./IEEE
+|
+xmsim: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,3): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/IEEE' (cds.lib command ignored).
+DEFINE ambit     ./AMBIT
+|
+xmsim: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,4): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/AMBIT' (cds.lib command ignored).
+DEFINE vital_memory ./VITAL_MEMORY
+|
+xmsim: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,5): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/VITAL_MEMORY' (cds.lib command ignored).
+DEFINE ncutils ./NCUTILS
+|
+xmsim: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,6): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/NCUTILS' (cds.lib command ignored).
+DEFINE ncinternal ./NCINTERNAL
+|
+xmsim: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,7): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/NCINTERNAL' (cds.lib command ignored).
+DEFINE ncmodels ./NCMODELS
+|
+xmsim: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,8): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/NCMODELS' (cds.lib command ignored).
+DEFINE xmutils ./XMUTILS
+|
+xmsim: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,9): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/XMUTILS' (cds.lib command ignored).
+DEFINE xminternal ./XMINTERNAL
+|
+xmsim: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,10): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/XMINTERNAL' (cds.lib command ignored).
+DEFINE xmmodels ./XMMODELS
+|
+xmsim: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,11): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/XMMODELS' (cds.lib command ignored).
+DEFINE cds_assertions ./CDS_ASSERTIONS
+|
+xmsim: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,12): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/CDS_ASSERTIONS' (cds.lib command ignored).
+DEFINE cds_inhconn ./CDS_INHCONN
+|
+xmsim: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,13): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/CDS_INHCONN' (cds.lib command ignored).
+DEFINE cds_spicelib ./CDS_SPICELIB
+|
+xmsim: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,14): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/CDS_SPICELIB' (cds.lib command ignored).
+DEFINE cds_amsfunctions ./CDS_AMSFUNCTIONS
+|
+xmsim: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,15): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/CDS_AMSFUNCTIONS' (cds.lib command ignored).
+Loading snapshot worklib.tb_mem_paths:sv .................... Done
+xcelium> source /Cadence/XCELIUM/tools/xcelium/files/xmsimrc
+xcelium> run
+
+=== tb_mem_paths: cac duong bo nho mo o Phase 0 ===
+
+--- T0: decode SOC_IS_UNCACHED ---
+[PASS]  lo  0x20000000 -> dc_uncache_en = 00000000
+[PASS]  hi  0x20020000 -> dc_uncache_en = 00000001
+[PASS]  hi  0x2003FFFC -> dc_uncache_en = 00000001
+[PASS]  lo  0x2001FFFC -> dc_uncache_en = 00000000
+[PASS] TCM    0x00024000 -> ls_sel_dtcm = 00000001
+[PASS] TCM    0x00020000 -> ls_sel_itcm = 00000001
+
+--- TP: D-cache co hit khong (do do tre) ---
+[PASS]  doc lan dau tra ve dung gia tri = 0f0f0f0f
+[PASS] doc lan dau la miss: 35 chu ky
+[PASS] TP doc lai tra ve dung gia tri = 0f0f0f0f
+[PASS] doc lai lan 1 la hit: 1 chu ky
+[PASS] TP doc lai tra ve dung gia tri = 0f0f0f0f
+[PASS] doc lai lan 2 la hit: 1 chu ky
+[PASS] TP doc lai tra ve dung gia tri = 0f0f0f0f
+[PASS] doc lai lan 3 la hit: 1 chu ky
+[PASS] D-cache da allocate line: valid_arr[set 256] = 01
+
+--- TS: store buffer ---
+[PASS] store cacheable retire trong 1 chu ky
+[PASS] TS chuoi store vuot do sau FIFO = b0000000
+[PASS] TS chuoi store vuot do sau FIFO = b0000001
+[PASS] TS chuoi store vuot do sau FIFO = b0000002
+[PASS] TS chuoi store vuot do sau FIFO = b0000003
+[PASS] TS chuoi store vuot do sau FIFO = b0000004
+[PASS] TS chuoi store vuot do sau FIFO = b0000005
+[PASS] TS chuoi store vuot do sau FIFO = b0000006
+[PASS] TS chuoi store vuot do sau FIFO = b0000007
+[PASS] ore cung dia chi giu dung thu tu = c0de0002
+
+--- TF: fence xa store buffer (P2c) ---
+[PASS] sau fence, store buffer rong (cho 46 chu ky)
+[PASS] fence cho that su (46 chu ky), khong tra ve ngay
+[PASS] fence tren buffer rong khong cho (1 chu ky)
+[PASS] TF du lieu con nguyen sau fence = fe0c0000
+[PASS] TF du lieu con nguyen sau fence = fe0c0001
+[PASS] TF du lieu con nguyen sau fence = fe0c0002
+[PASS] TF du lieu con nguyen sau fence = fe0c0003
+
+--- T1: RAM hi (slave 6, uncached) truy cap word ---
+[PASS] RAM hi word 0x00000 = cafe0001
+[PASS] RAM hi word 0x00004 = cafe0002
+[PASS] RAM hi word 0x00FFC cuoi macro 0 = cafe0003
+[PASS] RAM hi word 0x01000 dau macro 1 = cafe0004
+[PASS] AM hi word 0x1FFFC cuoi instance = cafe0005
+[PASS] RAM lo word 0x00000 cacheable = 12345678
+[PASS] RAM hi khong bi RAM lo ghi de = cafe0001
+
+--- T2: RAM hi, truy cap byte / halfword ---
+[PASS] sb lane 1 -> word = 0000ab00
+[PASS] lbu lane 1 = 000000ab
+[PASS] lb lane 1 sign-extend = ffffffab
+[PASS] sh half tren -> word = 1234ab00
+[PASS] lhu half tren = 00001234
+[PASS] sb lane 0 giu nguyen lane khac = 1234ab5a
+
+--- T3: DTCM (ngoai AXI, noi thang core) ---
+[PASS] DTCM word 0x0000 = d7c00001
+[PASS] DTCM word 0x0004 = d7c00002
+[PASS] DTCM word 0x3FFC cuoi vung = d7c00003
+[PASS] DTCM sb lane 3 (RMW 3 chu ky) = 99000000
+[PASS] DTCM sh half duoi = 9900beef
+[PASS] DTCM lhu half duoi = 0000beef
+[PASS] DTCM lbu lane 3 = 00000099
+[PASS] RAM lo khong bi DTCM ghi de = 12345678
+
+--- T4: ITCM, ghi bang port D roi fetch bang port F ---
+[PASS] ITCM doc lai bang port D = 00000013
+[PASS] ITCM doc lai bang port D = 00100093
+[PASS] ITCM doc lai bang port D = 00200113
+[PASS] ITCM doc lai bang port D = 00300193
+[PASS] ITCM doc lai bang port D = 00400213
+[PASS] ITCM doc lai bang port D = 00500293
+[PASS] ITCM doc lai bang port D = 00600313
+[PASS] ITCM doc lai bang port D = 00700393
+[PASS] ITCM fetch bang port F = 00000013
+[PASS] ITCM fetch bang port F = 00100093
+[PASS] ITCM fetch bang port F = 00200113
+[PASS] ITCM fetch bang port F = 00300193
+[PASS] ITCM fetch bang port F = 00400213
+[PASS] ITCM fetch bang port F = 00500293
+[PASS] ITCM fetch bang port F = 00600313
+[PASS] ITCM fetch bang port F = 00700393
+[PASS] ITCM fetch word cuoi 0x3FFC = f17c0001
+[PASS] DTCM khong bi ITCM ghi de = d7c00001
+
+--- T5: ITCM, trong tai F/D (luat f_starved) ---
+[PASS] fetch duoc phuc vu sau 3 chu ky du port D giu lien tuc
+[PASS]  lieu fetch trong luc tranh chap = 00100093
+
+--- T6: DMA -> DMAPOOL -> CPU (chung minh P0) ---
+[PASS] DMA bao done cho 64 byte lo -> hi
+[PASS] CPU doc DMAPOOL sau khi DMA ghi = 000da000
+[PASS] CPU doc DMAPOOL sau khi DMA ghi = 000da001
+[PASS] CPU doc DMAPOOL sau khi DMA ghi = 000da002
+[PASS] CPU doc DMAPOOL sau khi DMA ghi = 000da003
+[PASS] CPU doc DMAPOOL sau khi DMA ghi = 000da004
+[PASS] CPU doc DMAPOOL sau khi DMA ghi = 000da005
+[PASS] CPU doc DMAPOOL sau khi DMA ghi = 000da006
+[PASS] CPU doc DMAPOOL sau khi DMA ghi = 000da007
+[PASS] CPU doc DMAPOOL sau khi DMA ghi = 000da008
+[PASS] CPU doc DMAPOOL sau khi DMA ghi = 000da009
+[PASS] CPU doc DMAPOOL sau khi DMA ghi = 000da00a
+[PASS] CPU doc DMAPOOL sau khi DMA ghi = 000da00b
+[PASS] CPU doc DMAPOOL sau khi DMA ghi = 000da00c
+[PASS] CPU doc DMAPOOL sau khi DMA ghi = 000da00d
+[PASS] CPU doc DMAPOOL sau khi DMA ghi = 000da00e
+[PASS] CPU doc DMAPOOL sau khi DMA ghi = 000da00f
+[PASS] DMA doc DMAPOOL do CPU ghi = 000bb000
+[PASS] DMA doc DMAPOOL do CPU ghi = 000bb001
+[PASS] DMA doc DMAPOOL do CPU ghi = 000bb002
+[PASS] DMA doc DMAPOOL do CPU ghi = 000bb003
+[PASS] o co toi RAM that (doc bang DMA) = 5a5a7e00
+
+--- T7: thu tu store vao MMIO (baseline cho Phase 1) ---
+[PASS] syscon ghi roi doc ngay = 00010000
+[PASS] syscon ghi de roi doc ngay = 00020000
+[PASS] DMA ch1 SRC sau chuoi store = 20003000
+[PASS] DMA ch1 DST sau chuoi store = 20023000
+[PASS] DMA ch1 LEN sau chuoi store = 00000020
+[PASS] MMIO/RAM xen ke SRC = 20004000
+[PASS] MMIO/RAM xen ke DST = 20024000
+[PASS] MMIO/RAM xen ke RAM hi = 0bad0001
+[PASS] MMIO/RAM xen ke RAM lo = 0bad0002
+
+--- T9: debug System Bus Access (DTM -> AXI) ---
+[PASS] SBA ghi word: BRESP OKAY = 00000000
+[PASS] SBA doc word ngay sau khi ghi = 00000000
+[PASS] CPU doc lai word do SBA ghi = aabbccdd
+[PASS] SBA ghi byte: BRESP OKAY = 00000000
+[PASS]  doc lai sau SBA ghi byte lane 2 = aa11ccdd
+[PASS] SBA ghi half: BRESP OKAY = 00000000
+[PASS] PU doc lai sau SBA ghi half duoi = aa112233
+[PASS] SBA doc word do CPU ghi = 55667788
+[PASS] SBA doc word: RRESP OKAY = 00000000
+[PASS] SBA doc byte: RRESP OKAY = 00000000
+[INFO] fence cho 13 chu ky de xa store buffer
+[PASS]  ghi byte vao RAM lo: BRESP OKAY = 00000000
+[PASS] o toi RAM lo that (doc bang DMA) = 0000c300
+
+--- T8: doi chung, hazard coherency tren vung cacheable ---
+[INFO] doc lan 1 (miss, nap line): 11111111 sau 35 chu ky
+[INFO] doc sau khi DMA ghi:         11111111 sau 1 chu ky
+[INFO] CPU van doc 1111_1111 sau khi DMA ghi 2222_2222 vao vung
+[INFO] -> day chinh la ly do .dmabuf phai nam o DMAPOOL uncached
+
+--- T10: lenh nguyen tu (R1b bat tay 2 chu ky, R11 AMO truot) ---
+[PASS] T10a chuan bi: gia tri ban dau = 00000010
+[PASS] a amoadd.w HIT tra ve gia tri CU = 00000010
+[PASS] T10a R1b: dcache_amo_capture xung dung 1 lan
+[PASS] 0a amoadd.w HIT da ghi 0x10+0x05 = 00000015
+[INFO] T10b AMO truot mat 48 chu ky (HIT o T10a: xem tren)
+[PASS]  amoadd.w MISS tra ve gia tri CU = 10000000
+[PASS] T10b R11: vong tra cuu thu hai co chay (1 capture)
+[PASS]  da duoc cap nhat (doc bang SBA) = 10000007
+[PASS] uong cache cung thay gia tri moi = 10000007
+[PASS] T10c amoswap.w tra ve gia tri CU = 00000015
+[PASS] 10c amoswap.w da ghi toan tu moi = aabbccdd
+[PASS] T10d amoand.w = 00bbcc00
+[PASS] T10d amoor.w = 11bbcc11
+
+--- T10f: AMO khi store buffer day ---
+[PASS] T10f chuan bi: store buffer day sau 4 sw (AW bi chan)
+[PASS] T10f amoadd.w tra ve gia tri CU = 11bbcc11
+[PASS] T10f AMO cho buffer co cho (42 chu ky)
+[PASS]  duong cache thay 0x11BBCC11 + 3 = 11bbcc14
+[PASS] M THAT (SBA) thay 0x11BBCC11 + 3 = 11bbcc14
+[PASS] T10f sw cuoi cung van toi RAM = f0000004
+
+--- T10e: QUAN SAT - AMO vao vung uncached (DMAPOOL) ---
+[INFO] T10e capture = 0 lan, RAM sau amoadd = 00000021 (ban dau 0x21, rs2 = 0x2)
+[INFO] T10e AMO uncached KHONG ghi - AMO tren vung uncached bi bo am tham
+
+=== tb_mem_paths ket qua ===
+PASS COUNT = 134
+FAIL COUNT = 0
+TIMEOUTS   = 0
+RESULT: PASS
+
+Simulation complete via $finish(1) at time 15502200 PS + 0
+/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/tests/tb_mem_paths.sv:1201         $finish;
+xcelium> exit
+
+coverage setup:
+  workdir  :  /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/tests/xcelium/out/cov_work
+  dutinst  :  tb_mem_paths(tb_mem_paths)
+  scope    :  mcu
+  testname :  mem
+
+coverage files:
+  model(design data) :  /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/tests/xcelium/out/cov_work/mcu/icc_4f746d9d_282962d9.ucm (reused)
+  data               :  /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/tests/xcelium/out/cov_work/mcu/mem/icc_4f746d9d_282962d9.ucd
+TOOL:	xrun(64)	24.09-s006: Exiting on Dec 01, 2026 at 18:07:58 JST  (total: 00:00:06)
