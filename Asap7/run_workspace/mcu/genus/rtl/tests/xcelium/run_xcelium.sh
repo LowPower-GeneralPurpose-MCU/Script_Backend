@@ -19,7 +19,14 @@ set -uo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"      # tests/xcelium
 T="$(cd "$HERE/.." && pwd)"                               # tests
 RTL="$(cd "$T/.." && pwd)"                                # rtl
-REPO="$(cd "$RTL/../../../../../.." && pwd)"              # MCU_LowPower_GeneralPurpose
+# thu muc chua Test_bench/ va Driver/ (goc repo). Ghi de: REPO=/duong/dan ./run_xcelium.sh
+# Mac dinh: ban sao trong tests/xcelium/ext/ (may Linux chi co Script_Backend).
+# Cap nhat ban sao: chep lai Test_bench/SoC_testbench.sv, Driver/tb_top_soc.v,
+# Driver/my_soc_firmware_word.mem tu repo MCU vao ext/.
+if [ -z "${REPO:-}" ]; then
+    if [ -d "$HERE/ext" ]; then REPO="$HERE/ext"
+    else REPO="$(cd "$RTL/../../../../../.." && pwd)"; fi   # MCU_LowPower_GeneralPurpose
+fi
 OUT="${OUT_DIR:-$HERE/out}"
 PY="${PYTHON:-python3}"
 FW_MEM="${FW_MEM:-$REPO/Driver/my_soc_firmware_word.mem}"
@@ -69,7 +76,8 @@ xrun_mode() {
 # PASS/FAIL theo dong ket qua testbench in ra (giong grep cua run_soc_sim.sh)
 judge() {
     local m="$1" log="logs/$1.log" r="NO_RESULT"
-    if grep -qE '\*(E|F),' "$log"; then r="ERROR"
+    if [ ! -s "$log" ]; then r="ERROR"
+    elif grep -qE '\*(E|F),' "$log"; then r="ERROR"
     elif [ "$m" = fw ]; then
         if grep -q '\[TB\]\[FAIL\]' "$log"; then r="FAIL"
         elif grep -q '\[TB\]\[PASS\]' "$log"; then r="PASS"; fi
@@ -86,8 +94,22 @@ rom() {   # $1 mem  $2 thu muc include
     "$PY" "$T/gen_boot_rom.py" "$1" "$OUT/$2" > /dev/null || echo "gen_boot_rom loi: $1"
 }
 
-run_apb()   { xrun_mode apb SoC_testbench "${INC[@]}" -f rtl_files.f "$APB_TB"; }
-run_fw()    { rom "$FW_MEM" fw_inc
+# thieu file nguon -> danh dau SKIP thay vi chay xrun vo ich
+need() {   # $1 mode  $2.. file can co
+    local m="$1" f; shift
+    for f in "$@"; do
+        if [ ! -f "$f" ]; then
+            echo "=== [$m] SKIP: thieu $f  (dat REPO=<thu muc chua Test_bench/ va Driver/>)"
+            echo "SKIP" > "logs/$m.result"
+            return 1
+        fi
+    done
+}
+
+run_apb()   { need apb "$APB_TB" || return 0
+              xrun_mode apb SoC_testbench "${INC[@]}" -f rtl_files.f "$APB_TB"; }
+run_fw()    { need fw "$FW_TB" "$FW_MEM" || return 0
+              rom "$FW_MEM" fw_inc; cp "$FW_MEM" "$OUT/"
               xrun_mode fw tb_top_soc -incdir "$OUT/fw_inc" "${INC[@]}" -f rtl_files.f "$FW_TB"; }
 run_mem()   { xrun_mode mem tb_mem_paths "${INC[@]}" -f rtl_files.f "$T/tb_mem_paths.sv"; }
 run_ascon() { xrun_mode ascon tb_ascon_apb "${INC[@]}" -f rtl_files.f "$T/tb_ascon_apb.sv"; }
