@@ -17,6 +17,9 @@ set RTL_INCLUDE_DIRS [list \
 set RTL_FILES [list \
     [file join $RTL_ROOT utils cdc_bridge.v] \
     [file join $RTL_ROOT utils clock_gate.v] \
+    [file join $RTL_ROOT utils pmu_pd_ctrl.v] \
+    [file join $RTL_ROOT utils pd_power_switch.v] \
+    [file join $RTL_ROOT utils pd_iso_cell.v] \
     [file join $RTL_ROOT utils fifo_sync.v] \
     [file join $RTL_ROOT utils utils_axi_interconnect.v] \
     [file join $RTL_ROOT utils utils_dma.v] \
@@ -67,7 +70,9 @@ set RTL_FILES [list \
     [file join $RTL_ROOT peripheral apb_watchdog.v] \
     [file join $RTL_ROOT apb_ascon trng_128b.v] \
     [file join $RTL_ROOT apb_ascon ascon_core.v] \
+    [file join $RTL_ROOT apb_ascon ro_puf.v] \
     [file join $RTL_ROOT apb_ascon apb_ascon.v] \
+    [file join $RTL_ROOT peripheral pd_acc.v] \
     [file join $RTL_ROOT top_soc.v]]
 
 foreach rtl_file $RTL_FILES {

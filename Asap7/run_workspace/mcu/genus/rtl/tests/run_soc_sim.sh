@@ -15,6 +15,8 @@
 #   ./run_soc_sim.sh per    - tb_periph.sv     : pinmux, UART1, TIM0/TIM1, ID CLIC
 #   ./run_soc_sim.sh dma    - tb_dma.sv        : dma_align / dma_iopmp /
 #                             dma_channel (DMA v2), co mo hinh slave rieng
+#   ./run_soc_sim.sh pg     - tb_pg.sv         : power gating mien PD_ACC
+#                             (PMU, isolation, mat nguon -> X, SVA thu tu)
 #   ./run_soc_sim.sh all    - tat ca (mac dinh)
 #
 # Bien moi truong ghi de duoc:
@@ -24,6 +26,11 @@
 #   SAIF=1     che do fw ghi them sim_work/fw.saif de Genus annotate power
 #              (chay Genus voi MCU_SAIF=<duong dan toi file do>).  Mac dinh tat
 #              vi no lam cham lan chay dang ke.
+#   COV=1      do code coverage (statement/branch/condition/toggle) moi mode vao
+#              sim_work/cov/xsim.codeCov/<mode>.  Sau do:
+#                  ./run_soc_sim.sh cov   - gop moi mode -> sim_work/cov_report/
+#              (html + text) va in bang % theo module RTL (tb/model bi loc bo).
+#              Vi du ca bo: COV=1 ./run_soc_sim.sh all && ./run_soc_sim.sh cov
 set -euo pipefail
 
 # Cac binary cua Vivado la chuong trinh Windows: chung khong hieu duong dan kieu
@@ -49,6 +56,17 @@ ASCON_TB="$HERE/tb_ascon_apb.sv"
 FW_TB="$REPO/Driver/tb_top_soc.v"
 MODE="${1:-all}"
 SAIF="${SAIF:-0}"
+COV="${COV:-0}"
+
+# Them vao moi lenh xelab: COV=1 -> database code coverage rieng cho tung mode
+# (cung thu muc cov/ de `cov` gop).  Rong khi COV=0 nen lan chay thuong y nguyen.
+cov_opts() {
+    if [ "$COV" = "1" ]; then
+        # --cc_libs: moi mode bien dich vao thu vien rieng (-work <mode>), mac dinh
+        # XSim chi do thu vien work -> database rong.
+        printf -- '--cc_type sbct --cc_libs --cov_db_dir cov --cov_db_name %s' "$1"
+    fi
+}
 
 export PATH="$XSIM_BIN:$PATH"
 command -v xvlog.bat >/dev/null 2>&1 || { echo "khong tim thay xvlog trong $XSIM_BIN"; exit 1; }
@@ -73,7 +91,7 @@ INC=(-i "$RTL" -i "$RTL/interrupt/CLINT" -i "$RTL/interrupt/dma" -i "$RTL/interr
 run_apb() {
     echo "=== APB peripheral testbench ==="
     xvlog.bat -sv -work apb "${INC[@]}" -f rtl_files.f "$APB_TB" > xvlog_apb.log
-    xelab.bat -relax -s apb_sim -timescale 1ns/1ps apb.SoC_testbench -L apb > xelab_apb.log
+    xelab.bat -relax -s apb_sim $(cov_opts apb) -timescale 1ns/1ps apb.SoC_testbench -L apb > xelab_apb.log
     printf 'run all\nquit\n' > run.tcl
     xsim.bat apb_sim -tclbatch run.tcl | tee xsim_apb.log
     grep -E 'PASS COUNT|FAIL COUNT|RESULT' xsim_apb.log || true
@@ -89,7 +107,7 @@ run_fw() {
     # -debug typical.  Chay cham hon nhieu - do la ly do no khong bat mac dinh.
     XELAB_DEBUG=""
     if [ "$SAIF" = "1" ]; then XELAB_DEBUG="-debug typical"; fi
-    xelab.bat -relax $XELAB_DEBUG -s fw_sim -timescale 1ns/1ps fw.tb_top_soc -L fw > xelab_fw.log
+    xelab.bat -relax $XELAB_DEBUG -s fw_sim $(cov_opts fw) -timescale 1ns/1ps fw.tb_top_soc -L fw > xelab_fw.log
     if [ "$SAIF" = "1" ]; then
         # Toggle count cho Genus: khong co no thi report_power ap toggle rate
         # mac dinh len ca 84 macro SRAM cung luc, ra con so cao gap hang chuc lan.
@@ -120,7 +138,7 @@ run_fw() {
 run_mem() {
     echo "=== memory-path testbench ==="
     xvlog.bat -sv -work mem "${INC[@]}" -f rtl_files.f "$MEM_TB" > xvlog_mem.log
-    xelab.bat -relax -s mem_sim -timescale 1ns/1ps mem.tb_mem_paths -L mem > xelab_mem.log
+    xelab.bat -relax -s mem_sim $(cov_opts mem) -timescale 1ns/1ps mem.tb_mem_paths -L mem > xelab_mem.log
     printf 'run all
 quit
 ' > run.tcl
@@ -134,7 +152,7 @@ run_core() {
     # include rieng dat TRUOC rtl/.
     python "$HERE/gen_boot_rom.py" "$HERE/core_jalr.mem" "$OUT_DIR/core_inc"
     xvlog.bat -sv -work core -i "$OUT_DIR/core_inc" "${INC[@]}" -f rtl_files.f "$HERE/tb_core_jalr.sv" > xvlog_core.log
-    xelab.bat -relax -s core_sim -timescale 1ns/1ps core.tb_core_jalr -L core > xelab_core.log
+    xelab.bat -relax -s core_sim $(cov_opts core) -timescale 1ns/1ps core.tb_core_jalr -L core > xelab_core.log
     printf 'run all\nquit\n' > run.tcl
     xsim.bat core_sim -tclbatch run.tcl > xsim_core.log
     grep -E '\[TB\]|^\[R13\]|PASS COUNT|RESULT' xsim_core.log || true
@@ -143,7 +161,7 @@ run_core() {
 run_ascon() {
     echo "=== ASCON KAT testbench ==="
     xvlog.bat -sv -work asc "${INC[@]}" -f rtl_files.f "$ASCON_TB" > xvlog_ascon.log
-    xelab.bat -relax -s ascon_sim -timescale 1ns/1ps asc.tb_ascon_apb -L asc > xelab_ascon.log
+    xelab.bat -relax -s ascon_sim $(cov_opts ascon) -timescale 1ns/1ps asc.tb_ascon_apb -L asc > xelab_ascon.log
     printf 'run all
 quit
 ' > run.tcl
@@ -156,7 +174,7 @@ run_sys() {
     python "$HERE/gen_sys_ctrl_mem.py" > /dev/null
     python "$HERE/gen_boot_rom.py" "$HERE/sys_ctrl.mem" "$OUT_DIR/sys_inc"
     xvlog.bat -sv -work sys -i "$OUT_DIR/sys_inc" "${INC[@]}" -f rtl_files.f "$HERE/tb_sys_ctrl.sv" > xvlog_sys.log
-    xelab.bat -relax -s sys_sim -timescale 1ns/1ps sys.tb_sys_ctrl -L sys > xelab_sys.log
+    xelab.bat -relax -s sys_sim $(cov_opts sys) -timescale 1ns/1ps sys.tb_sys_ctrl -L sys > xelab_sys.log
     printf 'run all
 quit
 ' > run.tcl
@@ -169,7 +187,7 @@ run_irq() {
     python "$HERE/gen_irq_pmp_mem.py" > /dev/null
     python "$HERE/gen_boot_rom.py" "$HERE/irq_pmp.mem" "$OUT_DIR/irq_inc"
     xvlog.bat -sv -work irq -i "$OUT_DIR/irq_inc" "${INC[@]}" -f rtl_files.f "$HERE/tb_irq_pmp.sv" > xvlog_irq.log
-    xelab.bat -relax -s irq_sim -timescale 1ns/1ps irq.tb_irq_pmp -L irq > xelab_irq.log
+    xelab.bat -relax -s irq_sim $(cov_opts irq) -timescale 1ns/1ps irq.tb_irq_pmp -L irq > xelab_irq.log
     printf 'run all\nquit\n' > run.tcl
     xsim.bat irq_sim -tclbatch run.tcl > xsim_irq.log
     grep -E '\[TB\]|PASS COUNT|RESULT' xsim_irq.log || true
@@ -178,7 +196,7 @@ run_irq() {
 run_per() {
     echo "=== peripheral testbench: pinmux / UART1 / TIM0-1 / CLIC ID ==="
     xvlog.bat -sv -work per "${INC[@]}" -f rtl_files.f "$HERE/tb_periph.sv" > xvlog_per.log
-    xelab.bat -relax -s per_sim -timescale 1ns/1ps per.tb_periph -L per > xelab_per.log
+    xelab.bat -relax -s per_sim $(cov_opts per) -timescale 1ns/1ps per.tb_periph -L per > xelab_per.log
     printf 'run all\nquit\n' > run.tcl
     xsim.bat per_sim -tclbatch run.tcl > xsim_per.log
     grep -E '\[TB\]|PASS COUNT|RESULT' xsim_per.log || true
@@ -189,7 +207,7 @@ run_amo() {
     python "$HERE/gen_amo_mem.py" > /dev/null
     python "$HERE/gen_boot_rom.py" "$HERE/amo_core.mem" "$OUT_DIR/amo_inc"
     xvlog.bat -sv -work amo -i "$OUT_DIR/amo_inc" "${INC[@]}" -f rtl_files.f "$HERE/tb_amo_core.sv" > xvlog_amo.log
-    xelab.bat -relax -s amo_sim -timescale 1ns/1ps amo.tb_amo_core -L amo > xelab_amo.log
+    xelab.bat -relax -s amo_sim $(cov_opts amo) -timescale 1ns/1ps amo.tb_amo_core -L amo > xelab_amo.log
     printf 'run all
 quit
 ' > run.tcl
@@ -203,7 +221,7 @@ run_fpuv() {
     python "$HERE/gen_fpu_vectors.py" > /dev/null
     cp "$HERE/fpu_vectors.mem" "$OUT_DIR/fpu_vectors.mem"
     xvlog.bat -sv -work fpuv -i "$RTL" "$RTL/core/block_unit/floating_point_unit.v" "$HERE/tb_fpu_unit.sv" > xvlog_fpuv.log
-    xelab.bat -relax -s fpuv_sim -timescale 1ns/1ps fpuv.tb_fpu_unit -L fpuv > xelab_fpuv.log
+    xelab.bat -relax -s fpuv_sim $(cov_opts fpuv) -timescale 1ns/1ps fpuv.tb_fpu_unit -L fpuv > xelab_fpuv.log
     printf 'run all
 quit
 ' > run.tcl
@@ -216,7 +234,7 @@ run_fpu() {
     python "$HERE/gen_fpu_mem.py" > /dev/null
     python "$HERE/gen_boot_rom.py" "$HERE/fpu_core.mem" "$OUT_DIR/fpu_inc"
     xvlog.bat -sv -work fpu -i "$OUT_DIR/fpu_inc" "${INC[@]}" -f rtl_files.f "$HERE/tb_fpu_core.sv" > xvlog_fpu.log
-    xelab.bat -relax -s fpu_sim -timescale 1ns/1ps fpu.tb_fpu_core -L fpu > xelab_fpu.log
+    xelab.bat -relax -s fpu_sim $(cov_opts fpu) -timescale 1ns/1ps fpu.tb_fpu_core -L fpu > xelab_fpu.log
     printf 'run all
 quit
 ' > run.tcl
@@ -224,11 +242,29 @@ quit
     grep -E '\[TB\]|PASS COUNT|RESULT' xsim_fpu.log || true
 }
 
+run_pg() {
+    echo "=== pg testbench: power gating mien PD_ACC (CORDIC + ASCON) ==="
+    xvlog.bat -sv -work pg "${INC[@]}" -f rtl_files.f "$HERE/tb_pg.sv" > xvlog_pg.log
+    xelab.bat -relax -s pg_sim $(cov_opts pg) -timescale 1ns/1ps pg.tb_pg -L pg > xelab_pg.log
+    printf 'run all\nquit\n' > run.tcl
+    xsim.bat pg_sim -tclbatch run.tcl > xsim_pg.log
+    grep -E '\[TB\]|PASS COUNT|RESULT' xsim_pg.log || true
+    # Moi vi pham thu tu bat/tat hay ro X qua isolation la mot dong [SVA]
+    # (pmu_pd_ctrl.v, top_soc.v). Testbench khong dem duoc chung, nen dem o day.
+    local sva
+    sva=$(grep -c '\[SVA\]' xsim_pg.log || true)
+    echo "SVA vi pham: $sva"
+    if [ "$sva" != "0" ]; then
+        grep '\[SVA\]' xsim_pg.log | head -n 10
+        echo "RESULT: FAIL (SVA)"
+    fi
+}
+
 run_pmp() {
     echo "=== pmp_unit testbench: ge32 + dc_q so voi mo hinh dac ta ==="
     # Chi can pmp_unit.v - khong compile ca SoC.
     xvlog.bat -sv -work pmp "$RTL/core/block_unit/pmp_unit.v" "$HERE/tb_pmp_unit.sv" > xvlog_pmp.log
-    xelab.bat -relax -s pmp_sim -timescale 1ns/1ps pmp.tb_pmp_unit -L pmp > xelab_pmp.log
+    xelab.bat -relax -s pmp_sim $(cov_opts pmp) -timescale 1ns/1ps pmp.tb_pmp_unit -L pmp > xelab_pmp.log
     printf 'run all
 quit
 ' > run.tcl
@@ -241,7 +277,7 @@ run_dma() {
     # Chi bien dich dung cac file can thiet, KHONG dung rtl_files.f: dma_core.v
     # van giu ban `dma_channel` CU nen se de len ban moi (VRFC 10-3609).
     xvlog.bat -sv -work dma -i "$RTL/interrupt/dma"         "$RTL/utils/fifo_sync.v"         "$RTL/utils/utils_dma.v"         "$RTL/interrupt/dma/dma_align.v"         "$RTL/interrupt/dma/dma_iopmp.v"         "$RTL/interrupt/dma/dma_channel.v"         "$HERE/tb_dma.sv" > xvlog_dma.log
-    xelab.bat -relax -s dma_sim -timescale 1ns/1ps dma.tb_dma -L dma > xelab_dma.log
+    xelab.bat -relax -s dma_sim $(cov_opts dma) -timescale 1ns/1ps dma.tb_dma -L dma > xelab_dma.log
     printf 'run all
 quit
 ' > run.tcl
@@ -249,7 +285,33 @@ quit
     grep -E '^\[FAIL\]|^=== |PASS COUNT|FAIL COUNT|RESULT' xsim_dma.log || true
 }
 
+run_cov() {
+    echo "=== coverage: gop moi database trong $OUT_DIR/cov ==="
+    [ -d cov/xsim.codeCov ] || { echo "chua co database - chay COV=1 ./run_soc_sim.sh <mode|all> truoc"; exit 1; }
+    # Vivado 2025.1: code coverage chi doc duoc bang co -cc_dir/-cc_db/-cc_report
+    # (-cov_db_dir/-cov_db_name trong -help thoat im lang, khong sinh report).
+    # Gop 14 database trong MOT lan xcrg bi segfault (2025.1): moi mode mot report
+    # rieng cov_report/<mode>/, cov_summary.py lay diem CAO NHAT moi file qua cac mode
+    # (chan duoi cua coverage hop that).
+    # Windows khoa thu muc khi report cu dang mo (trinh duyet/Explorer): ghi sang ten moi.
+    local rep=cov_report d m
+    rm -rf "$rep" 2>/dev/null || { rep="cov_report_$(date +%H%M%S)"; echo "cov_report dang bi khoa -> $rep"; }
+    mkdir -p "$rep"
+    for d in cov/xsim.codeCov/*/; do
+        m="$(basename "$d")"
+        if xcrg.bat -cc_dir cov/xsim.codeCov -cc_db "$m" -cc_report "$rep/$m" -nolog > "$rep/$m.console.log" 2>&1 \
+           && [ -f "$rep/$m/codeCoverageReport/modules.html" ]; then
+            printf '  %-6s %s\n' "$m" "$(grep -E 'Line Coverage Score' "$rep/$m.console.log" | tr -s ' ')"
+        else
+            echo "  $m: xcrg loi - xem $rep/$m.console.log"
+        fi
+    done
+    echo "HTML tung mode: $OUT_DIR/$rep/<mode>/codeCoverageReport/dashboard.html"
+    python "$HERE/cov_summary.py" "$rep" "$RTL" | tee cov_summary.txt
+}
+
 case "$MODE" in
+    cov)   run_cov ;;
     apb)   run_apb ;;
     fw)    run_fw ;;
     mem)   run_mem ;;
@@ -263,6 +325,7 @@ case "$MODE" in
     fpu)   run_fpu ;;
     fpuv)  run_fpuv ;;
     dma)   run_dma ;;
-    all)   run_apb; run_fw; run_mem; run_ascon; run_core; run_sys; run_irq; run_per; run_pmp; run_amo; run_fpu; run_fpuv; run_dma ;;
-    *)     echo "cach dung: $0 [apb|fw|mem|ascon|core|sys|irq|per|pmp|amo|fpu|fpuv|dma|all]"; exit 1 ;;
+    pg)    run_pg ;;
+    all)   run_apb; run_fw; run_mem; run_ascon; run_core; run_sys; run_irq; run_per; run_pmp; run_amo; run_fpu; run_fpuv; run_dma; run_pg ;;
+    *)     echo "cach dung: [COV=1] $0 [apb|fw|mem|ascon|core|sys|irq|per|pmp|amo|fpu|fpuv|dma|pg|all|cov]"; exit 1 ;;
 esac

@@ -252,6 +252,9 @@ module top_soc (
     wire cordic_active;   // loi CORDIC dang chay - phai giu clock cho no
     wire ascon_clk_req;
     wire ascon_active;    // ASCON/TRNG dang chay - cung phai giu clock
+    // Power gating PD_ACC (muc 9b): PMU cho phep clock vao mien. 0 khi mien
+    // dang tat hoac dang trong chuoi bat/tat - ke ca khi CPU truy cap S6/S10.
+    wire acc_clk_allow;
     wire uart_clk_req;
     wire spi_clk_req;
     wire i2c_clk_req;
@@ -266,8 +269,8 @@ module top_soc (
     // Ngoai vi APB - mo cong khi dang bi truy cap
     clock_gate cg_pwm   (.clk_in(clk), .en(clk_en_pwm  | pwm_clk_req),    .test_en(1'b0), .clk_out(clk_pwm));
     clock_gate cg_gpio  (.clk_in(clk), .en(clk_en_gpio | gpio_clk_req),   .test_en(1'b0), .clk_out(clk_gpio));
-    clock_gate cg_cordic(.clk_in(clk), .en(clk_en_acc  | cordic_clk_req), .test_en(1'b0), .clk_out(clk_cordic));
-    clock_gate cg_ascon (.clk_in(clk), .en(clk_en_asc  | ascon_clk_req),  .test_en(1'b0), .clk_out(clk_ascon));
+    clock_gate cg_cordic(.clk_in(clk), .en(acc_clk_allow & (clk_en_acc | cordic_clk_req)), .test_en(1'b0), .clk_out(clk_cordic));
+    clock_gate cg_ascon (.clk_in(clk), .en(acc_clk_allow & (clk_en_asc | ascon_clk_req)),  .test_en(1'b0), .clk_out(clk_ascon));
     clock_gate cg_uart  (.clk_in(clk), .en(clk_en_uart | uart_clk_req),   .test_en(1'b0), .clk_out(clk_uart));
     clock_gate cg_spi   (.clk_in(clk), .en(clk_en_spi  | spi_clk_req),    .test_en(1'b0), .clk_out(clk_spi));
     clock_gate cg_i2c   (.clk_in(clk), .en(clk_en_i2c  | i2c_clk_req),    .test_en(1'b0), .clk_out(clk_i2c));
@@ -1558,12 +1561,107 @@ module top_soc (
         .wdt_irq(wdt_irq), .wdt_rst(wdt_rst)
     );
 
-    // S6: CORDIC
-    apb_cordic u_apb_cordic (
-        .pclk(clk_cordic), .presetn(reset_sys_n),
-        .psel(psel_6), .penable(penable_6), .pwrite(pwrite_6), .paddr(paddr_6[11:0]), .pwdata(pwdata_6), .pstrb(pstrb_6), .prdata(prdata_6), .pready(pready_6), .pslverr(pslverr_6),
-        .o_active(cordic_active)
+    // =========================================================================
+    // S6 + S10: MIEN NGUON PD_ACC (power gating giai doan 1, 2026-12-01)
+    //
+    // CORDIC va ASCON/TRNG nam chung mot mien co the TAT NGUON (u_pd_acc).
+    //   u_pmu_acc : FSM thu tu bat/tat, dieu khien bang SYSCON PWR_CTRL[0]
+    //   u_sw_acc  : mo hinh chuoi power switch (ASAP7 khong co cell switch)
+    //   u_iso_*   : clamp MOI dau ra cua mien, dat o phia mien song
+    //
+    // Gia tri clamp phai dung GIAO THUC, khong chi la 0:
+    //   pready  = 1, pslverr = 1 : CPU truy cap mien dang tat nhan loi bus
+    //                              ngay, KHONG treo APB (clamp 0 se treo vinh
+    //                              vien - cung loi da gap voi clock gating).
+    //   prdata  = 0
+    //   irq / active = 0          : khong ngat gia, khong giu clock gate mo.
+    // Mien dung reset rieng = reset he thong AND reset cua PMU.
+    // =========================================================================
+    wire acc_pwr_en, acc_pwr_ack, acc_supply_on;
+    wire acc_iso_en, acc_pd_rst_n, acc_is_on, acc_is_off;
+    wire acc_pwr_req;
+    wire [3:0] acc_pmu_state;
+    wire acc_rst_n = reset_sys_n & acc_pd_rst_n;
+
+    pmu_pd_ctrl #(.CLK_ON_CYC(2)) u_pmu_acc (
+        .clk       (clk),
+        .rst_n     (reset_sys_n),
+        .i_req_on  (acc_pwr_req),
+        .i_pwr_ack (acc_pwr_ack),
+        .o_pwr_en  (acc_pwr_en),
+        .o_iso_en  (acc_iso_en),
+        .o_rst_n   (acc_pd_rst_n),
+        .o_clk_en  (acc_clk_allow),
+        .o_is_on   (acc_is_on),
+        .o_is_off  (acc_is_off),
+        .o_state   (acc_pmu_state)
     );
+
+    pd_power_switch #(.ACK_DELAY(8)) u_sw_acc (
+        .clk         (clk),
+        .i_en        (acc_pwr_en),
+        .o_ack       (acc_pwr_ack),
+        .o_supply_on (acc_supply_on)
+    );
+
+    // Dau ra THO cua mien (truoc isolation)
+    wire [31:0] cordic_prdata_pd, ascon_prdata_pd;
+    wire        cordic_pready_pd, cordic_pslverr_pd, cordic_active_pd;
+    wire        ascon_pready_pd, ascon_pslverr_pd, ascon_irq_pd, ascon_active_pd;
+
+    pd_acc u_pd_acc (
+        .i_supply_on    (acc_supply_on),
+        .clk_cordic     (clk_cordic),
+        .rst_cordic_n   (acc_rst_n),
+        .cordic_paddr   (paddr_6[11:0]),
+        .cordic_psel    (psel_6),
+        .cordic_penable (penable_6),
+        .cordic_pwrite  (pwrite_6),
+        .cordic_pwdata  (pwdata_6),
+        .cordic_pstrb   (pstrb_6),
+        .cordic_pready  (cordic_pready_pd),
+        .cordic_prdata  (cordic_prdata_pd),
+        .cordic_pslverr (cordic_pslverr_pd),
+        .cordic_active  (cordic_active_pd),
+        .clk_ascon      (clk_ascon),
+        .rst_ascon_n    (acc_rst_n),
+        .ascon_paddr    (paddr_10[11:0]),
+        .ascon_psel     (psel_10),
+        .ascon_penable  (penable_10),
+        .ascon_pwrite   (pwrite_10),
+        .ascon_pwdata   (pwdata_10),
+        .ascon_pready   (ascon_pready_pd),
+        .ascon_prdata   (ascon_prdata_pd),
+        .ascon_pslverr  (ascon_pslverr_pd),
+        .ascon_irq      (ascon_irq_pd),
+        .ascon_active   (ascon_active_pd)
+    );
+
+    // ---- Isolation (phia mien song) -----------------------------------------
+    pd_iso_cell #(.W(32), .CLAMP(32'h0)) u_iso_cordic_prdata (.d(cordic_prdata_pd),  .iso(acc_iso_en), .q(prdata_6));
+    pd_iso_cell #(.W(1),  .CLAMP(1'b1))  u_iso_cordic_pready (.d(cordic_pready_pd),  .iso(acc_iso_en), .q(pready_6));
+    pd_iso_cell #(.W(1),  .CLAMP(1'b1))  u_iso_cordic_pslverr(.d(cordic_pslverr_pd), .iso(acc_iso_en), .q(pslverr_6));
+    pd_iso_cell #(.W(1),  .CLAMP(1'b0))  u_iso_cordic_active (.d(cordic_active_pd),  .iso(acc_iso_en), .q(cordic_active));
+    pd_iso_cell #(.W(32), .CLAMP(32'h0)) u_iso_ascon_prdata  (.d(ascon_prdata_pd),   .iso(acc_iso_en), .q(prdata_10));
+    pd_iso_cell #(.W(1),  .CLAMP(1'b1))  u_iso_ascon_pready  (.d(ascon_pready_pd),   .iso(acc_iso_en), .q(pready_10));
+    pd_iso_cell #(.W(1),  .CLAMP(1'b1))  u_iso_ascon_pslverr (.d(ascon_pslverr_pd),  .iso(acc_iso_en), .q(pslverr_10));
+    pd_iso_cell #(.W(1),  .CLAMP(1'b0))  u_iso_ascon_irq     (.d(ascon_irq_pd),      .iso(acc_iso_en), .q(ascon_irq));
+    pd_iso_cell #(.W(1),  .CLAMP(1'b0))  u_iso_ascon_active  (.d(ascon_active_pd),   .iso(acc_iso_en), .q(ascon_active));
+
+`ifndef SYNTHESIS
+    // Khong mot bit X nao tu mien PD_ACC duoc lot sang mien song. Mien tat thi
+    // dau ra THO cua no la X (pd_acc.v) - assertion nay chung minh isolation
+    // chan du va dung luc.
+    a_acc_no_x_leak: assert property (@(posedge clk) disable iff (!reset_sys_n)
+        !$isunknown({prdata_6, pready_6, pslverr_6, cordic_active,
+                     prdata_10, pready_10, pslverr_10, ascon_irq, ascon_active}))
+        else $error("[PD_ACC][SVA] X lot qua isolation, iso=%b supply=%b", acc_iso_en, acc_supply_on);
+
+    // Isolation phai dang bat MOI LUC mien khong co nguon on dinh.
+    a_acc_iso_when_off: assert property (@(posedge clk) disable iff (!reset_sys_n)
+        !acc_supply_on |-> acc_iso_en)
+        else $error("[PD_ACC][SVA] mien mat nguon nhung isolation tat");
+`endif
 
     // S7: Syscon - xem register map va hai mien reset trong apb_syscon.v
     apb_syscon u_apb_syscon (
@@ -1580,6 +1678,8 @@ module top_soc (
         .o_sw_rst_req  (sw_rst_req),
         .i_dbg_clk_on  (clk_en_dbg),
         .o_dbg_allow   (dbg_allow),
+        .o_acc_pwr_req    (acc_pwr_req),
+        .i_acc_pwr_status ({acc_iso_en, acc_pwr_ack, acc_is_off, acc_is_on}),
         .o_cpu_clk_en  (clk_en_cpu),
         .o_pwm_clk_en  (clk_en_pwm),
         .o_urt_clk_en  (clk_en_uart),
@@ -1665,15 +1765,9 @@ module top_soc (
     );
 
     // S10: ASCON-128 AEAD / ASCON-HASH + TRNG 128-bit  (0x4000_C000, 4 KB)
-    // Chay tren clock DA GATE nhu CORDIC, nen `o_active` bat buoc phai vong ve
+    // Nay nam trong mien PD_ACC (u_pd_acc.u_apb_ascon), xem khoi S6 + S10.
+    // Van chay tren clock DA GATE, nen `o_active` (qua isolation) vong ve
     // `ascon_clk_req` - neu khong FSM se dong bang giua 12 vong hoan vi.
-    apb_ascon u_apb_ascon (
-        .PCLK(clk_ascon), .PRESETn(reset_sys_n),
-        .PSEL(psel_10), .PENABLE(penable_10), .PWRITE(pwrite_10), .PADDR(paddr_10[11:0]),
-        .PWDATA(pwdata_10), .PRDATA(prdata_10), .PREADY(pready_10), .PSLVERR(pslverr_10),
-        .ascon_irq(ascon_irq),
-        .o_active(ascon_active)
-    );
 
     // =========================================================================
     // 10. DMA CONTROLLER

@@ -440,9 +440,13 @@ module dsp_R_channel
     assign msb_bwd_data     = dsp_AR_err_i ?
         {dsp_AR_axid_i, {DATA_WIDTH{1'b0}}, {TRANS_WR_RESP_W{1'b1}}, dsp_AR_last_i} :  // DECERR + zero data + RLAST from Ax counter
         {sa_RID_valid[dsp_AR_slv_id_i], sa_RDATA_valid[dsp_AR_slv_id_i], sa_RRESP_valid[dsp_AR_slv_id_i], sa_RLAST_valid[dsp_AR_slv_id_i]};
-    assign msb_bwd_valid    = dsp_AR_err_i ?
-        ~dsp_AR_disable_i :                                          // Error: always valid when not disabled
-        ~(fifo_rdata_empty[dsp_AR_slv_id_i] | dsp_AR_disable_i);
+    // = err ? ~disable : ~(empty[slv_id] | disable).  Viet de ~disable chan o cong
+    // NGOAI CUNG: FIFO xaddr_order rong (disable = 1) thi err/slv_id lay tu o nho
+    // FIFO khong reset = X.  RTL gop hai nhanh ?: bang nhau nen ra 0, nhung MUX tren
+    // netlist ra X -> m_RVALID = X ngay lan fetch dau (make func 2026-12-01,
+    // reports/func_xtrace.rpt).  Silicon khong loi - chi bi quan X cua mo phong cong.
+    assign msb_bwd_valid    = ~dsp_AR_disable_i &
+        (dsp_AR_err_i | ~fifo_rdata_empty[dsp_AR_slv_id_i]);         // Error: valid ngay khi khong disable
     assign msb_fwd_ready    = m_RREADY_i;
     assign {msb_fwd_RID, msb_fwd_RDATA, msb_fwd_RRESP, msb_fwd_RLAST} = msb_fwd_data;
 endmodule
@@ -745,9 +749,10 @@ module dsp_B_channel
     assign msb_bwd_data     = ord_err_valid ?
         {ord_axid_valid, {TRANS_WR_RESP_W{1'b1}}} :                   // DECERR = 2'b11
         {sa_BID_valid[ord_slv_id_valid], sa_BRESP_valid[ord_slv_id_valid]};
-    assign msb_bwd_valid    = ord_err_valid ?
-        ~fifo_slv_ord_empty :                                          // Error: don't wait for slave
-        ~(fifo_slv_ord_empty | fifo_wresp_empty[ord_slv_id_valid]);
+    // = err ? ~empty : ~(empty | wresp_empty[slv_id]); ~fifo_slv_ord_empty o ngoai cung
+    // vi err/slv_id lay tu o nho FIFO khong reset (X khi FIFO rong) - xem kenh R.
+    assign msb_bwd_valid    = ~fifo_slv_ord_empty &
+        (ord_err_valid | ~fifo_wresp_empty[ord_slv_id_valid]);       // Error: don't wait for slave
     assign msb_fwd_ready    = m_BREADY_i;
     assign {msb_fwd_BID, msb_fwd_BRESP} = msb_fwd_data;
 endmodule

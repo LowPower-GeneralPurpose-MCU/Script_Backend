@@ -269,14 +269,30 @@ set_interactive_constraint_modes {}
 # Genus da preserve; Innovus can dont_touch rieng, neu khong optDesign co the
 # resize/buffer vong va doi tan so (hoac pha vong).
 # ------------------------------------------------------------------------
-set MCU_RO_PTRS [dbGet -p top.insts.name u_apb_ascon_u_trng_ro/*]
+# 2026-12-01: TRNG moi = 1 NAND2x1 + 10 INVx1 (11 cell), va ASCON nay nam
+# trong mien PD_ACC (u_pd_acc) nen ten co them tien to - dung `*` dau.
+set MCU_RO_PTRS [dbGet -p top.insts.name *u_apb_ascon_u_trng_ro/*]
 if {$MCU_RO_PTRS eq "0x0"} {
     set MCU_RO_PTRS {}
 }
-if {[llength $MCU_RO_PTRS] != 7} {
-    error "TRNG ring oscillator: tim thay [llength $MCU_RO_PTRS] cell, doi 7"
+if {[llength $MCU_RO_PTRS] != 11} {
+    error "TRNG ring oscillator: tim thay [llength $MCU_RO_PTRS] cell, doi 11"
 }
-foreach ro_ptr $MCU_RO_PTRS {
+# RO-PUF (ro_puf.v): 256 RO x (1 NAND2x1 + 6 INVx1) = 1792 cell. Loc theo loai
+# cell vi ten generate (g_pair[i].u_ro_a) phu thuoc cach Genus dat ten.
+set MCU_PUF_RO_PTRS {}
+set puf_ptrs [dbGet -p top.insts.name *u_puf*]
+if {$puf_ptrs ne "0x0"} {
+    foreach p $puf_ptrs {
+        if {[dbGet $p.cell.name] in {INVx1_ASAP7_75t_R NAND2x1_ASAP7_75t_R}} {
+            lappend MCU_PUF_RO_PTRS $p
+        }
+    }
+}
+if {[llength $MCU_PUF_RO_PTRS] != 1792} {
+    error "PUF ring oscillator: tim thay [llength $MCU_PUF_RO_PTRS] cell, doi 1792"
+}
+foreach ro_ptr [concat $MCU_RO_PTRS $MCU_PUF_RO_PTRS] {
     set_dont_touch [get_cells [dbGet $ro_ptr.name]] true
 }
-puts "TRNG RO: dont_touch tren [llength $MCU_RO_PTRS] cell"
+puts "TRNG RO: dont_touch tren [llength $MCU_RO_PTRS] cell, PUF RO: [llength $MCU_PUF_RO_PTRS] cell"

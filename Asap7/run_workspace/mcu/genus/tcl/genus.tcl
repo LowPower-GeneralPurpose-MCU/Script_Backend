@@ -26,9 +26,13 @@ set MULTI_VT          1      ;# cam LVT o syn_generic/syn_map, mo lai o syn_opt
 set GENUS_PHYSICAL    1      ;# LEF + QRC + PLE
 set CLOCK_GATING      1
 set MIN_ICG_CELLS     200
-set EXPECTED_RTL      54
+set EXPECTED_RTL      59   ;# +4 file power gating PD_ACC, +ro_puf.v (2026-12-01)
 set EXPECTED_CLOCKS   15     ;# CLK_SYS, CLK_TCK, CLK_SDRAM_OUT + 12 gated
-set RO_EXPECTED_CELLS 7      ;# ring oscillator TRNG: 6 INVx1 + 1 NAND2x1
+# Ring oscillator (2026-12-01, TRNG/PUF moi tu D:/GITHUB_PROJECT/TRNG):
+#   TRNG : 1 RO x (1 NAND2x1 + 10 INVx1)            =   11 cell, 1 NAND
+#   PUF  : 256 RO x (1 NAND2x1 + 6 INVx1) (ro_puf.v) = 1792 cell, 256 NAND
+set RO_EXPECTED_CELLS 1803
+set RO_EXPECTED_NANDS 257
 
 # Margin chi dung trong luc toi uu, go truoc write_sdc va bao cao.
 set SYN_MARGIN_PS 100.0
@@ -314,6 +318,7 @@ set PRESERVE_MODULES {
     instruction_cache data_cache axi_interconnect
     RingOscillator xilinx_not xilinx_nand
     xilinx_primitive_not xilinx_primitive_nand
+    puf_ro_cell puf_nand puf_not puf_counter
 }
 set ALL_MODULES [get_db modules]
 foreach module_pattern $PRESERVE_MODULES {
@@ -346,8 +351,8 @@ foreach inst_obj [get_db insts] {
         lappend RO_NANDS $inst_obj
     }
 }
-if {[llength $RO_INSTS] != $RO_EXPECTED_CELLS || [llength $RO_NANDS] != 1} {
-    error "ring oscillator: can $RO_EXPECTED_CELLS cell (6 INVx1 + 1 NAND2x1), tim thay [llength $RO_INSTS]"
+if {[llength $RO_INSTS] != $RO_EXPECTED_CELLS || [llength $RO_NANDS] != $RO_EXPECTED_NANDS} {
+    error "ring oscillator: can $RO_EXPECTED_CELLS cell / $RO_EXPECTED_NANDS NAND2x1 (TRNG + PUF), tim thay [llength $RO_INSTS] / [llength $RO_NANDS]"
 }
 foreach inst_obj $RO_INSTS {
     set_db $inst_obj .preserve true

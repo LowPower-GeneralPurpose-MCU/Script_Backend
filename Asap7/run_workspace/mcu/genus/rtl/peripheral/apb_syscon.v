@@ -39,6 +39,15 @@
 //                            [0] BOOT_LOCK  ghi 1: khoa RESET_VECTOR
 //                            [1] DBG_OPEN   ghi 1: mo debug (chi tu UNDECIDED)
 //                            [2] DBG_LOCK   ghi 1: khoa debug toi POR
+//   0x014 PWR_CTRL      RW   power gating (2026-12-01), mien warm reset
+//                            [0] ACC_ON  1 = bat mien PD_ACC (CORDIC + ASCON),
+//                                        0 = tat. Reset = 1 (bat).
+//   0x018 PWR_STATUS    R    [0] ACC_IS_ON   mien PD_ACC dang ON on dinh
+//                            [1] ACC_IS_OFF  mien PD_ACC dang OFF on dinh
+//                            [2] ACC_ACK     ack cua power switch
+//                            [3] ACC_ISO     isolation dang bat
+//                            Ca hai [1:0] = 0: dang trong chuoi bat/tat. Truy
+//                            cap CORDIC/ASCON khi chua ON -> PSLVERR (clamp).
 //
 // KHOA DEBUG (thay cho RDP cua STM32 - chip khong co OTP/option byte)
 //
@@ -90,6 +99,10 @@ module apb_syscon #(
     // Debug
     input  wire                   i_dbg_clk_on,    // clk_en_dbg, doc o CLK_GATE_CTRL[6]
     output wire                   o_dbg_allow,     // 0 -> top_soc giu DM trong reset
+
+    // Power gating mien PD_ACC (pmu_pd_ctrl o top_soc)
+    output wire                   o_acc_pwr_req,
+    input  wire [3:0]             i_acc_pwr_status, // {iso, ack, is_off, is_on}
 
     output wire                   o_cpu_clk_en,
     output wire                   o_pwm_clk_en,
@@ -174,6 +187,9 @@ module apb_syscon #(
     // =========================================================================
     reg [10:0] clk_gate_reg;
     reg       cpu_sleep_state;
+    reg       pwr_acc_on_q;
+
+    assign o_acc_pwr_req = pwr_acc_on_q;
 
     // -------------------------------------------------------------------------
     // Ngu / thuc CPU.
@@ -216,6 +232,7 @@ module apb_syscon #(
             // Bit 7 (ASCON) TAT sau reset - clock cua no do o_active/psel giu.
             // Bit 8-10 (UART1, TIM0, TIM1) TAT sau reset nhu SPI/I2C.
             clk_gate_reg   <= 11'b000_0000_0011;
+            pwr_acc_on_q   <= 1'b1;
             o_sw_rst_req   <= 1'b0;
             pready         <= 1'b0;
             prdata         <= 32'b0;
@@ -235,6 +252,8 @@ module apb_syscon #(
                     12'h008: ;                                  // mien POR
                     12'h00C: if (pwdata != SW_RESET_KEY) pslverr <= 1'b1;
                     12'h010: ;                                  // mien POR
+                    12'h014: pwr_acc_on_q <= pwdata[0];
+                    12'h018: pslverr <= 1'b1;                   // chi doc
                     default: pslverr <= 1'b1;
                 endcase
             end
@@ -246,6 +265,8 @@ module apb_syscon #(
                     12'h008: prdata <= {28'b0, rst_cause_q};
                     12'h00C: prdata <= 32'h0;
                     12'h010: prdata <= {29'b0, dbg_state_q == DBG_LOCKED, dbg_state_q == DBG_OPEN, boot_lock_q};
+                    12'h014: prdata <= {31'b0, pwr_acc_on_q};
+                    12'h018: prdata <= {28'b0, i_acc_pwr_status};
                     default: begin prdata <= 32'h0; pslverr <= 1'b1; end
                 endcase
             end

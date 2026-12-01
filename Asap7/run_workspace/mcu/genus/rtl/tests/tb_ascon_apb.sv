@@ -254,9 +254,15 @@ module tb_ascon_apb;
         // vung NBA roi moi doc tin hieu to hop `o_active`.
         #1;
         chk1("o_active cao khi TRNG_EN", o_active, 1'b1);
-        repeat (200) @(posedge PCLK);
+        // TRNG moi (2026-12-01, D:/GITHUB_PROJECT/TRNG): RG G128 tich luy
+        // WAIT_CYCLES = 2048 chu ky roi CHOT rand_out mot lan; mau giu nguyen
+        // toi khi TRNG_RST hoac tat TRNG_EN (khong con "doi theo thoi gian").
+        repeat (1000) @(posedge PCLK);
         apb_read(12'h004);
-        chk1("TRNG_VALID len sau 128 chu ky", rd[2], 1'b1);
+        chk1("TRNG_VALID con thap sau ~1000 chu ky", rd[2], 1'b0);
+        repeat (1100) @(posedge PCLK);
+        apb_read(12'h004);
+        chk1("TRNG_VALID len sau 2048 chu ky", rd[2], 1'b1);
 
         apb_read(12'h070); trng_a = rd;
         if (trng_a !== 32'h0) begin
@@ -269,13 +275,11 @@ module tb_ascon_apb;
 
         repeat (40) @(posedge PCLK);
         apb_read(12'h070); trng_b = rd;
-        if (trng_b !== trng_a) begin
-            pass_cnt = pass_cnt + 1;
-            $display("[TB][PASS] TRNG_RAND doi theo thoi gian: 0x%08x -> 0x%08x", trng_a, trng_b);
-        end else begin
-            fail_cnt = fail_cnt + 1;
-            $display("[TB][FAIL] TRNG_RAND dung yen o 0x%08x", trng_a);
-        end
+        chk32("TRNG_RAND giu on dinh khi VALID (da chot)", trng_b, trng_a);
+
+        apb_write(12'h000, 32'h0000_000C);              // TRNG_RST = 1
+        apb_read(12'h004);
+        chk1("TRNG_VALID ha khi TRNG_RST", rd[2], 1'b0);
 
         apb_write(12'h000, 32'h0000_0000);              // tat TRNG
 

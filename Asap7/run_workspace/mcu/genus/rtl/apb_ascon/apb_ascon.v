@@ -23,6 +23,14 @@
 //   0x050-0x05C   MODE=0: TAG[127:0]        MODE=1: HASH[255:128]
 //   0x060-0x06C   HASH[127:0]      RO
 //   0x070-0x07C   TRNG_RAND[127:0] RO
+//   ---- RO-PUF 128-bit (ro_puf.v) ----
+//   0x080 PUF_CTRL   RW  [0] START (xung, tu xoa)  [1] SCAN (1 = quet 128 cap)
+//                        [12:8] WIN_LOG2 (cua so 2^n chu ky, 0 -> 16)
+//                        [23:16] CHAL (chi so cap khi SCAN = 0)
+//   0x084 PUF_STATUS RO  [0] BUSY  [1] DONE  [2] LAST_BIT
+//   0x088 PUF_CNT_A  RO  so canh RO A cua cap vua do
+//   0x08C PUF_CNT_B  RO  so canh RO B cua cap vua do
+//   0x090-0x09C PUF_RESP[127:0] RO (0x090 = bit 127:96)
 //
 // LUU Y VE GIAO THUC (phan mem phai tuan thu):
 //   - Chi duoc xung DATA_VALID khi STATUS.READY = 1.  Loi KHONG chan xung
@@ -76,7 +84,8 @@ module apb_ascon (
                       (PADDR == 12'h018) || (PADDR == 12'h01C) ||
                       (PADDR == 12'h020) || (PADDR == 12'h024) ||
                       (PADDR == 12'h028) || (PADDR == 12'h02C) ||
-                      (PADDR == 12'h030) || (PADDR == 12'h034);
+                      (PADDR == 12'h030) || (PADDR == 12'h034) ||
+                      (PADDR == 12'h080);
 
     wire addr_rd_ok = (PADDR == 12'h000) || (PADDR == 12'h004) ||
                       (PADDR == 12'h040) || (PADDR == 12'h044) ||
@@ -85,7 +94,11 @@ module apb_ascon (
                       (PADDR == 12'h060) || (PADDR == 12'h064) ||
                       (PADDR == 12'h068) || (PADDR == 12'h06C) ||
                       (PADDR == 12'h070) || (PADDR == 12'h074) ||
-                      (PADDR == 12'h078) || (PADDR == 12'h07C);
+                      (PADDR == 12'h078) || (PADDR == 12'h07C) ||
+                      (PADDR == 12'h080) || (PADDR == 12'h084) ||
+                      (PADDR == 12'h088) || (PADDR == 12'h08C) ||
+                      (PADDR == 12'h090) || (PADDR == 12'h094) ||
+                      (PADDR == 12'h098) || (PADDR == 12'h09C);
 
     assign PSLVERR = (write_en & ~addr_wr_ok) | (read_en & ~addr_rd_ok);
 
@@ -117,6 +130,23 @@ module apb_ascon (
             ctrl_reg[4] <= 1'b0;   // DATA_VALID tu xoa
         end
     end
+
+    // ---------------------------------------------------------------------
+    // PUF_CTRL (0x080). START tu xoa sau 1 chu ky.
+    // ---------------------------------------------------------------------
+    reg [31:0] puf_ctrl_reg;
+    always @(posedge PCLK or negedge PRESETn) begin
+        if (!PRESETn)
+            puf_ctrl_reg <= 32'h0;
+        else if (write_en && (PADDR == 12'h080))
+            puf_ctrl_reg <= PWDATA;
+        else
+            puf_ctrl_reg[0] <= 1'b0;
+    end
+
+    wire         puf_busy, puf_done, puf_last_bit;
+    wire [23:0]  puf_cnt_a, puf_cnt_b;
+    wire [127:0] puf_resp;
 
     // ---------------------------------------------------------------------
     // DONE sticky.
@@ -172,13 +202,25 @@ module apb_ascon (
             12'h074: prdata_reg = trng_rand_out[95:64];
             12'h078: prdata_reg = trng_rand_out[63:32];
             12'h07C: prdata_reg = trng_rand_out[31:0];
+
+            12'h080: prdata_reg = puf_ctrl_reg;
+            12'h084: prdata_reg = {29'h0, puf_last_bit, puf_done, puf_busy};
+            12'h088: prdata_reg = {8'h0, puf_cnt_a};
+            12'h08C: prdata_reg = {8'h0, puf_cnt_b};
+            12'h090: prdata_reg = puf_resp[127:96];
+            12'h094: prdata_reg = puf_resp[95:64];
+            12'h098: prdata_reg = puf_resp[63:32];
+            12'h09C: prdata_reg = puf_resp[31:0];
             default: prdata_reg = 32'h0;
         endcase
     end
 
     assign PRDATA    = read_en ? prdata_reg : 32'h0;
     assign ascon_irq = done_sticky;
-    assign o_active  = ascon_busy | ctrl_reg[0] | ctrl_reg[4] | ctrl_reg[3];
+    // PUF giu clock mo suot ca lan quet (128 cap x 2^WIN chu ky): cat clock
+    // giua chung se dong bang FSM cua ro_puf.
+    assign o_active  = ascon_busy | ctrl_reg[0] | ctrl_reg[4] | ctrl_reg[3] |
+                       puf_ctrl_reg[0] | puf_busy;
 
     wire [127:0] full_key   = {key_reg_0, key_reg_1, key_reg_2, key_reg_3};
     wire [127:0] full_nonce = {nonce_reg_0, nonce_reg_1, nonce_reg_2, nonce_reg_3};
@@ -192,6 +234,26 @@ module apb_ascon (
         .enable   (ctrl_reg[3]),
         .valid    (trng_valid),
         .rand_out (trng_rand_out)
+    );
+
+    // RO-PUF 128-bit. Ten instance `u_puf` khop kv260_puf_place.tcl.
+    ro_puf #(
+        .N_PAIRS  (128),
+        .N_STAGES (7),
+        .CNT_W    (24)
+    ) u_puf (
+        .clk      (PCLK),
+        .rst_n    (PRESETn),
+        .start    (puf_ctrl_reg[0]),
+        .scan     (puf_ctrl_reg[1]),
+        .chal     (puf_ctrl_reg[23:16]),
+        .win_log2 (puf_ctrl_reg[12:8]),
+        .busy     (puf_busy),
+        .done     (puf_done),
+        .last_bit (puf_last_bit),
+        .cnt_a    (puf_cnt_a),
+        .cnt_b    (puf_cnt_b),
+        .resp     (puf_resp)
     );
 
     ascon_core u_ascon (
