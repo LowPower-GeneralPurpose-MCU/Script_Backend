@@ -132,9 +132,30 @@ run_dma()   { xrun_mode dma tb_dma -incdir "$RTL/interrupt/dma" "$RTL/utils/fifo
                 "$RTL/interrupt/dma/dma_channel.v" "$T/tb_dma.sv"; }
 run_pg()    { xrun_mode pg tb_pg "${INC[@]}" -f rtl_files.f "$T/tb_pg.sv"; }
 
+# Tim imc: bien IMC=..., PATH, roi cac thu muc canh xrun trong ban cai Xcelium
+find_imc() {
+    if [ -n "${IMC:-}" ] && [ -x "$IMC" ]; then echo "$IMC"; return; fi
+    command -v imc 2>/dev/null && return
+    local xb root c
+    xb="$(dirname "$(readlink -f "$(command -v xrun)")")"
+    root="$(cd "$xb/../.." 2>/dev/null && pwd)"
+    for c in "$xb/imc" "$root/tools/bin/imc" "$root/tools.lnx86/bin/imc" \
+             "$root/bin/imc" "$(dirname "$root")/tools/bin/imc"; do
+        [ -x "$c" ] && { echo "$c"; return; }
+    done
+}
+
 run_merge() {
     mkdir -p reports
-    imc -exec "$HERE/mcu_merge_report.tcl" -logfile logs/imc.log
+    local imc_bin
+    imc_bin="$(find_imc)"
+    if [ -z "$imc_bin" ]; then
+        echo "KHONG tim thay imc. Tim bang: find / -name imc -type f 2>/dev/null | head"
+        echo "roi chay: IMC=/duong/dan/imc ./run_xcelium.sh merge report"
+        return 1
+    fi
+    echo "imc: $imc_bin"
+    "$imc_bin" -exec "$HERE/mcu_merge_report.tcl" -logfile logs/imc.log
 }
 
 run_report() {

@@ -113,3 +113,26 @@
 # Tat ca deu tao lai duoc bang cach chay lai script.
 # ---------------------------------------------------------------------------
 **/tests/sim_work/
+
+# ---------------------------------------------------------------------------
+# Cadence Xcelium (rtl/tests/xcelium/run_xcelium.sh).
+#
+# Chi giu out/logs/ (log + PASS/FAIL) va out/reports/ (report text IMC, bang
+# vplan) - nho va la ket qua can doc.  Phan con lai rat nang va tao lai duoc
+# bang cach chay lai script: thu vien xrun, database coverage, ROM/ccf sinh ra.
+# ---------------------------------------------------------------------------
+**/xcelium/out/*
+!**/xcelium/out/logs/
+!**/xcelium/out/reports/
+**/xcelium/out/logs/*.key
+**/xcelium.d/
+**/xcelium_*.d/
+**/cov_work/
+**/INCA_libs/
+**/xrun.history
+**/xrun.key
+**/xrun.log
+**/.simvision/
+**/waves.shm/
+**/*.ucm
+**/*.ucd
