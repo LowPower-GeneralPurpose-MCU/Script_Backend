@@ -129,29 +129,24 @@ if {![string is integer -strict $GDS_PRECISION] || $GDS_PRECISION <= 0} {
 # M4.AUX.2: tam day rong toi thieu nam tren luoi 2*DBU (pitch 48 nm) lech
 # -(DBU/2 + VAR).  Don vi la PRECISION 10000 cua deck (0.1 nm).  Ban Mul32 cu
 # dat 0 het - sai neu track khong bat dau o 0.  Lay track that t trong DEF,
-# W = DBU, OFFGRID ... OFFSET o = diem luoi tai o + k*grid (nghia SVRF):
-#   AUX.2 qua  <=>  t == -(W/2 + VAR)  (mod 2W)  <=>  VAR == -(t + W/2) (mod 2W)
-#   AUX.1 qua  <=>  t - W/2 == VAR     (mod W)
-# Ghep hai dieu kien: ca hai cung qua <=> 2t == 0 (mod W), khi do lay
-#   VAR = -(t + W/2) mod 2W   (cung khop luoi to mau GA/GB 4W cua deck).
-# Ban cu lay VAR = (t mod 2W) - W/2 (canh duoi day) chi dung cho AUX.1: run
-# 2026-11-04 voi M5 track 36 nm -> VAR 240 -> AUX.2 doi tam day o 12 mod 48 nm
-# nen moi day M5 rong toi thieu deu loi (M5.AUX.2 cham tran 1000); dung la 0.
-# Khi 2t != 0 (mod W) (vd M4 track 39 nm do OFFSET 0.003 cua tech LEF, M6/M7
-# track 36 nm voi W 32 nm) khong gia tri nao qua ca hai: giu cach cu (uu tien
-# AUX.1, kiem moi canh) va ghi chu vao sourceme - phai sua track trong Innovus.
-# t = track dau, w = do rong day (cung don vi 0.1 nm).  Ket qua nam trong
-# [-w/2, 3w/2) nhu cach cu de so trong sourceme de doc.
+# W = DBU.  Dau cua OFFSET trong OFFGRID do tu DB that (run 2026-12-01,
+# reports/top_soc.m4_m5.drc.db, dau HINT chi diem luoi dung): diem x nam tren
+# luoi khi (x + o) chia het cho grid, tuc luoi o -o + k*grid:
+#   M5.AUX.2 OFFSET -120 -> HINT chi 12 mod 48 nm (1000/1000 ket qua)
+#   M4.AUX.1 OFFSET  270 -> HINT chi 21 mod 24 nm (= -27)
+# Suy ra:
+#   AUX.2 qua  <=>  t == W/2 + VAR   (mod 2W)  <=>  VAR == t - W/2 (mod 2W)
+#   AUX.1 qua  <=>  t - W/2 == -VAR  (mod W)
+# Ca hai cung qua <=> 2t == 0 (mod W).  Luon lay VAR = (t mod 2W) - W/2: dung
+# cho AUX.2 (va to mau GA/GB); khi 2t == 0 (mod W) AUX.1 cung qua.
+# Ban 2026-11-30 gia dinh luoi o +o va dat M5 = 0: run 2026-12-01 bat 948/1000
+# tam day M5 nam dung track 36 nm (M5.AUX.2 38282 truoc tran) - da bo.
+# Khi 2t != 0 (mod W) (M4 track 39 nm do OFFSET 0.003 cua tech LEF, M6/M7
+# track 36 nm voi W 32 nm) khong gia tri nao qua ca hai: VAR uu tien AUX.2,
+# AUX.1 se bat moi canh day tren track - phai sua track trong Innovus.
+# t = track dau, w = do rong day (cung don vi 0.1 nm).
 proc track_offset_var {t w} {
-    set pitch [expr {2 * $w}]
-    if {(2 * $t) % $w == 0} {
-        set value [expr {(-($t + $w / 2)) % $pitch}]
-        if {$value >= $pitch - $w / 2} {
-            set value [expr {$value - $pitch}]
-        }
-        return $value
-    }
-    return [expr {($t % $pitch) - $w / 2}]
+    return [expr {($t % (2 * $w)) - $w / 2}]
 }
 
 proc deck_variable {deck name} {
@@ -249,7 +244,7 @@ foreach {layer dir var dbu_var} $OFFSET_VARS {
  (UNITS $def_units) = track dau [format %.4f [expr {$t / 10000.0}]] um, rong day $w x 0.1 nm"
     if {(2 * $t) % $w != 0} {
         append note " - canh day khong nam tren luoi [format %g [expr {$w / 10.0}]] nm:\
- $layer.AUX.1 va $layer.AUX.2 khong the cung qua (VAR uu tien AUX.1)"
+ $layer.AUX.1 va $layer.AUX.2 khong the cung qua (VAR uu tien AUX.2)"
     }
     lappend offset_notes $note
 }
