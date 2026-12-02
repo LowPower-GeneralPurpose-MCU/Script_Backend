@@ -59,7 +59,8 @@ set CORE_MARGIN   [expr {floor($CORE_MARGIN_MAX_ROWS * $ROW_H / $MARGIN_SNAP + 1
 set RING_OUTER    [expr {$RING_OFFSET + 2 * $RING_WIDTH + $RING_SPACING}]
 
 # Pin: 132 port chia deu 4 canh; trai/phai M4 (ngang), tren/duoi M5 (doc)
-set PIN_WIDTH     [trng_len 0.032]
+# M4/M5 LEF58_WIDTHTABLE = 0.024 0.12 0.216 ... -> 0.032 sai: 132 WIDTH (run 12-02 23:05)
+set PIN_WIDTH     [trng_len 0.024]
 set PIN_STEP_GRID [trng_len 0.144]   ;# boi chung cua pitch M4/M5 (0.048) va site
 
 # RO TRNG: 11 cell lien nhau tren 1 row, cach mep duoi / trai loi

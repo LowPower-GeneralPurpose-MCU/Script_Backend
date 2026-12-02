@@ -314,7 +314,8 @@ clock_opt_design
 set_interactive_constraint_modes [all_constraint_modes -active]
 set_propagated_clock [all_clocks]
 set_interactive_constraint_modes {}
-setOptMode -fixFanoutLoad true -fixTran true -fixCap true
+# Hold du 10 ps (don vi ns): run 12-02 23:05 con 9 duong reg2reg -0.000 ns voi muc tieu 0
+setOptMode -fixFanoutLoad true -fixTran true -fixCap true -holdTargetSlack 0.010
 optDesign -postCTS -setup -hold -drv -prefix postCTS
 timeDesign -postCTS       -outDir ./reports/timing_postCTS      -prefix postCTS
 timeDesign -postCTS -hold -outDir ./reports/timing_postCTS_hold -prefix postCTS
@@ -331,7 +332,7 @@ setNanoRouteMode -route_with_timing_driven true -route_with_si_driven true \
     -route_detail_end_iteration 20
 routeDesign -globalDetail
 routeDesign -viaOpt -wireOpt
-setOptMode -fixCap true -fixTran true -fixFanoutLoad true
+setOptMode -fixCap true -fixTran true -fixFanoutLoad true -holdTargetSlack 0.010
 optDesign -postRoute -setup -hold -drv -prefix postRoute
 saveDesign ./saved/${TOP}_routed.enc
 
@@ -342,6 +343,38 @@ setFillerMode -reset
 setFillerMode -core $FILLER_CELLS -add_fillers_with_drc false -fitGap true
 addFiller -cell $FILLER_CELLS -prefix FILLER -honorPrerouteAsObs true -diffCellViol true
 ecoRoute -fix_drc
+saveDesign ./saved/${TOP}_prefill.enc
+
+# Metal fill M1-M9 + Pad: bang so 1x cua mcu (soc_fp_config.tcl SOC_FILL_LAYERS_1X,
+# mcu chay sach o 1x). Cot: layer wmin wmax decr lmin lmax gap active minD maxD prefD
+# Fill loi -> sua bang roi restoreDesign saved/${TOP}_prefill.enc.dat.
+set TRNG_FILL_LAYERS {
+    M1  0.018 0.234 0.072 0.037 1.25 0.036 0.036  25 60 40
+    M2  0.018 0.234 0.072 0.037 1.25 0.036 0.036  25 60 40
+    M3  0.018 0.234 0.072 0.037 1.25 0.036 0.036  25 60 40
+    M4  0.024 0.312 0.096 0.096 1.25 0.048 0.048  10 35 25
+    M5  0.024 0.312 0.096 0.096 1.25 0.048 0.048  15 90 25
+    M6  0.032 0.416 0.128 0.128 1.25 0.075 0.075  25 55 40
+    M7  0.032 0.416 0.128 0.128 1.25 0.075 0.075  25 55 40
+    M8  0.040 0.625 0.040 0.240 1.25 0.160 0.160  25 55 40
+    M9  0.040 0.625 0.040 0.240 1.25 0.160 0.160  25 55 40
+    Pad 0.200 2.000 0.040 2.240 2.24 2.040 2.040  20 80 25
+}
+catch {setMetalFill -reset}
+set fill_layers {}
+foreach {layer wmin wmax decr lmin lmax gap active dmin dmax dpref} $TRNG_FILL_LAYERS {
+    setMetalFill -layer $layer \
+        -minWidth [trng_len $wmin] -maxWidth [trng_len $wmax] -decrement [trng_len $decr] \
+        -minLength [trng_len $lmin] -maxLength [trng_len $lmax] \
+        -activeSpacing [trng_len $active] -gapSpacing [trng_len $gap] \
+        -minDensity $dmin -maxDensity $dmax -preferredDensity $dpref
+    lappend fill_layers $layer
+}
+addMetalFill -layer $fill_layers -snap -squareShape
+# addMetalFill tu ghi ./${TOP}.metalfill.rpt (window duoi/vuot nguong tung layer)
+# - phai DOC file do (memory mcu-innovus-fill: flow tung bao sach khi M2-M7 hong).
+# Tech LEF chi khai MINIMUMDENSITY that o M5 (15 %) va Pad -> chi kiem M5.
+catch {verifyMetalDensity -layer {M5} -report ./verify_rpt/density_M5.rpt}
 
 verify_drc -limit 100000 -report ./verify_rpt/drc_final.rpt
 verifyConnectivity -type all -error 100000 -warning 1000 -report ./verify_rpt/connectivity_final.rpt
