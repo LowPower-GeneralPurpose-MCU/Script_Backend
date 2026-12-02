@@ -32,5 +32,5 @@ Checkpoint của từng bước nằm trong `innovus/saved/`: `_floorplan`, `_pl
 
 **Chưa chạy Genus/Innovus thật.** Những chỗ cần xem kỹ ở lần chạy đầu:
 1. Lưới nguồn M5→M1 (`addStripe` + `sroute`) lấy theo Risc_V. Run 1x của mcu từng gặp vấn đề via M1–M6 (memory `asap7-pg-stack-via-min-area`).
-2. Mép phải của khối có 129 pin (`valid` + `rand_out`). Nếu `editPin` báo không đủ chỗ, tăng `MIN_CORE` trong `innovus/tcl/project_config.tcl`.
+2. Core→die = 2.5 row; từ lõi ra: `RING_OFFSET` | VDD | spacing | VSS, mỗi phần 0.5 row (0.134/0.136 µm cho chẵn lưới mfg), còn khe 0.5 row tới die. 132 pin chia đều 4 cạnh (33/cạnh, trái/phải M4, trên/dưới M5), dài đúng bằng khe nên chạm mép ngoài ring VSS. Script dừng nếu margin ngoài 2–2.5 row hoặc ring VSS lệch vị trí.
 3. Đọc `verify_rpt/welltap_final.rpt`: well tap được thêm sau khi RO đã FIXED.

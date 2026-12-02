@@ -105,27 +105,88 @@ floorPlan -s $core_w $core_h $CORE_MARGIN $CORE_MARGIN $CORE_MARGIN $CORE_MARGIN
 puts [format "Floorplan: std %.1f um^2, loi %.2f x %.2f um (util %.2f), RO dai %.3f um" \
     $std_area $core_w $core_h [expr {$std_area / ($core_w * $core_h)}] $ro_w]
 
-# Pin: dieu khien vao canh trai, 129 bit du lieu ra canh phai (Tcl 8.6: khong co lseq)
-set left_pins {clock reset enable}
-set right_pins {valid}
-for {set i 0} {$i < 128} {incr i} { lappend right_pins "rand_out\[$i\]" }
-set pin_pitch [expr {min([trng_len 0.384], ($core_h - [trng_len 1.0]) / 130.0)}]
-setPinAssignMode -pinEditInBatch true
-editPin -side Left  -layer M4 -spreadType center -spacing [trng_len 0.384] -pin $left_pins
-editPin -side Right -layer M4 -spreadType center -spacing $pin_pitch      -pin $right_pins
-setPinAssignMode -pinEditInBatch false
-saveFPlan ./outputs/FloorPlan.fp
+# floorPlan co the lam tron margin -> do lai tung canh, phai nam trong 2..2.5 row
+# va con cho cho pin ngoai ring (mep ngoai VSS o RING_OUTER tu loi).
+set die_box  [lindex [dbGet top.fPlan.box] 0]
+set core_box [lindex [dbGet top.fPlan.coreBox] 0]
+set MARGIN [dict create \
+    Left   [expr {[lindex $core_box 0] - [lindex $die_box 0]}] \
+    Bottom [expr {[lindex $core_box 1] - [lindex $die_box 1]}] \
+    Right  [expr {[lindex $die_box 2] - [lindex $core_box 2]}] \
+    Top    [expr {[lindex $die_box 3] - [lindex $core_box 3]}]]
+dict for {s m} $MARGIN {
+    set rows [expr {$m / $ROW_H}]
+    puts [format "Core->die %-6s: %.4f um = %.3f row" $s $m $rows]
+    if {$rows < 2.0 - 1e-6 || $rows > 2.5 + 1e-6} {
+        error [format "Core->die canh %s = %.3f row, can 2..2.5 row" $s $rows]
+    }
+    if {$m - $RING_OUTER < 0.001} {
+        error [format "Canh %s: ring VSS (%.3f um) cham/vuot mep die (%.3f um)" $s $RING_OUTER $m]
+    }
+}
 
 # ==========================================================================
 # BUOC 2 - Luoi nguon: ring M8/M9 + mesh M6/M7 (giong Risc_V/mcu)
+# Tu loi ra: RING_OFFSET | VDD | spacing | VSS (0.5 row moi phan); mep ngoai
+# VSS o RING_OUTER tu loi. Khong snap tam day vao grid: snap se dich mep.
 # ==========================================================================
 setAddStripeMode -reset
-foreach {net offset} [list VDD $RING_OFFSET VSS [expr {$RING_OFFSET + $RING_WIDTH + $RING_SPACING}]] {
+foreach {net offset} [list VDD $RING_OFFSET \
+                           VSS [expr {$RING_OFFSET + $RING_WIDTH + $RING_SPACING}]] {
     addRing -nets [list $net] -type core_rings -follow core \
         -layer {top M8 bottom M8 left M9 right M9} \
         -width $RING_WIDTH -spacing $RING_SPACING -offset $offset \
-        -snap_wire_center_to_grid Grid
+        -snap_wire_center_to_grid None
 }
+
+# Kiem: hop bao ring VSS phai dung bang loi -/+ RING_OUTER (bat IMPPP-152 noi rong)
+set vss_box {}
+foreach w [dbGet -p -e top.nets.sWires {.net.name eq "VSS"}] {
+    set b [lindex [dbGet $w.box] 0]
+    if {$vss_box eq ""} {
+        set vss_box $b
+    } else {
+        set vss_box [list [expr {min([lindex $vss_box 0], [lindex $b 0])}] \
+                          [expr {min([lindex $vss_box 1], [lindex $b 1])}] \
+                          [expr {max([lindex $vss_box 2], [lindex $b 2])}] \
+                          [expr {max([lindex $vss_box 3], [lindex $b 3])}]]
+    }
+}
+if {$vss_box eq ""} { error "Khong thay ring VSS sau addRing" }
+set want [list [expr {[lindex $core_box 0] - $RING_OUTER}] [expr {[lindex $core_box 1] - $RING_OUTER}] \
+               [expr {[lindex $core_box 2] + $RING_OUTER}] [expr {[lindex $core_box 3] + $RING_OUTER}]]
+foreach got $vss_box exp $want {
+    if {abs($got - $exp) > 0.0005} {
+        error "Ring VSS ngoai cung lech: co {$vss_box}, can {$want}"
+    }
+}
+puts "Ring: VSS ngoai cung tai {$vss_box}"
+
+# ==========================================================================
+# BUOC 2b - Pin: 132 port chia deu 4 canh, dai tu mep die toi cham ring VSS
+# ==========================================================================
+set all_pins {clock reset enable valid}
+for {set i 0} {$i < 128} {incr i} { lappend all_pins "rand_out\[$i\]" }
+set n_side [expr {[llength $all_pins] / 4}]          ;# 33 moi canh
+set core_w_act [expr {[lindex $core_box 2] - [lindex $core_box 0]}]
+set core_h_act [expr {[lindex $core_box 3] - [lindex $core_box 1]}]
+setPinAssignMode -pinEditInBatch true
+set k 0
+foreach {side layer len} [list Left M4 $core_h_act Top M5 $core_w_act \
+                               Right M4 $core_h_act Bottom M5 $core_w_act] {
+    set pins [lrange $all_pins [expr {$k * $n_side}] [expr {($k + 1) * $n_side - 1}]]
+    # buoc chia deu tren chieu dai loi, lam tron xuong boi PIN_STEP_GRID
+    set step [expr {round(floor($len / ($n_side + 1) / $PIN_STEP_GRID) * $PIN_STEP_GRID * 1000.0) / 1000.0}]
+    if {$step < $PIN_STEP_GRID} { error "Canh $side qua ngan cho $n_side pin" }
+    # do sau = khe mep die -> mep ngoai ring VSS, lam tron len luoi mfg 0.001
+    set depth [expr {ceil(([dict get $MARGIN $side] - $RING_OUTER) * 1000.0 - 1e-6) / 1000.0}]
+    editPin -pinWidth $PIN_WIDTH -pinDepth $depth -fixOverlap 1 \
+        -side $side -layer $layer -spreadType center -spacing $step -pin $pins
+    puts [format "Pin %-6s: %d pin %s, buoc %.3f um, sau %.3f um" $side [llength $pins] $layer $step $depth]
+    incr k
+}
+setPinAssignMode -pinEditInBatch false
+saveFPlan ./outputs/FloorPlan.fp
 setAddStripeMode -reset
 setAddStripeMode -allow_jog none -split_vias true -stacked_via_bottom_layer M6 -stacked_via_top_layer M9
 addStripe -nets {VDD VSS} -layer M7 -direction vertical \

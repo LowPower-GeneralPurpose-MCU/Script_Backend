@@ -31,17 +31,29 @@ proc trng_len {um} {
 set SITE_W      [trng_len 0.054]
 set ROW_H       [trng_len 0.270]
 set TARGET_UTIL 0.50                 ;# khoi nho, de cho RO + CTS
-set CORE_MARGIN [trng_len 2.5]       ;# du cho ring M8/M9
 set MIN_CORE    [trng_len 15.0]      ;# canh loi toi thieu (du cho luoi M6/M7 + pin)
+
+# Core -> die = 2.5 row. Tu LOI ra: spacing 0.5 row | VDD 0.5 row | spacing 0.5 row
+# | VSS 0.5 row | khe 0.5 row toi mep die. Pin dai dung bang khe -> cham VSS.
+# Luoi mfg 1x = 0.001; Innovus noi rong le len chan (0.135 -> 0.136, IMPPP-152)
+# nen dung W 0.136 + S 0.134 = dung 1 row moi cap -> mep ring trung bien row.
+set RING_WIDTH    [trng_len 0.136]
+set RING_SPACING  [trng_len 0.134]
+set RING_OFFSET   [trng_len 0.134]   ;# loi -> mep trong VDD (0.5 row, chinh duoc)
+set CORE_MARGIN_ROWS 2.5
+set CORE_MARGIN   [expr {$CORE_MARGIN_ROWS * $ROW_H}]
+# mep ngoai VSS tinh tu loi: offset + VDD + spacing + VSS (= 2 row khi offset 0.134)
+set RING_OUTER    [expr {$RING_OFFSET + 2 * $RING_WIDTH + $RING_SPACING}]
+
+# Pin: 132 port chia deu 4 canh; trai/phai M4 (ngang), tren/duoi M5 (doc)
+set PIN_WIDTH     [trng_len 0.032]
+set PIN_STEP_GRID [trng_len 0.144]   ;# boi chung cua pitch M4/M5 (0.048) va site
 
 # RO TRNG: 11 cell lien nhau tren 1 row, cach mep duoi / trai loi
 set RO_X_OFFSET [trng_len 2.160]
 set RO_Y_OFFSET [trng_len 2.160]
 
 # Luoi nguon (so lieu cua Risc_V/innovus/tcl/config.tcl - khoi 1x khong SRAM)
-set RING_WIDTH    [trng_len 0.120]
-set RING_SPACING  [trng_len 0.120]
-set RING_OFFSET   [trng_len 0.048]
 set M67_WIDTH     [trng_len 0.160]
 set M67_SPACING   [trng_len 0.072]
 set M67_SET_PITCH [trng_len 8.640]
