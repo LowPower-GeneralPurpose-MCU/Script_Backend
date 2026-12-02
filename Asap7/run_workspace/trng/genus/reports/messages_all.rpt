@@ -1,0 +1,70 @@
+  =================
+   Message Summary
+  =================
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|    Id     |  Sev  |Count|                                                                        Message Text                                                                         |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|CDFG-818   |Warning|    1|Using default parameter value for module elaboration.                                                                                                        |
+|CFM-1      |Info   |    1|Wrote dofile.                                                                                                                                                |
+|CFM-2      |Info   |    1|Wrote composite dofile.                                                                                                                                      |
+|CFM-5      |Info   |    2|Wrote formal verification information.                                                                                                                       |
+|DPOPT-1    |Info   |    1|Optimizing datapath logic.                                                                                                                                   |
+|DPOPT-2    |Info   |    1|Done optimizing datapath logic.                                                                                                                              |
+|DPOPT-3    |Info   |    1|Implementing datapath configurations.                                                                                                                        |
+|DPOPT-4    |Info   |    1|Done implementing datapath configurations.                                                                                                                   |
+|DPOPT-6    |Info   |    1|Pre-processed datapath logic.                                                                                                                                |
+|ELAB-1     |Info   |    1|Elaborating Design.                                                                                                                                          |
+|ELAB-3     |Info   |    1|Done Elaborating Design.                                                                                                                                     |
+|ELABUTL-133|Info   |    1|To insure proper verification, preserved netlist point(s) because they are involved in combinational loop(s)                                                 |
+|           |       |     | . To disable this, set the 'cb_preserve_ports_nets' root attribute to 'false'.                                                                              |
+|GLO-12     |Info   |    1|Replacing a flip-flop with a logic constant 0.                                                                                                               |
+|           |       |     |To prevent this optimization, set the 'optimize_constant_0_flops' root attribute to 'false' or 'optimize_constant_0_seq' instance attribute to 'false'. You  |
+|           |       |     | can also see the complete list of deleted sequential with command 'report sequential -deleted' (on Reason 'constant0').                                     |
+|GLO-34     |Info   |    1|Deleting instances not driving any primary outputs.                                                                                                          |
+|           |       |     |Optimizations such as constant propagation or redundancy removal could change the connections so a hierarchical instance does not drive any primary outputs  |
+|           |       |     | anymore. To see the list of deleted hierarchical instances, set the 'information_level' attribute to 2 or above. If the message is truncated set the message|
+|           |       |     | attribute 'truncate' to false to see the complete list. To prevent this optimization, set the 'delete_unloaded_insts' root/subdesign attribute to 'false' or|
+|           |       |     | 'preserve' instance attribute to 'true'.                                                                                                                    |
+|GLO-45     |Info   |    1|Replacing the synchronous part of an always feeding back flip-flop with a logic constant.                                                                    |
+|           |       |     |To prevent this optimization, set 'optimize_constant_feedback_seqs' root attribute to 'false'. The instance attribute 'optimize_constant_feedback_seq'       |
+|           |       |     | controls this optimization.                                                                                                                                 |
+|HLO_RR-1   |Info   |    1|Setting up the version of high level Redundancy Removal Optimizations.                                                                                       |
+|LBR-109    |Info   |    1|Set default library domain.                                                                                                                                  |
+|LBR-168    |Warning|    1|Invalid library establishment.                                                                                                                               |
+|           |       |     |Establish library after setting the default library domain.                                                                                                  |
+|LBR-412    |Info   |   20|Created nominal operating condition.                                                                                                                         |
+|           |       |     |The nominal operating condition is represented, either by the nominal PVT values specified in the library source                                             |
+|           |       |     | (via nom_process,nom_voltage and nom_temperature respectively), or by the default PVT values (1.0,1.0,1.0).                                                 |
+|MESG-11    |Warning|    1|Maximum message print count reached.                                                                                                                         |
+|PHYS-12    |Warning|    3|The variant range of wire parameters is too large. An example of wire parameters are, a WIDTH for layer, PITCH for layer, MINSPACING for layers, etc.        |
+|           |       |     |Check the consistency of the parameters, and see if you can ignore this message or you're using different LEF file with wrong parameters.                    |
+|PHYS-13    |Warning|    3|The value of the wire parameter is too big.                                                                                                                  |
+|           |       |     |Check the consistency of the specified wire parameter.                                                                                                       |
+|PHYS-14    |Warning|    4|The value of the wire parameter is too small.                                                                                                                |
+|           |       |     |Check the consistency of the specified wire parameter.                                                                                                       |
+|PHYS-15    |Warning|   20|Missing wire parameter.                                                                                                                                      |
+|           |       |     |Check the wire parameter in LEF technology files.                                                                                                            |
+|PHYS-24    |Warning|    1|LEF has more layers than cap table.                                                                                                                          |
+|           |       |     |Check LEF and cap table file. Set attribute 'lef_cap_consistency_check_enable' false to skip the check.                                                      |
+|PHYS-106   |Warning|    1|Site already defined before, duplicated site will be ignored.                                                                                                |
+|PHYS-129   |Info   |   13|Via with no resistance will have a value of '0.0' assigned for resistance value.                                                                             |
+|           |       |     |If this is the expected behavior, this message can be ignored.                                                                                               |
+|PHYS-752   |Info   |    2|Partition Based Synthesis execution skipped.                                                                                                                 |
+|POPT-701   |Warning|    2|Automatic CG test connection in generic has been forced on.                                                                                                  |
+|           |       |     |This feature has been deprecated. It will fully uniquify the design which may impact runtime. This feature will be removed in the next release.              |
+|POPT-703   |Info   |    4|Attribute 'lp_clock_gating_test_signal' is not set.                                                                                                          |
+|           |       |     |Indicate which test signal to use by setting the attribute 'lp_clock_gating_test_signal'.                                                                    |
+|RPT-16     |Info   |    1|Joules engine is used.                                                                                                                                       |
+|SYNTH-1    |Info   |    1|Synthesizing.                                                                                                                                                |
+|SYNTH-2    |Info   |    1|Done synthesizing.                                                                                                                                           |
+|SYNTH-4    |Info   |    1|Mapping.                                                                                                                                                     |
+|SYNTH-5    |Info   |    1|Done mapping.                                                                                                                                                |
+|SYNTH-7    |Info   |    1|Incrementally optimizing.                                                                                                                                    |
+|SYNTH-8    |Info   |    1|Done incrementally optimizing.                                                                                                                               |
+|SYNTH-33   |Warning|    1|The selected flow setting will be removed in a future release.                                                                                               |
+|           |       |     |Contact Cadence support to understand current flows.                                                                                                         |
+|TIM-21     |Info   |    1|Removed preserve settings that are no longer part of a combinational loop.                                                                                   |
+|TUI-744    |Info   |    4|Timing analysis will be done for this view.                                                                                                                  |
+|           |       |     |Worst paths will be shown in this view.                                                                                                                      |
+|VLOGPT-506 |Warning|   17|Unused attribute.                                                                                                                                            |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------

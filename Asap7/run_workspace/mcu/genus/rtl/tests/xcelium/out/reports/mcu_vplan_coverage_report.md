@@ -4,7 +4,7 @@ Database merge: `out/cov_work/mcu/all`. Goal theo cot goal cua vplan_mcu.csv (co
 
 | ID | Feature | Mode | Result | Code coverage module (merged) | Goal | Dat |
 |---|---|---|---|---|---|---|
-| 1 | Ban do thanh ghi APB cac ngoai vi (reset, R/W, reserved) | apb | ERROR | apb_gpio=n/a<br>apb_uart=n/a<br>apb_timer=n/a<br>apb_pwm=n/a<br>apb_spi=n/a<br>apb_i2c=n/a<br>apb_watchdog=n/a<br>apb_syscon=n/a<br>apb_interconnect=n/a | 90% | NO |
+| 1 | Ban do thanh ghi APB cac ngoai vi (reset, R/W, reserved) | apb | PASS | apb_gpio=n/a<br>apb_uart=n/a<br>apb_timer=n/a<br>apb_pwm=n/a<br>apb_spi=n/a<br>apb_i2c=n/a<br>apb_watchdog=n/a<br>apb_syscon=n/a<br>apb_interconnect=n/a | 90% | NO |
 | 2 | Firmware that chay tren CPU, in UART | fw | PASS | riscv_pipeline=n/a<br>control_unit=n/a<br>axi_rom=n/a<br>axi_ram=n/a<br>axi_interconnect=n/a<br>axi_to_apb_bridge=n/a<br>apb_uart=n/a | 90% | NO |
 | 3 | Duong bo nho: RAM, TCM, DMA, store MMIO | mem | PASS | tcm=n/a<br>axi_ram=n/a<br>dma_core=n/a<br>dcache=n/a<br>icache=n/a | 90% | NO |
 | 4 | ASCON-128 / ASCON-Hash KAT qua APB | ascon | PASS | apb_ascon=n/a<br>ascon_core=n/a | 90% | NO |

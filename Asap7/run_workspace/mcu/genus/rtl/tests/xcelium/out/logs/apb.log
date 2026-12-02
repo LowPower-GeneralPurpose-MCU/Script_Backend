@@ -1,5 +1,5 @@
 xrun(64): 24.09-s006: (c) Copyright 1995-2025 Cadence Design Systems, Inc.
-TOOL:	xrun(64)	24.09-s006: Started on Dec 01, 2026 at 18:07:31 JST
+TOOL:	xrun(64)	24.09-s006: Started on Dec 01, 2026 at 18:37:00 JST
 xrun
 	-64bit
 	-sv
@@ -4925,7 +4925,7 @@ xmvlog_cg: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,15): cds.lib
 		worklib.dma_engine:v <0x464c520e>
 			streams: 120, words: 53921
 		worklib.SoC_testbench:sv <0x0ce4b99a>
-			streams:  86, words: 127671
+			streams:  86, words: 127646
 		worklib.apb_pinmux:v <0x46f4ccae>
 			streams:  17, words: 40290
 		worklib.asap7_sram_1rw:v <0x70c63a11>
@@ -5541,12 +5541,6 @@ xmsim: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,15): cds.lib Inv
 Loading snapshot worklib.SoC_testbench:sv .................... Done
 xcelium> source /Cadence/XCELIUM/tools/xcelium/files/xmsimrc
 xcelium> run
-xmsim: *E,ASRTST (/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/top_soc.v,1658): (time 2 NS) Assertion SoC_testbench.dut.a_acc_no_x_leak has failed
-[PD_ACC][SVA] X lot qua isolation, iso=1 supply=0
-xmsim: *E,ASRTST (/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/top_soc.v,1663): (time 2 NS) Assertion SoC_testbench.dut.a_acc_iso_when_off has failed
-[PD_ACC][SVA] mien mat nguon nhung isolation tat
-xmsim: *E,ASRTST (/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/utils/pmu_pd_ctrl.v,123): (time 2 NS) Assertion SoC_testbench.dut.u_pmu_acc.a_unpowered_safe has failed
-[PMU][SVA] mien chua co nguon nhung iso=1 clk_en=0 rst_n=0
 [TB][PASS] APB WR SLVERR @0x40020000 value=0 @538000
 [TB][PASS] APB RD SLVERR @0x40020000 value=0 @554000
 [TB][PASS] APB RD DATA known @0x40020000 known got=0x00000000 mask=0xffffffff @554000
@@ -5869,4 +5863,4 @@ coverage setup:
 coverage files:
   model(design data) :  /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/tests/xcelium/out/cov_work/mcu/icc_7919a0b4_4cbde356.ucm
   data               :  /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/genus/rtl/tests/xcelium/out/cov_work/mcu/apb/icc_7919a0b4_4cbde356.ucd
-TOOL:	xrun(64)	24.09-s006: Exiting on Dec 01, 2026 at 18:07:40 JST  (total: 00:00:09)
+TOOL:	xrun(64)	24.09-s006: Exiting on Dec 01, 2026 at 18:37:11 JST  (total: 00:00:11)
