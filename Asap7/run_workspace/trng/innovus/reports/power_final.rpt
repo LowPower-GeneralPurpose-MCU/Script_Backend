@@ -1,0 +1,260 @@
+
+Power Net Detected:
+        Voltage	    Name
+             0V	    VSS
+          0.63V	    VDD
+Using Power View: view_ss.
+AAE_INFO: opIsDesignInPostRouteState() is 1
+AAE_INFO: resetNetProps viewIdx 0 
+AAE_INFO: resetNetProps viewIdx 1 
+Starting SI iteration 1 using Infinite Timing Windows
+#################################################################################
+# Design Stage: PostRoute
+# Design Name: trng_128b
+# Design Mode: 7nm
+# Analysis Mode: MMMC OCV 
+# Parasitics Mode: SPEF/RCDB 
+# Signoff Settings: SI On (EWM-WFP)
+#################################################################################
+Start delay calculation (fullDC) (8 T). (MEM=3237.08)
+*** Calculating scaling factor for libset_ss libraries using the default operating condition of each library.
+ Report initialization with DMWrite ... (0, Worst)
+Total number of fetched objects 768
+AAE_INFO: Total number of nets for which stage creation was skipped for all views 0
+AAE_INFO-618: Total number of nets in the design is 778,  100.0 percent of the nets selected for SI analysis
+Total number of fetched objects 768
+AAE_INFO: Total number of nets for which stage creation was skipped for all views 0
+AAE_INFO-618: Total number of nets in the design is 778,  100.0 percent of the nets selected for SI analysis
+End delay calculation. (MEM=3265.83 CPU=0:00:00.7 REAL=0:00:00.0)
+End delay calculation (fullDC). (MEM=3265.83 CPU=0:00:00.7 REAL=0:00:00.0)
+Save waveform /home/user1/Desktop/Script_Backend/Asap7/run_workspace/trng/innovus/innovus_temp_477818_fffc59b5-ed60-4398-8912-de7d7861f82a_user1-EliteMini_user1_ohu6Mr/.AAE_jkHSiN/.AAE_477818_fffc59b5-ed60-4398-8912-de7d7861f82a/waveform.data...
+Loading CTE timing window with TwFlowType 0...(CPU = 0:00:00.0, REAL = 0:00:00.0, MEM = 3273.7M)
+Add other clocks and setupCteToAAEClockMapping during iter 1
+Loading CTE timing window is completed (CPU = 0:00:00.0, REAL = 0:00:00.0, MEM = 3273.7M)
+Starting SI iteration 2
+Start delay calculation (fullDC) (8 T). (MEM=3367.14)
+Create and load waveform data /home/user1/Desktop/Script_Backend/Asap7/run_workspace/trng/innovus/innovus_temp_477818_fffc59b5-ed60-4398-8912-de7d7861f82a_user1-EliteMini_user1_ohu6Mr/.AAE_jkHSiN/.AAE_477818_fffc59b5-ed60-4398-8912-de7d7861f82a/waveform.data...
+ Report initialization with DMUpdate ... (1, Worst)
+Glitch Analysis: View view_ss -- Total Number of Nets Skipped = 0. 
+Glitch Analysis: View view_ss -- Total Number of Nets Analyzed = 0. 
+Total number of fetched objects 768
+AAE_INFO: Total number of nets for which stage creation was skipped for all views 0
+AAE_INFO-618: Total number of nets in the design is 778,  1.3 percent of the nets selected for SI analysis
+Glitch Analysis: View view_tt -- Total Number of Nets Skipped = 4. 
+Glitch Analysis: View view_tt -- Total Number of Nets Analyzed = 770. 
+Total number of fetched objects 768
+AAE_INFO: Total number of nets for which stage creation was skipped for all views 0
+AAE_INFO-618: Total number of nets in the design is 778,  1.3 percent of the nets selected for SI analysis
+End delay calculation. (MEM=3379.78 CPU=0:00:00.1 REAL=0:00:00.0)
+End delay calculation (fullDC). (MEM=3379.78 CPU=0:00:00.1 REAL=0:00:00.0)
+Load RC corner of view view_ss
+
+Begin Power Analysis
+
+             0V	    VSS
+          0.63V	    VDD
+
+Begin Processing Timing Library for Power Calculation
+
+Ended Processing Timing Library for Power Calculation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=3357.89MB/unknown/unknown)
+
+
+
+Begin Processing Power Net/Grid for Power Calculation
+
+Ended Processing Power Net/Grid for Power Calculation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=3357.89MB/unknown/unknown)
+
+Begin Processing Timing Window Data for Power Calculation
+
+CLK_SYS(250MHz) CK: assigning clock CLK_SYS to net clock
+Ended Processing Timing Window Data for Power Calculation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=3364.16MB/unknown/unknown)
+
+Begin Processing User Attributes
+
+Ended Processing User Attributes: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=3364.46MB/unknown/unknown)
+
+Begin Processing Signal Activity
+
+
+Starting Levelizing
+2026-Dec-02 23:06:01 (2026-Dec-02 14:06:01 GMT)
+2026-Dec-02 23:06:01 (2026-Dec-02 14:06:01 GMT): 10%
+2026-Dec-02 23:06:01 (2026-Dec-02 14:06:01 GMT): 20%
+2026-Dec-02 23:06:01 (2026-Dec-02 14:06:01 GMT): 30%
+2026-Dec-02 23:06:01 (2026-Dec-02 14:06:01 GMT): 40%
+2026-Dec-02 23:06:01 (2026-Dec-02 14:06:01 GMT): 50%
+2026-Dec-02 23:06:01 (2026-Dec-02 14:06:01 GMT): 60%
+2026-Dec-02 23:06:01 (2026-Dec-02 14:06:01 GMT): 70%
+2026-Dec-02 23:06:01 (2026-Dec-02 14:06:01 GMT): 80%
+2026-Dec-02 23:06:01 (2026-Dec-02 14:06:01 GMT): 90%
+
+Finished Levelizing
+2026-Dec-02 23:06:01 (2026-Dec-02 14:06:01 GMT)
+
+Starting Activity Propagation
+2026-Dec-02 23:06:01 (2026-Dec-02 14:06:01 GMT)
+** INFO:  (VOLTUS_POWR-1356): No default input activity has been set. Defaulting to 0.2.
+Use 'set_default_switching_activity -input_activity' command to change the default activity value.
+
+2026-Dec-02 23:06:01 (2026-Dec-02 14:06:01 GMT): 10%
+2026-Dec-02 23:06:01 (2026-Dec-02 14:06:01 GMT): 20%
+
+Finished Activity Propagation
+2026-Dec-02 23:06:01 (2026-Dec-02 14:06:01 GMT)
+Ended Processing Signal Activity: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=3365.25MB/unknown/unknown)
+
+Begin Power Computation
+
+      ----------------------------------------------------------
+      # of cell(s) missing both power/leakage table: 0
+      # of cell(s) missing power table: 1
+      # of cell(s) missing leakage table: 0
+      ----------------------------------------------------------
+CellName                                  Missing Table(s)
+TIELOx1_ASAP7_75t_R                       internal power, 
+
+
+
+Starting Calculating power
+2026-Dec-02 23:06:01 (2026-Dec-02 14:06:01 GMT)
+2026-Dec-02 23:06:01 (2026-Dec-02 14:06:01 GMT): 10%
+2026-Dec-02 23:06:01 (2026-Dec-02 14:06:01 GMT): 20%
+2026-Dec-02 23:06:01 (2026-Dec-02 14:06:01 GMT): 30%
+2026-Dec-02 23:06:01 (2026-Dec-02 14:06:01 GMT): 40%
+2026-Dec-02 23:06:01 (2026-Dec-02 14:06:01 GMT): 50%
+2026-Dec-02 23:06:01 (2026-Dec-02 14:06:01 GMT): 60%
+2026-Dec-02 23:06:01 (2026-Dec-02 14:06:01 GMT): 70%
+2026-Dec-02 23:06:01 (2026-Dec-02 14:06:01 GMT): 80%
+2026-Dec-02 23:06:01 (2026-Dec-02 14:06:01 GMT): 90%
+
+Finished Calculating power
+2026-Dec-02 23:06:01 (2026-Dec-02 14:06:01 GMT)
+      # of MSMV cell(s) missing power_level: 0
+Ended Power Computation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=3376.30MB/unknown/unknown)
+
+Begin Processing User Attributes
+
+Begin Processing set_power
+Ended Processing set_power: (cpu=0:00:00, real=0:00:00,
+mem(process/total/peak)=3376.45MB/unknown/unknown)
+Ended Processing User Attributes: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=3376.45MB/unknown/unknown)
+
+Ended Power Analysis: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=3376.45MB/unknown/unknown)
+
+Begin Boundary Leakage Calculation
+Ended Boundary Leakage Calculation: (cpu=0:00:00, real=0:00:00,
+mem(process/total/peak)=3377.32MB/unknown/unknown)
+Begin Static Power Report Generation
+*----------------------------------------------------------------------------------------
+*	Innovus 23.14-s088_1 (64bit) 02/28/2025 12:25 (Linux 3.10.0-693.el7.x86_64)
+*	
+*
+* 	Date & Time:	2026-Dec-02 23:06:01 (2026-Dec-02 14:06:01 GMT)
+*
+*----------------------------------------------------------------------------------------
+*
+*	Design: trng_128b
+*
+*	Liberty Libraries used:
+*	        view_ss: /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_SS_ccs_211120.lib
+*	        view_ss: /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_INVBUF_RVT_SS_ccs_220122.lib
+*	        view_ss: /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_AO_RVT_SS_ccs_211120.lib
+*	        view_ss: /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_OA_RVT_SS_ccs_211120.lib
+*	        view_ss: /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SEQ_RVT_SS_ccs_220123.lib
+*	        view_ss: /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_LVT_SS_ccs_211120.lib
+*	        view_ss: /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_INVBUF_LVT_SS_ccs_220122.lib
+*	        view_ss: /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_AO_LVT_SS_ccs_211120.lib
+*	        view_ss: /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_OA_LVT_SS_ccs_211120.lib
+*	        view_ss: /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SEQ_LVT_SS_ccs_220123.lib
+*
+*	Parasitic Files used:
+*
+*       Power View : view_ss
+*
+*       User-Defined Activity : N.A.
+*
+*       Activity File: N.A.
+*
+*       Hierarchical Global Activity: N.A.
+*
+*       Global Activity: N.A.
+*
+*       Sequential Element Activity: 0.200000
+*
+*       Primary Input Activity: 0.200000
+*
+*       Default icg ratio: N.A.
+*
+*       Global Comb ClockGate Ratio: N.A.
+*
+*	Power Units = 1mW
+*
+*	Time Units = 1e-09 secs
+*
+*       report_power
+*
+-----------------------------------------------------------------------------------------
+*
+
+
+
+Total Power
+-----------------------------------------------------------------------------------------
+Total Internal Power:        0.07406644 	   68.9157%
+Total Switching Power:       0.03140443 	   29.2205%
+Total Leakage Power:         0.00200313 	    1.8638%
+Total Power:                 0.10747399
+-----------------------------------------------------------------------------------------
+
+
+Group                           Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+Sequential                       0.06289     0.01409    0.001396     0.07837       72.92
+Macro                                  0           0           0           0           0
+IO                                     0           0           0           0           0
+Combinational                   0.002591    0.003986   0.0003824    0.006959       6.475
+Clock (Combinational)           0.007573     0.01223   8.715e-05     0.01989        18.5
+Clock (Sequential)              0.001014    0.001104   0.0001373    0.002255       2.098
+-----------------------------------------------------------------------------------------
+Total                            0.07407      0.0314    0.002003      0.1075         100
+-----------------------------------------------------------------------------------------
+
+
+Rail                  Voltage   Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+VDD                      0.63    0.07407      0.0314    0.002003      0.1075         100
+
+
+Clock                           Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+CLK_SYS                         0.008588     0.01333   0.0002244     0.02214        20.6
+-----------------------------------------------------------------------------------------
+Total                           0.008588     0.01333   0.0002244     0.02214        20.6
+-----------------------------------------------------------------------------------------
+Clock: CLK_SYS
+Clock Period: 0.004000 usec 
+Clock Toggle Rate:   500.0000 Mhz 
+Clock Static Probability:  0.5000
+  
+ 
+ 
+-----------------------------------------------------------------------------------------
+*	Power Distribution Summary: 
+*              Highest Average Power:    rg/CTS_ccl_a_buf_00002 (BUFx16f_ASAP7_75t_R):         0.003746
+*              Highest Leakage Power: cg_icg__RC_CG_HIER_INST0/RC_CGIC_INST (ICGx8DC_ASAP7_75t_L):         0.000101
+*                Total Cap:      2.02104e-12 F
+*                Total instances in design:   762
+*                Total instances in design with no power:     0
+*                Total instances in design with no activty:     0
+
+*                Total Fillers and Decap:     0
+-----------------------------------------------------------------------------------------
+ 
+** INFO:  (VOLTUS_POWR-3465): There are 0 decaps and 0 fillers in the design
+
+Ended Static Power Report Generation: (cpu=0:00:00, real=0:00:00,
+mem(process/total/peak)=3378.15MB/unknown/unknown)
+
