@@ -37,8 +37,10 @@ proc trng_len {um} {
 }
 set SITE_W      [trng_len 0.054]
 set ROW_H       [trng_len 0.270]
-set TARGET_UTIL 0.50                 ;# khoi nho, de cho RO + CTS
-set MIN_CORE    [trng_len 15.0]      ;# canh loi toi thieu (du cho luoi M6/M7 + pin)
+# Run 2026-12-02 12:2x: util 0.50 + MIN_CORE 15 -> loi 15 um, mat do 44 %, giua trong.
+# Nay util 0.70 (~12 um); MIN_CORE chi con la san cho 33 pin/canh (34 x 0.144 = 4.9 um).
+set TARGET_UTIL 0.70
+set MIN_CORE    [trng_len 6.0]
 
 # Core -> die = 2.5 row. Tu LOI ra: spacing 0.5 row | VDD 0.5 row | spacing 0.5 row
 # | VSS 0.5 row | khe 0.5 row toi mep die. Pin dai dung bang khe -> cham VSS.
@@ -67,8 +69,8 @@ set RO_Y_OFFSET [trng_len 2.160]
 # Luoi nguon (so lieu cua Risc_V/innovus/tcl/config.tcl - khoi 1x khong SRAM)
 set M67_WIDTH     [trng_len 0.160]
 set M67_SPACING   [trng_len 0.072]
-set M67_SET_PITCH [trng_len 8.640]
-set M67_OFFSET    [trng_len 4.320]
+set M67_SET_PITCH [trng_len 4.320]   ;# loi ~12 um: 3 cap thay vi 1 cap o pitch 8.64
+set M67_OFFSET    [trng_len 2.160]
 set M5_WIDTH      [trng_len 0.024]
 set M5_SPACING    [trng_len 0.072]
 set M5_SET_PITCH  [trng_len 6.480]

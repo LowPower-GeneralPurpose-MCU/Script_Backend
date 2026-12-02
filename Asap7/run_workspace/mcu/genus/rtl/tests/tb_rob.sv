@@ -373,14 +373,14 @@ module tb_rob;
 
         // ---------------- T4 ROB day / ID day ---------------------------------------
         fired_tags.delete(); p_valid = 100;
-        for (i = 0; i < 9; i++) req(10 + i, 1, 0, 1);
+        for (i = 0; i < 9; i++) req(10 + i, 1, 0, i < 8);
         wait_alloc(8);
         cyc(6);
         check(rob_full === 1'b1 && alloc_valid && alloc_ready === 1'b0, "T4 ROB day: rob_full=1 alloc_ready=0");
         for (i = 0; i < 8; i++) release_tag(fired_tags[i]);
         drain("T4");
         fired_tags.delete();
-        for (i = 0; i < 9; i++) req(21, $urandom_range(2), i == 4, 1);
+        for (i = 0; i < 9; i++) req(21, $urandom_range(2), i == 4, i < 8);
         wait_alloc(8);
         cyc(6);
         check(id_full === 1'b1 && rob_full === 1'b1 && alloc_ready === 1'b0, "T4 cung ID day: id_order_full=1");

@@ -793,12 +793,22 @@ def sec_csr(A):
     A.sig("a2", 0)
     A.csrr("a2", "mstatus")
     A.sig("a2", 0x0000_3800)
-    A.csrr("a2", "dscratch0")
-    A.sig("a2", 0)
-    A.li("a0", 0x5A5A)
-    A.csrw("dscratch0", "a0")
-    A.csrr("a2", "dscratch0")
-    A.sig("a2", 0x5A5A)
+    # dscratch0 chi ton tai trong debug mode -> tu M-mode la illegal (dac ta Debug)
+    w = e_csr(2, "a2", "dscratch0", "zero")
+    A.w(w); A.expect(2, w)
+    # hai lenh CHI DOC cung CSR lien tiep (csrr; csrr) va doc ngay sau ghi
+    A.li("a0", 0x2468)
+    A.csrw("mscratch", "a0")
+    A.csrr("a1", "mscratch")
+    A.csrr("a2", "mscratch")
+    A.sig("a1", 0x2468)
+    A.sig("a2", 0x2468)
+    A.csrr("a1", "mcycle")
+    A.csrr("a2", "mcycle")
+    A.op("sltu", "a3", "a2", "a1")          # lan doc sau >= lan doc truoc
+    A.sig("a3", 0)
+    A.opi("sltiu", "a3", "a2", 1)           # lan doc sau khac 0
+    A.sig("a3", 0)
     A.csrr("a2", "mip")
     A.sig("a2", 0)
     A.csrr("a2", "mintstatus")
@@ -1068,6 +1078,9 @@ def sec_fp(A):
     A.sig("a0", f2u(1.5))
     A.li("a0", 0x6000)
     A.csrrc("zero", "mstatus", "a0")        # FS = Off -> lenh F illegal
+    # LOI MO (vplan riscv_pipeline): decoder doc fs_off to hop o ID, CSR ghi o MEM
+    # -> lenh F NGAY SAU csrrc chua thay FS = Off. 3 nop de kiem duong illegal.
+    A.nop(); A.nop(); A.nop()
     w = e_r(0x00, 1, 1, 0, 3, 0x53)
     A.w(w); A.expect(2, w)
     A.li("a0", 0x2000)
@@ -1169,8 +1182,6 @@ def sec_debug(A):
     A.label("wdbg")
     A.beq("s10", "zero", "wdbg")
     A.sig("s10", 0xCAFE)
-    A.csrr("a1", "dscratch0")
-    A.sig("a1", 0xD00D)
     A.fop(0x70, "a1", "f21", "f0", 0)
     A.sig("a1", 0x4040_0000)                # debugger ghi f21 = 3.0
     A.mbox(0x0C, 2)                         # tb: halt + resume khong step

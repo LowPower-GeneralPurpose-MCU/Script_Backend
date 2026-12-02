@@ -690,9 +690,28 @@ module riscv_pipeline #(
     end
 
     // F4 - cong lenh chi mo khi that su dang lay lenh.
-    wire fetch_enable = ~(stall_IF | is_sleeping_internal | dbg_halted | boot_load_q);
+    // 2026-12-02 (tb_riscv_pipeline sec_debug, vplan/riscv_pipeline.csv):
+    // SINGLE-STEP KHONG CHAY LENH NAO. pipeline_control_unit mo cong lay lenh
+    // dung 1 chu ky (resume_pulse), nhung trong chu ky do dbg_halted van = 1 nen
+    // fetch_enable = 0; va du co mo, icache.v / tcm.v luon stall chu ky dau cua
+    // moi yeu cau. Ket qua: halt lai voi dpc khong doi. step_fetch_pending giu
+    // cong mo tu sau resume (dcsr.step) cho toi khi DUNG MOT lenh duoc nhan vao
+    // IF/ID; drain_cnt cua PCU khong dem chu ky icache_stall nen van du.
+    reg  step_fetch_pending;
+    wire step_fetch_open = step_fetch_pending & ~dbg_halted;
+    wire fetch_enable = ~((stall_IF & ~step_fetch_open) | is_sleeping_internal | dbg_halted | boot_load_q);
 
     wire stall_if_id  = dcache_stall | mf_alu_stall | load_use_stall | stall_ID;
+
+    // Xem ghi chu tai fetch_enable (2026-12-02, single-step).
+    always @(posedge clk or negedge reset_n) begin
+        if (!reset_n)
+            step_fetch_pending <= 1'b0;
+        else if (dbg_halted && dbg_resume_req)
+            step_fetch_pending <= dcsr_out[2];
+        else if (step_fetch_open && !icache_stall && !if_realign_stall && !stall_if_id)
+            step_fetch_pending <= 1'b0;     // da nhan dung mot lenh
+    end
 
     // KHOAN NO R - mot lan lay lenh chi SINH RA lenh that khi cong MO va bo nho
     // SAN SANG. Tang IF da co dung khai niem do (fetch_valid); o day gop lai
@@ -1541,6 +1560,7 @@ module riscv_pipeline #(
         // chi co hieu luc o suon xung ke tiep, nen khong co day nay thi mot `sw`
         // van GHI THAT roi chay lai sau mret -> ghi hai lan.
         .commit_kill(trap_enter),
+        .mem_stall(dcache_stall),        // 2026-12-02: reservation LR/SC
         .mem_read_data(mem_read_data),
         .dcache_read_req(dcache_read_req),
         .dcache_write_req(dcache_write_req),

@@ -53,15 +53,21 @@ module branch_target_buffer (
 
     wire [29:0] update_address = ex_mem_pc_in[31:2];
     wire [29:0] fetch_address  = pc_in[31:2];
-    wire [TAG-1:0] update_tag = update_address[29:INDEX];
-    wire [TAG-1:0] fetch_tag  = fetch_address [29:INDEX];
+    // 2026-12-02 (tb_riscv_pipeline sec_rvc, vplan/branch_prediction_unit.csv):
+    // tag them pc[1]. Truoc day BTB so theo WORD (pc[31:2]); voi RVC mot lenh
+    // nen KHONG phai nhanh nam chung word voi mot nhanh da nhay (vd c.addi o
+    // 0x..0, bne o 0x..2) cung bi doan "nhay", va vi bpu_correct coi moi lenh
+    // khong-nhanh la doan dung nen duong sai KHONG bao gio bi flush: lenh bi
+    // lay/chay lap, vong lap khong thoat. Tag gio khop dung PC cua lenh nhanh.
+    wire [TAG:0] update_tag = {update_address[29:INDEX], ex_mem_pc_in[1]};
+    wire [TAG:0] fetch_tag  = {fetch_address [29:INDEX], pc_in[1]};
     wire [INDEX-1:0] update_index = update_address[INDEX-1:0];
     wire [INDEX-1:0] fetch_index  = fetch_address [INDEX-1:0];
     
 `ifdef FPGA
     (* ram_style = "distributed" *)
 `endif
-    reg [TAG-1:0] tags [0:ENTRY-1];
+    reg [TAG:0] tags [0:ENTRY-1];       // {pc[31:2+INDEX], pc[1]}
 `ifdef FPGA
     (* ram_style = "distributed" *)
 `endif

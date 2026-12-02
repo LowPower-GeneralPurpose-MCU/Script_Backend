@@ -407,10 +407,16 @@ module instruction_fetch (
             pc_out = id_ex_jal_target;
         end else if (btb_hit && predict_taken) begin
             pc_out = predict_target;
-        end else if (!flush_temp) begin
-            pc_out = seq_pc;
         end else begin
-            pc_out = pc_in;
+            // 2026-12-02 (tb_riscv_pipeline, vplan/riscv_pipeline.csv): truoc day
+            // `else if (!flush_temp) seq_pc else pc_in` - GIU pc mot nhip sau moi
+            // lan doi huong. Nhung lenh lay duoc trong nhip do VAN vao IF/ID
+            // (flush_if_id khong co flush_temp), nen khi I-cache hit ngay nhip do
+            // thi lenh dich bi lay HAI lan va chay hai lan. Xay ra voi icache.v
+            // that khi dich nhanh = dung PC dang lay tren duong sai (vd. nhanh
+            // nhay qua MOT lenh bi doan khong nhay): `addi a0,a0,1` o dich tang 2.
+            // Giu pc la thua: I-cache stall thi pc_reg da dung yen san.
+            pc_out = seq_pc;
         end
     end
     
@@ -456,7 +462,7 @@ module instruction_fetch (
 
     // `fetch_two_valid` chi phuc vu che do superscalar hai lane, ma riscv_pipeline
     // noi cung 1'b0. Giu cong de khong doi giao dien module, neu bo P1.
-    wire _unused_if = &{1'b0, fetch_two_valid};
+    wire _unused_if = &{1'b0, fetch_two_valid, flush_temp};   // flush_temp: xem pc_out (2026-12-02)
     // Cung mot bieu thuc voi seq_pc - dung lai thay vi suy dien them mot cap
     // adder nua tren cung duong toi han. Ten `pc_plus_4` giu nguyen cho tuong
     // thich; gia tri that la "PC cua lenh KE TIEP" (pc+2 voi lenh nen).
@@ -948,6 +954,8 @@ module memory_access #(
     // duong to hop ma khong duoc gi.
     // -------------------------------------------------------------------------
     input commit_kill,
+    // 2026-12-02: D-cache dang giu lenh o MEM (dcache_stall). Xem reservation.
+    input mem_stall,
     output [31:0] mem_read_data,
     output dcache_read_req,
     output dcache_write_req,
@@ -995,7 +1003,11 @@ module memory_access #(
             end else if (amo_lr && ex_mem_mem_read) begin
                 reservation_valid <= 1'b1;
                 reservation_addr  <= ex_mem_alu_result;
-            end else if (amo_sc) begin
+            end else if (amo_sc && !mem_stall) begin
+                // 2026-12-02 (tb_riscv_pipeline sec_amo; tb_amo_core da quan sat
+                // tu 2026-09-13): truoc day xoa ngay chu ky DAU sc.w o MEM, trong
+                // luc D-cache con stall -> chu ky hoan tat sc_success = 0, sc.w
+                // LUON that bai va khong ghi. Chi xoa khi sc.w thuc su xong.
                 reservation_valid <= 1'b0;
             end else if (ex_mem_mem_write && !ex_mem_atomic) begin
                 reservation_valid <= 1'b0;

@@ -9,7 +9,7 @@
 // Mo hinh tham chieu: moi truong output la mot thanh ghi E[ten] trong tb, mo ta
 // bang MOT dong fld(ten, out, in, width, co_reset, gia_tri_reset, flush_xoa,
 // gia_tri_flush).  Cung mot danh sach dong duoc goi o 5 che do:
-//   RST  (reset_n = 0)                  -> E = gia tri reset, hoac X neu khong reset
+//   RST  (reset_n = 0)                  -> E = gia tri reset; truong khong reset GIU (X luc dau)
 //   FL   (active && flush)              -> truong flush_xoa = gia tri flush, con lai giu
 //   HOLD (stall, hoac !active)          -> giu
 //   LD   (active && !flush && !stall)   -> E = in
@@ -243,7 +243,8 @@ module tb_pipeline_register;
         logic [31:0] m;
         m = (w >= 32) ? 32'hFFFF_FFFF : ((32'd1 << w) - 1);
         case (md)
-            RST:  E[n] = hr ? (rv & m) : (32'hxxxx_xxxx & m);
+            RST:  if (hr) E[n] = rv & m;
+                  else if (!E.exists(n)) E[n] = 32'hxxxx_xxxx & m;   // truong khong reset: giu gia tri cu
             FL:   if (fc) E[n] = fv & m;
             LD:   E[n] = iv & m;
             HOLD: ;
@@ -455,7 +456,6 @@ module tb_pipeline_register;
     endtask
 
     integer cyc;
-    reg [31:0] keep_pc;
 
     initial begin
         $display("=== tb_pipeline_register ===");
@@ -493,7 +493,6 @@ module tb_pipeline_register;
               "T2 ex_mem bong bong (mem_unsigned/mem_size/csr_op/f_mem_to_reg/fflags giu)");
         check(!D_rw && !D_robv && !D_frw && !D_ecall && D_m2r && D_jal && D_fm2r,
               "T2 mem_wb bong bong (mem_to_reg/jal/f_mem_to_reg giu)");
-        #(-0) ;
         tag = "T2 flush+stall";
         set_ctrl(1); ctl(4'h0, 4'h0, 4'hF, 4'h0); step();
         ctl(4'hF, 4'hF, 4'hF, 4'h0); step();                       // flush thang stall

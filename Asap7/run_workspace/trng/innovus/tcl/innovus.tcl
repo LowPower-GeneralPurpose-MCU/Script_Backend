@@ -134,14 +134,17 @@ dict for {s m} $MARGIN {
 # Tu loi ra: RING_OFFSET | VDD | spacing | VSS (0.5 row moi phan); mep ngoai
 # VSS o RING_OUTER tu loi. Khong snap tam day vao grid: snap se dich mep.
 # ==========================================================================
+# Cach dat nguon theo Multiplier (Script/innovus/innovus.tcl): mot addRing cho ca
+# {VDD VSS} - net dau danh sach nam TRONG (sat loi), roi PG pin M9 o goc duoi-trai,
+# stripe M7 -> M8, M6 -> M7, M5 -> M6 (moi lop chi via len lop ngay tren).
 setAddStripeMode -reset
-foreach {net offset} [list VDD $RING_OFFSET \
-                           VSS [expr {$RING_OFFSET + $RING_WIDTH + $RING_SPACING}]] {
-    addRing -nets [list $net] -type core_rings -follow core \
-        -layer {top M8 bottom M8 left M9 right M9} \
-        -width $RING_WIDTH -spacing $RING_SPACING -offset $offset \
-        -snap_wire_center_to_grid None
-}
+setAddStripeMode -trim_antenna_back_to_shape core_ring
+setAddStripeMode -split_vias true
+setAddStripeMode -via_using_exact_crossover_size false
+addRing -nets {VDD VSS} -type core_rings -follow core \
+    -layer {top M8 bottom M8 left M9 right M9} \
+    -width $RING_WIDTH -spacing $RING_SPACING -offset $RING_OFFSET \
+    -snap_wire_center_to_grid None
 
 # Kiem: hop bao ring VSS phai dung bang loi -/+ RING_OUTER (bat IMPPP-152 noi rong)
 set vss_box {}
@@ -166,6 +169,19 @@ foreach got $vss_box exp $want {
     }
 }
 puts "Ring: VSS ngoai cung tai {$vss_box}"
+
+# PG pin tren M9, phu dung o vuong giao M9 trai x M8 duoi cua moi ring (Multiplier)
+# -> LEF abstract co pin VDD/VSS de khoi tren noi vao.
+set cx [lindex $core_box 0]
+set cy [lindex $core_box 1]
+set vdd_in  $RING_OFFSET
+set vdd_out [expr {$vdd_in + $RING_WIDTH}]
+set vss_in  [expr {$vdd_out + $RING_SPACING}]
+set vss_out [expr {$vss_in + $RING_WIDTH}]
+createPGPin VDD -net VDD -geom M9 \
+    [expr {$cx - $vdd_out}] [expr {$cy - $vdd_out}] [expr {$cx - $vdd_in}] [expr {$cy - $vdd_in}]
+createPGPin VSS -net VSS -geom M9 \
+    [expr {$cx - $vss_out}] [expr {$cy - $vss_out}] [expr {$cx - $vss_in}] [expr {$cy - $vss_in}]
 
 # ==========================================================================
 # BUOC 2b - Pin: 132 port chia deu 4 canh, dai tu mep die toi cham ring VSS
@@ -193,10 +209,12 @@ foreach {side layer len} [list Left M4 $core_h_act Top M5 $core_w_act \
 setPinAssignMode -pinEditInBatch false
 saveFPlan ./outputs/FloorPlan.fp
 setAddStripeMode -reset
-setAddStripeMode -allow_jog none -split_vias true -stacked_via_bottom_layer M6 -stacked_via_top_layer M9
+setAddStripeMode -trim_antenna_back_to_shape core_ring -split_vias true -allow_jog none
+setAddStripeMode -stacked_via_bottom_layer M7 -stacked_via_top_layer M8
 addStripe -nets {VDD VSS} -layer M7 -direction vertical \
     -width $M67_WIDTH -spacing $M67_SPACING -set_to_set_distance $M67_SET_PITCH \
     -start_from left -start_offset $M67_OFFSET -snap_wire_center_to_grid grid
+setAddStripeMode -stacked_via_bottom_layer M6 -stacked_via_top_layer M7
 addStripe -nets {VDD VSS} -layer M6 -direction horizontal \
     -width $M67_WIDTH -spacing $M67_SPACING -set_to_set_distance $M67_SET_PITCH \
     -start_from bottom -start_offset $M67_OFFSET -snap_wire_center_to_grid grid
@@ -260,14 +278,20 @@ trng_pg_connect
 
 # Rail M1 + stripe M5 cho std cell (Risc_V: lam SAU placement)
 setAddStripeMode -reset
-setAddStripeMode -allow_jog none -break_at none -stacked_via_bottom_layer M1 -stacked_via_top_layer M6
+setAddStripeMode -trim_antenna_back_to_shape core_ring -split_vias true -allow_jog none -break_at none
+# M5 -> M6 nhu Multiplier; rail M1 -> M5 do sroute dat via (viaConnectToShape stripe)
+setAddStripeMode -stacked_via_bottom_layer M5 -stacked_via_top_layer M6
 addStripe -nets {VDD VSS} -layer M5 -direction vertical \
     -width $M5_WIDTH -spacing $M5_SPACING -set_to_set_distance $M5_SET_PITCH \
     -start_from left -start_offset $M5_OFFSET -snap_wire_center_to_grid Grid
 setSrouteMode -reset
 setSrouteMode -viaConnectToShape {stripe}
-sroute -nets {VDD VSS} -connect {corePin} -corePinCheckStdcellGeoms \
+sroute -nets {VDD VSS} -connect {corePin} -corePinTarget {stripe} -corePinCheckStdcellGeoms \
     -allowJogging 0 -allowLayerChange 0
+editTrim -nets {VDD VSS}
+# Kiem PG som (Multiplier): open o day = loi luoi nguon, khong phai loi route tin hieu
+verifyConnectivity -type special -nets {VDD VSS} -error 1000 -warning 50 \
+    -report ./verify_rpt/connectivity_pg_after_sroute.rpt
 checkPlace ./verify_rpt/checkPlace_place.rpt
 timeDesign -preCTS -outDir ./reports/timing_preCTS -prefix place
 saveDesign ./saved/${TOP}_placed.enc

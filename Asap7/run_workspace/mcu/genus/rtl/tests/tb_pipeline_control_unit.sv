@@ -235,7 +235,7 @@ module tb_pipeline_control_unit;
         dbg_resume_req = 1; tick("T5 resume khi khong halted (bo qua)"); dbg_resume_req = 0;
         // halt lan 2 sau resume thuong
         halt_and_count(cyc, "T5 halt lan 2");
-        $display("[TB][NOTE] halt lan 2 (sau resume khong step) mat %0d chu ky (lan dau 11+)", cyc);
+        $display("[TB][NOTE] halt lan 2 (sau resume khong step) mat %0d chu ky (lan dau 11+) - LOI RTL drain_cnt, xem vplan muc 13", cyc);
         // step
         dcsr_step = 1; dbg_resume_req = 1; tick("T5 resume step"); dbg_resume_req = 0;
         wfi_req = 1; tick("T5 wfi khi step khong ngu"); wfi_req = 0;

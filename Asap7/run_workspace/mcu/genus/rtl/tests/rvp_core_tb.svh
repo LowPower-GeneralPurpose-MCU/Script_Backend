@@ -107,9 +107,19 @@
     // ---------------------------------------------------------------- I-cache
     integer stall_mode = 0;          // 0: khong ngau nhien, 1: stall ngau nhien
     reg ic_rnd = 0;
-    always @(posedge clk) ic_rnd <= (stall_mode != 0) && ($urandom_range(3) == 0);
+    // Giao thuc nhu icache.v / tcm.v: MOI yeu cau ton it nhat 1 chu ky stall
+    // (IDLE phat doc mang, LOOKUP tra hit).  ic_lk = dang o LOOKUP cho ic_lk_a.
+    // Luu y: core GIA DINH dieu nay - voi bo nho lenh 0 chu ky cho, lenh dich
+    // ngay sau flush (flush_temp giu pc them 1 nhip) bi lay va chay HAI lan.
+    reg        ic_lk = 0;
+    reg [31:0] ic_lk_a = 0;
+    always @(posedge clk) begin
+        ic_rnd <= (stall_mode != 0) && ($urandom_range(3) == 0);
+        if (ic_req && !ic_lk) begin ic_lk <= 1; ic_lk_a <= ic_addr; end
+        else if (!ic_req || !ic_stall || ic_lk_a != ic_addr) ic_lk <= 0;
+    end
     always @(*) begin
-        ic_stall = ic_req && ic_rnd;
+        ic_stall = ic_req && (!(ic_lk && ic_lk_a == ic_addr) || ic_rnd);
         ic_data  = mrd({ic_addr[31:2], 2'b00});
         ic_err   = ic_req && !ic_stall && is_err(ic_addr);
     end
@@ -136,9 +146,15 @@
         endcase
     endfunction
 
+    // Loi bus lay tu FLOP (nhu bus_err_r cua dcache.v): neu tinh to hop tu
+    // dc_req thi dc_err -> trap_enter -> commit_kill -> dc_req = 0 -> dc_err = 0
+    // tao vong delta dao dong.  err_q chot khi truy cap vung loi dang stall;
+    // chu ky hoan tat (stall ha) moi bao dc_err.
+    reg err_q = 0;
+    always @(posedge clk) err_q <= dc_req && base_stall && (dc_rd | dc_wr) && is_err(dc_addr);
     always @(*) begin
         dc_stall = base_stall || amo_hold;
-        dc_err   = dc_req && !dc_stall && (dc_rd | dc_wr) && is_err(dc_addr);
+        dc_err   = err_q && !base_stall;
         dc_rdata = (dc_rd && in_mem(dc_addr)) ? rd_size(mrd({dc_addr[31:2], 2'b00}), dc_size, dc_addr[1:0], dc_uns) : 32'h0;
     end
 
@@ -222,6 +238,7 @@
         k = 0;
         while (!dbg_halted && k < 2000) begin @(negedge clk); k++; end
         check(dbg_halted === 1'b1, "debug: halt trong 2000 chu ky");
+        repeat (4) @(negedge clk);   // DM that giu haltreq toi khi doc thay halted (dcsr.cause = 3)
         dbg_halt_req = 0;
     endtask
     task automatic dbg_resume_wait(input bit expect_halt_again);
@@ -252,7 +269,10 @@
             dbg_read(16'h07B1, dpc0); check(dpc0 >= RV_BASE && dpc0 < RV_SIG, $sformatf("dpc hop le %h", dpc0));
             dbg_write(16'h101A, 32'hCAFE);              // s10
             dbg_write(16'h1000, 32'hFFFF);              // x0: bo qua
-            dbg_write(16'h07B2, 32'hD00D);              // dscratch0
+            dbg_write(16'h07B2, 32'hD00D);              // dscratch0: cong ghi debug CSR chi
+            dbg_read(16'h07B2, dv);                     // nhan dpc/dcsr -> ghi bi bo (ghi nhan, khong FAIL)
+            if (dv !== 32'hD00D)
+                $display("[TB][NOTE] debug ghi dscratch0 bi bo qua (doc %h) - cong ghi CSR debug chi ho tro dpc/dcsr", dv);
             dbg_write(16'h1035, 32'h4040_0000);         // f21 = 3.0
             dbg_write(16'h07B1, dpc0);                  // ghi dpc (cung gia tri)
             dbg_read(16'h101A, dv); check(dv === 32'hCAFE, "debug ghi s10");

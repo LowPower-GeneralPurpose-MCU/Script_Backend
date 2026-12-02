@@ -267,11 +267,15 @@ module pipeline_control_unit (
             // 1. Nhận lệnh Resume từ OpenOCD
             if (dbg_resume_req && dbg_halted_reg) begin
                 dbg_halted_reg <= 1'b0;
+                // 2026-12-02 (tb_pipeline_control_unit, vplan muc 13): truoc day
+                // drain_cnt chi xoa khi dcsr_step = 1. Sau mot lan resume THUONG
+                // no van = 10, nen lan haltreq ke tiep halt NGAY sau 1 chu ky,
+                // khong xa ong -> dpc / thanh ghi doc ra khi con lenh dang bay.
+                drain_cnt <= 7'd0;
                 if (dcsr_step) begin // Tự động nhận diện nếu đang trong chế độ Step
                     step_active <= 1'b1;
-                    drain_cnt   <= 7'd0;
                 end
-            end 
+            end
             // 2. Quá trình xả rác (Drain)
             else if ((dbg_halt_req || step_active) && !dbg_halted_reg) begin
                 
