@@ -15,6 +15,8 @@
 #                                   mac dinh 5 nhom dau lan luot; aux4 = M4-M7.AUX.4
 #                                   an > 70 GB RAM, chi chay khi goi ten, xem run_drc.sh)
 #     make drc DRC_MAX_RESULTS=ALL  so ket qua toi da / rule trong DB (mac dinh 1000)
+#     make drc DRC_EXCLUDE_CELLS=NONE  kiem ca hop den SRAM (mac dinh EXCLUDE CELL
+#                                   2 master SRAM, xem project_setup.tcl)
 #     make drc VAR_M4_YOFFSET=-90   ghi de offset luat track (0.1 nm); mac dinh
 #                                   tinh tu TRACKS cua innovus/outputs/top_soc_pnr.def
 #                                   (cung VAR_M5_XOFFSET, VAR_M6_YOFFSET, VAR_M7_XOFFSET)

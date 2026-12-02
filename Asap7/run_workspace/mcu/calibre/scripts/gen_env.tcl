@@ -301,7 +301,8 @@ foreach {name value} [list \
         NETLIST_PWR     $HGVAR_SIGNOFF_NETLIST_PWR \
         DRC_DECK        $HGVAR_DRC_RULE_FILE \
         LVS_DECK        $HGVAR_LVS_RULE_FILE \
-        DRC_MAX_RESULTS $HGVAR_DRC_MAX_RESULTS] {
+        DRC_MAX_RESULTS $HGVAR_DRC_MAX_RESULTS \
+        DRC_EXCLUDE_CELLS [expr {[info exists HGVAR_DRC_EXCLUDE_CELLS] ? $HGVAR_DRC_EXCLUDE_CELLS : {}}]] {
     puts $f "export $name=[bash_quote $value]"
 }
 puts $f $precision_note

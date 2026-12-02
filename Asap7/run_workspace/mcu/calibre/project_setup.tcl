@@ -51,6 +51,15 @@ set HGVAR_DRC_RULE_FILE \
 set HGVAR_LVS_RULE_FILE \
     [file normalize [cal_env CAL_LVS_DECK [file join $CAL_RUL_DIR calibreLVS.rul]]]
 set HGVAR_DRC_MAX_RESULTS [cal_env DRC_MAX_RESULTS 1000]
+# EXCLUDE CELL: GDS cua 2 master SRAM chi la hop den ve tu abstract (chan +
+# OBS), khong phai layout that -> DRC ben trong khong co nghia.  Run m4_m5
+# 2026-12-01: M5.AUX.2 (chan M5 0.024 x 3.24 lech track trong LEF ASU, 49/54
+# chan) va M4.W.3 (40584 / 41033) deu nam trong hop den.  Day route cua top
+# noi vao chan SRAM van duoc kiem.  DRC_EXCLUDE_CELLS=NONE = kiem ca SRAM.
+set HGVAR_DRC_EXCLUDE_CELLS [cal_env DRC_EXCLUDE_CELLS [list $SRAM_MASTER $SRAM_TAG_MASTER]]
+if {[string toupper $HGVAR_DRC_EXCLUDE_CELLS] eq "NONE"} {
+    set HGVAR_DRC_EXCLUDE_CELLS {}
+}
 
 # CDL std cell: netlist dung ca RVT (_R) lan LVT (_L).  SRAM, filler va tap
 # khong co CDL: v2lvs.tcl sinh .SUBCKT rong cho chung tu cac LEF ben duoi
