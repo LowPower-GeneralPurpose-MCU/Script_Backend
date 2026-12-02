@@ -179,7 +179,13 @@ module cdc_handshake #(
         else if (req_dst_sync && ack_dst) ack_dst_reg <= 1'b1;
         else if (!req_dst_sync)           ack_dst_reg <= 1'b0;
     end
-    assign valid_dst = req_dst_sync && !ack_dst_reg;
+    // SUA 2026-12-01 (tb_fifo_cdc T8): truoc day valid_dst = req_dst_sync &&
+    // !ack_dst_reg - len 1 NGAY chu ky ma data_dst con dang duoc chot (data_dst
+    // chi nhan data_hold o canh CUOI chu ky do), nen ben nhan lay mau o canh
+    // dau tien thay valid=1 voi data_dst CU (goi truoc / gia tri reset). Dung
+    // req_dst_dly: valid len sau dung 1 chu ky, khi data_dst da on dinh. Khi
+    // req ha, ack_dst_reg van 1 toi canh req_dst_dly ve 0 nen khong co gai.
+    assign valid_dst = req_dst_dly && !ack_dst_reg;
 
     // --- Phản hồi Ack về miền Source ---
     cdc_sync_bit #(.STAGES(2)) u_sync_ack (

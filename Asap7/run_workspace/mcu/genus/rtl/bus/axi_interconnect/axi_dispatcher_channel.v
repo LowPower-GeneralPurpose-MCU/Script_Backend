@@ -44,6 +44,9 @@ module dsp_Ax_channel
     // To Slave Arbitration
     // Write/Read address channel (master)
     input   [SLV_AMT-1:0]                   sa_AxREADY_i,
+    // Gioi han outstanding cua kenh (ghi: AW + B dang cho = OUTSTANDING_AMT).
+    // Xem ghi chu 2026-12-01 o err_accept ben duoi.
+    input                                   outst_full_i,
     // Output declaration
     // To Master (slave interface of interconnect)
     // Write/Read address channel (master)
@@ -205,7 +208,15 @@ module dsp_Ax_channel
     assign addr_invalid = (addr_hit_count_r != {{SLV_ID_W{1'b0}}, 1'b1});
     assign normal_accept = (~addr_invalid) & sa_AxREADY_i[addr_slv_mapping[SLV_ID_W-1:0]] & (~fifo_xa_order_full);
     assign addr_err = addr_invalid | timeout_expire;
-    assign err_accept = msb_fwd_valid & (~fifo_xa_order_full) & addr_err;
+    // 2026-12-01 (tb_axi_interconnect T4/T10): giao dich LOI (DECERR / timeout)
+    // truoc day duoc nhan bat ke gioi han outstanding - chi xet FIFO thu tu Ax.
+    // Kenh ghi: FIFO thu tu B (sau OUTSTANDING_AMT, full_o bo trong) chi du cho
+    // AW + B dang cho <= OUTSTANDING_AMT; nhan them mot AW loi khi tong da day
+    // -> o WLAST no ghi vao FIFO B day, bi bo -> master KHONG BAO GIO nhan B
+    // (va B sau do lech thu tu). Gap ngay khi xen ghi DECERR giua cac ghi hop
+    // le toi slave co B cham. Sua: loi cung phai cho outstanding nhu ghi
+    // thuong. Doc noi outst_full_i = 0 (gioi han doc = FIFO thu tu Ax, da xet).
+    assign err_accept = msb_fwd_valid & (~fifo_xa_order_full) & (~outst_full_i) & addr_err;
     // Handshake detector
     assign Ax_handshake_occur = msb_fwd_valid & msb_fwd_ready;
     assign xDATA_handshake_occur = m_xVALID_i & m_xREADY_i;
@@ -263,7 +274,8 @@ module dsp_Ax_channel
     generate
         if (TIMEOUT_W > 0) begin : TIMEOUT_LOGIC
             reg [TIMEOUT_W-1:0] timeout_ctn_r;
-            wire timeout_counting = msb_fwd_valid & (~addr_invalid) & (~normal_accept) & (~fifo_xa_order_full);
+            // 2026-12-01: khong dem khi chinh master da du outstanding (xem err_accept).
+            wire timeout_counting = msb_fwd_valid & (~addr_invalid) & (~normal_accept) & (~fifo_xa_order_full) & (~outst_full_i);
             assign timeout_expire = timeout_counting & (&timeout_ctn_r);
             always @(posedge ACLK_i) begin
                 if (~ARESETn_i || ~timeout_counting)
@@ -919,6 +931,7 @@ module dsp_read_channel
         .m_xVALID_i(R_AR_RVALID),
         .m_xREADY_i(R_AR_RREADY),
         .sa_AxREADY_i(sa_ARREADY_i),
+        .outst_full_i(1'b0),
         .m_AxREADY_o(m_ARREADY_o),
         .sa_AxID_o(sa_ARID_o),
         .sa_AxADDR_o(sa_ARADDR_o),
@@ -1081,6 +1094,7 @@ module dsp_write_channel
     // -- To AW channel Slave arbitration
     wire [OUTST_CTN_W-1:0]  AW_outst_ctn;
     wire [OUTST_CTN_W-1:0]  B_outst_ctn;
+    wire                    AW_outst_full;
     // -- Interconnect
     wire                    W_AW_WVALID;
     wire                    W_AW_WREADY;
@@ -1088,9 +1102,10 @@ module dsp_write_channel
     // Combinational logic
     generate
     for(slv_idx = 0; slv_idx < SLV_AMT; slv_idx = slv_idx + 1) begin : SLV_LOGIC
-        assign sa_AW_outst_full_o[slv_idx] = (AW_outst_ctn + B_outst_ctn) == OUTSTANDING_AMT;
+        assign sa_AW_outst_full_o[slv_idx] = AW_outst_full;
     end
     endgenerate
+    assign AW_outst_full = (AW_outst_ctn + B_outst_ctn) == OUTSTANDING_AMT;
     
     // Module
     dsp_Ax_channel #(
@@ -1124,6 +1139,7 @@ module dsp_write_channel
         .m_xVALID_i(W_AW_WVALID),
         .m_xREADY_i(W_AW_WREADY),
         .sa_AxREADY_i(sa_AWREADY_i),
+        .outst_full_i(AW_outst_full),
         .m_AxREADY_o(m_AWREADY_o),
         .sa_AxID_o(sa_AWID_o),
         .sa_AxADDR_o(sa_AWADDR_o),

@@ -76,7 +76,18 @@ module arbiter_iwrr_1cycle
 
     assign grant_valid_o = (|req_i) ? grant_candidate : {REQ_W{1'b0}};
     assign grant_handshake = (|grant_valid_o) & grant_ready_i;
-    assign refill_after_grant = grant_handshake & |(grant_candidate & grant_credit_le_one);
+    // 2026-12-01 (tb_axi_interconnect T8): truoc day nap lai credit khi master
+    // VUA DUOC GRANT dung credit cuoi -> master trong so 1 nap lai ca bang moi
+    // vong, trong so 5/4/3/1 cua top_soc thanh round-robin 1:1:1:1 (do: 13/13/
+    // 13/13 grant). Sua: chi nap lai khi sau grant nay KHONG con master dang
+    // xin nao con credit (IWRR dung nghia).
+    reg [REQ_W-1:0] credit_left_after;
+    integer cl_i;
+    always @(*) begin
+        for (cl_i = 0; cl_i < REQ_W; cl_i = cl_i + 1)
+            credit_left_after[cl_i] = grant_candidate[cl_i] ? ~grant_credit_le_one[cl_i] : (credit[cl_i] != {WEIGHT_W{1'b0}});
+    end
+    assign refill_after_grant = grant_handshake & ~|(req_i & credit_left_after);
 
     // One-hot to binary for indexing
     reg [IDX_W-1:0] grant_idx;

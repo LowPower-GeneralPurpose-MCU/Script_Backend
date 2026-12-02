@@ -94,6 +94,12 @@ module dtm_axi_master #(
 
     reg [2:0] state;
 
+    // 2026-12-01: lane cua byte/half can doc.  AXI tra ve nguyen word (dia chi
+    // can word), nhung sbdata0 phai giu byte/half o [7:0]/[15:0] (dac ta RISC-V
+    // Debug, OpenOCD lay `size` byte thap).  Truoc day o_rdata = nguyen word nen
+    // doc byte o dia chi lech (addr[1:0] != 0) qua SBA tra ve SAI byte.
+    reg [1:0] rd_lane;
+
     // Tren AXI, mot transfer duoi 32 bit tren bus 32 bit duoc dien dat bang
     // WSTRB: dia chi can word, AxSIZE bang be rong BUS, va byte nam o LANE ung
     // voi dia chi.  Debug Module thi dua sang mot gia tri CAN PHAI (sbdata0
@@ -156,6 +162,7 @@ module dtm_axi_master #(
                             m_axi_arsize  <= $clog2(DATA_WIDTH/8);
                             m_axi_arvalid <= 1'b1;
                             m_axi_rready  <= 1'b1;
+                            rd_lane       <= (i_size[1] == 1'b0) ? i_addr[1:0] : 2'b00; // 2026-12-01
                         end
                     end
                 end
@@ -189,7 +196,7 @@ module dtm_axi_master #(
                 ST_R_DATA: begin
                     if (m_axi_rvalid && m_axi_rready) begin
                         m_axi_rready <= 1'b0;
-                        o_rdata      <= m_axi_rdata;
+                        o_rdata      <= m_axi_rdata >> {rd_lane, 3'b000}; // 2026-12-01: dua lane ve [7:0]
                         o_resp       <= m_axi_rresp;
                         o_ack        <= 1'b1;
                         state        <= ST_ACK;

@@ -1,0 +1,22 @@
+ID,Item,Sub item 1,Sub item 2,Method,Class,Test sequence,Formal assertion,Pass condition,Test,Coverage,Plan Start,Plan End,Actual Start,Actual End,PIC,Status
+1,Reset,Gia tri mac dinh,Cong ra,Direct,Register,rst_n 0 -> 1,,ready=1 busy=0 done=0 tag_out=0 hash_out=0,T1,stmt: nhanh reset,2026-12-01,2026-12-01,,,Claude,PLAN
+2,FSM,IDLE,Giu IDLE khi khong start,Direct,Function,10 chu ky start=0; data_valid=1 o IDLE,,busy=0 ready=1; data_valid o IDLE bi bo qua (khong doi trang thai),T1,branch: IDLE else,2026-12-01,2026-12-01,,,Claude,PLAN
+3,FSM,INIT,12 vong pa + XOR khoa (AEAD),KAT,Function,"start mode=0; dem chu ky tu start den ready",ready len dung 13 chu ky sau start,"busy=1 tu canh start; ready=0 trong INIT; ready=1 sau 12 vong",T2,branch: INIT round==11 mode 0/1,2026-12-01,2026-12-01,,,Claude,PLAN
+4,FSM,INIT,Khoi tao Hash (IV_HASH),KAT,Function,start mode=1,,Hash chuoi rong khop KAT NIST 7346BC14...,T3,branch: IDLE mode=1,2026-12-01,2026-12-01,,,Claude,PLAN
+5,AEAD,AD,AD rong (EMPTY_AD),KAT,Function,NIST Ascon128 Count=1 (AD/PT rong),,TAG = E355159F292911F794CB1432A0103A8A,T2,branch: cmd EMPTY_AD,2026-12-01,2026-12-01,,,Claude,PLAN
+6,AEAD,AD,AD 1 / nhieu khoi + AD_LAST (pb 6 vong + dao bit mien),KAT,Function,"AD 1,3,7,8,9,16,24 byte",,TAG va CT khop mo hinh gen_ascon_kat.py,T2,branch: latched_cmd AD_LAST,2026-12-01,2026-12-01,,,Claude,PLAN
+7,AEAD,PT,PT khoi giua (pb) va PT_LAST (pa + XOR khoa),KAT,Function,"PT 0,1,5,7,8,9,12,16,23,32 byte",,data_out (=CT) dung o chu ky data_valid cho moi khoi; TAG khop,T2,branch: PT_LAST tag,2026-12-01,2026-12-01,,,Claude,PLAN
+8,AEAD,KAT,Vector chuan tb_ascon_apb,KAT,Function,"K=00..0F N=10..1F AD=41..48 PT=0011..aabb",,C0=ea6ba66348113df6 C1=984f4ce5.. TAG=36969abd..,T2,,2026-12-01,2026-12-01,,,Claude,PLAN
+9,Hash,Absorb,HASH (pa) + HASH_LAST,KAT,Function,"Thong diep 0,1,7,8,15,16,24,31 byte",,hash_out 256 bit khop mo hinh,T3,branch: HASH / HASH_LAST,2026-12-01,2026-12-01,,,Claude,PLAN
+10,Hash,Squeeze,4 lan x 64 bit,KAT,Function,Dem chu ky tu HASH_LAST den done,,done sau 4 x 12 vong; squeeze_cnt 1..3,T3,branch: squeeze_cnt 1/2/3,2026-12-01,2026-12-01,,,Claude,PLAN
+11,Giao thuc,done,Xung 1 chu ky,Direct,Function,Theo doi done sau moi lenh cuoi,done==1 dung 1 chu ky,done 1 chu ky; ready=1 busy=0 sau done,T2/T3,stmt: done<=0,2026-12-01,2026-12-01,,,Claude,PLAN
+12,Giao thuc,ready/busy,ready=0 khi PROCESS / SQUEEZE,Direct,Function,Lay mau ready moi chu ky,busy |-> (ready -> st==WAIT_DATA),ready=1 chi o IDLE/WAIT_DATA; busy=1 tu start den done,T2/T3 (assert),toggle: ready/busy,2026-12-01,2026-12-01,,,Claude,PLAN
+13,Giao thuc,data_valid sai luc,Xung khi ready=0,Direct,Corner,Xung data_valid trong INIT / PROCESS,,Bi bo qua am tham (theo spec apb_ascon); ket qua van dung KAT,T4,,2026-12-01,2026-12-01,,,Claude,PLAN
+14,Giao thuc,start khi ban,start trong INIT/WAIT/PROCESS,Direct,Corner,Xung start giua giao dich,,Bi bo qua; TAG van dung,T4,,2026-12-01,2026-12-01,,,Claude,PLAN
+15,Giao thuc,cmd khong hop le,cmd=7,Direct,Corner,Gui cmd 7 o WAIT_DATA,,Xu ly nhu AD (pb 6 vong) ve lai WAIT_DATA - ghi nhan hanh vi,T4,cond: cmd,2026-12-01,2026-12-01,,,Claude,PLAN
+16,Giao thuc,Giao dich lien tiep,AEAD -> Hash -> AEAD,KAT,Function,Chay 19 vector lien tiep khong reset,,Moi vector dung (khong ro trang thai),T2/T3,,2026-12-01,2026-12-01,,,Claude,PLAN
+17,Giao thuc,rst_n giua giao dich,Reset bat dong bo,Direct,Corner,rst_n=0 trong PROCESS,,Ve IDLE; tag/hash xoa 0; giao dich sau dung KAT,T4,stmt: reset,2026-12-01,2026-12-01,,,Claude,PLAN
+18,pC,Hang so vong,round 12..15 (default),Fault inject,Corner,force round=13 o IDLE (round khong bao gio > 11 trong hoat dong),,cr=0 (nhanh default phong ve),T5,branch: case cr default,2026-12-01,2026-12-01,,,Claude,PLAN
+19,Toggle,Du lieu,Khoa/nonce/du lieu toan 1 va ngau nhien,Random,Metric,Vector khoa=FF.. va ngau nhien,,toggle key/nonce/state/hash_out moi bit,T2/T3,toggle,2026-12-01,2026-12-01,,,Claude,PLAN
+20,Gioi han,Giai ma,Khong ho tro,Review,Spec,,,Loi chi ma hoa (giai ma can x0<=C). Khong kiem duoc vi khong co tinh nang,-,,2026-12-01,2026-12-01,,,Claude,N/A
+21,Coverage,Muc tieu,Code coverage DUT,Coverage,Metric,COV=1 bash run_block_sim.sh ascon_core,,stmt/branch/cond = 100%; toggle >= 95%,toan bo,stmt/branch/cond/toggle,2026-12-01,2026-12-01,,,Claude,PLAN

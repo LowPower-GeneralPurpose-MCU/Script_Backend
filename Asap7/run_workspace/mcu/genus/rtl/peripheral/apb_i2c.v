@@ -95,7 +95,11 @@ module apb_i2c #(
                 endcase
             end
             
-            if (psel && !penable && !pwrite) begin
+            // SUA 2026-12-01 (tb_apb_i2c): them !pready. apb_interconnect che
+            // penable khi slave bao pready, nen o canh cuoi pha ACCESS slave lai
+            // thay psel=1 penable=0 - giong SETUP - va giai ma doc LAN HAI: moi
+            // lenh doc RX_DATA pop HAI byte. pready=1 chi o canh do.
+            if (psel && !penable && !pwrite && !pready) begin
                 case (paddr[11:0])
                     12'h000: prdata <= {16'b0, reg_prer};
                     12'h008: begin 

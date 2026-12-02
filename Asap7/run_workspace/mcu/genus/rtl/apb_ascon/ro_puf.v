@@ -191,10 +191,33 @@ module puf_counter #(
     input  wire         clr,
     output reg [W-1:0]  q
 );
+`ifdef ASAP7
+    // ASIC 7 nm: RO 7 tang dao dong ~5-7 GHz, bo cong dong bo 24 bit khong chay
+    // kip. Dung bo dem RIPPLE: bit 0 lat theo canh len cua RO, bit k lat theo
+    // canh XUONG cua bit k-1. Chi bit 0 phai theo kip RO; doc gia tri sau khi
+    // RO da tat (S_STOP) nen tre lan truyen ripple khong anh huong ket qua.
+    genvar k;
+    generate
+        for (k = 0; k < W; k = k + 1) begin : g_bit
+            if (k == 0) begin : g_first
+                always @(posedge ro or posedge clr) begin
+                    if (clr) q[0] <= 1'b0;
+                    else     q[0] <= ~q[0];
+                end
+            end else begin : g_next
+                always @(negedge q[k-1] or posedge clr) begin
+                    if (clr) q[k] <= 1'b0;
+                    else     q[k] <= ~q[k];
+                end
+            end
+        end
+    endgenerate
+`else
     always @(posedge ro or posedge clr) begin
         if (clr) q <= {W{1'b0}};
         else     q <= q + 1'b1;
     end
+`endif
 endmodule
 
 

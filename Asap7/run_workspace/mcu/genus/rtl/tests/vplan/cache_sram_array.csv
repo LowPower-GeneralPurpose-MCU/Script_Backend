@@ -1,0 +1,10 @@
+ID,Item,Sub item 1,Sub item 2,Method,Class,Test sequence,Formal assertion,Pass condition,Test,Coverage,Plan Start,Plan End,Actual Start,Actual End,PIC,Status
+1,cache_data_array,Ghi theo way,write_en one-hot,Direct,Function,"WAYS=2 ADDR_W=11: ghi way0, way1 cung dia chi gia tri khac nhau",,Doc ca hai way: moi way tra dung gia tri cua no,T1,stmt/toggle: write_en,2026-12-01,2026-12-01,,,Claude,PLAN
+2,cache_data_array,Doc,Doc moi way cung chu ky,Direct,Function,read=1 write_en=0; lay read_data sau 1 chu ky,,read_data[w*32+:32] = ref[w][addr],T1,cond: read && !write_en[w],2026-12-01,2026-12-01,,,Claude,PLAN
+3,cache_data_array,Doc + ghi,Ghi way0 cung luc doc way1,Direct,Corner,read=1 write_en=01,,Way0 ghi (dataout giu cu); way1 doc dia chi moi,T2,cond: read && !write_en[w] = 0 / 1,2026-12-01,2026-12-01,,,Claude,PLAN
+4,cache_tag_array,USE_TAG_MACRO=1,ADDR_W=9 TAG_W=19 (cau hinh SoC),Direct,Function,Ghi/doc moi index ca 2 way,,read_tag dung 19 bit,T1/T3,generate G_TAG_MACRO + G_ADDR_FULL + G_WDATA_PAD,2026-12-01,2026-12-01,,,Claude,PLAN
+5,cache_tag_array,USE_TAG_MACRO=1,ADDR_W=8 TAG_W=20,Direct,Function,Ghi/doc moi index,,read_tag dung 20 bit; dia chi pad 0,T3,generate G_ADDR_PAD + G_WDATA_FULL,2026-12-01,2026-12-01,,,Claude,PLAN
+6,cache_tag_array,USE_TAG_MACRO=0,ADDR_W=10 TAG_W=18 -> macro data,Direct,Function,Ghi/doc moi index,,read_tag dung 18 bit qua asap7_sram_1rw,T3,generate G_DATA_MACRO,2026-12-01,2026-12-01,,,Claude,PLAN
+7,asap7_sram_tag_512x20,Giu du lieu,rdata giu toi lan doc ke,Direct,Function,Doc roi ghi nhieu lan,,read_tag khong doi,T2,stmt macro,2026-12-01,2026-12-01,,,Claude,PLAN
+8,Ngau nhien,R/W ngau nhien,3000 thao tac,Random,Function,"Dia chi, write_en (00/01/10/11), read ngau nhien cho ca 4 inst; scoreboard",,Moi lan doc khop tham chieu,T4,toggle,2026-12-01,2026-12-01,,,Claude,PLAN
+9,Coverage,Muc tieu,Code coverage DUT,Coverage,Metric,COV=1 ./run_block_sim.sh cache_sram_array,,stmt/branch/cond = 100%; toggle >= 95% (module chi co assign -> 0/0),toan bo,stmt/branch/cond/toggle,2026-12-01,2026-12-01,,,Claude,PLAN

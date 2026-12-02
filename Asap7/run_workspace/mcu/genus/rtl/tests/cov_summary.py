@@ -54,7 +54,15 @@ def main():
                 continue
             e = per_file.setdefault(fn, {"mods": set(), "best": [(None, "")] * 4})
             e["mods"].add(re.sub(r"_default$", "", c[1]))
-            for k, v in enumerate(num(x) for x in c[4:8]):
+            # Loai khong co trong module ("No Statements in Module" o mod<ID>.html) -> bo qua
+            try:
+                page = open(os.path.join(os.path.dirname(path), "mod%s.html" % c[0]),
+                            encoding="utf-8", errors="replace").read()
+            except OSError:
+                page = ""
+            vals = [None if "No %s in Module" % w in page else num(x)
+                    for w, x in zip(("Statements", "Branches", "Conditions", "Toggles"), c[4:8])]
+            for k, v in enumerate(vals):
                 if v is not None and (e["best"][k][0] is None or v > e["best"][k][0]):
                     e["best"][k] = (v, mode)
 

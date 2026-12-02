@@ -325,7 +325,16 @@ module dma_channel #(
     endfunction
 
     wire [BEATS_W-1:0] rd_cap_beats = cap_beats_fn(bmax_eff, src_bytes);
-    wire [BEATS_W-1:0] wr_cap_beats = cap_beats_fn(bmax_eff, dst_bytes);
+    // 2026-12-01 (sua loi treo, tb_dma_v2 D3): lenh ghi chi phat khi DU
+    // byte cho ca burst (wr_has_data), nen burst ghi khong duoc lon hon
+    // so byte bo dem giu duoc. Nguon FIXED W8/W16 chi nap 1/2 byte moi
+    // muc FIFO -> FIFO_DEPTH muc chi giu 16/32 byte, burst ghi 64 byte
+    // khong bao gio du du lieu. Kep burst ghi theo FIFO_DEPTH*src_bytes.
+    wire [15:0] src_buf_bytes = {13'd0, src_bytes} << FIFO_PTR_W;
+    wire [BURST_W-1:0] wr_bmax =
+        (!c_src_incr && (src_buf_bytes < {{(16-BURST_W){1'b0}}, bmax_eff}))
+            ? src_buf_bytes[BURST_W-1:0] : bmax_eff;
+    wire [BEATS_W-1:0] wr_cap_beats = cap_beats_fn(wr_bmax, dst_bytes);
 
     // =========================================================
     // So beat con CAN cho phan con lai cua dong hien tai
@@ -392,8 +401,11 @@ module dma_channel #(
         end
     endfunction
 
-    wire [BEATS_W-1:0] rd_beats = min3_beats_fn(
+    // 2026-12-01: rd_beats con bi kep theo cho trong FIFO (xem
+    // "fifo_room" ben duoi) - gan sau khi fifo_free da khai bao.
+    wire [BEATS_W-1:0] rd_beats_raw = min3_beats_fn(
         rd_beats_need, rd_need_small, rd_cap_beats, rd_room_beats, c_src_incr);
+    wire [BEATS_W-1:0] rd_beats;
     wire [BEATS_W-1:0] wr_beats = min3_beats_fn(
         wr_beats_need, wr_need_small, wr_cap_beats, wr_room_beats, c_dst_incr);
 
@@ -1060,7 +1072,14 @@ module dma_channel #(
         else if (wr_cmd_fire)       wr_id_cnt <= wr_id_cnt + 1'b1;
     end
 
+    // 2026-12-01 (sua loi, tb_dma_v2 C11/P4): bo dem beat W chi giu MOT
+    // burst. Truoc day AW ke tiep co the phat khi burst W truoc con >= 2
+    // beat (wr_beat_cnt != 0) -> burst moi khong duoc dem, W cua no khong
+    // bao gio gui, wr_outs ket 1, kenh treo o ST_DRAIN. Chi phat AW khi
+    // duong W ranh. Khong noi to hop WREADY -> AWVALID (tranh vong qua
+    // slave doi AWVALID roi moi bat WREADY).
     assign wr_cmd_valid = ((state == ST_RUN) | (state == ST_DRAIN)) &
+                          ~wr_dat_active &
                           (wr_remain != {LEN_FIELD_W{1'b0}}) &
                           ~cfg_bad     &
                           ~abort_req   &

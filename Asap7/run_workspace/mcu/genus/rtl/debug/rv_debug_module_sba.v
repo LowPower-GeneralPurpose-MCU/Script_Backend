@@ -76,6 +76,9 @@ module rv_debug_module_sba (
     reg [31:0] dmcontrol_reg;
     reg        dmactive;
     reg        havereset;
+    // 2026-12-01: resumeack rieng (dmstatus[17:16]).  Xoa khi debugger ghi
+    // resumereq, dat khi xung cpu_resume_req da phat sang core.
+    reg        resumeack;
     reg [1:0]  dbgctrl_reg;
     
     reg trigger_axi_read;
@@ -110,6 +113,7 @@ module rv_debug_module_sba (
         if (!rst_sys_n) begin
             state <= IDLE;
             havereset <= 1'b1;
+            resumeack <= 1'b0;
             dmi_resp_ready <= 1'b1; dmi_resp_valid <= 1'b0; dmi_resp_data <= 32'b0; dmi_resp_op <= 2'b0;
             axi_req <= 1'b0;
             cpu_halt_req <= 1'b0; cpu_resume_req <= 1'b0;
@@ -140,7 +144,10 @@ module rv_debug_module_sba (
                                     if (!dmi_req_data[0]) dbgctrl_reg <= 2'b00;
                                     if (dmi_req_data[1]) havereset <= 1'b1;
                                     if (dmi_req_data[28]) havereset <= 1'b0;
-                                    if (dmi_req_data[30]) cpu_resume_req <= 1'b1; // Chỉ kích hoạt Resume
+                                    if (dmi_req_data[30]) begin
+                                        cpu_resume_req <= 1'b1; // Chỉ kích hoạt Resume
+                                        resumeack      <= 1'b0; // 2026-12-01
+                                    end
                                     state <= RESP;
                                 end
                                 DATA0: begin data0_reg <= dmi_req_data; state <= RESP; end
@@ -196,7 +203,12 @@ module rv_debug_module_sba (
                                     dmi_resp_data <= (dmactive) ? 
                                         (32'h000000A2 | 
                                         (cpu_halted ? 32'h00000300 : 32'h00000C00) | 
-                                        (havereset  ? 32'h00030000 : 32'h00000000)) 
+                                        // 2026-12-01: any/allhavereset la bit 19:18 (truoc day
+                                        // dat nham vao 17:16 = any/allresumeack, nen OpenOCD
+                                        // khong bao gio thay havereset va resumeack chi dung
+                                        // nho trung bit).  resumeack nay la co rieng.
+                                        (havereset  ? 32'h000C0000 : 32'h00000000) |
+                                        (resumeack  ? 32'h00030000 : 32'h00000000)) 
                                         : 32'h00000002; 
                                     state <= RESP; 
                                 end
@@ -221,12 +233,18 @@ module rv_debug_module_sba (
                                 default: begin dmi_resp_data <= 32'h0; state <= RESP; end
                             endcase
                         end
+                        // 2026-12-01: op 0/3 (nop / reserved) van phai tra loi.  Truoc
+                        // day DM bo qua -> rv_jtag_dtm giu dmi_req_valid mai mai
+                        // (dmireset / TLR khong go duoc, dmihardreset khong co) =
+                        // khoa JTAG den khi trst_n.
+                        else begin dmi_resp_data <= 32'h0; state <= RESP; end
                     end
                 end
 
                 RESP: begin
                     dmi_resp_valid <= 1'b1;
                     cpu_resume_req <= 1'b0; // AUTO-CLEAR để tạo xung đúng 1 nhịp
+                    if (cpu_resume_req) resumeack <= 1'b1; // 2026-12-01: xung resume da phat
                     
                     if (!req_valid_sys) begin 
                         dmi_resp_valid <= 1'b0;

@@ -142,6 +142,8 @@ module axi_ram #(
     reg                  r_incr_reg;
     reg [7:0]            r_count_reg;
     reg                  r_error_reg;
+    // 2026-12-01 (tb_axi_ram T6) - AR da bat tay cung chu ky voi AW, cho sau B.
+    reg                  r_pend_reg;
 
     // Hard-macro SRAM interface
     reg         mem_read;
@@ -252,6 +254,7 @@ module axi_ram #(
             r_incr_reg     <= 1'b0;
             r_count_reg    <= 8'b0;
             r_error_reg    <= 1'b0;
+            r_pend_reg     <= 1'b0;
         end else begin
             case (state)
                 // ---------------------------------------------------------
@@ -279,6 +282,22 @@ module axi_ram #(
                         s_axi_arready <= 1'b0;
                         s_axi_wready  <= 1'b1;
                         state         <= S_W_WAIT;
+
+                        // 2026-12-01 - SUA LOI (tb_axi_ram T6).  ARREADY cung
+                        // dang = 1 o canh nay, nen neu ARVALID = 1 thi theo AXI
+                        // bat tay AR DA XONG.  Truoc day FSM chi nhan AW va bo
+                        // mat AR -> master cho R mai mai (treo bus).  Chot AR lai
+                        // va phuc vu ngay sau khi B cua lenh ghi xong.
+                        // (s_axi_arready luon bang s_axi_awready = 1 o day.)
+                        if (s_axi_arvalid) begin
+                            r_id_reg    <= s_axi_arid;
+                            r_addr_reg  <= s_axi_araddr;
+                            r_len_reg   <= s_axi_arlen;
+                            r_incr_reg  <= (s_axi_arburst == AXI_BURST_INCR);
+                            r_count_reg <= 8'd0;
+                            r_error_reg <= ar_request_invalid;
+                            r_pend_reg  <= 1'b1;
+                        end
                     end else if (s_axi_arvalid && s_axi_arready) begin
                         r_id_reg      <= s_axi_arid;
                         r_addr_reg    <= s_axi_araddr;
@@ -377,9 +396,27 @@ module axi_ram #(
                     s_axi_wready <= 1'b0;
                     if (s_axi_bvalid && s_axi_bready) begin
                         s_axi_bvalid  <= 1'b0;
-                        s_axi_awready <= 1'b1;
-                        s_axi_arready <= 1'b1;
-                        state         <= S_IDLE;
+                        if (r_pend_reg) begin
+                            // AR da nhan cung chu ky voi AW: phuc vu ngay,
+                            // giong nhanh AR o S_IDLE (READY van = 0).
+                            r_pend_reg   <= 1'b0;
+                            s_axi_rid    <= r_id_reg;
+                            s_axi_rvalid <= 1'b0;
+                            s_axi_rlast  <= 1'b0;
+                            if (r_error_reg) begin
+                                s_axi_rdata  <= 32'b0;
+                                s_axi_rresp  <= AXI_SLVERR;
+                                s_axi_rlast  <= (r_len_reg == 8'd0);
+                                s_axi_rvalid <= 1'b1;
+                                state        <= S_R_SEND;
+                            end else begin
+                                state        <= S_R_ISSUE;
+                            end
+                        end else begin
+                            s_axi_awready <= 1'b1;
+                            s_axi_arready <= 1'b1;
+                            state         <= S_IDLE;
+                        end
                     end
                 end
 

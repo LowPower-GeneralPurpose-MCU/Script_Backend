@@ -96,7 +96,10 @@ module apb_timer #(
     // -------------------------------------------------------------------------
     // Bo dem
     // -------------------------------------------------------------------------
-    wire tick     = cen && (psc_cnt == psc);
+    // >= (khong ==): giam PSC khi psc_cnt dang lon hon gia tri moi thi bo dem
+    // phai tick ngay, khong duoc dem vong qua 0xFFFF (dung toi 65536 chu ky -
+    // tb_apb_timer.sv T4/T5, 2026-12-01).
+    wire tick     = cen && (psc_cnt >= psc);
     wire overflow = tick && (cnt >= arr);
 
     // -------------------------------------------------------------------------
@@ -222,7 +225,7 @@ module apb_timer #(
             end else if (wr_cnt) begin
                 cnt <= pwdata;
             end else if (cen) begin
-                psc_cnt <= (psc_cnt == psc) ? 16'd0 : psc_cnt + 16'd1;
+                psc_cnt <= (psc_cnt >= psc) ? 16'd0 : psc_cnt + 16'd1;
                 if (tick)
                     cnt <= overflow ? 32'd0 : cnt + 32'd1;
             end

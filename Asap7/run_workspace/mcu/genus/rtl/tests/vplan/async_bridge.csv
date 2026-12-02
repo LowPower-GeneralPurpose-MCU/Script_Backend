@@ -1,0 +1,17 @@
+ID,Item,Sub item 1,Sub item 2,Method,Class,Test sequence,Formal assertion,Pass condition,Test,Coverage,Plan Start,Plan End,Actual Start,Actual End,PIC,Status
+1,Moi truong,Phu thuoc,cdc_async_fifo_wrapper,Review,Function,Bien dich hai cau voi RTL hien tai,,"Ca hai cau goi cdc_async_fifo_wrapper - module da bi go 2026-09-11 (cdc_bridge.v). tb cung cap wrapper mo hinh boc async_fifo TYPE 0 (FWFT, depth 2^DEPTH_LOG2). Hai cau KHONG duoc instance trong SoC (mot mien clock)",all,-,2026-12-01,2026-12-01,,,Claude,PLAN
+2,apb_async_bridge,Reset,Gia tri mac dinh,Direct,Function,s_rst_n / m_rst_n 0 -> 1,,s_apb_pready=0 pslverr=0 prdata=0; m_apb_psel=penable=0,T1,stmt: nhanh reset,2026-12-01,2026-12-01,,,Claude,PLAN
+3,apb_async_bridge,Ghi,Ghi qua CDC,Direct,Function,APB ghi 16 dia chi ngau nhien (s_clk 10 ns -> m_clk 7 ns),APB phia m: psel truoc penable; paddr/pwrite/pwdata on dinh khi psel,Slave phia m nhan dung addr/data; s_apb_pready len dung 1 lan / lenh,T2,branch: S_IDLE/S_WAIT/M_*,2026-12-01,2026-12-01,,,Claude,PLAN
+4,apb_async_bridge,Doc,Doc qua CDC,Direct,Function,Doc lai cac dia chi da ghi,,s_apb_prdata = du lieu da ghi,T2,toggle: prdata/resp_din,2026-12-01,2026-12-01,,,Claude,PLAN
+5,apb_async_bridge,Loi,pslverr,Direct,Function,Truy cap dia chi slave bao loi (paddr[11:8]=F),,s_apb_pslverr = 1 dung lenh do; lenh sau ve 0,T2,toggle: pslverr,2026-12-01,2026-12-01,,,Claude,PLAN
+6,apb_async_bridge,Wait state,m_apb_pready tre,Random,Function,Slave phia m chen 0..4 chu ky cho,,Ket qua dung; M_ACCESS giu toi pready,T2,branch: M_ACCESS pready 0/1,2026-12-01,2026-12-01,,,Claude,PLAN
+7,apb_async_bridge,So lenh,Moi lenh APB thuc hien DUNG 1 lan phia m,Direct,Function,Dem giao dich phia m so voi phia s,,So giao dich m = so giao dich s (khong lap lenh o chu ky pready=1),T2,cond: psel && penable && !req_full,2026-12-01,2026-12-01,,,Claude,PLAN
+8,apb_async_bridge,Clock,Ti le nguoc,Random,Function,Instance thu hai s_clk 7 ns -> m_clk 13 ns,,Nhu muc 3-7,T3,toggle,2026-12-01,2026-12-01,,,Claude,PLAN
+9,axi_async_bridge,AW,Luong qua CDC,Random,Function,"300 lenh AW ngau nhien (id, addr, len, size, burst, prot); awvalid ngau nhien phia s, awready ngau nhien phia m",AXI: m_axi_awvalid giu va payload on dinh khi !awready,Scoreboard: dung thu tu va dung tung bit,T4,toggle: aw_din 53 bit,2026-12-01,2026-12-01,,,Claude,PLAN
+10,axi_async_bridge,W,Luong qua CDC,Random,Function,300 nhip W (data/strb/last),Nhu tren cho W,Nhu tren,T4,toggle: w_din,2026-12-01,2026-12-01,,,Claude,PLAN
+11,axi_async_bridge,B,Luong nguoc,Random,Function,300 phan hoi B (id/resp) tu phia m,s_axi_bvalid on dinh khi !bready,Nhu tren,T4,toggle: b_din,2026-12-01,2026-12-01,,,Claude,PLAN
+12,axi_async_bridge,AR,Luong qua CDC,Random,Function,300 lenh AR ngau nhien,Nhu AW,Nhu tren,T4,toggle: ar_din,2026-12-01,2026-12-01,,,Claude,PLAN
+13,axi_async_bridge,R,Luong nguoc,Random,Function,300 nhip R (id/data/resp/last),s_axi_rvalid on dinh khi !rready,Nhu tren,T4,toggle: r_din,2026-12-01,2026-12-01,,,Claude,PLAN
+14,axi_async_bridge,Backpressure,FIFO day,Direct,Corner,Phia nhan dung ready lau (DEPTH_LOG2=2),,*ready phia gui ve 0 khi FIFO day; khong mat / lap muc,T4,branch: full,2026-12-01,2026-12-01,,,Claude,PLAN
+15,axi_async_bridge,Clock,Ti le nguoc,Random,Function,s_clk 5 ns / m_clk 7 ns va s_clk 9 ns / m_clk 4 ns,,Nhu muc 9-13,T4/T5,-,2026-12-01,2026-12-01,,,Claude,PLAN
+16,Coverage,Muc tieu,Code coverage DUT,Coverage,Metric,COV=1 ./run_block_sim.sh async_bridge,,stmt/branch/cond = 100%; toggle >= 95%,toan bo,stmt/branch/cond/toggle,2026-12-01,2026-12-01,,,Claude,PLAN

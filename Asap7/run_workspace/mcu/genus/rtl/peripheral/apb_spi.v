@@ -81,7 +81,11 @@ module apb_spi #(
                 endcase
             end
             
-            if (psel && !penable && !pwrite) begin
+            // SUA 2026-12-01 (tb_apb_spi): them !pready. apb_interconnect che
+            // penable khi slave bao pready, nen o canh cuoi pha ACCESS slave lai
+            // thay psel=1 penable=0 - giong pha SETUP - va giai ma doc LAN HAI:
+            // moi lenh doc RX_DATA pop HAI byte. pready=1 chi o canh do.
+            if (psel && !penable && !pwrite && !pready) begin
                 case (paddr[11:0])
                     12'h000: prdata <= {30'b0, reg_ctrl};
                     12'h004: prdata <= {31'b0, cs_n};
@@ -179,6 +183,11 @@ module apb_spi #(
                         sclk_reg <= ~sclk_reg;
                         state <= PHASE2;
                         if (reg_ctrl_core[0] == 0) spi_rx_shift <= {spi_rx_shift[6:0], miso_sync2}; // CPHA=0
+                        // SUA 2026-12-01 (tb_apb_spi): CPHA=1 day bit MOSI moi o
+                        // canh DAU (tru bit 7 da co san tu IDLE). Ban cu dich o canh
+                        // SAU - chinh canh slave lay mau - MOSI va SCLK doi cung
+                        // mot canh pclk => vi pham hold o slave.
+                        else if (bit_cnt != 0) spi_tx_shift <= {spi_tx_shift[6:0], 1'b0};
                     end else clk_cnt <= clk_cnt + 1;
                 end
                 
@@ -194,7 +203,7 @@ module apb_spi #(
                             state <= IDLE;
                         end else begin
                             bit_cnt <= bit_cnt + 1;
-                            spi_tx_shift <= {spi_tx_shift[6:0], 1'b0};
+                            if (reg_ctrl_core[0] == 0) spi_tx_shift <= {spi_tx_shift[6:0], 1'b0}; // CPHA=0
                             state <= PHASE1;
                         end
                     end else clk_cnt <= clk_cnt + 1;

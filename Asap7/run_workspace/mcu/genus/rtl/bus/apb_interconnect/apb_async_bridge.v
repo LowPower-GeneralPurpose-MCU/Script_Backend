@@ -80,7 +80,13 @@ module apb_async_bridge #(
 
             case (s_state)
                 S_IDLE: begin
-                    if (s_apb_psel && s_apb_penable && !req_full) begin
+                    // SUA 2026-12-01 (tb_async_bridge): them !s_apb_pready. O chu
+                    // ky pready = 1 FSM da ve S_IDLE nhung master van giu psel &
+                    // penable (no ket thuc o canh nay) -> lenh vua xong bi day
+                    // vao FIFO LAN HAI: phia m thuc hien lap (ghi FIFO 2 lan) va
+                    // moi phan hoi sau lech mot lenh (doc ra du lieu lenh truoc,
+                    // pready gia khi khong co giao dich).
+                    if (s_apb_psel && s_apb_penable && !s_apb_pready && !req_full) begin
                         req_wr <= 1'b1;
                         s_state <= S_WAIT;
                     end

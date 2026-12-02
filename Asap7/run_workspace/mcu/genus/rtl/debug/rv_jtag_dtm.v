@@ -96,10 +96,17 @@ module rv_jtag_dtm #(
                             busy_captured <= 1'b0;
                         end
                     end
+                    // 2026-12-01: BYPASS (0x1F) va moi IR khong dung phai la thanh
+                    // ghi 1 bit capture 0 (IEEE 1149.1 / RISC-V Debug 6.1.2).
+                    // Truoc day roi vao nhanh 32 bit va giu gia tri cu -> chuoi
+                    // nhieu TAP bi lech 31 bit, dem thiet bi sai.
+                    else dr_shift[0] <= 1'b0;
                 end
                 SDR: begin
                     if (ir == IR_DMI) dr_shift <= {tdi, dr_shift[ABITS+33:1]};
-                    else              dr_shift[31:0] <= {tdi, dr_shift[31:1]};
+                    else if (ir == IR_IDCODE || ir == IR_DTMCS)
+                                      dr_shift[31:0] <= {tdi, dr_shift[31:1]};
+                    else              dr_shift[0] <= tdi; // 2026-12-01: BYPASS 1 bit
                 end
             endcase
 

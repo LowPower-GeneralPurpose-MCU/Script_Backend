@@ -278,21 +278,29 @@ if {$MCU_RO_PTRS eq "0x0"} {
 if {[llength $MCU_RO_PTRS] != 11} {
     error "TRNG ring oscillator: tim thay [llength $MCU_RO_PTRS] cell, doi 11"
 }
-# RO-PUF (ro_puf.v): 256 RO x (1 NAND2x1 + 6 INVx1) = 1792 cell. Loc theo loai
-# cell vi ten generate (g_pair[i].u_ro_a) phu thuoc cach Genus dat ten.
+# RO-PUF (ro_puf.v): 256 RO x (1 NAND2x1 + 6 INVx1) = 1792 cell.
+# Loc theo loai cell VA theo ten instance RO (u_ro_a / u_ro_b): chi loc theo
+# loai cell duoi *u_puf* thi dem ca INVx1/NAND2x1 cua FSM va cua bo dem ripple
+# (q <= ~q, them 2026-12-02) -> tong > 1792 va KHOI 0 dung oan. Ten generate
+# co the la "g_pair[3].u_ro_a" hoac "g_pair_3__u_ro_a" tuy Genus; ca hai deu
+# chua "u_ro_a"/"u_ro_b" nen so bang regexp, khong dung mau dbGet (dau []).
 set MCU_PUF_RO_PTRS {}
 set puf_ptrs [dbGet -p top.insts.name *u_puf*]
 if {$puf_ptrs ne "0x0"} {
     foreach p $puf_ptrs {
-        if {[dbGet $p.cell.name] in {INVx1_ASAP7_75t_R NAND2x1_ASAP7_75t_R}} {
+        if {[dbGet $p.cell.name] in {INVx1_ASAP7_75t_R NAND2x1_ASAP7_75t_R} &&
+            [regexp {u_ro_[ab]} [dbGet $p.name]]} {
             lappend MCU_PUF_RO_PTRS $p
         }
     }
 }
 if {[llength $MCU_PUF_RO_PTRS] != 1792} {
-    error "PUF ring oscillator: tim thay [llength $MCU_PUF_RO_PTRS] cell, doi 1792"
+    error "PUF ring oscillator: tim thay [llength $MCU_PUF_RO_PTRS] cell (INVx1/NAND2x1 duoi u_ro_a/u_ro_b), doi 1792"
 }
+# Dat dont_touch qua con tro: get_cells theo ten hong voi ten co dau [] cua RO PUF.
 foreach ro_ptr [concat $MCU_RO_PTRS $MCU_PUF_RO_PTRS] {
-    set_dont_touch [get_cells [dbGet $ro_ptr.name]] true
+    if {[catch {dbSet $ro_ptr.dontTouch true}]} {
+        set_dont_touch [get_cells [dbGet $ro_ptr.name]] true
+    }
 }
 puts "TRNG RO: dont_touch tren [llength $MCU_RO_PTRS] cell, PUF RO: [llength $MCU_PUF_RO_PTRS] cell"

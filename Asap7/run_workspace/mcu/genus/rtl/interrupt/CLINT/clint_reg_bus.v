@@ -269,12 +269,23 @@ module clint_axi4_slave #(
     // Ta latch vào r_pipe_* ở cycle tiếp theo.
     reg [31:0] r_pipe_data;
     reg [1:0]  r_pipe_resp;
+    // [SUA 2026-12-01] RID chot cung beat. Truoc day s_axi_rid = rd_id, ma rd_id
+    // bi AR ke tiep ghi de (arready=1 o RD_IDLE) trong khi beat cu con cho
+    // rready -> RID doi khi rvalid=1 (vi pham AXI, interconnect tra sai master).
+    reg [ID_W-1:0] r_pipe_id;
     reg        r_pipe_last;
     reg        r_pipe_valid;
     
     // Cho phép fetch beat tiếp theo: khi pipeline trống hoặc
     // master đang nhận beat hiện tại (space available)
     wire rd_can_fetch = !r_pipe_valid || (s_axi_rvalid && s_axi_rready);
+
+    // [SUA 2026-12-01] Bus noi bo chi co MOT cong; beat ghi duoc uu tien (mux
+    // reg_req ben duoi). Truoc day FSM doc van chot reg_rsp_rdata_i dung chu ky
+    // bus dang phuc vu lenh ghi -> doc tra ve 0 (tb_clint T10). Nay doc chi
+    // tien khi bus ranh. Beat ghi cua giao dich da loi (wr_err) khong dung bus.
+    wire wr_uses_bus = (wr_state == WR_BURST) && s_axi_wvalid && !wr_err;
+    wire rd_go       = rd_can_fetch && !wr_uses_bus;
 
     //  Read FSM 
     always @(posedge clk_i or negedge rst_ni) begin
@@ -290,6 +301,7 @@ module clint_axi4_slave #(
             r_pipe_data    <= 32'h0;
             r_pipe_resp    <= `AXI_OKAY;
             r_pipe_last    <= 1'b0;
+            r_pipe_id      <= {ID_W{1'b0}};
         end else begin
 
             // Xóa pipeline khi master nhận beat (trước khi set lại)
@@ -310,7 +322,8 @@ module clint_axi4_slave #(
                     end
                 end
                 RD_FETCH: begin
-                    if (rd_can_fetch) begin
+                    if (rd_go) begin
+                        r_pipe_id    <= rd_id;
                         r_pipe_data  <= reg_rsp_rdata_i;
                         r_pipe_resp  <= (rd_err || reg_rsp_error_i) ? `AXI_SLVERR : `AXI_OKAY;
                         r_pipe_last  <= rd_last_pending;
@@ -332,7 +345,8 @@ module clint_axi4_slave #(
                 end
                 //  BURST: stream beats còn lại 
                 RD_BURST: begin
-                    if (rd_can_fetch) begin
+                    if (rd_go) begin
+                        r_pipe_id    <= rd_id;
                         r_pipe_data  <= reg_rsp_rdata_i;
                         r_pipe_resp  <= (rd_err || reg_rsp_error_i) ? `AXI_SLVERR : `AXI_OKAY;
                         r_pipe_last  <= rd_last_pending;
@@ -357,7 +371,7 @@ module clint_axi4_slave #(
 
     //  R channel output (từ pipeline register) 
     always @(*) begin
-        s_axi_rid    = rd_id;
+        s_axi_rid    = r_pipe_id;
         s_axi_rdata  = r_pipe_data;
         s_axi_rresp  = r_pipe_resp;
         s_axi_rlast  = r_pipe_last;
@@ -370,7 +384,10 @@ module clint_axi4_slave #(
         reg_req_wdata_o = 32'h0;
         reg_req_wstrb_o = 4'h0;
         
-        if (wr_state == WR_BURST && s_axi_wvalid) begin
+        // [SUA 2026-12-01] Giao dich ghi da bi danh dau loi (AW sai: lech, size,
+        // WRAP; hoac beat truoc ngoai ban do) KHONG ghi vao thanh ghi nua - truoc
+        // day van ghi (vd ghi 0x4001 sua mtimecmp lo) du tra SLVERR.
+        if (wr_uses_bus) begin
             //  Write beat -> regfile 
             reg_req_valid_o = 1'b1;
             reg_req_write_o = 1'b1;
@@ -482,8 +499,13 @@ module clint_regfile #(
     assign mtcmp_hart_idx = mtcmp_offset[3 + HART_IDX_W - 1 : 3];
 
     // Hart index OOB check (chuyển sang integer để compare)
-    wire msip_hart_ok  = ({1'b0, msip_hart_idx}  < NUM_HARTS);
-    wire mtcmp_hart_ok = ({1'b0, mtcmp_hart_idx} < NUM_HARTS);
+    // [SUA 2026-12-01] So sanh TOAN BO chi so hart trong vung, khong chi
+    // HART_IDX_W bit thap: truoc day voi 1 hart, msip 0x8/0x10.. va mtimecmp
+    // 0x4010.. bi "alias" ve hart 0 (ghi de im lang, khong SLVERR).
+    wire [11:0] msip_word   = req_addr_i[13:2];      // (addr) / 4, vung 0x0000-0x3FFF
+    wire [11:0] mtcmp_dword = mtcmp_offset[14:3];    // (addr - 0x4000) / 8
+    wire msip_hart_ok  = (msip_word   < NUM_HARTS);
+    wire mtcmp_hart_ok = (mtcmp_dword < NUM_HARTS);
 
     // Final address error
     wire addr_error = req_valid_i && (
