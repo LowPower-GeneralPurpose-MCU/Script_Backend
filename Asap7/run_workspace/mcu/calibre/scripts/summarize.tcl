@@ -249,6 +249,11 @@ proc summarize_drc {} {
     lappend out "  GDS     : [stamp $gds]"
     lappend out "  deck    : [expr {[info exists CFG(DRC_DECK)] ? $CFG(DRC_DECK) : {?}}]\
  (run_drc/asap7_drc.rul: 6 lenh dac ta da comment)"
+    if {[info exists CFG(DRC_EXCLUDE_CELLS)] && $CFG(DRC_EXCLUDE_CELLS) ne ""} {
+        lappend out "  exclude : EXCLUDE CELL $CFG(DRC_EXCLUDE_CELLS) (hop den SRAM, khong kiem ben trong)"
+    } else {
+        lappend out "  exclude : khong (kiem ca hop den SRAM)"
+    }
     if {$PRECISION_NOTE ne ""} {
         lappend out "  dbu     : $PRECISION_NOTE"
     }

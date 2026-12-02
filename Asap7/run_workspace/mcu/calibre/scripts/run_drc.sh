@@ -115,6 +115,10 @@ for g in $groups; do
     echo "DRC RESULTS DATABASE \"$DESIGN.$g.drc.db\" ASCII" >> $cal
     echo "DRC SUMMARY REPORT \"$DESIGN.$g.drc.sum\" HIER"   >> $cal
     echo "DRC MAXIMUM RESULTS $DRC_MAX_RESULTS"             >> $cal
+    # Hop den SRAM (project_setup.tcl HGVAR_DRC_EXCLUDE_CELLS); rong = kiem ca SRAM
+    if [ -n "$DRC_EXCLUDE_CELLS" ]; then
+        echo "EXCLUDE CELL $DRC_EXCLUDE_CELLS"              >> $cal
+    fi
     sed 's/^/DRC SELECT CHECK /' rules_$g.list              >> $cal
 
     # include main rule file
