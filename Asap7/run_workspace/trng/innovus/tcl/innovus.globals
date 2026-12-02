@@ -2,6 +2,11 @@ source ./tcl/project_config.tcl
 
 setLibraryUnit -time 1ns -cap 1pf
 
+# SDC Genus (ps/fF) -> ns/pF cho Innovus, giong mcu/innovus/preflight.tcl
+file mkdir [file dirname $INNOVUS_SDC]
+source $PREPARE_SDC_TCL
+prepare_innovus_sdc $SYN_SDC $INNOVUS_SDC $INNOVUS_PATH_GROUPS
+
 # Khoi TRNG khong co SRAM: chi tech LEF + LEF std cell RVT/LVT
 set init_lef_file [concat [list $TECH_LEF] $CELL_LEFS]
 set init_verilog $SYN_NETLIST

@@ -27,7 +27,7 @@ create_delay_corner \
     -rc_corner rc_typ
 create_constraint_mode \
     -name mode_func \
-    -sdc_files $SYN_SDC
+    -sdc_files $INNOVUS_SDC
 create_analysis_view \
     -name view_tt \
     -constraint_mode mode_func \

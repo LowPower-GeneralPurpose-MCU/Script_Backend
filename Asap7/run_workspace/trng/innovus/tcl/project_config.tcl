@@ -15,6 +15,13 @@ foreach f [list $SYN_NETLIST $SYN_SDC $RO_LIST] {
     }
 }
 
+# SDC Genus o ps/fF; Innovus bo qua set_units (TCLCMD-1461) va dung 1ns/1pF
+# (setLibraryUnit) -> phai doi so sang ns/pF bang bo chuyen cua mcu, neu khong
+# clock 4000 se thanh 4000 ns. innovus.globals sinh file nay truoc init_design.
+set INNOVUS_SDC         [file join $INNOVUS_DIR outputs ${TOP}_syn.innovus.sdc]
+set INNOVUS_PATH_GROUPS [file join $INNOVUS_DIR outputs ${TOP}_syn.innovus_groups.tcl]
+set PREPARE_SDC_TCL     [file join $FLOW_ROOT .. mcu innovus tcl prepare_innovus_sdc.tcl]
+
 # GDS std cell cho streamOut -merge (giong mcu)
 set STD_GDS_FILES [list \
     [mcu_resolve_path RVT_CELL_GDS {ASAP7_RVT_GDS_FILE} \
@@ -40,8 +47,12 @@ set MIN_CORE    [trng_len 15.0]      ;# canh loi toi thieu (du cho luoi M6/M7 + 
 set RING_WIDTH    [trng_len 0.136]
 set RING_SPACING  [trng_len 0.134]
 set RING_OFFSET   [trng_len 0.134]   ;# loi -> mep trong VDD (0.5 row, chinh duoc)
-set CORE_MARGIN_ROWS 2.5
-set CORE_MARGIN   [expr {$CORE_MARGIN_ROWS * $ROW_H}]
+# floorPlan lam tron margin len boi 0.036 (track M2/M3): 0.675 -> 0.684 = 2.53 row
+# (IMPFP-4026, run 2026-12-02 12:11). Lay boi lon nhat cua 0.108 (= BCNN cua
+# 0.036 va site 0.054) <= 2.5 row -> 0.648 um = 2.4 row, khong bi lam tron.
+set CORE_MARGIN_MAX_ROWS 2.5
+set MARGIN_SNAP   [trng_len 0.108]
+set CORE_MARGIN   [expr {floor($CORE_MARGIN_MAX_ROWS * $ROW_H / $MARGIN_SNAP + 1e-9) * $MARGIN_SNAP}]
 # mep ngoai VSS tinh tu loi: offset + VDD + spacing + VSS (= 2 row khi offset 0.134)
 set RING_OUTER    [expr {$RING_OFFSET + 2 * $RING_WIDTH + $RING_SPACING}]
 

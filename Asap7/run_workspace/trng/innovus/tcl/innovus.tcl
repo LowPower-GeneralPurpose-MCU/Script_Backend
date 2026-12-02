@@ -26,6 +26,8 @@ if {$in_mem ne "" && $in_mem ne "0x0" && $in_mem ne "0"} {
 # BUOC 0 - Nap thiet ke
 # ==========================================================================
 init_design
+# group_path khong duoc doc trong SDC cua constraint mode (TA-976) -> source rieng
+if {[file isfile $INNOVUS_PATH_GROUPS]} { source $INNOVUS_PATH_GROUPS }
 setDesignMode -process 7
 setDesignMode -bottomRoutingLayer 2 -topRoutingLayer 7
 setAnalysisMode -analysisType onChipVariation -cppr both
@@ -58,10 +60,12 @@ if {[lsearch -exact $MCU_HOLD_VIEWS view_ff] >= 0} {
 }
 
 # ---------------------------------------------------------------- RO cells
-# Tra ten -> con tro bang dict (ten co the chua [] - khong dung mau dbGet)
+# Tra ten -> con tro bang dict (ten co the chua [] - khong dung mau dbGet).
+# `dbGet top.insts` da tra con tro; `dbGet -p` ma khong co mau -> IMPTCM-113.
+# `.name` co [] bi boc {} (memory innovus-dbget) -> lindex.
 set inst_by_name [dict create]
-foreach p [dbGet -p top.insts] {
-    dict set inst_by_name [dbGet $p.name] $p
+foreach p [dbGet top.insts] {
+    dict set inst_by_name [lindex [dbGet $p.name] 0] $p
 }
 set RO_PTRS {}
 set fp [open $RO_LIST r]
@@ -95,7 +99,7 @@ foreach p $RO_PTRS {
     set ro_w [expr {$ro_w + [dbGet $p.cell.size_x]}]
 }
 set std_area 0.0
-foreach p [dbGet -p top.insts] {
+foreach p [dbGet top.insts] {
     set std_area [expr {$std_area + [dbGet $p.cell.size_x] * [dbGet $p.cell.size_y]}]
 }
 set side [expr {max(sqrt($std_area / $TARGET_UTIL), $MIN_CORE, $ro_w + 2 * $RO_X_OFFSET)}]
@@ -141,8 +145,9 @@ foreach {net offset} [list VDD $RING_OFFSET \
 
 # Kiem: hop bao ring VSS phai dung bang loi -/+ RING_OUTER (bat IMPPP-152 noi rong)
 set vss_box {}
-foreach w [dbGet -p -e top.nets.sWires {.net.name eq "VSS"}] {
-    set b [lindex [dbGet $w.box] 0]
+set vss_net [dbGet -p top.nets.name VSS]
+if {$vss_net eq "" || $vss_net eq "0x0"} { error "Khong co net VSS" }
+foreach b [dbGet -e $vss_net.sWires.box] {
     if {$vss_box eq ""} {
         set vss_box $b
     } else {
@@ -203,7 +208,7 @@ editTrim -nets {VDD VSS}
 set core_llx [dbGet top.fPlan.coreBox_llx]
 set core_lly [dbGet top.fPlan.coreBox_lly]
 set row_orient [dict create]
-foreach r [dbGet -p top.fPlan.rows] {
+foreach r [dbGet top.fPlan.rows] {
     dict set row_orient [format %.4f [dbGet $r.box_lly]] [dbGet $r.orient]
 }
 # Thu tu tang: NAND (tang 0) roi gen_inv[0..9] (tang 1..10)
