@@ -59,3 +59,6 @@ for d in tmp/innovus_*; do [ -d "$d" ] && echo "  $d: $(ls "$d" | grep -E '\.gds
 echo "== GDS/LEF macro"
 find results \( -name '*.gds' -o -name '*.lef' \) 2>/dev/null
 echo "== Thu muc lam viec: $PWD"
+
+# Gom log/tcl/netlist vao Script_Backend va push (NO_PUSH=1 de bo qua push)
+OFR_DIR="$OFR_DIR" bash "$SHIM_DIR/collect_debug.sh"
