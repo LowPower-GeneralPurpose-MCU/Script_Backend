@@ -179,12 +179,19 @@ def main(argv):
     for name in order:
         block, _ = pins[name]
         if name in pg:
-            add = ["    PORT", "      LAYER M4 ;"]
+            # Rail M4 vao CUNG PORT voi soi M3 goc, khong phai PORT moi.  Trong
+            # GDS soi M3 noi rail M4 bang V3 (vdd y 16.86/33.444, vss
+            # 16.98/33.324) nhung doan noi va V3 nam trong OBS -> hai PORT rieng
+            # thi verifyConnectivity bao soi M3 la terminal ho: KHOI 10 run
+            # 2026-12-03 22:05, 168 loi = 84 macro x vdd/vss.
+            port_end = len(block) - 2
+            if block[port_end].strip() != "END":
+                raise SystemExit("PIN %s: khong thay END cua PORT" % name)
+            add = ["      LAYER M4 ;"]
             for r in pg[name]:
                 add.append("        RECT %s %s %s %s ;" % tuple(
                     fmt(v) for v in (ce(r[0], g), ce(r[1], g), fl(r[2], g), fl(r[3], g))))
-            add.append("    END")
-            block = block[:-1] + add + block[-1:]
+            block = block[:port_end] + add + block[port_end:]
         out.extend(block)
     out.append("  OBS")
     for layer in ("M1", "M2"):
