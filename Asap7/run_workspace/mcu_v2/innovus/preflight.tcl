@@ -133,7 +133,9 @@ foreach {master expected lib lef size_1x} [list \
         if {[lsearch -exact $lef_only $base] >= 0} {
             continue
         }
-        if {![regexp [format {pin[ \t\r\n]*\([ \t\r\n]*"?%s} $base] $lib_text]} {
+        # OpenFinRAM .lib khai A/D/Q/sdel la `bus (A)`, khong phai `pin (A[0])`
+        # -> phai chap nhan ca bus, neu khong bao nham (run 2026-12-03).
+        if {![regexp [format {\m(pin|bus)[ \t\r\n]*\([ \t\r\n]*"?%s\M} $base] $lib_text]} {
             lappend lef_only $base
         }
     }

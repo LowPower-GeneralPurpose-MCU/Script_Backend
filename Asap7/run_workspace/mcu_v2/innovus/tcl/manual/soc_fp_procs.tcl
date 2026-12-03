@@ -275,6 +275,14 @@ proc soc_col_x {group col w} {
     return $x
 }
 
+# Buoc doc giua hai SRAM trong mot cot = (cao macro + khe) lam tron LEN boi so
+# row.  OpenFinRAM cao 50.328 / 38.988 um, khong chia het row 0.270 -> ban cu
+# lay y = row*(h+gap) roi snap_near, lam tron XUONG mat 0.108 um cua khe:
+# 0.972 < 1.080, KHOI 4 bao 42 loi (run 2026-12-03 21:11).
+proc soc_macro_row_pitch {h} {
+    return [soc_snap_up [expr {$h + $::SOC_MACRO_GAP}] $::SOC_ROW_H]
+}
+
 # Kich thuoc mot cum khi xep cols x rows (khe SOC_MACRO_GAP, kenh soc_col_gap).
 # Tra ve {cum_w cum_h macro_w macro_h so_hang}.
 proc soc_group_dims {group} {
@@ -286,10 +294,10 @@ proc soc_group_dims {group} {
         set used_rows [expr {min($rows, $count)}]
         set used_cols [expr {int(ceil(double($count) / $used_rows))}]
         lassign [soc_macro_size $kind] w h
-        set gap $::SOC_MACRO_GAP
+        set pitch [soc_macro_row_pitch $h]
         return [list \
             [expr {[soc_col_x $name [expr {$used_cols - 1}] $w] + $w}] \
-            [expr {$used_rows * $h + ($used_rows - 1) * $gap}] \
+            [expr {($used_rows - 1) * $pitch + $h}] \
             $w $h $used_rows]
     }
     error "Khong co nhom SRAM '$group'"
@@ -407,14 +415,14 @@ proc soc_place_group {group x0 y0 status} {
     lassign [soc_group_dims $group] gw gh w h rows
     set core_llx [dbGet top.fPlan.coreBox_llx]
     set core_lly [dbGet top.fPlan.coreBox_lly]
-    set gap $::SOC_MACRO_GAP
+    set pitch [soc_macro_row_pitch $h]
     set index 0
     foreach record [soc_group_records $group] {
         lassign $record name ptr
         set col [expr {$index / $rows}]
         set row [expr {$index % $rows}]
         set x [soc_snap_near [expr {$core_llx + $x0 + [soc_col_x $group $col $w]}] $core_llx $::SOC_SITE_W]
-        set y [soc_snap_near [expr {$core_lly + $y0 + $row * ($h + $gap)}] $core_lly $::SOC_ROW_H]
+        set y [soc_snap_near [expr {$core_lly + $y0 + $row * $pitch}] $core_lly $::SOC_ROW_H]
         set orient [expr {$col % 2 == 0 ? "R0" : "MY"}]
         dbSet $ptr.pStatus unplaced
         placeInstance $name $x $y $orient
