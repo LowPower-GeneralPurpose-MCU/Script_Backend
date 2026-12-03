@@ -506,4 +506,48 @@ Tiep theo: KHOI 11 (CTS)
   Xem ./reports/timing_postCTS_hold/postCTS_hold.summary(.gz)
 12-03 23:42:34 WARNING: buoc nay chua phai buoc cuoi nen flow chay tiep, nhung con so tren phai ve 0 truoc khi ket luan.
 12-03 23:42:42 >>> XONG: KHOI 12: optDesign postCTS
-12-03 23:42:43 innovus 169> 
+12-03 23:42:43 innovus 169> 12-03 23:53:24 ============================================================
+12-03 23:53:24 >>> KHOI 13: routeDesign
+12-03 23:53:24 ============================================================
+12-03 23:53:24 sram_x256x32x1.abs.lef: 64 chan chi co tren M1-M3
+12-03 23:53:24 sram_x128x20x1.abs.lef: 40 chan chi co tren M1-M3
+12-03 23:53:24 WARNING: chan SRAM chi-M3 co net ({u_dcache/DATA_RAM_G_DATA_WAY[0].u_sram/G_SRAM_BANK[0].u_sram/D[0]} {u_dcache/DATA_RAM_G_DATA_WAY[0].u_sram/G_SRAM_BANK[0].u_sram/D[1]} {u_dcache/DATA_RAM_G_DATA_WAY[0].u_sram/G_SRAM_BANK[0].u_sram/D[2]} {u_dcache/DATA_RAM_G_DATA_WAY[0].u_sram/G_SRAM_BANK[0].u_sram/D[3]} {u_dcache/DATA_RAM_G_DATA_WAY[0].u_sram/G_SRAM_BANK[0].u_sram/D[4]}) - KHONG chan M3
+12-03 23:55:40 
+12-04 00:01:38 --- ./verify_rpt/drc_route.rpt
+12-04 00:01:38   loai EndOfLine                       5
+12-04 00:01:38   net  u_dcache/DATA_RAM_G_DATA_WAY[1].u_sram/G_SRAM_BANK[0].macro_q[31]        1
+12-04 00:01:38   net  u_dcache/DATA_RAM_G_DATA_WAY[1].u_sram/G_SRAM_BANK[0].macro_q[4]        1
+12-04 00:01:38   net  u_icache/DATA_RAM_G_DATA_WAY[1].u_sram/G_SRAM_BANK[0].macro_q[0]        1
+12-04 00:01:38   net  u_dcache/DATA_RAM_G_DATA_WAY[0].u_sram/G_SRAM_BANK[0].macro_q[16]        1
+12-04 00:01:38   net  u_itcm/u_mem/G_SRAM_BANK[1].macro_q[13]        1
+12-04 00:01:38   -> 5 vi pham that (0 bo qua: net {}, loai {moi loai}; 0 OFFGRID M4 tai chan macro)
+12-04 00:01:47 >>> XONG: KHOI 13: routeDesign
+12-04 00:01:47 ============================================================
+12-04 00:01:47 >>> KHOI 14: optDesign postRoute
+12-04 00:01:47 ============================================================
+12-04 00:01:48 Net treo con lai: xem reports/dangling_net.rpt
+12-04 00:10:54 soc_fix_cg_hold vong 1 (32 s): 0 latch hold < 0.020
+12-04 00:10:54 soc_fix_cg_hold: them 0 cap HB4xp67_ASAP7_75t_R + BUFx4_ASAP7_75t_R sau 32 s
+12-04 00:10:54   cg_cpu/en_latch_reg          hold slack 0.054 sau 0 cap, chan AND do BUFx8_ASAP7_75t_R keo
+12-04 00:10:54   cg_dbg/en_latch_reg          hold slack 0.049 sau 0 cap, chan AND do BUFx4_ASAP7_75t_R keo
+12-04 00:10:54   cg_uart/en_latch_reg         hold slack 0.051 sau 0 cap, chan AND do BUFx4_ASAP7_75t_R keo
+12-04 00:10:54   cg_tim1/en_latch_reg         hold slack 0.027 sau 0 cap, chan AND do BUFx4_ASAP7_75t_R keo
+12-04 00:10:54   cg_uart1/en_latch_reg        hold slack 0.050 sau 0 cap, chan AND do BUFx4_ASAP7_75t_R keo
+12-04 00:10:54   cg_tim0/en_latch_reg         hold slack 0.052 sau 0 cap, chan AND do BUFx4_ASAP7_75t_R keo
+12-04 00:10:54   cg_cordic/en_latch_reg       hold slack 0.055 sau 0 cap, chan AND do BUFx4_ASAP7_75t_R keo
+12-04 00:10:54   cg_ascon/en_latch_reg        hold slack 0.054 sau 0 cap, chan AND do BUFx4_ASAP7_75t_R keo
+12-04 00:10:54   cg_i2c/en_latch_reg          hold slack 0.049 sau 0 cap, chan AND do BUFx4_ASAP7_75t_R keo
+12-04 00:10:54   cg_spi/en_latch_reg          hold slack 0.048 sau 0 cap, chan AND do BUFx4_ASAP7_75t_R keo
+12-04 00:10:54   cg_gpio/en_latch_reg         hold slack 0.053 sau 0 cap, chan AND do BUFx4_ASAP7_75t_R keo
+12-04 00:10:54   cg_pwm/en_latch_reg          hold slack 0.053 sau 0 cap, chan AND do BUFx4_ASAP7_75t_R keo
+12-04 00:13:37 Chan VDD/VSS std cell (postRoute): 0 ho
+12-04 00:13:47 --- ./verify_rpt/drc_postRoute.rpt
+12-04 00:13:47   loai EndOfLine                       5
+12-04 00:13:47   net  u_dcache/DATA_RAM_G_DATA_WAY[1].u_sram/G_SRAM_BANK[0].macro_q[31]        1
+12-04 00:13:47   net  u_dcache/DATA_RAM_G_DATA_WAY[1].u_sram/G_SRAM_BANK[0].macro_q[4]        1
+12-04 00:13:47   net  u_icache/DATA_RAM_G_DATA_WAY[1].u_sram/G_SRAM_BANK[0].macro_q[0]        1
+12-04 00:13:47   net  u_dcache/DATA_RAM_G_DATA_WAY[0].u_sram/G_SRAM_BANK[0].macro_q[16]        1
+12-04 00:13:47   net  u_itcm/u_mem/G_SRAM_BANK[1].macro_q[13]        1
+12-04 00:13:47   -> 5 vi pham that (0 bo qua: net {}, loai {OFFGRID}; 0 OFFGRID M4 tai chan macro)
+12-04 00:13:47 >>> LOI: KHOI 14: optDesign postRoute: Con 5 vi pham DRC sau ecoRoute - xem verify_rpt/drc_postRoute.rpt truoc khi sang KHOI 15
+12-04 00:13:47 innovus 183> 
