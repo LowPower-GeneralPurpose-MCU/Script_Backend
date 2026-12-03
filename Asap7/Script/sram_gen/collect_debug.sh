@@ -47,6 +47,25 @@ if [ -n "$INV" ]; then
   ls -la "$INV" > "$OUT/innovus/ls.txt"
 fi
 
+# Moi dong ERROR cua log DAY DU (ban copy o tren bi cat giua) - run 19:15 bao
+# "4 error(s)" nhung ban cat chi con 1 dong.
+{
+  for f in "$INV"/innovus.log* "$SYN"/*.log* "$BUILD"/run_*.log; do
+    [ -f "$f" ] || continue
+    echo "== $f"; grep -E '[*][*]ERROR|^Error|ERROR ' "$f" | sort | uniq -c | sort -rn | head -60
+  done
+} > "$OUT/errors.txt" 2>/dev/null
+LVS=$(ls -dt "$BUILD"/tmp/lvs_* 2>/dev/null | head -1)
+if [ -n "$LVS" ]; then
+  mkdir -p "$OUT/lvs"
+  for f in "$LVS"/log_lvs.txt "$LVS"/*.report "$LVS"/*.rep "$LVS"/_run_control.svrf; do
+    [ -f "$f" ] && copy_cut "$f" "$OUT/lvs/$(basename "$f")"
+  done
+fi
+for f in "$BUILD"/v2lvs.log "$INV"/v2lvs.log; do
+  [ -f "$f" ] && copy_cut "$f" "$OUT/innovus/v2lvs.$(basename "$(dirname "$f")").log"
+done
+
 for f in "$BUILD"/run_*.log; do
   [ -f "$f" ] && copy_cut "$f" "$OUT/$(basename "$f")"
 done

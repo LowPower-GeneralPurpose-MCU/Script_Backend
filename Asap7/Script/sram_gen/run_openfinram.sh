@@ -29,6 +29,17 @@ if [ ! -d "$OFR_DIR" ]; then
 fi
 cd "$OFR_DIR" || exit 1
 git submodule update --init --recursive
+
+# OpenFinRAM @751afff goi run_v2lvs() KHONG truyen file CDL nen dung mac dinh
+# hard-code /home/s1111534/asap7/.../asap7sc7p5t_28_R.cdl (may tac gia) ->
+# "v2lvs failed" -> khong co SPICE controller -> buoc LVS macro bi bo.  Tro mac
+# dinh ve CDL ship trong repo (tech/cdl) roi build lai.
+CDL_ABS="$OFR_DIR/build/tech/cdl/asap7sc7p5t_28_R.cdl"
+if grep -q "/home/s1111534/asap7/asap7sc7p5t_28/CDL/LVS/asap7sc7p5t_28_R.cdl" include/innovus_tcl_generator.hpp; then
+  sed -i "s#/home/s1111534/asap7/asap7sc7p5t_28/CDL/LVS/asap7sc7p5t_28_R.cdl#$CDL_ABS#g" include/innovus_tcl_generator.hpp
+  rm -f build/OpenFinRAM
+  echo "== Da sua duong dan CDL mac dinh -> $CDL_ABS (build lai)"
+fi
 mkdir -p build && cd build || exit 1
 [ -d tech ] || cp -r ../tech .
 if [ ! -x ./OpenFinRAM ]; then
