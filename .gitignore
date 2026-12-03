@@ -140,8 +140,18 @@
 # ---------------------------------------------------------------------------
 # Test / testbench (khong dua len repo backend)
 # ---------------------------------------------------------------------------
-Asap7/run_workspace/mcu/genus/rtl/tests/
-Asap7/run_workspace/mcu/netsim/tb/
+**/tests/
+**/test/
+**/tb/
+**/testbench/
+**/Test_bench/
+**/sim_work*/
+**/xsim.dir/
+**/tb_*.sv
+**/tb_*.v
+**/*_tb.sv
+**/*_tb.v
+**/*_test.sv
 
 # Output mo phong XSim o thu muc goc
 /xsim.dir/

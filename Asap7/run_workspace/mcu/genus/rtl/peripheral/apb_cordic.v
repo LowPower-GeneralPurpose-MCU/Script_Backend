@@ -80,7 +80,12 @@ module apb_cordic #(
 
     // --- Logic Giao tiếp APB ---
     wire apb_write = psel && penable && pwrite;
-    wire apb_read  = psel && !penable && !pwrite;
+    // SUA 2026-12-03 (tb_apb_cordic): doc o pha ACCESS (truoc la psel && !penable).
+    // Giai ma o SETUP lam pslverr cua doc dia chi sai dat o canh setup roi bi
+    // xoa (pslverr <= 0) o canh ACCESS dau tien - dung canh dat pready - nen
+    // bridge lay mau thay pslverr=0: loi doc khong bao gio toi CPU. prdata chot
+    // o canh ACCESS van kip (bridge lay mau o canh sau).
+    wire apb_read  = psel && penable && !pwrite;
 
     always @(posedge pclk or negedge presetn) begin
         if (!presetn) begin

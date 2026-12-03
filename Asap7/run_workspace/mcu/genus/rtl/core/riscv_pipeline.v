@@ -84,6 +84,11 @@ module riscv_pipeline #(
     input  wire        dcache_error,   // B2 - loi bus khi truy cap du lieu -> mcause 5/7
     // PMP du lieu vi pham (to hop): chan dcache/tcm bat dau truy cap. Xem trap_data_access.
     output wire        dcache_block,
+    // G2 (2026-12-03) - doc truoc mang D-cache tu tang EX.  Xem memory/dcache.v
+    // (khoi "DOC TRUOC TU EX") va ghi chu tai pmp_d_fault_q ben duoi.
+    output wire        dcache_pre_req,
+    output wire [31:0] dcache_pre_addr,
+    output wire        dcache_fast_en,
 
     output wire [1:0]  mem_size_top,
     output wire        mem_unsigned_top,
@@ -217,6 +222,7 @@ module riscv_pipeline #(
     wire [31:0] id_ex_jal_target;
     wire        id_ex_predict_taken;
     wire        id_ex_btb_hit;
+    wire        id_ex_jal_redir;   // D1 - JAL can doi huong o ID/EX (khong duoc BTB doan)
     wire        id_ex_ecall;
     wire        id_ex_ebreak;
     wire        id_ex_mret;
@@ -254,6 +260,8 @@ module riscv_pipeline #(
     wire [31:0] alu_result;
     wire        branch_taken;
     wire        mf_alu_stall;
+    wire        mf_alu_stall_ex;   // G1 - bo nhan/chia/FPU that su ban
+    wire        csr_raw_stall;     // G1 - doc CSR ngay sau lenh ghi CSR
     wire [31:0] fpu_result_out;
 
     // =========================================================================
@@ -379,6 +387,10 @@ module riscv_pipeline #(
 
     // ---- F3: dang lay nua thu nhat cua lenh 32 bit vat bien ----
     wire        if_realign_stall;
+    // ---- G1: lenh tai pc_in da du byte trong fetch buffer ----
+    wire        fetch_avail;
+    wire        if_starved;        // cong mo nhung chua co lenh (thay icache_stall cu)
+    wire        pc_we, pc_force;
 
     // =========================================================================
     // Trap and interrupt logic
@@ -501,6 +513,16 @@ module riscv_pipeline #(
     // Truy cap hop le khong ton them chu ky nao; truy cap bi cam ton them mot.
     // Cau hinh PMP chi doi qua lenh ghi CSR o MEM, ma lenh o MEM luc do la chinh
     // load/store nay, nen ket qua da dang ky khong the cu.
+    //
+    // G2 (2026-12-03) - gia thiet "it nhat mot chu ky o IDLE" chi con dung khi
+    // co entry PMP KHOA.  Duong nhanh cua D-cache (hit ngay chu ky dau o MEM)
+    // khong cho dcache_block mot chu ky, va KHONG duoc nhin no: pmp_d_fault ->
+    // dcache_stall chinh la duong toi han ma thanh ghi nay cat di.  Nen duong
+    // nhanh chi mo khi pmp_d_lock_any = 0 (dcache_fast_en).  Core chi co
+    // M-mode: khong entry nao khoa thi pmp_d_fault luon 0, khong co gi de
+    // cho.  Co entry khoa thi moi truy cap quay ve 2 chu ky va co che duoi day
+    // giu nguyen.  pmp_d_lock_any doi chi qua lenh ghi pmpcfg o MEM, nen lenh
+    // load/store sau no luon thay gia tri moi.
     reg  pmp_d_fault_q, pmp_d_held_q;
     always @(posedge clk or negedge reset_n) begin
         if (!reset_n) begin
@@ -513,6 +535,17 @@ module riscv_pipeline #(
     end
     wire pmp_d_fault_now = ex_mem_valid & ex_mem_is_mem & pmp_d_fault;
     assign dcache_block  = pmp_d_fault_now;
+
+    wire pmp_d_lock_any;
+    assign dcache_fast_en  = ~pmp_d_lock_any;
+    // Lenh o EX la load/store (ke ca flw/fsw, AMO).  Dia chi = bo cong rs1 + imm
+    // da co san cho JALR (execute.jalr_sum): voi load/store imm chinh la offset,
+    // nen khong them bo cong nao.  Bit 0 bi xoa khong sao - D-cache chi lay bit
+    // {index, word}.  AMO co imm = 0 trong ISA nhung ext_imm cua decoder co the
+    // khac 0; khong sao vi AMO khong di duong nhanh.  Day chi la DU DOAN: sai
+    // thi D-cache tu roi ve duong 2 chu ky.
+    assign dcache_pre_req  = id_ex_valid & (id_ex_mem_read | id_ex_mem_write | id_ex_f_mem_write);
+    assign dcache_pre_addr = jalr_target;
 
     wire trap_instr_access = ex_mem_valid & ex_mem_fault;
     wire trap_data_access  = ex_mem_valid & ex_mem_is_mem &
@@ -656,6 +689,22 @@ module riscv_pipeline #(
     // -------------------------------------------------------------------------
     wire mem_freeze = dcache_stall;
 
+    // G1 - xem ghi chu tai csr_read_data_fwd. Chi tu flop.
+    // instret / instreth / minstret / minstreth: dac ta yeu cau dem MOI lenh
+    // truoc lenh doc; lenh o EX/MEM chua retire (retire o ranh EX/MEM -> MEM/WB)
+    // nen cung cho no di qua (tb_riscv_pipeline o 290: `csrw minstret; nop x3;
+    // csrr minstret` doc 2 thay vi 3 khi lenh chay sat nhau).
+    wire id_ex_rd_instret = (id_ex_csr_addr == 12'hB02) || (id_ex_csr_addr == 12'hB82) ||
+                            (id_ex_csr_addr == 12'hC02) || (id_ex_csr_addr == 12'hC82);
+    // Lenh F o EX doc frm (rm = DYN) truc tiep tu csr_register_file, nen cung
+    // phai cho mot lenh ghi CSR ngay truoc no (`csrrwi frm; fdiv.s` - fpu_core
+    // test "fdiv.s 1/3 rm=DYN(RTZ)" lam tron theo frm CU khi lenh chay sat).
+    assign csr_raw_stall = id_ex_valid & ex_mem_valid &
+                           ((id_ex_csr_we & (ex_mem_csr_we | ex_mem_fp_active |
+                                             ex_mem_f_reg_write | id_ex_rd_instret)) |
+                            (id_ex_fpu_en & ex_mem_csr_we));
+    assign mf_alu_stall  = mf_alu_stall_ex | csr_raw_stall;
+
     // -------------------------------------------------------------------------
     // TRAP COMMIT (2026-09-11). PC chi doi huong khi !dcache_stall (khoi pc_reg
     // ben duoi), nen moi tac dung phu cua trap - ghi CSR, ack cho CLIC - cung
@@ -709,7 +758,7 @@ module riscv_pipeline #(
             step_fetch_pending <= 1'b0;
         else if (dbg_halted && dbg_resume_req)
             step_fetch_pending <= dcsr_out[2];
-        else if (step_fetch_open && !icache_stall && !if_realign_stall && !stall_if_id)
+        else if (step_fetch_open && fetch_avail && !stall_if_id)
             step_fetch_pending <= 1'b0;     // da nhan dung mot lenh
     end
 
@@ -719,7 +768,9 @@ module riscv_pipeline #(
     // (icache_stall) duoc bom bong bong; nua truoc (~fetch_enable) thi khong -
     // nen moi lan halt / ngu, IF/ID van CHOT mot NOP gia voi if_id_valid = 1 va
     // no duoc dem nhu mot lenh that.
-    wire if_fetch_bubble = ~fetch_enable | icache_stall;
+    // G1: fetch_avail da bao gom fetch_enable.
+    wire if_fetch_bubble = ~fetch_avail;
+    assign if_starved    = fetch_enable & ~fetch_avail;
 
     // -------------------------------------------------------------------------
     // R2 / R13 - `flush_jalr` phai co o CA BA tang, giong het `flush_branch`.
@@ -767,6 +818,18 @@ module riscv_pipeline #(
     wire flush_id_ex  = ~mem_freeze &
                         (flush_trap | flush_branch | flush_jalr | load_use_stall |
                          (flush_jal & !stall_id_ex));
+    // -------------------------------------------------------------------------
+    // G1 (2026-12-03) - `wfi` chi duoc cho ngu khi no THAT SU roi ID sang EX.
+    //
+    // wfi_req giai ma thang tu if_id_instr, khong xet lenh co hop le / sap bi
+    // flush.  Truoc G1 giua hai lenh luon co bong bong nen khong lo.  Sau G1:
+    //     10074: jal  main      <- ID/EX, flush_jal
+    //     10078: wfi            <- IF/ID (duong SAI, se bi flush)
+    // sleeping_reg van len -> cong lay lenh dong, khong ngat nao toi -> CoreMark
+    // treo o pc = main.  Nay chi nhan khi IF/ID -> ID/EX thuc su xay ra.
+    // -------------------------------------------------------------------------
+    wire wfi_go = wfi_req_internal & if_id_valid & ~stall_id_ex & ~flush_id_ex;
+
     wire stall_ex_mem = dcache_stall | stall_MEM;
     wire flush_ex_mem = ~mem_freeze &
                         (flush_trap | flush_branch | flush_jalr | mf_alu_stall);
@@ -829,6 +892,20 @@ module riscv_pipeline #(
     assign mem_unsigned_top = ex_mem_mem_unsigned;
     assign wfi_sleep_out    = is_sleeping_internal;
 
+    // -------------------------------------------------------------------------
+    // G1 - dieu kien ghi pc_reg tach ra thanh wire de tang IF biet chinh xac
+    // khi nao PC doi (fetch buffer: pop khi tien tuan tu, xoa khi doi huong).
+    // PHAI khop tung nhanh voi khoi pc_reg ben duoi.
+    // -------------------------------------------------------------------------
+    wire pc_run         = riscv_start && !riscv_done;
+    assign pc_force     = pc_run && (boot_load_q || (dbg_halted && !dbg_resume_req));
+    wire pc_redirect_we = (flush_trap || flush_branch || flush_jalr || flush_jal) && !dcache_stall;
+    // G1: `!icache_stall && !if_realign_stall` cu -> fetch_avail (lenh da du byte).
+    wire pc_adv_we      = fetch_enable && !load_use_stall && fetch_avail &&
+                          !dcache_stall && !mf_alu_stall;
+    assign pc_we        = pc_run && (boot_load_q || (dbg_halted && !dbg_resume_req) ||
+                                     pc_redirect_we || pc_adv_we);
+
     always @(posedge clk or negedge reset_n) begin
         if (!reset_n) begin
             // The SYSCTRL reset vector itself resets to 0x0001_0000.  Keep the
@@ -840,7 +917,7 @@ module riscv_pipeline #(
                 pc_reg <= reset_vector_in;
             end else if (dbg_halted && !dbg_resume_req) begin
                 pc_reg <= dpc_out;
-            end else if ((flush_trap || flush_branch || flush_jalr || flush_jal) && !dcache_stall) begin
+            end else if (pc_redirect_we) begin
                 // Doi huong PC cung phai CHO bo nho: neu khong thi PC nhay di trong
                 // khi IF/ID dang dong bang (mem_freeze chan flush), va lenh o dich
                 // bi bo qua.
@@ -860,8 +937,7 @@ module riscv_pipeline #(
             // Dung fetch_enable truc tiep: no la nguon duy nhat quyet dinh "chu ky
             // nay co lay lenh khong", va da duoc dung o ca ba cho khac
             // (icache_read_req, fetch_valid cua tang IF, if_fetch_bubble).
-            end else if (fetch_enable && !load_use_stall && !if_realign_stall &&
-                         !icache_stall && !dcache_stall && !mf_alu_stall) begin
+            end else if (pc_adv_we) begin
                 // F3: if_realign_stall giu PC dung yen trong nhip lay nua thu nhat,
                 // de nhip sau tang IF van con pc_in de tinh dia chi word ke tiep.
                 pc_reg <= pc_out;
@@ -898,7 +974,7 @@ module riscv_pipeline #(
         .ex_mem_pc_plus_4(ex_mem_pc_plus_4),
         .ex_mem_jalr(ex_mem_jalr),
         .ex_mem_jalr_target(ex_mem_jalr_target),
-        .id_ex_jal(id_ex_jal),
+        .id_ex_jal(id_ex_jal_redir),
         .btb_hit(btb_hit),
         .predict_taken(predict_taken),
         .actual_taken(actual_taken),
@@ -909,10 +985,14 @@ module riscv_pipeline #(
         // F3/F4 - FSM ghep nua lenh va cong lay lenh
         .clk(clk),
         .icache_stall_in(icache_stall),
+        .icache_rvalid_in(icache_hit),
         .icache_error_in(icache_error),
         .fetch_enable(fetch_enable),
         .if_accept(~stall_if_id),
         .realign_stall(if_realign_stall),
+        .fetch_avail(fetch_avail),
+        .pc_we(pc_we),
+        .pc_force(pc_force),
 
         .pc_out(pc_out),
         .pc_plus_4(pc_plus_4),
@@ -1124,6 +1204,7 @@ module riscv_pipeline #(
         .d_read    (ex_mem_mem_read),
         .d_write   (ex_mem_mem_write),
         .d_fault   (pmp_d_fault),
+        .d_lock_any(pmp_d_lock_any),
         .i_addr    (if_id_pc_in),
         .i_fault   (pmp_i_fault)
     );
@@ -1135,10 +1216,23 @@ module riscv_pipeline #(
     // chuyen tiep gia tri SAU WARL VA KHOA (pmp_wr_result): mau "ghi roi doc
     // lai de kiem khoa" cua boot ROM se thay du lieu vua ghi neu chuyen tiep
     // nguyen si, du entry da khoa va thanh ghi khong doi.
-    assign csr_read_data_fwd =
-        (ex_mem_csr_we && (ex_mem_csr_addr == id_ex_csr_addr)) ?
-        (is_pmp_csr(id_ex_csr_addr) ? pmp_wr_result : ex_mem_csr_write_data) :
-        csr_read_data_raw;
+    // -------------------------------------------------------------------------
+    // G1 (2026-12-03) - BO forwarding CSR, thay bang INTERLOCK 1 chu ky.
+    //
+    // Truoc G1, I-cache tra 1 lenh / 2 chu ky nen giua hai lenh lien tiep luon
+    // co bong bong: duong forward duoi day hau nhu khong bao gio duoc dung, va
+    // no SAI o ba cho (tb_riscv_pipeline sau G1, 17 o chu ky):
+    //   * chuyen tiep gia tri THO, chua qua WARL: `csrw mie,-1; csrr` -> -1
+    //     thay vi 0x888; mcause (truong CLIC) cung vay;
+    //   * `csrr; csrr` cung CSR: lenh truoc la csrrs x0 (khong ghi) nhung van
+    //     duoc forward csr_write_data cua no;
+    //   * fflags / mstatus.FS do lenh F o EX/MEM dat - khong qua duong CSR.
+    // Thay vi mo hinh lai WARL cua tung CSR o day, giu lenh doc CSR o EX them
+    // mot chu ky (giong mf_alu_stall: EX/MEM nhan bong bong) cho toi khi lenh
+    // ghi da commit vao csr_register_file. Lenh CSR khong nam trong vong lap
+    // nong nen chi phi hieu nang ~0; duong toi han bot mot mux 32 bit.
+    // -------------------------------------------------------------------------
+    assign csr_read_data_fwd = csr_read_data_raw;
 
     register_file RF (
         .clk(clk),
@@ -1430,7 +1524,10 @@ module riscv_pipeline #(
         .id_ex_csr_we(id_ex_csr_we),
         .csr_read_data(csr_read_data_fwd),
         .id_ex_rs1(id_ex_rs1),
-        .id_ex_fpu_en(id_ex_fpu_en),
+        // G1 - FPU chot rm (ke ca frm khi rm = DYN) ngay chu ky fpu_start, nen
+        // khong duoc khoi dong trong chu ky csr_raw_stall (lenh ghi frm con o
+        // EX/MEM): EX/MEM nhan bong bong, chu ky sau moi bat dau voi frm moi.
+        .id_ex_fpu_en(id_ex_fpu_en & ~csr_raw_stall),
         .id_ex_fpu_operation(id_ex_fpu_operation),
         // Cac cong nay nhan ban DA FORWARD chu khong phai ban thang tu ID/EX -
         // day chinh la ly do forwarding_unit co ba dau ra fpu_in*. Truoc day
@@ -1444,7 +1541,7 @@ module riscv_pipeline #(
         .alu_result(alu_result),
         .branch_taken(branch_taken),
         .csr_write_data(csr_write_data_ex),
-        .mf_alu_stall(mf_alu_stall),
+        .mf_alu_stall(mf_alu_stall_ex),
         .fpu_result_out(fpu_result_out),
         .fpu_fflags(fpu_fflags),
         .jalr_target(jalr_target)
@@ -1647,17 +1744,17 @@ module riscv_pipeline #(
         .uses_fs3(uses_fs3),
         .fs3(fs3),
         .id_x_to_f(x_to_f),
-        .id_ex_jal(id_ex_jal),
+        .id_ex_jal(id_ex_jal_redir),
         .id_ex_jalr(id_ex_jalr),
         .ex_mem_jalr(ex_mem_jalr),
         .id_ex_rd(id_ex_rd),
         .bpu_correct(bpu_correct),
         .trap_enter(trap_enter),
         .mret_exec(mret_exec),
-        .icache_stall(icache_stall),
+        .icache_stall(if_starved),     // G1: "cong mo ma chua co lenh"
         .dcache_stall(dcache_stall),
         .mf_alu_stall(mf_alu_stall),
-        .wfi_req(wfi_req_internal),
+        .wfi_req(wfi_go),
         .trap_interrupt(wake_interrupt),
         .is_sleeping(is_sleeping_internal),
         .dbg_halt_req(dbg_halt_req),
@@ -1676,6 +1773,13 @@ module riscv_pipeline #(
         .stall_WB(stall_WB)
     );
 
+    // D1 (2026-12-03): JAL da duoc BTB doan nhay o IF (id_ex_predict_taken)
+    // thi luong lenh sau no da dung dich -> khong doi huong / flush o ID/EX nua.
+    // Dung vi dich BTB cua entry JAL la jal_target cua CHINH lenh o PC do (tag
+    // gom ca pc[1]) - cung gia thiet ma nhanh dieu kien da dung.  JAL khong doan
+    // duoc giu nguyen duong cu (flush_jal, 2 bong bong).
+    assign id_ex_jal_redir = id_ex_jal & ~id_ex_predict_taken;
+
     branch_prediction_unit BPU (
         .clk(clk),
         .reset_n(reset_n),
@@ -1686,6 +1790,7 @@ module riscv_pipeline #(
         .ex_mem_branch_taken(ex_mem_branch_taken),
         .ex_mem_predict_taken(ex_mem_predict_taken),
         .ex_mem_btb_hit(ex_mem_btb_hit),
+        .ex_mem_jal(ex_mem_jal),
         .ex_mem_branch_target(ex_mem_branch_target),
         .bpu_correct(bpu_correct),
         .predict_taken(predict_taken),

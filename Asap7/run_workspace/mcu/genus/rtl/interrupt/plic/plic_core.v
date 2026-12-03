@@ -44,13 +44,23 @@ module plic_core #(
         end
     end
 
+    // [SUA 2026-12-03] Gateway theo dac ta PLIC: sau claim, nguon bi khoa (busy_q)
+    // toi khi complete cung ID. Truoc day complete_i khong duoc dung, nguon muc con
+    // giu trong ISR dat lai pending ngay sau claim -> ngat lap / claim thua.
+    reg [`PLIC_NUM_SRC-1:0] busy_q;
     always @(posedge clk_i or negedge rst_ni) begin
         if (!rst_ni) begin
-            ip_q <= 0;
+            ip_q   <= 0;
+            busy_q <= 0;
         end else begin
             for (i = 1; i < `PLIC_NUM_SRC; i = i + 1) begin
-                if (irq_src_i[i])        ip_q[i] <= 1'b1;  
-                else if (claim_pulse[i]) ip_q[i] <= 1'b0;  
+                if (claim_pulse[i]) begin
+                    ip_q[i]   <= 1'b0;
+                    busy_q[i] <= 1'b1;
+                end else begin
+                    if (complete_pulse[i]) busy_q[i] <= 1'b0;
+                    if (irq_src_i[i] && !busy_q[i]) ip_q[i] <= 1'b1;
+                end
             end
         end
     end
@@ -106,7 +116,9 @@ module plic_core #(
                     end
                 end
                 // Ứng cử viên thắng cuộc là kẻ thắng TẤT CẢ mọi đối thủ
-                assign candidate[row] = (ip_q[row] && ie_i[row]) ? (&wins[1:`PLIC_NUM_SRC-1]) : 1'b0;
+                // [SUA 2026-12-03] wins khai bao [N-1:0]: part-select [1:N-1] nguoc
+                // chieu -> VRFC 10-1219, ALGORITHM="MATRIX" khong elaborate duoc.
+                assign candidate[row] = (ip_q[row] && ie_i[row]) ? (&wins[`PLIC_NUM_SRC-1:1]) : 1'b0;
             end
             
             // Chuyển mã One-hot của candidate thành Binary ID

@@ -170,17 +170,25 @@ module axi4_master_rd #(
     reg              rsp_valid_r;
     reg [ID_W-1:0]   rsp_id_r;
     reg [1:0]        rsp_err_r;
+    // SUA 2026-12-01 (tb_dma_v1 T12): RRESP la theo TUNG beat; truoc day chi
+    // lay RRESP cua beat RLAST -> loi o beat giua burst bi bo qua (du lieu
+    // hong ma kenh bao OK). Chot loi dau tien trong burst, uu tien loi beat cuoi.
+    reg [1:0]        rerr_acc;
 
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             rsp_valid_r <= 1'b0;
             rsp_id_r    <= {ID_W{1'b0}};
             rsp_err_r   <= 2'b00;
+            rerr_acc    <= 2'b00;
         end else begin
             rsp_valid_r <= cmd_fifo_pop;
             if (cmd_fifo_pop) begin
                 rsp_id_r  <= RID;
-                rsp_err_r <= RRESP;
+                rsp_err_r <= (RRESP != `AXI_RESP_OKAY) ? RRESP : rerr_acc;
+                rerr_acc  <= 2'b00;
+            end else if (RVALID & RREADY & (rerr_acc == `AXI_RESP_OKAY)) begin
+                rerr_acc  <= RRESP;
             end
         end
     end

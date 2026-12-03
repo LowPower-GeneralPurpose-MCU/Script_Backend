@@ -13,16 +13,28 @@
 // Valid bits and the round-robin victim pointer stay in flip-flops because the
 // macros have no reset.
 //
-// The macros read synchronously, so a cached access takes two cycles: the
-// address phase (IDLE) issues the array read and the compare phase (LOOKUP)
-// resolves hit/miss.  A hit therefore stalls the fetch stage for one cycle;
-// removing that cycle would require the core to present the next PC one cycle
-// early, which is outside this module.
+// -----------------------------------------------------------------------------
+// G1 (2026-12-03) - GIAO THUC PIPELINE, 1 LENH / CHU KY KHI HIT.
 //
-// Refill writes each AXI read beat straight into the data array, so no
-// block-wide fetch buffer is needed.  The tag is written in DONE together with
-// the valid bit, keeping tag and valid consistent for the next lookup.
-// =============================================================================
+// Ban cu la FSM IDLE -> LOOKUP -> IDLE: moi lan hit ton 2 chu ky nen IPC cua
+// core bi kep o 0.5 (P5 trong CORE_FIX_PLAN.md).  Bay gio cache la 2 tang:
+//
+//   tang A (chu ky N)  : core dat cpu_read_req + cpu_addr.  Neu cache NHAN
+//                        (icache_stall = 0) thi doc mang SRAM ngay va chot
+//                        dia chi vao req_addr (pend = 1).
+//   tang B (chu ky N+1): so tag cua req_addr.  Hit -> icache_hit = 1 cung du
+//                        lieu, VA cung chu ky do tang A nhan dia chi ke tiep.
+//                        Miss -> refill nhu cu, tra du lieu o DONE.
+//
+// Hop dong voi core (instruction_fetch):
+//   * icache_stall = cpu_read_req && !nhan : core GIU cpu_addr cho toi khi nhan.
+//   * Moi yeu cau da nhan co DUNG MOT phan hoi (icache_hit = 1), theo dung thu
+//     tu, toi da 1 yeu cau dang bay.  Phan hoi khong mang dia chi: core tu nho
+//     dia chi cua yeu cau dang bay.
+//   * Cache KHONG con so cpu_addr voi dia chi dang cho (truoc day o DONE /
+//     LOOKUP).  Neu PC doi huong, core tu bo phan hoi cu - cache van tra.
+//   * icache_busy = con phan hoi chua tra (dung cho WFI / chon nguon o top_soc).
+// -----------------------------------------------------------------------------
 module instruction_cache #(
     parameter C_CACHE_SIZE       = 16384,
     parameter C_BLOCK_SIZE       = 16,
@@ -54,6 +66,7 @@ module instruction_cache #(
     // lenh do roi cho no di suot pipeline toi tang MEM.
     // -------------------------------------------------------------------------
     output wire                          icache_error,
+    output wire                          icache_busy,     // G1 - con phan hoi chua tra
 
     output wire [C_M_AXI_ID_W-1:0]       m_axi_awid,
     output wire [C_M_AXI_ADDR_W-1:0]     m_axi_awaddr,
@@ -107,39 +120,23 @@ module instruction_cache #(
     localparam BURST_LEN     = WORDS_PER_BLK - 1;
     localparam WAY_IDX_W     = $clog2(C_WAYS);
 
-    // =========================================================================
-    // uncache_en PHAI duoc chot cung luc voi miss_addr.
-    //
-    // `uncache_en_i` la to hop tu PC SONG cua CPU (xem macro `SOC_IS_UNCACHED
-    // trong top_soc.v). ARADDR da duoc chot vao miss_addr, nhung truoc day
-    // ARLEN va ARCACHE van lay tu tin hieu song:
-    //
-    //     m_axi_arlen = uncache_en ? 8'd0 : BURST_LEN;
-    //
-    // Khi mot nhanh doan sai / trap doi PC tu vung CACHEABLE sang vung UNCACHED
-    // trong luc ARVALID dang cho ARREADY, ARLEN nhay 3 -> 0 GIUA HANDSHAKE.
-    // AXI4 yeu cau moi tin hieu cua kenh dia chi phai ON DINH tu khi VALID len
-    // cho toi khi READY len. Vi pham nay lam slave va interconnect bat dong y ve
-    // so beat cua burst -> ROB treo slot, bus chet.
-    //
-    // Rang buoc do CO THAT: chinh FSM ben duoi da xu ly ca "PC doi giua mot lan
-    // miss" (`if (cpu_addr == miss_addr)` o trang thai DONE).
-    //
-    // Sua bang cach chot uncache cung nhip voi miss_addr, roi dat lai ten
-    // `uncache_en` cho ban DA CHOT - nho vay moi cho dung ben duoi tu dong lay
-    // ban dung ma khong sot cho nao.
-    // =========================================================================
+    // IDLE   : nhan yeu cau moi (tang A) va so tag yeu cau truoc (tang B)
+    // AR_REQ / R_WAIT : refill (hoac doc uncached 1 beat) cho req_addr
+    // DONE   : ghi tag + valid, tra word cho core
     localparam IDLE   = 3'd0,
-               LOOKUP = 3'd1,
                AR_REQ = 3'd2,
                R_WAIT = 3'd3,
                DONE   = 3'd4;
 
     reg [2:0] state, next_state;
-    reg       uncache_r;
-    reg       bus_err_r;   // B3 - da thay RRESP loi trong giao dich nay
 
-    wire uncache_en = (state == IDLE) ? uncache_en_i : uncache_r;
+    // ---- yeu cau dang bay (tang B) ----
+    // uncache duoc chot CUNG NHIP voi dia chi (xem ghi chu AXI ben duoi): ARLEN
+    // va ARCACHE phai on dinh tu ARVALID toi ARREADY, nen chung lay tu ban chot.
+    reg                        pend;
+    reg [C_M_AXI_ADDR_W-1:0]   req_addr;
+    reg                        uncache_r;
+    reg                        bus_err_r;   // B3 - da thay RRESP loi trong giao dich nay
 
     assign m_axi_awid = 0; assign m_axi_awaddr = 0; assign m_axi_awlen = 0;
     assign m_axi_awsize = 0; assign m_axi_awburst = 0; assign m_axi_awlock = 0;
@@ -150,43 +147,68 @@ module instruction_cache #(
 
     assign m_axi_arid = 0; assign m_axi_arsize = $clog2(C_M_AXI_DATA_W/8);
     assign m_axi_arburst = 2'b01; assign m_axi_arlock = 1'b0;
-    assign m_axi_arcache = uncache_en ? 4'b0000 : 4'b0011;
+    assign m_axi_arcache = uncache_r ? 4'b0000 : 4'b0011;
     assign m_axi_arprot = 3'b100; assign m_axi_arqos = 4'b0000; assign m_axi_arregion = 4'b0000;
 
-
-    reg [C_M_AXI_ADDR_W-1:0]   miss_addr;
     reg [C_M_AXI_DATA_W-1:0]   refill_word;
     reg [WORD_IDX_W-1:0]       beat_cnt;
 
-    // Valid bits and the victim pointer must survive reset, so they stay in
-    // flip-flops instead of the reset-less SRAM macros.
     reg [C_WAYS-1:0]           valid_arr [0:NUM_SETS-1];
     reg [WAY_IDX_W-1:0]        rr_ptr    [0:NUM_SETS-1];
 
-    wire [C_M_AXI_ADDR_W-1:0] current_addr = (state == IDLE) ? cpu_addr : miss_addr;
-    wire [TAG_W-1:0]          tag      = current_addr[C_M_AXI_ADDR_W-1 : C_M_AXI_ADDR_W-TAG_W];
-    wire [INDEX_W-1:0]        index    = current_addr[OFFSET_W+INDEX_W-1 : OFFSET_W];
-    wire [OFFSET_W-1:0]       offset   = current_addr[OFFSET_W-1 : 0];
-    wire [WORD_IDX_W-1:0]     word_idx = offset[OFFSET_W-1 : $clog2(C_M_AXI_DATA_W/8)];
+    // Dia chi cua yeu cau dang bay (so tag, refill, ghi tag)
+    wire [TAG_W-1:0]      r_tag      = req_addr[C_M_AXI_ADDR_W-1 : C_M_AXI_ADDR_W-TAG_W];
+    wire [INDEX_W-1:0]    r_index    = req_addr[OFFSET_W+INDEX_W-1 : OFFSET_W];
+    wire [WORD_IDX_W-1:0] r_word_idx = req_addr[OFFSET_W-1 : $clog2(C_M_AXI_DATA_W/8)];
+    // Dia chi cua yeu cau MOI (doc mang SRAM o tang A)
+    wire [INDEX_W-1:0]    a_index    = cpu_addr[OFFSET_W+INDEX_W-1 : OFFSET_W];
+    wire [WORD_IDX_W-1:0] a_word_idx = cpu_addr[OFFSET_W-1 : $clog2(C_M_AXI_DATA_W/8)];
 
-    wire [WAY_IDX_W-1:0]      victim_way = rr_ptr[index];
+    wire [WAY_IDX_W-1:0]  victim_way = rr_ptr[r_index];
 
-    // Array control
-    reg  [C_WAYS-1:0]         way_update;
-    wire                      array_read  = (state == IDLE) && cpu_read_req && !uncache_en;
-    wire                      refill_beat = (state == R_WAIT) && !uncache_en &&
-                                            m_axi_rvalid && m_axi_rready;
-
-    reg  [C_WAYS-1:0]         data_write_en;
-    wire [DATA_ADDR_W-1:0]    data_addr = (state == R_WAIT) ? {index, beat_cnt}
-                                                            : {index, word_idx};
-
+    // ---- so tag tang B ----
     wire [(C_WAYS*C_M_AXI_DATA_W)-1:0] data_out_bus;
     wire [(C_WAYS*TAG_W)-1:0]          tag_out_bus;
+
+    reg hit_flag;
+    reg [C_M_AXI_DATA_W-1:0] read_word;
+    integer i, w;
+    always @(*) begin
+        hit_flag  = 1'b0;
+        read_word = {C_M_AXI_DATA_W{1'b0}};
+        for (w = 0; w < C_WAYS; w = w + 1) begin
+            if (valid_arr[r_index][w] && tag_out_bus[w*TAG_W +: TAG_W] == r_tag) begin
+                hit_flag  = 1'b1;
+                read_word = data_out_bus[w*C_M_AXI_DATA_W +: C_M_AXI_DATA_W];
+            end
+        end
+    end
+
+    // Tang B ket thuc trong IDLE: hit -> tra ngay; miss/uncached -> refill.
+    wire b_hit  = (state == IDLE) && pend && !uncache_r && hit_flag;
+    wire b_miss = (state == IDLE) && pend && (uncache_r || !hit_flag);
+
+    // Nhan yeu cau moi: chi o IDLE va khi tang B khong chuyen sang refill.
+    wire accept = (state == IDLE) && !b_miss && cpu_read_req;
+
+    // ---- dieu khien mang ----
+    // Doc SRAM KHONG cho b_miss (ket qua so tag - duong cham): neu sau do miss
+    // thi lan doc nay bi bo, vo hai vi refill ghi lai mang o R_WAIT.
+    wire array_read  = (state == IDLE) && cpu_read_req && !uncache_en_i;
+    wire refill_beat = (state == R_WAIT) && !uncache_r && m_axi_rvalid && m_axi_rready;
+
+    reg  [C_WAYS-1:0]       way_update;
+    reg  [C_WAYS-1:0]       data_write_en;
+    wire [DATA_ADDR_W-1:0]  data_addr = (state == IDLE) ? {a_index, a_word_idx}
+                                                        : {r_index, beat_cnt};
+    wire [INDEX_W-1:0]      tag_addr  = (state == IDLE) ? a_index : r_index;
 
     always @(*) begin
         data_write_en = {C_WAYS{1'b0}};
         if (refill_beat) data_write_en[victim_way] = 1'b1;
+        way_update = {C_WAYS{1'b0}};
+        // B3 - khong danh dau line hop le khi refill loi.
+        if (state == DONE && !uncache_r && !bus_err_r) way_update[victim_way] = 1'b1;
     end
 
     cache_data_array #(
@@ -207,21 +229,21 @@ module instruction_cache #(
         .TAG_W  (TAG_W)
     ) TAG_RAM (
         .clk       (clk),
-        .addr      (index),
+        .addr      (tag_addr),
         .read      (array_read),
         .write_en  (way_update),
-        .write_tag (tag),
+        .write_tag (r_tag),
         .read_tag  (tag_out_bus)
     );
 
-    integer i, w;
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             state       <= IDLE;
-            miss_addr   <= 0;
+            pend        <= 1'b0;
+            req_addr    <= 0;
+            uncache_r   <= 1'b0;
             refill_word <= 0;
             beat_cnt    <= 0;
-            uncache_r   <= 1'b0;
             bus_err_r   <= 1'b0;
             for (i = 0; i < NUM_SETS; i = i + 1) begin
                 valid_arr[i] <= 0;
@@ -230,16 +252,16 @@ module instruction_cache #(
         end else begin
             state <= next_state;
 
-            // Chot dia chi VA thuoc tinh cacheability cua no trong CUNG mot nhip.
-            if (state == IDLE && cpu_read_req) begin
-                miss_addr <= cpu_addr;
+            // Chot dia chi VA thuoc tinh cacheability trong CUNG mot nhip.
+            if (accept) begin
+                pend      <= 1'b1;
+                req_addr  <= cpu_addr;
                 uncache_r <= uncache_en_i;
-                bus_err_r <= 1'b0;      // B3 - moi giao dich bat dau sach
+                bus_err_r <= 1'b0;
+            end else if (b_hit || state == DONE) begin
+                pend      <= 1'b0;
             end
 
-            // RRESP = 2'b10 (SLVERR) hoac 2'b11 (DECERR); bit [1] phu ca hai.
-            // Chot lai vi mot burst refill co 4 beat: chi can MOT beat loi la ca
-            // line khong dung duoc.
             if (state == R_WAIT && m_axi_rvalid && m_axi_rready && m_axi_rresp[1])
                 bus_err_r <= 1'b1;
 
@@ -247,110 +269,55 @@ module instruction_cache #(
 
             if (state == R_WAIT && m_axi_rvalid && m_axi_rready) begin
                 beat_cnt <= beat_cnt + 1'b1;
-                if (uncache_en || beat_cnt == word_idx) refill_word <= m_axi_rdata;
+                if (uncache_r || beat_cnt == r_word_idx) refill_word <= m_axi_rdata;
             end
 
-            if (state == DONE && !uncache_en) begin
-                for (w = 0; w < C_WAYS; w = w + 1)
-                    if (way_update[w]) valid_arr[index][w] <= 1'b1;
-                rr_ptr[index] <= rr_ptr[index] + 1'b1;
-            end
-        end
-    end
-
-    reg hit_flag;
-    reg [C_M_AXI_DATA_W-1:0] read_word;
-
-    // Hit resolution uses the array outputs captured for miss_addr, so it is
-    // only meaningful in LOOKUP.
-    always @(*) begin
-        hit_flag  = 1'b0;
-        read_word = {C_M_AXI_DATA_W{1'b0}};
-        for (w = 0; w < C_WAYS; w = w + 1) begin
-            if (valid_arr[index][w] && tag_out_bus[w*TAG_W +: TAG_W] == tag) begin
-                hit_flag  = 1'b1;
-                read_word = data_out_bus[w*C_M_AXI_DATA_W +: C_M_AXI_DATA_W];
+            if (state == DONE && !uncache_r) begin
+                if (!bus_err_r)
+                    valid_arr[r_index][victim_way] <= 1'b1;
+                else
+                    // 2026-12-02 (tb_icache T6): way nan nhan da bi ghi de du lieu
+                    // trong R_WAIT -> tag cu cua no khong duoc hit nua.
+                    valid_arr[r_index][victim_way] <= 1'b0;
+                rr_ptr[r_index] <= rr_ptr[r_index] + 1'b1;
             end
         end
     end
 
     always @(*) begin
         next_state    = state;
-        icache_hit    = 1'b0;
-        icache_stall  = 1'b0;
-        cpu_read_data = {C_M_AXI_DATA_W{1'b0}};
-        way_update    = {C_WAYS{1'b0}};
         m_axi_arvalid = 1'b0;
         m_axi_rready  = 1'b0;
-
-        if (uncache_en) begin
-            m_axi_arlen  = 8'd0;
-            m_axi_araddr = current_addr;
-        end else begin
-            m_axi_arlen  = BURST_LEN;
-            m_axi_araddr = {tag, index, {OFFSET_W{1'b0}}};
-        end
+        m_axi_arlen   = uncache_r ? 8'd0 : BURST_LEN;
+        m_axi_araddr  = uncache_r ? req_addr
+                                  : {req_addr[C_M_AXI_ADDR_W-1:OFFSET_W], {OFFSET_W{1'b0}}};
 
         case (state)
-            IDLE: begin
-                // Address phase: the SRAM read is issued here and resolved in
-                // LOOKUP, so even a hit costs one stall cycle.
-                if (cpu_read_req) begin
-                    icache_stall = 1'b1;
-                    next_state   = uncache_en ? AR_REQ : LOOKUP;
-                end
-            end
-            LOOKUP: begin
-                next_state = IDLE;
-                if (cpu_read_req && cpu_addr == miss_addr) begin
-                    if (hit_flag) begin
-                        icache_hit    = 1'b1;
-                        cpu_read_data = read_word;
-                    end else begin
-                        icache_stall = 1'b1;
-                        next_state   = AR_REQ;
-                    end
-                end else begin
-                    // Lệnh fetch đã bị flush trong lúc đọc mảng SRAM
-                    icache_stall = 1'b1;
-                end
-            end
+            IDLE:   if (b_miss) next_state = AR_REQ;
             AR_REQ: begin
-                icache_stall = 1'b1; m_axi_arvalid = 1'b1;
+                m_axi_arvalid = 1'b1;
                 if (m_axi_arready) next_state = R_WAIT;
             end
             R_WAIT: begin
-                icache_stall = 1'b1; m_axi_rready = 1'b1;
+                m_axi_rready = 1'b1;
                 if (m_axi_rvalid && m_axi_rlast) next_state = DONE;
             end
-            DONE: begin
-                // Kiểm tra xem CPU có vừa bị flush nhảy PC đi nơi khác không
-                if (cpu_addr == miss_addr) begin
-                    icache_stall  = 1'b0;
-                    icache_hit    = 1'b1;
-                    cpu_read_data = refill_word;
-                end else begin
-                    // Nếu PC đã thay đổi, HỦY việc trả lệnh này cho CPU
-                    icache_stall  = 1'b1;
-                    icache_hit    = 1'b0;
-                    cpu_read_data = {C_M_AXI_DATA_W{1'b0}};
-                end
-
-                // Tag và valid được ghi cùng lúc để lookup kế tiếp luôn nhất quán
-                // B3 - khong danh dau line hop le khi loi. Neu danh dau thi lan
-                // fetch SAU se HIT vao line rac va khong con loi nao de bao: mot
-                // lan loi bien thanh loi vinh vien va im lang.
-                if (!uncache_en && !bus_err_r) way_update[victim_way] = 1'b1;
-                next_state = IDLE;
-            end
+            DONE:    next_state = IDLE;
             default: next_state = IDLE;
         endcase
     end
 
-    // B3 - dong bien voi icache_hit: chinh chu ky lenh duoc tra ve cho core.
-    assign icache_error = (state == DONE) && bus_err_r && (cpu_addr == miss_addr);
+    // ---- phan hoi cho core ----
+    always @(*) begin
+        icache_hit    = b_hit || (state == DONE);
+        cpu_read_data = (state == DONE) ? refill_word : read_word;
+        icache_stall  = cpu_read_req && !accept;
+    end
 
-    // m_axi_rresp DA DUOC DUNG o tren - khong con "co y bo qua" nua.
+    // B3 - dong bien voi icache_hit cua phan hoi refill.
+    assign icache_error = (state == DONE) && bus_err_r;
+    assign icache_busy  = pend;
+
     wire _unused_ok = &{1'b0, m_axi_awready, m_axi_wready, m_axi_bid,
                         m_axi_bresp, m_axi_bvalid, m_axi_rid};
 

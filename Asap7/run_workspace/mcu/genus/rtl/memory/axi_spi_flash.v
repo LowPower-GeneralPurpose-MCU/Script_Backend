@@ -103,6 +103,13 @@ module axi_spi_flash #(
                         w_state      <= W_IDLE;
                     end
                 end
+                // 2026-12-03 (tests/tb_axi_spi_flash.sv T7) - truoc day khong co
+                // default: ma 3 (SEU) lam kenh ghi KET toi reset.  Ve W_IDLE.
+                default: begin
+                    s_axi_wready <= 1'b0;
+                    s_axi_bvalid <= 1'b0;
+                    w_state      <= W_IDLE;
+                end
             endcase
         end
     end
@@ -274,10 +281,21 @@ module axi_spi_flash #(
                         end else begin
                             burst_counter  <= burst_counter + 1'b1;
                             bit_counter    <= 8'd32;
-                            spi_clk_enable <= 1'b1; 
+                            spi_clk_enable <= 1'b1;
                             r_state        <= R_READ_DATA;
                         end
                     end
+                end
+                // 2026-12-03 (tests/tb_axi_spi_flash.sv T7) - truoc day khong co
+                // default: ma 5..7 (SEU) lam kenh doc KET toi reset.  Ve R_IDLE,
+                // nha CS# va dung SCK de flash bo lenh dang do.
+                default: begin
+                    spi_cs_n_o     <= 1'b1;
+                    spi_clk_enable <= 1'b0;
+                    spi_io0_oe     <= 1'b0;
+                    s_axi_rvalid   <= 1'b0;
+                    s_axi_rlast    <= 1'b0;
+                    r_state        <= R_IDLE;
                 end
             endcase
         end

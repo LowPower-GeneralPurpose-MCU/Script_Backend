@@ -124,7 +124,14 @@ module axi_sdram_controller #(
     
     // Bộ đếm làm tươi (Auto-Refresh Timer)
     reg [11:0] refresh_counter;
-    reg        refresh_request;
+    // 2026-12-03 - SUA LOI (tests/tb_axi_sdram_controller.sv T8).  Truoc day
+    // `refresh_request` la MOT bit: neu FSM bi giu ngoai ST_IDLE qua hai chu ky
+    // refresh (master giu RREADY/WVALID/BREADY thap, burst dai) thi cac lan
+    // refresh den sau bi gop vao bit da bat -> MAT lenh REF, du lieu DRAM co the
+    // hong.  Nay dem so lan refresh con no; IDLE tra lan luot (JEDEC cho phep
+    // hoan toi 8 lan).  Bao hoa o 15.
+    reg [3:0]  refresh_pending;
+    wire       refresh_request = (refresh_pending != 4'd0);
 
     // Thanh ghi điều khiển SDRAM PHY
     reg [3:0]  cmd_reg;
@@ -231,22 +238,25 @@ module axi_sdram_controller #(
     // ==========================================
     // BỘ ĐẾM LÀM TƯƠI ĐỘC LẬP
     // ==========================================
+    wire refresh_tick = (refresh_counter >= REFRESH_PERIOD_CYCLES);
+    // FSM phat lenh REF dung chu ky nay (ST_REFRESH, het delay)
+    wire refresh_done = (state == ST_REFRESH) && (delay_timer == 16'd0);
+
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             refresh_counter <= 12'd0;
-            refresh_request <= 1'b0;
+            refresh_pending <= 4'd0;
         end else begin
             if (state == ST_INIT_WAIT) begin
                 refresh_counter <= 12'd0;
-                refresh_request <= 1'b0;
-            end else if (refresh_counter >= REFRESH_PERIOD_CYCLES) begin
-                refresh_counter <= 12'd0;
-                refresh_request <= 1'b1;
+                refresh_pending <= 4'd0;
             end else begin
-                refresh_counter <= refresh_counter + 1'b1;
-                // Xóa cờ yêu cầu khi FSM đã chấp nhận Refresh
-                if (state == ST_REFRESH && delay_timer == 16'd0) begin
-                    refresh_request <= 1'b0;
+                refresh_counter <= refresh_tick ? 12'd0 : refresh_counter + 1'b1;
+                if (refresh_tick && !refresh_done) begin
+                    if (refresh_pending != 4'hF)
+                        refresh_pending <= refresh_pending + 1'b1;
+                end else if (!refresh_tick && refresh_done) begin
+                    refresh_pending <= refresh_pending - 1'b1;
                 end
             end
         end

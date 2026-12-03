@@ -207,7 +207,9 @@ module id_ex_register #(
                 id_ex_fault <= if_id_fault;
                 id_ex_funct3 <= funct3;
                 id_ex_read_data1 <= read_data1; id_ex_read_data2 <= read_data2;
-                id_ex_ext_imm <= ext_imm; id_ex_branch_target <= branch_target;
+                // D1: voi JAL, id_ex_branch_target mang jal_target de BTB cap
+                // phat entry JAL o EX/MEM (nhanh dieu kien chi doc no khi branch).
+                id_ex_ext_imm <= ext_imm; id_ex_branch_target <= jal ? jal_target : branch_target;
                 id_ex_jal_target <= jal_target;
                 id_ex_rs1 <= rs1; id_ex_rs2 <= rs2; id_ex_rd <= rd;
                 id_ex_alu_src <= alu_src; id_ex_mem_write <= mem_write;

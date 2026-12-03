@@ -81,11 +81,13 @@ module apb_spi #(
                 endcase
             end
             
-            // SUA 2026-12-01 (tb_apb_spi): them !pready. apb_interconnect che
-            // penable khi slave bao pready, nen o canh cuoi pha ACCESS slave lai
-            // thay psel=1 penable=0 - giong pha SETUP - va giai ma doc LAN HAI:
-            // moi lenh doc RX_DATA pop HAI byte. pready=1 chi o canh do.
-            if (psel && !penable && !pwrite && !pready) begin
+            // SUA 2026-12-03 (tb_apb_spi): giai ma doc o pha ACCESS (truoc la
+            // psel && !penable, o pha SETUP). apb_interconnect che penable khi
+            // slave bao pready, nen o canh cuoi pha ACCESS slave lai thay psel=1
+            // penable=0 - giong SETUP - va giai ma doc LAN HAI: moi lenh doc
+            // RX_DATA pop HAI byte. O pha ACCESS slave chi thay penable=1 o MOT
+            // canh (canh dat pready); prdata chot o do van kip cho bridge.
+            if (psel && penable && !pwrite) begin
                 case (paddr[11:0])
                     12'h000: prdata <= {30'b0, reg_ctrl};
                     12'h004: prdata <= {31'b0, cs_n};

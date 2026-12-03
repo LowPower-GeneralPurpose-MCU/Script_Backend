@@ -40,17 +40,20 @@ module apb_watchdog #(
         if (!presetn) begin
             counter <= 32'b0; irq_out <= 1'b0; rst_out <= 1'b0;
         end else begin
+            // Het gio chi xet khi KHONG FEED (2026-12-03): truoc day hai khoi if
+            // doc lap, FEED luc EN = 1 va counter = 0 bi lenh dat irq/rst phia
+            // sau ghi de -> FEED khong xoa duoc IRQ/RST (tb_apb_watchdog T6).
             if (wdt_feed) begin
                 counter <= wdt_load;
                 irq_out <= 1'b0;
                 rst_out <= 1'b0;
-            end else if (wdt_en && rtc_tick && counter > 0) begin
-                counter <= counter - 1;
-            end
-
-            if (wdt_en && counter == 0) begin
-                if (wdt_ie) irq_out <= 1'b1;
-                if (wdt_re) rst_out <= 1'b1;
+            end else begin
+                if (wdt_en && rtc_tick && counter > 0)
+                    counter <= counter - 1;
+                if (wdt_en && counter == 0) begin
+                    if (wdt_ie) irq_out <= 1'b1;
+                    if (wdt_re) rst_out <= 1'b1;
+                end
             end
         end
     end
@@ -72,7 +75,13 @@ module apb_watchdog #(
             if (psel && penable && pwrite) begin
                 case (paddr[11:0])
                     12'h000: wdt_load <= pwdata;
-                    12'h004: begin wdt_en <= pwdata[0]; wdt_ie <= pwdata[1]; wdt_re <= pwdata[2]; end
+                    // EN 0 -> 1 tu nap counter = LOAD (2026-12-03, nhu IWDG STM32).
+                    // Truoc day counter reset = 0 nen bat EN truoc FEED la het
+                    // gio ngay (IRQ/RST ngay chu ky sau).
+                    12'h004: begin
+                        wdt_en <= pwdata[0]; wdt_ie <= pwdata[1]; wdt_re <= pwdata[2];
+                        if (pwdata[0] && !wdt_en) wdt_feed <= 1'b1;
+                    end
                     12'h008: if (pwdata == 32'h5A5A5A5A) wdt_feed <= 1'b1;
                     default: pslverr <= 1'b1;
                 endcase
@@ -85,6 +94,13 @@ module apb_watchdog #(
                     default: prdata <= 32'b0;
                 endcase
             end
+
+            // Doc dia chi khong ton tai -> PSLVERR (2026-12-03, giong GPIO/PWM/
+            // TIMER). Dat o pha ACCESS de cung chu ky voi pready. FEED (0x008)
+            // chi ghi: doc = 0, khong loi (nhu EGR cua timer).
+            if (psel && penable && !pwrite && paddr[11:0] != 12'h000 &&
+                paddr[11:0] != 12'h004 && paddr[11:0] != 12'h008)
+                pslverr <= 1'b1;
         end
     end
 endmodule

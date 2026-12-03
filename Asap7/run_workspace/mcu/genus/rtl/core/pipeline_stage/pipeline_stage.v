@@ -200,46 +200,47 @@ endmodule
 
 module instruction_fetch (
     input wire reset_n,
-    input wire flush_temp, 
-    input wire trap_enter, 
+    input wire flush_temp,
+    input wire trap_enter,
     input wire mret_exec,
     input wire [31:0] reset_vector_in,
-    input wire [31:0] mtvec_in, 
+    input wire [31:0] mtvec_in,
     input wire [31:0] mepc_in,
-    input wire [31:0] ex_mem_branch_target, 
-    input wire [31:0] id_ex_jal_target, 
-    input wire [31:0] pc_in, 
+    input wire [31:0] ex_mem_branch_target,
+    input wire [31:0] id_ex_jal_target,
+    input wire [31:0] pc_in,
     input wire [31:0] ex_mem_pc_in,
     input wire [31:0] ex_mem_pc_plus_4,
-    // R2 - JALR duoc phan giai o EX/MEM (nhu nhanh dieu kien), khong con o ID/EX.
-    // `alu_in1` / `id_ex_ext_imm` khong con di vao tang nay nua.
     input wire ex_mem_jalr,
     input wire [31:0] ex_mem_jalr_target,
-    input wire id_ex_jal, 
+    input wire id_ex_jal,
     input wire btb_hit,
-    input wire predict_taken, 
-    input wire actual_taken, 
+    input wire predict_taken,
+    input wire actual_taken,
     input wire bpu_correct,
     input wire [31:0] predict_target,
     input wire fetch_two_valid,
 
-    // ---- F4: dong cong khi khong thuc su lay lenh ----
-    // fetch_enable = ~(stall_IF | is_sleeping | dbg_halted), tinh o riscv_pipeline.v
     input wire clk,
-    input wire icache_stall_in,
-    input wire icache_error_in,   // B3 - loi bus tu I-cache, dong bien voi du lieu
+    // G1 - giao thuc pipeline voi icache.v / ITCM (xem ghi chu ben duoi)
+    input wire icache_stall_in,   // = yeu cau chu ky nay KHONG duoc nhan
+    input wire icache_rvalid_in,  // = phan hoi cho yeu cau dang bay
+    input wire icache_error_in,   // B3 - loi bus, dong bien voi icache_rvalid_in
     input wire fetch_enable,
 
-    // ---- F3: bat tay voi thanh ghi IF/ID ----
-    input  wire if_accept,        // IF/ID se chot trong chu ky nay (= !stall_if_id)
-    output wire realign_stall,    // dang lay nua thu nhat: giu PC, bom bong bong
+    // G1 - pc_reg (o riscv_pipeline.v) duoc ghi chu ky nay
+    input  wire pc_we,            // pc_reg <= pc_out hoac <= gia tri ep
+    input  wire pc_force,         // pc_reg <= reset_vector / dpc (khong phai pc_out)
+    input  wire if_accept,        // khong dung nua - giu cho tuong thich
+    output wire realign_stall,    // G1 - luon 0 (fetch buffer da ghep san)
+    output wire fetch_avail,      // G1 - lenh tai pc_in da du byte trong chu ky nay
 
     output reg [31:0] pc_out,
     output wire [31:0] pc_plus_4,
     output wire [31:0] pc_plus_8,
     output wire [31:0] instr,
     output wire [31:0] instr_lane1,
-    output wire instr_fault,      // B3 - lenh vua tra ve den tu dia chi loi bus
+    output wire instr_fault,
     output wire icache_read_req,
     output wire icache_read_req_lane1,
     output wire [31:0] icache_addr,
@@ -251,221 +252,189 @@ module instruction_fetch (
     localparam [31:0] IF_NOP = 32'h00000013;
 
     // =============================================================================
-    // F3 - lenh 32 bit VAT QUA HAI WORD khi C bat.
+    // G1 (2026-12-03) - FETCH BUFFER, 1 LENH / CHU KY.
     //
-    // Bo nho lenh tra ve WORD DA CAN LE chua pc_in. Voi C bat, mot lenh 32 bit co
-    // the bat dau o bien 2 byte, khi do 32 bit cua no nam vat qua hai word:
+    // Truoc day IF phat pc_in vao I-cache va CHO tra loi (2 chu ky / lenh ke ca
+    // hit), them 1 chu ky "realign" moi khi lenh 32 bit vat qua hai word (F3).
+    // Bay gio tach hai viec:
     //
-    //      dia chi:   ... 0x100 ......... 0x104 ...
-    //      bo nho :  [ B B A A ]        [ D D C C ]
-    //                      ^^^^ nua THAP cua lenh o 0x102
-    //                                       ^^^^ nua CAO cua lenh o 0x102
+    //   1. LAY WORD: moi chu ky phat dia chi WORD ke tiep (tuan tu +4, KHONG phu
+    //      thuoc du lieu lenh) vao cache; cache tra word o chu ky sau.  Toi da 1
+    //      yeu cau dang bay (ifl_*).
+    //   2. GHEP LENH: hang doi 3 word q[0..2] lien tiep, q[0] luon la word chua
+    //      pc_in.  Phan hoi chi duoc nhan khi dia chi cua no la word ke tiep ma
+    //      hang doi can (rsp_match) - moi phan hoi lac duong (sau doi huong, sau
+    //      du doan nhanh ma lenh chua duoc nhan...) bi BO, tu lanh.
     //
-    // Ma cu:  assign instr = instr0_compressed ? instr0_expanded : icache_read_data;
-    // tuc lay nguyen word tai 0x100 = {A,A,B,B} - KHONG LIEN QUAN GI den lenh that.
+    // Lenh tai pc_in lay tu "cua so" v0/v1 = hang doi, voi phan hoi dang ve noi
+    // tiep vao cuoi (bypass, khong ton chu ky).  Lenh 32 bit vat bien chi can
+    // v0 va v1 cung co mat - khong con chu ky realign.
     //
-    // Day la loi kinh dien cua RVC: khong xuat hien khi test chi co lenh 32 bit,
-    // cung khong xuat hien khi test chi co lenh nen. No chi hien ra khi mot CHUOI
-    // LE lenh nen day mot lenh 32 bit sang bien le - tuc trong MOI chuong trinh
-    // that duoc bien dich voi -march=rv32imac.
+    // Dia chi yeu cau CHI phu thuoc flop (pc_in, qn, ifl_*) va cac nguon doi
+    // huong da dang ky (ex_mem_*, id_ex_jal, BTB tra theo pc_in) - KHONG phu
+    // thuoc du lieu tra ve tu cache, nen khong tao duong SRAM -> SRAM.
     //
-    // Cach sua: FSM hai trang thai, ton them 1 chu ky va CHI khi thuc su vat bien:
-    //
-    //   ST_IDLE, pc[1]=1, lenh khong nen  -> lay word tai {pc[31:2],00}, giu nua
-    //                                        tren [31:16] vao rl_half. Bat
-    //                                        realign_stall: bom bong bong vao
-    //                                        IF/ID va giu pc_reg.
-    //   ST_JOIN                           -> doi dia chi icache sang word ke tiep,
-    //                                        ghep {icache_read_data[15:0], rl_half}.
-    //                                        Ha realign_stall, pipeline chay tiep.
-    //
-    // Dung rl_pc lam bao ve thay vi liet ke cac tin hieu doi huong: PC co the bi
-    // doi bat ngo boi trap, nhanh doan sai, jal/jalr, VA boi Debug Module ghi dpc.
-    // So sanh rl_pc voi pc_in bat duoc TAT CA truong hop do bang mot dieu kien.
-    //
-    // Khong dung cong icache lane 1 (dia chi pc+4) cho re vi cong do da bi tie-off
-    // o top_soc.v; lam vay se bat SoC phai phuc vu hai cong lenh vinh vien.
+    // Doi huong phat dia chi dich NGAY trong chu ky doi huong:
+    //   * back-end (trap/mret/jalr/nhanh sai/jal): khong cho !dcache_stall; neu
+    //     pc_reg chua doi (dang dong bang) thi phan hoi dich bi bo, phat lai.
+    //   * BTB du doan nhay: chi khi cac word cua lenh nhanh da co / dang bay
+    //     (neu khong se bo doi chinh lenh nhanh -> livelock).
     // =============================================================================
-    localparam ST_IDLE = 1'b0;
-    localparam ST_JOIN = 1'b1;
 
-    reg        rl_state;
-    reg [15:0] rl_half;        // nua THAP cua lenh vat bien, lay o chu ky truoc
-    reg [31:0] rl_pc;          // PC ma nua tren thuoc ve - dung de tu bao ve
+    // ---------------------------------------------------------------- hang doi
+    reg  [31:0] q_data [0:2];
+    reg  [2:0]  q_flt;
+    reg  [1:0]  qn;                   // so word hop le, 0..3
+    reg         ifl_v;                // co yeu cau dang bay
+    reg  [29:0] ifl_a;                // dia chi word cua no
 
-    // Du lieu lenh chi hop le khi cong dang mo va bo nho khong stall (F4).
-    wire fetch_valid = fetch_enable && !icache_stall_in;
+    wire [29:0] a0      = pc_in[31:2];
+    wire [29:0] a_next  = a0 + {28'd0, qn};          // word hang doi dang can
+    wire        ifl_ok  = ifl_v && (ifl_a == a_next); // yeu cau dang bay la word do
+    wire        rsp_match = icache_rvalid_in && ifl_ok;
 
-    wire [15:0] instr0_half = pc_in[1] ? icache_read_data[31:16] : icache_read_data[15:0];
-    wire        raw_compressed = (instr0_half[1:0] != 2'b11);
+    // Cua so v0 / v1 (bypass phan hoi)
+    wire [31:0] v0   = (qn != 2'd0) ? q_data[0] : icache_read_data;
+    wire        v0_f = (qn != 2'd0) ? q_flt[0]  : icache_error_in;
+    wire        v0_ok = (qn != 2'd0) || rsp_match;
+    wire [31:0] v1   = (qn >= 2'd2) ? q_data[1] : icache_read_data;
+    wire        v1_f = (qn >= 2'd2) ? q_flt[1]  : icache_error_in;
+    wire        v1_ok = (qn >= 2'd2) || ((qn == 2'd1) && rsp_match);
 
-    // Lenh 32 bit bat dau o bien 2 byte -> vat qua hai word.
-    wire need_realign = pc_in[1] && !raw_compressed;
+    // ---------------------------------------------------------------- ghep lenh
+    wire [15:0] half0 = pc_in[1] ? v0[31:16] : v0[15:0];
+    wire        instr0_compressed = (half0[1:0] != 2'b11);
+    wire        need_v1 = pc_in[1] && !instr0_compressed && !v0_f;
 
-    // Dang o nhip thu hai VA nua da giu van thuoc ve dung PC nay.
-    wire joining = (rl_state == ST_JOIN) && (rl_pc == pc_in);
-
-    // Trong nhip ghep, instr0_half tro toi word KE TIEP nen khong duoc dung de
-    // xet "co nen hay khong" nua - ep ve khong nen.
-    wire instr0_compressed = joining ? 1'b0 : raw_compressed;
+    assign fetch_avail = fetch_enable && v0_ok && (!need_v1 || v1_ok);
+    assign realign_stall = 1'b0;
 
     wire [31:0] instr0_expanded;
+    riscv_c_decompressor C_DEC0 (
+        .instr16(half0),
+        .instr32(instr0_expanded)
+    );
 
-    // -------------------------------------------------------------------------
-    // P1 - MUX PHAI DAT SAU ADDER, KHONG PHAI TRUOC.
-    //
-    // Ma cu:  seq_pc = pc_in + (instr0_compressed ? 32'd2 : 32'd4);
-    //
-    // `instr0_compressed` phu thuoc DU LIEU RA TU I-CACHE (qua fetch_valid <-
-    // icache_stall_in). Viet mux TRUOC adder buoc bo cong 32 bit phai bat dau
-    // SAU KHI cache tra loi. Genus khong tu dao duoc vi do la mot toan hang that.
-    //
-    // reports/timing_syn.rpt Path 1 (slack +6 ps tren chu ky 2500 ps) di dung
-    // duong do:
-    //     u_icache/state_reg[0] -> mux hit cua cache -> u_core/IF_add_279_30_*
-    //                           -> IF_ID_if_id_pc_plus_4_reg[31]
-    // Chuoi IF_add_279_30_g457..g401 la ~30 tang NAND2/NOR2 (ripple carry) va
-    // chiem tu moc 974 ps den 2332 ps = 1358 ps, tuc 58 % duong toi han.
-    //
-    // Bay gio hai bo cong chay SONG SONG ngay tu dau chu ky, khong doi cache;
-    // `instr0_compressed` chi con dieu khien mot tang mux 2:1 o cuoi.
-    // pc+2 va pc+4 chi khac nhau o carry cua bit 1 nen tong hop chia se duoc gan
-    // het logic - dien tich tang khong dang ke.
-    //
-    // Nhanh `fetch_two_valid ? 32'd8` da bi bo: riscv_pipeline.v noi cung cong do
-    // bang 1'b0 (che do scalar, lane 1 tat), nen do la code chet.
-    // -------------------------------------------------------------------------
+    wire flt = v0_f || (need_v1 && v1_f);
+    assign instr_fault = fetch_avail & flt;
+
+    // B3 - word loi la rac: ep NOP, bit instr_fault moi la thu sinh trap.
+    assign instr = (!fetch_avail)     ? IF_NOP :
+                   flt                ? IF_NOP :
+                   instr0_compressed  ? instr0_expanded :
+                   pc_in[1]           ? {v1[15:0], v0[31:16]} :
+                                        v0;
+
+    // P1 - hai bo cong song song, mux 2:1 o cuoi (xem CORE_FIX_PLAN.md Phase C).
     wire [31:0] pc_p2 = pc_in + 32'd2;
     wire [31:0] pc_p4 = pc_in + 32'd4;
     wire [31:0] seq_pc = instr0_compressed ? pc_p2 : pc_p4;
 
-    // Giu PC va bom bong bong trong nhip lay nua thu nhat.
-    assign realign_stall = (rl_state == ST_IDLE) && need_realign && fetch_valid;
+    // ---------------------------------------------------------------- next PC
+    // redirect_pc KHONG chua seq_pc: no di vao dia chi I-cache va khong duoc
+    // phu thuoc du lieu tra ve tu chinh I-cache.
+    wire backend_redirect = trap_enter | mret_exec | ex_mem_jalr | !bpu_correct | id_ex_jal;
+    wire btb_redirect     = btb_hit && predict_taken;
+    reg  [31:0] redirect_pc;
+    always @(*) begin
+        if (trap_enter)                         redirect_pc = mtvec_in;
+        else if (mret_exec)                     redirect_pc = mepc_in;
+        else if (ex_mem_jalr)                   redirect_pc = ex_mem_jalr_target;
+        else if (!bpu_correct && actual_taken)  redirect_pc = ex_mem_branch_target;
+        else if (!bpu_correct && !actual_taken) redirect_pc = ex_mem_pc_plus_4;
+        else if (id_ex_jal)                     redirect_pc = id_ex_jal_target;
+        else                                    redirect_pc = predict_target;
+    end
+    wire pc_out_seq = !(backend_redirect || btb_redirect);
+
+    always @(*) begin
+        if (!reset_n)        pc_out = reset_vector_in;
+        else if (pc_out_seq) pc_out = seq_pc;
+        else                 pc_out = redirect_pc;
+    end
+
+    // ---------------------------------------------------------------- yeu cau
+    // Word cua lenh tai pc_in da co hoac dang bay (chi tu flop):
+    //   have0 = word a0, have1 = word a0+1.
+    wire have0 = (qn != 2'd0) || ifl_ok;
+    wire have1 = (qn >= 2'd2) || ((qn == 2'd1) && ifl_ok);
+    wire btb_req_ok = btb_redirect && (pc_in[1] ? have1 : have0);
+    wire req_redirect = backend_redirect || btb_req_ok;
+
+    // Tuan tu: word ke tiep chua co va chua bay.  Gioi han 3 word (hang doi day
+    // thi khong con cho de nhan).
+    wire [2:0]  seq_cnt  = {1'b0, qn} + {2'd0, ifl_ok};
+    wire [29:0] seq_a    = a0 + {27'd0, seq_cnt};
+    wire        seq_room = (seq_cnt <= 3'd2);
+
+    wire [29:0] req_a = req_redirect ? redirect_pc[31:2] : seq_a;
+    assign icache_read_req = fetch_enable && (req_redirect || seq_room);
+    assign icache_addr     = {req_a, 2'b00};
+    wire   req_gnt         = icache_read_req && !icache_stall_in;
+
+    // ---------------------------------------------------------------- cap nhat
+    // pop: lenh tai pc_in duoc nhan va pc tien tuan tu - bo word dau neu PC moi
+    // sang word ke tiep (moi truong hop tru lenh nen o nua thap).
+    wire flush_q = pc_we && (pc_force || !pc_out_seq);
+    wire pop     = pc_we && !pc_force && pc_out_seq && (pc_in[1] || !instr0_compressed);
+
+    integer k;
+    reg [31:0] l_data [0:3];
+    reg [3:0]  l_flt;
+    reg [2:0]  ln;
+    always @(*) begin
+        // danh sach logic = hang doi + phan hoi khop, roi bo `pop` word dau
+        for (k = 0; k < 4; k = k + 1) begin
+            l_data[k] = (k < 3) ? q_data[k] : 32'd0;
+            l_flt[k]  = (k < 3) ? q_flt[k]  : 1'b0;
+        end
+        if (rsp_match) begin
+            l_data[qn] = icache_read_data;
+            l_flt[qn]  = icache_error_in;
+        end
+        ln = {1'b0, qn} + {2'd0, rsp_match};
+        if (pop) begin
+            for (k = 0; k < 3; k = k + 1) begin
+                l_data[k] = l_data[k+1];
+                l_flt[k]  = l_flt[k+1];
+            end
+            ln = ln - 3'd1;
+        end
+    end
 
     always @(posedge clk or negedge reset_n) begin
         if (!reset_n) begin
-            rl_state <= ST_IDLE;
-            rl_half  <= 16'd0;
-            rl_pc    <= 32'd0;
+            qn    <= 2'd0;
+            q_flt <= 3'd0;
+            ifl_v <= 1'b0;
+            ifl_a <= 30'd0;
+            for (k = 0; k < 3; k = k + 1) q_data[k] <= 32'd0;
         end else begin
-            case (rl_state)
-                ST_IDLE: begin
-                    if (need_realign && fetch_valid) begin
-                        rl_half  <= icache_read_data[31:16];
-                        rl_pc    <= pc_in;
-                        rl_state <= ST_JOIN;
-                    end
+            if (flush_q) begin
+                qn <= 2'd0;
+            end else begin
+                qn <= (ln > 3'd3) ? 2'd3 : ln[1:0];
+                for (k = 0; k < 3; k = k + 1) begin
+                    q_data[k] <= l_data[k];
+                    q_flt[k]  <= l_flt[k];
                 end
-                ST_JOIN: begin
-                    if (rl_pc != pc_in) begin
-                        // PC bi doi huong duoi chan: bo nua da giu, lam lai tu dau.
-                        rl_state <= ST_IDLE;
-                    end else if (if_accept && fetch_valid) begin
-                        rl_state <= ST_IDLE;
-                    end
-                end
-            endcase
+            end
+
+            if (req_gnt) begin
+                ifl_v <= 1'b1;
+                ifl_a <= req_a;
+            end else if (icache_rvalid_in) begin
+                ifl_v <= 1'b0;
+            end
         end
     end
 
-    riscv_c_decompressor C_DEC0 (
-        .instr16(instr0_half),
-        .instr32(instr0_expanded)
-    );
-
-    // -------------------------------------------------------------------------
-    // R2 - JALR khong con duoc tinh o day.
-    //
-    // Truoc day tang nay chua `wire jalr_target = (alu_in1 + id_ex_ext_imm) &
-    // 32'hFFFFFFFE;` va dung no ngay trong chuoi uu tien ben duoi, nen mot bo
-    // cong 32 bit nam TRUOC ca mux next-PC trong cung mot chu ky. Do la critical
-    // path #1 cua ban tong hop 2026-09-09 (2360 / 2361 ps, slack 0).
-    //
-    // Bay gio dia chi dich duoc tinh o tang EX (`execute`, xem ghi chu R2 o do),
-    // chot vao EX/MEM, va den day chi con la mot dau vao thanh ghi -> mux.
-    // JALR vi the phan giai CUNG TANG voi nhanh dieu kien.
-    //
-    // `ex_mem_jalr` va `!bpu_correct` loai tru nhau: JALR khong phai `ex_mem_branch`
-    // nen khi `ex_mem_jalr` = 1 thi `bpu_correct` luon = 1. Thu tu giua hai nhanh
-    // do khong quan trong; dat JALR truoc cho de doc.
-    // -------------------------------------------------------------------------
-    always @(*) begin
-        if (!reset_n) begin
-            pc_out = reset_vector_in;
-        end else if (trap_enter) begin
-            pc_out = mtvec_in;
-        end else if (mret_exec) begin
-            pc_out = mepc_in;
-        end else if (ex_mem_jalr) begin
-            pc_out = ex_mem_jalr_target;
-        end else if (!bpu_correct && actual_taken) begin
-            pc_out = ex_mem_branch_target;
-        end else if (!bpu_correct && !actual_taken) begin
-            // Use pipelined pc_plus_4: correct for compressed (pc+2) and 32-bit (pc+4)
-            pc_out = ex_mem_pc_plus_4;
-        end else if (id_ex_jal) begin
-            pc_out = id_ex_jal_target;
-        end else if (btb_hit && predict_taken) begin
-            pc_out = predict_target;
-        end else begin
-            // 2026-12-02 (tb_riscv_pipeline, vplan/riscv_pipeline.csv): truoc day
-            // `else if (!flush_temp) seq_pc else pc_in` - GIU pc mot nhip sau moi
-            // lan doi huong. Nhung lenh lay duoc trong nhip do VAN vao IF/ID
-            // (flush_if_id khong co flush_temp), nen khi I-cache hit ngay nhip do
-            // thi lenh dich bi lay HAI lan va chay hai lan. Xay ra voi icache.v
-            // that khi dich nhanh = dung PC dang lay tren duong sai (vd. nhanh
-            // nhay qua MOT lenh bi doan khong nhay): `addi a0,a0,1` o dich tang 2.
-            // Giu pc la thua: I-cache stall thi pc_reg da dung yen san.
-            pc_out = seq_pc;
-        end
-    end
-    
-    // ---- F4: khong phat yeu cau khi dang halt / ngu / stall ----
-    // Truoc: `assign icache_read_req = 1'b1;` - phat yeu cau ke ca khi dang halt,
-    // dang ngu (WFI), hay dang stall. Voi icache thuan thi vo hai ve chuc nang,
-    // nhung no dot cong suat dong lien tuc: mang tag+data 4864 flip-flop bi doc
-    // MOI chu ky. Voi mot MCU low-power day la lang phi khong the bien minh.
-    //
-    // Khi cong bi dong, `instr` duoc ep ve NOP thay vi du lieu cu. An toan vi moi
-    // dieu kien dong cong deu keo theo pc_reg dung yen (stall_IF), nen lenh se
-    // duoc lay lai dung o chu ky mo cong.
-    assign icache_read_req = fetch_enable;
+    assign instr_lane1 = IF_NOP;
     assign icache_read_req_lane1 = 1'b0;
-
-    // ---- F3: nhip ghep lay word KE TIEP ----
-    assign icache_addr = joining ? ({pc_in[31:2], 2'b00} + 32'd4) : pc_in;
     assign icache_addr_lane1 = 32'd0;
 
-    // Thu tu uu tien cua mux lenh:
-    //   1. cong dong           -> NOP (an toan: pc_reg dung yen, se lay lai sau)
-    //   2. dang ghep           -> {nua tren cua word ke tiep, nua duoi da giu}
-    //   3. lenh nen            -> ban da giai nen
-    //   4. dang lay nua dau    -> NOP (bong bong, di kem realign_stall)
-    //   5. con lai             -> lenh 32 bit da can le
-    // -------------------------------------------------------------------------
-    // B3 - khi I-cache bao loi bus thi DU LIEU LA RAC.
-    //
-    // Ep ve NOP thay vi de rac chay vao decoder: neu khong, mot bit pattern ngau
-    // nhien co the giai ma thanh `illegal` (mcause 2 - SAI nguyen nhan), hoac te
-    // hon, thanh mot lenh HOP LE nhu `sw` va ghi that vao bo nho truoc khi trap
-    // kip nhan. NOP thi vo hai; bit `instr_fault` di kem moi la thu sinh ra trap.
-    // -------------------------------------------------------------------------
-    assign instr_fault = fetch_valid & icache_error_in;
-
-    assign instr = (!fetch_valid)     ? IF_NOP :
-                   icache_error_in    ? IF_NOP :
-                   joining            ? {icache_read_data[15:0], rl_half} :
-                   instr0_compressed  ? instr0_expanded :
-                   need_realign       ? IF_NOP :
-                                        icache_read_data;
-    assign instr_lane1 = IF_NOP;
-
-    // `fetch_two_valid` chi phuc vu che do superscalar hai lane, ma riscv_pipeline
-    // noi cung 1'b0. Giu cong de khong doi giao dien module, neu bo P1.
-    wire _unused_if = &{1'b0, fetch_two_valid, flush_temp};   // flush_temp: xem pc_out (2026-12-02)
-    // Cung mot bieu thuc voi seq_pc - dung lai thay vi suy dien them mot cap
-    // adder nua tren cung duong toi han. Ten `pc_plus_4` giu nguyen cho tuong
-    // thich; gia tri that la "PC cua lenh KE TIEP" (pc+2 voi lenh nen).
+    wire _unused_if = &{1'b0, fetch_two_valid, flush_temp, if_accept, icache_read_data_lane1};
+    // Ten `pc_plus_4` giu cho tuong thich; gia tri that la PC lenh KE TIEP.
     assign pc_plus_4 = seq_pc;
     assign pc_plus_8 = pc_in + 32'd8;
 

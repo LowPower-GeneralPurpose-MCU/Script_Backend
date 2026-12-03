@@ -141,8 +141,17 @@ module dma_channel #(
     localparam FIFO_CNT_W = FIFO_PTR_W + 1;            // = width cua count port
     localparam CMP_W = (FIFO_CNT_W > LEN_W) ? FIFO_CNT_W : (LEN_W + 1);
     localparam MAX_AXI_BURST_BYTES = (1 << LEN_W) * BYTES_PER_BEAT;
-    localparam MAX_BURST_LIMIT_INT = (MAX_BURST < MAX_AXI_BURST_BYTES) ?
-                                     MAX_BURST : MAX_AXI_BURST_BYTES;
+    // SUA 2026-12-01 (tb_dma_v1 T7): kep them burst <= FIFO_DEPTH/2 beat.
+    // Truoc do burst = 16 beat = ca FIFO; khi chuoi burst doc va ghi lech nhau
+    // (cat bien 4 KB o src HOAC dst, vd src=0x...FFC len=128) FIFO dung o
+    // count c voi 16-c < 16 (doc khong du cho) va c < 16 (ghi chua du beat)
+    // -> DEADLOCK vinh vien (kenh treo active, khong timeout). Dieu kien treo
+    // la rd_beats + wr_beats >= FIFO_DEPTH + 2; voi burst <= DEPTH/2 khong the.
+    localparam FIFO_HALF_BYTES = (FIFO_DEPTH / 2) * BYTES_PER_BEAT;
+    localparam MAX_BURST_LIMIT_INT0 = (MAX_BURST < MAX_AXI_BURST_BYTES) ?
+                                      MAX_BURST : MAX_AXI_BURST_BYTES;
+    localparam MAX_BURST_LIMIT_INT = (MAX_BURST_LIMIT_INT0 < FIFO_HALF_BYTES) ?
+                                     MAX_BURST_LIMIT_INT0 : FIFO_HALF_BYTES;
     localparam [BURST_W-1:0] MAX_BURST_LIMIT = MAX_BURST_LIMIT_INT;
     localparam [CMP_W-1:0] FIFO_DEPTH_EXT = FIFO_DEPTH;
     localparam [31:0] AXI_4K_BYTES = 32'd4096;
@@ -296,9 +305,17 @@ module dma_channel #(
             tokens <= tokens + 1'b1;
     end
 
+    // SUA 2026-12-01 (tb_dma_v1 T8): them "| ~fifo_has_enough". Token gia dinh
+    // 1 burst doc <-> 1 burst ghi; khi burst doc bi cat nho (src_incr=0 sat bien
+    // 4 KB: moi burst doc 2 beat, burst ghi 8 beat) het token trong khi FIFO
+    // chua du cho mot burst ghi -> khong ai chay duoc: DEADLOCK. FIFO da duoc
+    // bao ve tran bang rd_inflight/fifo_has_room, nen khi phia ghi dang doi du
+    // lieu thi cho doc tiep la an toan.
+    wire fifo_has_enough;
     wire token_ok = (cfg_tokens == {TOKEN_W{1'b0}}) |
                     (tokens != {TOKEN_W{1'b0}}) |
-                    (wr_remain == {LEN_FIELD_W{1'b0}});
+                    (wr_remain == {LEN_FIELD_W{1'b0}}) |
+                    ~fifo_has_enough;
 
    // Peripheral ready signal
    wire [31:0] periph_req_ext = {periph_req, 1'b1};
@@ -388,7 +405,7 @@ module dma_channel #(
                          - {{(CMP_W-1){1'b0}}, (fifo_wr_en & (rd_inflight != {CMP_W{1'b0}}))};
     end
     wire fifo_has_room   = ({1'b0, fifo_free_ext} >= ({1'b0, rd_inflight} + {1'b0, rd_beats_needed}));
-    wire fifo_has_enough = (fifo_count_ext >= wr_beats_needed);
+    assign fifo_has_enough = (fifo_count_ext >= wr_beats_needed);
     wire rd_rsp_error = rd_rsp_valid & (rd_rsp_err != `AXI_RESP_OKAY);
     wire wr_rsp_error = wr_rsp_valid & (wr_rsp_err != `AXI_RESP_OKAY);
     wire timeout_seen = timeout_rd | timeout_wr_aw | timeout_wr_w;
@@ -439,10 +456,15 @@ module dma_channel #(
                                ? `DMA_ERR_SLVERR : `DMA_ERR_DECERR;
                     if (timeout_seen)
                         err <= `DMA_ERR_TIMEOUT;
+                    // SUA 2026-12-01 (tb_dma_v1 T12/T15): bo nhanh
+                    //   else if (rd_rsp_error | wr_rsp_error | err != NONE) state <= ST_DRAIN;
+                    // Vao DRAIN khi rd_remain != 0 thi khong con lenh doc nao,
+                    // FIFO khong bao gio du cho cac burst ghi con lai,
+                    // wr_remain khong ve 0 -> kenh TREO active mai (chi soft
+                    // reset cuu). Nay loi chi duoc chot vao err, lan truyen
+                    // chay het roi bao done kem ma loi.
                     if (timeout_seen)
                         state <= ST_DONE;
-                    else if (rd_rsp_error | wr_rsp_error | (err != `DMA_ERR_NONE))
-                        state <= ST_DRAIN;
                     else if ((rd_remain == {LEN_FIELD_W{1'b0}} && !rd_cmd_fire) ||
                              (rd_cmd_fire &&
                               (rd_remain == {{(LEN_FIELD_W-BURST_W){1'b0}}, rd_burst_bytes})))
@@ -816,7 +838,13 @@ module dma_engine #(
                         end
                     end
                     `REG_INT_EN:   ch_int_en[ch_idx]  <= apb_pwdata[0];
-                    `REG_INT_STAT: ch_int_st[ch_idx]  <= ch_int_st[ch_idx] & ~apb_pwdata[1:0];
+                    // SUA 2026-12-01 (tb_dma_v1 T16): OR them su kien done/err
+                    // cung chu ky. Truoc day phep gan W1C (dung sau) de len
+                    // lenh dat co o vong for phia tren -> ghi xoa bit err dung
+                    // chu ky done lam MAT co done (mat ngat).
+                    `REG_INT_STAT: ch_int_st[ch_idx]  <= (ch_int_st[ch_idx] & ~apb_pwdata[1:0]) |
+                                                         {ch_done[ch_idx] & (ch_err[ch_idx] != `DMA_ERR_NONE) & ch_int_en[ch_idx],
+                                                          ch_done[ch_idx] & ch_int_en[ch_idx]};
                     default: ;
                 endcase
             end

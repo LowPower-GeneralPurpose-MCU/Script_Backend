@@ -161,7 +161,17 @@ module tcm #(
     // cam - mot write full-word se ghi ngay o S_IDLE.  d_stall khong doi.
     wire grant_d    = data_req && !d_block && !f_priority;
     wire grant_f    = fetch_req && (!data_req || f_starved);
-    wire start      = (state == S_IDLE) && (grant_d || grant_f);
+    // -------------------------------------------------------------------------
+    // G1 (2026-12-03) - cong F theo giao thuc PIPELINE cua icache.v:
+    //   f_stall = f_req && !nhan;  moi yeu cau da nhan co dung mot f_hit o chu
+    //   ky sau; f_hit KHONG phu thuoc f_req / f_addr luc tra (core tu bo phan
+    //   hoi lac duong).  De lay lenh 1 word / chu ky, mot fetch moi duoc nhan
+    //   NGAY trong S_RESP cua lan doc truoc (f_cont) khi cong D khong doi -
+    //   macro doc duoc vi S_RESP cua mot lan doc khong dung macro.
+    // -------------------------------------------------------------------------
+    wire f_cont     = (state == S_RESP) && !is_write_q && fetch_req && !data_req;
+    wire start      = ((state == S_IDLE) && (grant_d || grant_f)) || f_cont;
+    wire accept_f   = ((state == S_IDLE) && grant_f) || f_cont;
 
     generate
         if (HAS_FETCH_PORT != 0) begin : G_FETCH_ARB
@@ -221,7 +231,10 @@ module tcm #(
             end
 
             S_RESP: begin
-                if (is_write_q && is_subword_q) begin
+                if (f_cont) begin
+                    mem_read = 1'b1;
+                    mem_addr = f_addr[BYTE_ADDR_W-1:0];
+                end else if (is_write_q && is_subword_q) begin
                     mem_write = 1'b1;
                     mem_addr  = addr_q;
                     mem_wdata = merge_write_data(mem_rdata, wdata_q,
@@ -277,7 +290,19 @@ module tcm #(
 
                 // The merged write is issued during S_RESP and commits on the
                 // edge into S_RMW_ACK, so no separate write state is needed.
-                S_RESP:    state <= (is_write_q && is_subword_q) ? S_RMW_ACK : S_IDLE;
+                S_RESP: begin
+                    if (f_cont) begin
+                        state        <= S_RESP;
+                        owner        <= OWNER_F;
+                        addr_q       <= f_addr[BYTE_ADDR_W-1:0];
+                        size_q       <= 2'b10;
+                        unsigned_q   <= 1'b0;
+                        is_write_q   <= 1'b0;
+                        is_subword_q <= 1'b0;
+                    end else begin
+                        state <= (is_write_q && is_subword_q) ? S_RMW_ACK : S_IDLE;
+                    end
+                end
                 S_RMW_ACK: state <= S_IDLE;
                 default:   state <= S_IDLE;
             endcase
@@ -294,6 +319,10 @@ module tcm #(
                          (state == S_RMW_ACK);
     wire resolve       = resolve_read || resolve_write;
 
+    // G1 - erratum E1 (2026-12-02) khong con o day: phan hoi F luon duoc tra,
+    // instruction_fetch so dia chi cua yeu cau dang bay va bo phan hoi lac duong.
+    wire resolve_f    = resolve_read && (owner == OWNER_F);
+
     always @(*) begin
         f_rdata = {DATA_WIDTH{1'b0}};
         f_hit   = 1'b0;
@@ -304,12 +333,12 @@ module tcm #(
 
         // Fetch is held off while the data port owns the macro, and while its
         // own access is still in flight.
-        if (fetch_req && !(resolve && (owner == OWNER_F)))
+        if (fetch_req && !accept_f)
             f_stall = 1'b1;
         if (data_req && !(resolve && (owner == OWNER_D)))
             d_stall = 1'b1;
 
-        if (resolve && (owner == OWNER_F)) begin
+        if (resolve_f) begin
             f_hit   = 1'b1;
             f_rdata = mem_rdata;
         end

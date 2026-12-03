@@ -360,7 +360,6 @@ set TRNG_FILL_LAYERS {
     M9  0.040 0.625 0.040 0.240 1.25 0.160 0.160  25 55 40
     Pad 0.200 2.000 0.040 2.240 2.24 2.040 2.040  20 80 25
 }
-catch {setMetalFill -reset}
 set fill_layers {}
 foreach {layer wmin wmax decr lmin lmax gap active dmin dmax dpref} $TRNG_FILL_LAYERS {
     setMetalFill -layer $layer \
@@ -379,7 +378,8 @@ catch {verifyMetalDensity -layer {M5} -report ./verify_rpt/density_M5.rpt}
 verify_drc -limit 100000 -report ./verify_rpt/drc_final.rpt
 verifyConnectivity -type all -error 100000 -warning 1000 -report ./verify_rpt/connectivity_final.rpt
 catch {verifyProcessAntenna -report ./verify_rpt/antenna_final.rpt}
-catch {verifyWellTap -report ./verify_rpt/welltap_final.rpt}
+# -rule bat buoc (IMPVFG-18, run 12-02 23:2x); 30 um nhu mcu SOC_TAP_RULE
+catch {verifyWellTap -cell $TAP_CELL -rule [trng_len 30.0] -report ./verify_rpt/welltap_final.rpt}
 timeDesign -postRoute       -outDir ./reports/timing_final      -prefix final
 timeDesign -postRoute -hold -outDir ./reports/timing_final_hold -prefix final
 report_area  > ./reports/area_final.rpt

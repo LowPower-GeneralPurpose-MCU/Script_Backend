@@ -16,261 +16,107 @@ module multiplier (
     output md_alu_done
 );
 
-    localparam BITS_PER_CYCLE = 4;
-    
+    // -------------------------------------------------------------------------
+    // E1 (2026-12-03) - BO NHAN PIPELINE 2 TANG.
+    //
+    // Truoc: shift-add 4 bit / chu ky -> 9 chu ky tu start toi DONE (8 BUSY),
+    // CoreMark RV32IM mat ~78k chu ky muldiv stall.
+    //
+    // Nay: START -> MUL1 -> MUL2 -> DONE, latency 3 (stall 3 chu ky thay vi 9).
+    //   START (IDLE): chot toan hang 33 bit da mo rong dau theo loai lenh.  Chi
+    //                 la day + 1 cong AND sau mux forward - KHONG them gi vao duong
+    //                 forward ->  bo nhan (truoc day con co bo dao dau 32 bit o day).
+    //   MUL1        : bon tich rieng 17x17 tu flop (aL*bL, aH*bL, aL*bH, aH*bH,
+    //                 voi a = aH*2^16 + aL, aH co dau 17 bit, aL khong dau 16 bit)
+    //                 -> 4 thanh ghi tich rieng (32 + 3*34 bit).
+    //   MUL2        : cong 4 tich rieng da dich (64 bit) -> chon nua cao/thap ->
+    //                 md_result_reg.
+    //   DONE        : nhu cu - giu ket qua toi khi ID/EX nha lenh.
+    // Nhan co dau tren 33 bit nen khong con buoc lay tri tuyet doi / dao dau ket
+    // qua (hai bo dao dau 32 + 64 bit cu).  MUL chi lay 32 bit thap, khong phu
+    // thuoc dau -> dung nhanh khong dau.
+    //
+    // Huy lenh: nhu cu, md_type/md_operation khong con la MUL o MUL1/MUL2 ->
+    // ve IDLE, md_result_reg khong doi.
+    // -------------------------------------------------------------------------
     wire mul_inst_w = md_type & (~md_operation[2]);
-    wire is_mul = mul_inst_w && (md_operation == 3'b000);
-    wire is_mulh = mul_inst_w && (md_operation == 3'b001);
-    wire is_mulhsu = mul_inst_w && (md_operation == 3'b010);
-    wire is_mulhu = mul_inst_w && (md_operation == 3'b011);
-    
-    localparam STATE_IDLE = 2'b00;
-    localparam STATE_BUSY = 2'b01;
-    localparam STATE_DONE = 2'b10;
-    
-    reg [1:0] state;
-    reg [1:0] state_next;
-    
-    reg [31:0] a_val;
-    reg [31:0] a_val_next;
-    reg [31:0] b_val;
-    reg [31:0] b_val_next;
-    reg a_signed_flag;
-    reg a_signed_flag_next;
-    reg b_signed_flag;
-    reg b_signed_flag_next;
-    reg [2:0] opcode_reg;
-    reg [2:0] opcode_reg_next;
-    
-    reg [63:0] multiplicand;
-    reg [63:0] multiplicand_next;
-    reg [31:0] multiplier;
-    reg [31:0] multiplier_next;
-    reg [63:0] product;
-    reg [63:0] product_next;
-    reg [5:0] counter;
-    reg [5:0] counter_next;
-    
-    reg [31:0] md_result_reg;
-    reg [31:0] md_result_next;
-    reg md_alu_stall_next;
-    reg md_alu_done_next;
-    
-    wire start_mul = (state == STATE_IDLE) && mul_inst_w;
-    
-    reg [63:0] prod_temp;
-    reg [63:0] mcand_temp;
-    reg [31:0] mplier_temp;
-    reg [5:0] count_temp;
-    
-    reg signed [63:0] signed_product;
-    reg result_sign;
-        
-    always @* begin
-        state_next = state;
-        a_val_next = a_val;
-        b_val_next = b_val;
-        a_signed_flag_next = a_signed_flag;
-        b_signed_flag_next = b_signed_flag;
-        multiplicand_next = multiplicand;
-        multiplier_next = multiplier;
-        product_next = product;
-        counter_next = counter;
-        opcode_reg_next = opcode_reg;
-        
-        md_result_next = md_result_reg;
-        md_alu_stall_next = 1'b0;
-        md_alu_done_next = 1'b0;
-        
-        prod_temp = 64'b0;
-        mcand_temp = 64'b0;
-        mplier_temp = 32'b0;
-        count_temp = 6'b0;
-        signed_product = 64'b0;
-        result_sign = 1'b0;
-        
-        case (state)
-            STATE_IDLE: begin
-                if (start_mul) begin
-                    opcode_reg_next = md_operation;
-                    
-                    case (md_operation)
-                        3'b000: begin
-                            a_val_next = alu_in1;
-                            b_val_next = alu_in2;
-                            a_signed_flag_next = 1'b0;
-                            b_signed_flag_next = 1'b0;
-                        end
-                        3'b001: begin
-                            a_val_next = alu_in1;
-                            b_val_next = alu_in2;
-                            a_signed_flag_next = 1'b1;
-                            b_signed_flag_next = 1'b1;
-                        end
-                        3'b010: begin
-                            a_val_next = alu_in1;
-                            b_val_next = alu_in2;
-                            a_signed_flag_next = 1'b1;
-                            b_signed_flag_next = 1'b0;
-                        end
-                        3'b011: begin
-                            a_val_next = alu_in1;
-                            b_val_next = alu_in2;
-                            a_signed_flag_next = 1'b0;
-                            b_signed_flag_next = 1'b0;
-                        end
-                        default: begin
-                            a_val_next = alu_in1;
-                            b_val_next = alu_in2;
-                            a_signed_flag_next = 1'b0;
-                            b_signed_flag_next = 1'b0;
-                        end
-                    endcase
-                    
-                    if (a_signed_flag_next && a_val_next[31]) begin
-                        multiplicand_next = {32'b0, -a_val_next};
-                    end else begin
-                        multiplicand_next = {32'b0, a_val_next};
-                    end
-                    
-                    if (b_signed_flag_next && b_val_next[31]) begin
-                        multiplier_next = -b_val_next;
-                    end else begin
-                        multiplier_next = b_val_next;
-                    end
-                    
-                    product_next = 64'b0;
-                    counter_next = 6'b0;
-                    
-                    md_alu_stall_next = 1'b1;
-                    state_next = STATE_BUSY;
-                end
-            end
-            
-            STATE_BUSY: begin
-                md_alu_stall_next = 1'b1;
-                
-                if (!mul_inst_w) begin
-                    md_alu_stall_next = 1'b0;
-                    md_alu_done_next = 1'b0;
-                    state_next = STATE_IDLE;
-                    product_next = 64'b0;
-                    counter_next = 6'b0;
-                end else begin
-                prod_temp = product;
-                mcand_temp = multiplicand;
-                mplier_temp = multiplier;
-                count_temp = counter;
-                
-                begin : PROCESS_BITS
-                    integer i;
-                    for (i = 0; i < BITS_PER_CYCLE; i = i + 1) begin
-                        if (count_temp < 32) begin
-                            if (mplier_temp[0]) begin
-                                prod_temp = prod_temp + mcand_temp;
-                            end
-                            
-                            mplier_temp = mplier_temp >> 1;
-                            mcand_temp = mcand_temp << 1;
-                            count_temp = count_temp + 1;
-                        end
-                    end
-                end
-                
-                product_next = prod_temp;
-                multiplier_next = mplier_temp;
-                multiplicand_next = mcand_temp;
-                counter_next = count_temp;
-                
-                if (count_temp >= 32) begin
-                    md_alu_stall_next = 1'b0;
-                    md_alu_done_next = 1'b1;
-                    state_next = STATE_DONE;
-                    
-                    result_sign = 1'b0;
-                    if (opcode_reg == 3'b001) begin
-                        result_sign = (a_val[31] & a_signed_flag) ^ (b_val[31] & b_signed_flag);
-                    end else if (opcode_reg == 3'b010) begin
-                        result_sign = a_val[31] & a_signed_flag;
-                    end
-                    
-                    if (result_sign) begin
-                        signed_product = -product_next;
-                    end else begin
-                        signed_product = product_next;
-                    end
-                    
-                    case (opcode_reg)
-                        3'b000: begin
-                            md_result_next = product_next[31:0];
-                        end
-                        3'b001: begin
-                            md_result_next = signed_product[63:32];
-                        end
-                        3'b010: begin
-                            md_result_next = signed_product[63:32];
-                        end
-                        3'b011: begin
-                            md_result_next = product_next[63:32];
-                        end
-                        default: begin
-                            md_result_next = 32'b0;
-                        end
-                    endcase
-                end
-                end
-            end
 
-            STATE_DONE: begin
-                md_alu_stall_next = 1'b0;
-                md_alu_done_next  = 1'b1;
-                md_result_next    = md_result_reg; // Giữ nguyên kết quả cũ
-                
-                // Chỉ thoát khi ID/EX nhả lệnh
-                if (!stall_id_ex) begin
-                    state_next = STATE_IDLE;
-                end else begin
-                    state_next = STATE_DONE;
-                end
-            end
-            
-            default: begin
-                state_next = STATE_IDLE;
-            end
-        endcase
-    end
-    
+    localparam STATE_IDLE = 2'b00;
+    localparam STATE_MUL1 = 2'b01;
+    localparam STATE_MUL2 = 2'b11;
+    localparam STATE_DONE = 2'b10;
+
+    reg [1:0]  state;
+    reg [32:0] a_q, b_q;
+    reg        hi_q;               // 1: MULH/MULHSU/MULHU lay [63:32]
+    reg [31:0] pp_ll;              // aL * bL (khong dau)
+    reg [33:0] pp_hl, pp_lh, pp_hh;// co dau
+    reg [31:0] md_result_reg;
+
+    wire start_mul = (state == STATE_IDLE) && mul_inst_w;
+
+    // md_operation: 000 MUL, 001 MULH (s*s), 010 MULHSU (s*u), 011 MULHU (u*u)
+    wire a_sgn = (md_operation == 3'b001) || (md_operation == 3'b010);
+    wire b_sgn = (md_operation == 3'b001);
+
+    wire        [15:0] aL = a_q[15:0];
+    wire        [15:0] bL = b_q[15:0];
+    wire signed [16:0] aH = a_q[32:16];
+    wire signed [16:0] bH = b_q[32:16];
+
+    wire        [31:0] pp_ll_w = aL * bL;
+    wire signed [33:0] pp_hl_w = aH * $signed({1'b0, bL});
+    wire signed [33:0] pp_lh_w = $signed({1'b0, aL}) * bH;
+    wire signed [33:0] pp_hh_w = aH * bH;
+
+    wire [63:0] prod = {32'b0, pp_ll}
+                     + ({{30{pp_hl[33]}}, pp_hl} << 16)
+                     + ({{30{pp_lh[33]}}, pp_lh} << 16)
+                     + ({{30{pp_hh[33]}}, pp_hh} << 32);
+
     always @(posedge clk or negedge reset_n) begin
         if (!reset_n) begin
-            state <= STATE_IDLE;
-            a_val <= 32'b0;
-            b_val <= 32'b0;
-            a_signed_flag <= 1'b0;
-            b_signed_flag <= 1'b0;
-            multiplicand <= 64'b0;
-            multiplier <= 32'b0;
-            product <= 64'b0;
-            counter <= 6'b0;
-            opcode_reg <= 3'b0;
+            state         <= STATE_IDLE;
+            a_q           <= 33'b0;
+            b_q           <= 33'b0;
+            hi_q          <= 1'b0;
+            pp_ll         <= 32'b0;
+            pp_hl         <= 34'b0;
+            pp_lh         <= 34'b0;
+            pp_hh         <= 34'b0;
             md_result_reg <= 32'b0;
         end else begin
-            state <= state_next;
-            a_val <= a_val_next;
-            b_val <= b_val_next;
-            a_signed_flag <= a_signed_flag_next;
-            b_signed_flag <= b_signed_flag_next;
-            multiplicand <= multiplicand_next;
-            multiplier <= multiplier_next;
-            product <= product_next;
-            counter <= counter_next;
-            opcode_reg <= opcode_reg_next;
-            md_result_reg <= md_result_next;
+            case (state)
+                STATE_IDLE: if (start_mul) begin
+                    a_q   <= {a_sgn & alu_in1[31], alu_in1};
+                    b_q   <= {b_sgn & alu_in2[31], alu_in2};
+                    hi_q  <= (md_operation[1:0] != 2'b00);
+                    state <= STATE_MUL1;
+                end
+                STATE_MUL1: if (!mul_inst_w) begin
+                    state <= STATE_IDLE;
+                end else begin
+                    pp_ll <= pp_ll_w;
+                    pp_hl <= pp_hl_w;
+                    pp_lh <= pp_lh_w;
+                    pp_hh <= pp_hh_w;
+                    state <= STATE_MUL2;
+                end
+                STATE_MUL2: if (!mul_inst_w) begin
+                    state <= STATE_IDLE;
+                end else begin
+                    md_result_reg <= hi_q ? prod[63:32] : prod[31:0];
+                    state         <= STATE_DONE;
+                end
+                // Chi thoat khi ID/EX nha lenh.
+                STATE_DONE: if (!stall_id_ex) state <= STATE_IDLE;
+            endcase
         end
     end
 
-    assign md_alu_done = (state == STATE_DONE);
-    assign md_alu_stall = (state == STATE_BUSY) || start_mul;
-    assign md_result = md_result_reg;
+    assign md_alu_done  = (state == STATE_DONE);
+    assign md_alu_stall = (state == STATE_MUL1) || (state == STATE_MUL2) || start_mul;
+    assign md_result    = md_result_reg;
 
 endmodule
 

@@ -43,7 +43,8 @@ module apb_uart #(
     // 0x00: CLK_DIV    [31:16] RX_DIV, [15:0] TX_DIV
     // 0x04: TX_DATA    (Ghi vào TX FIFO)
     // 0x08: RX_DATA    (Đọc từ RX FIFO)
-    // 0x0C: STATUS     [5] RX_BUSY, [4] TX_BUSY, [3] RX_EMPTY, [2] TX_FULL, [1] FRAME_ERR, [0] TIMEOUT
+    // 0x0C: STATUS     [5] RX_BUSY, [4] TX_BUSY, [3] RX_EMPTY, [2] TX_FULL, [1] FRAME_ERR, [0] TIMEOUT (muc 1b)
+    // Ghi RX_DATA/STATUS, doc/ghi offset khac -> PSLVERR
     // 0x10: DMA_INT    [3] RX_DMA_EN, [2] TX_DMA_EN, [1] RX_INT_EN, [0] TX_INT_EN
     // ==========================================
 
@@ -87,18 +88,32 @@ module apb_uart #(
                     12'h000: reg_clk_div <= pwdata;
                     12'h004: if (!tx_fifo_full) tx_fifo_wr <= 1'b1; // Push TX FIFO
                     12'h010: reg_dma_int <= pwdata[3:0];
-                    default: ; // Không làm gì
+                    // RX_DATA / STATUS chi doc va dia chi khong ton tai ->
+                    // PSLVERR (2026-12-03, giong GPIO/PWM/TIMER; truoc day bo qua im)
+                    default: pslverr <= 1'b1;
                 endcase
             end
+
+            // Doc dia chi khong ton tai -> PSLVERR (2026-12-03). Pha ACCESS de
+            // cung chu ky voi pready. TX_DATA (0x004) chi ghi: doc = 0, khong loi.
+            if (psel && penable && !pwrite && paddr[11:0] != 12'h000 && paddr[11:0] != 12'h004 &&
+                paddr[11:0] != 12'h008 && paddr[11:0] != 12'h00C && paddr[11:0] != 12'h010)
+                pslverr <= 1'b1;
             
+            // Pop RX FIFO o pha ACCESS (2026-12-02). prdata van chot o pha SETUP
+            // ben duoi. Truoc day pop nam o nhanh SETUP: apb_interconnect che
+            // penable khi slave bao pready, nen o canh ket thuc lenh slave thay
+            // lai psel=1, penable=0 - giong SETUP - va pop LAN HAI (moi lenh doc
+            // RX_DATA mat mot byte). Nho che penable, ACCESS chi co MOT chu ky
+            // moi lenh. tb_apb_uart.sv T6, vplan muc 22.
+            if (psel && penable && !pwrite && paddr[11:0] == 12'h008 && !rx_fifo_empty)
+                rx_fifo_rd <= 1'b1;
+
             // Xử lý Đọc APB
             if (psel && !penable && !pwrite) begin
                 case (paddr[11:0])
                     12'h000: prdata <= reg_clk_div;
-                    12'h008: begin 
-                        prdata <= {24'b0, rx_fifo_rdata};
-                        if (!rx_fifo_empty) rx_fifo_rd <= 1'b1; // Pop RX FIFO
-                    end
+                    12'h008: prdata <= {24'b0, rx_fifo_rdata};
                     // [4] TX_BUSY = shifter dang phat HOAC TX FIFO con byte. Ban cu chi
                     // lay tx_busy cua uart_tx, ma no ve 0 dung MOT chu ky giua hai byte
                     // lien tiep (IDLE chu ky dau: ready_o con 0 nen chua pop duoc).
@@ -112,6 +127,31 @@ module apb_uart #(
             end
         end
     end
+
+    // ==========================================
+    // 1b. RX TIMEOUT (2026-12-03; truoc day STATUS[0] luon 0)
+    // Dat khi RX FIFO con du lieu ma duong RX nghi (khong co khung dang nhan)
+    // va CPU khong doc RX_DATA trong RX_TIMEOUT_TICKS tick RX (16 tick / bit
+    // -> 512 tick = 32 thoi gian bit ~ 3 khung 8N1). Xoa khi doc RX_DATA, khi
+    // co khung moi, hoac khi FIFO rong. Firmware dung de lay not goi tin ngan
+    // hon nguong ngat/DMA (giong RTOF cua 16550 / IDLE cua STM32).
+    // ==========================================
+    localparam RX_TIMEOUT_TICKS = 512;
+    reg [8:0] rx_to_cnt;
+    reg       rx_timeout;
+    always @(posedge pclk or negedge presetn) begin
+        if (!presetn) begin
+            rx_to_cnt  <= 9'd0;
+            rx_timeout <= 1'b0;
+        end else if (rx_fifo_empty || rx_busy || rx_fifo_rd) begin
+            rx_to_cnt  <= 9'd0;
+            rx_timeout <= 1'b0;
+        end else if (baud_rx_en && !rx_timeout) begin
+            if (rx_to_cnt == RX_TIMEOUT_TICKS - 1) rx_timeout <= 1'b1;
+            else                                   rx_to_cnt  <= rx_to_cnt + 9'd1;
+        end
+    end
+    assign timeout_error = rx_timeout;
 
     // ==========================================
     // 2. IRQ & DMA Generation
@@ -173,7 +213,7 @@ module apb_uart #(
         .data_out_rx(rx_fifo_rdata_core),
         .fifo_wr(rx_fifo_wr),
         .transaction_en(rx_busy),
-        .frame_error(frame_error),  .timeout_error(timeout_error)
+        .frame_error(frame_error)
     );
 
 endmodule
@@ -239,7 +279,7 @@ endmodule
 module uart_rx (
     input  wire clk, rst_n, baudrate_clk_en, RX,
     output reg  [7:0] data_out_rx,
-    output reg  fifo_wr, transaction_en, frame_error, timeout_error
+    output reg  fifo_wr, transaction_en, frame_error   // TIMEOUT lam o apb_uart (1b)
 );
     reg [1:0] state;
     reg [3:0] sample_cnt;
@@ -249,26 +289,37 @@ module uart_rx (
 
     // 2-FF Synchronizer cho RX pin để chống Metastability
     reg rx_s1, rx_s2;
+    // rx_s3 (2026-12-02): mau truoc cua rx_s2 de bat CANH xuong start bit.
+    // Truoc day IDLE bat theo MUC thap: sau loi khung (stop bit = 0) may ve
+    // IDLE giua stop bit, thay RX van 0 -> bat dau khung moi ngay, xoa
+    // FRAME_ERR sau 1 chu ky va day byte rac vao FIFO (tb_apb_uart.sv T7).
+    reg rx_s3;
     always @(posedge clk or negedge rst_n) begin
-        if (!rst_n) {rx_s2, rx_s1} <= 2'b11; // Kéo lên mức 1
-        else        {rx_s2, rx_s1} <= {rx_s1, RX};
+        if (!rst_n) {rx_s3, rx_s2, rx_s1} <= 3'b111; // Kéo lên mức 1
+        else        {rx_s3, rx_s2, rx_s1} <= {rx_s2, rx_s1, RX};
     end
 
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             state <= IDLE; fifo_wr <= 0; transaction_en <= 0;
-            frame_error <= 0; timeout_error <= 0;
+            frame_error <= 0;
         end else begin
             fifo_wr <= 1'b0; // Default là tạo xung
             case (state)
                 IDLE: begin
                     transaction_en <= 0;
-                    if (!rx_s2) begin // Cạnh xuống START bit
+                    if (!rx_s2 && rx_s3) begin // Cạnh xuống START bit
                         state <= START; sample_cnt <= 7; transaction_en <= 1; frame_error <= 0;
                     end
                 end
+                // Giua start bit kiem tra lai RX (2026-12-02): neu da ve 1 thi la
+                // xung nhieu -> bo, ve IDLE. Truoc day khong kiem nen mot xung
+                // nhieu ngan tren RX sinh byte 0xFF gia (tb_apb_uart.sv T7).
                 START: if (baudrate_clk_en) begin
-                           if (sample_cnt == 0) begin state <= DATA; sample_cnt <= 15; bit_cnt <= 0; end
+                           if (sample_cnt == 0) begin
+                               if (rx_s2) begin state <= IDLE; transaction_en <= 0; end
+                               else begin state <= DATA; sample_cnt <= 15; bit_cnt <= 0; end
+                           end
                            else sample_cnt <= sample_cnt - 1;
                        end
                 DATA:  if (baudrate_clk_en) begin

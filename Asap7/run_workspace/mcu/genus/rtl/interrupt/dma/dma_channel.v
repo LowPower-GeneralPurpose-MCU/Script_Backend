@@ -185,6 +185,7 @@ module dma_channel #(
     wire        rd_rsp_error, wr_rsp_error, timeout_seen, viol_seen;
     wire [LEN_FIELD_W-1:0] rd_payload, wr_payload;
     wire [1:0]  rd_lane, wr_lane;
+    wire        wr_has_data;
     reg  [OUT_W-1:0] rd_outs, wr_outs;
 
     // =========================================================
@@ -291,6 +292,11 @@ module dma_channel #(
     reg [LEN_FIELD_W-1:0] done_bytes;
     reg                   half_done_r;
     reg                   rx_first, tx_first;
+    // 2026-12-01 (sua loi, tb_dma_v2 F3/G1): lan byte cua dau DONG hien
+    // tai. Truoc day rx_lane/tx_lane luon lay w_src[1:0]/w_dst[1:0] (lan
+    // cua dong 0) -> 2D voi stride khong chia het 4 doc/ghi sai byte o
+    // dong 1.. (rd_addr/wr_addr thi da dung). Chi can 2 bit thap.
+    reg  [1:0]            rx_lb, tx_lb;
     reg                   start_line_load;
 
     assign xfer_cnt = done_bytes;
@@ -341,25 +347,28 @@ module dma_channel #(
     //   INCR : ceil((lan + con_lai) / 4)
     //   FIXED: ceil(con_lai / so_byte_moi_beat)
     // =========================================================
+    // 2026-12-01 (sua loi, tb_dma_v2 R1): phep cong rem + lan + 3 tran
+    // 32 bit khi con lai >= 0xFFFF_FFFD -> so beat = 0 -> ARLEN = 15,
+    // cmd_bytes = 0. Tinh trong LEN_FIELD_W+2 bit.
     function [LEN_FIELD_W-1:0] beats_need_fn;
         input [LEN_FIELD_W-1:0] rem;
         input [1:0]             lane;
         input                   is_incr;
         input [2:0]             per_beat;
-        reg   [LEN_FIELD_W-1:0] span;
+        reg   [LEN_FIELD_W+1:0] span;
+        reg   [LEN_FIELD_W+1:0] q;
         begin
-            if (is_incr) begin
-                span = rem + {{(LEN_FIELD_W-2){1'b0}}, lane};
-                beats_need_fn = (span + {{(LEN_FIELD_W-2){1'b0}}, 2'd3}) >> 2;
-            end else begin
+            span = {2'b00, rem} + (is_incr ? {{LEN_FIELD_W{1'b0}}, lane} : {(LEN_FIELD_W+2){1'b0}});
+            if (is_incr)
+                q = (span + 3) >> 2;
+            else begin
                 case (per_beat)
-                    3'd1: beats_need_fn = rem;
-                    3'd2: beats_need_fn =
-                          (rem + {{(LEN_FIELD_W-1){1'b0}}, 1'b1}) >> 1;
-                    default: beats_need_fn =
-                          (rem + {{(LEN_FIELD_W-2){1'b0}}, 2'd3}) >> 2;
+                    3'd1:    q = span;
+                    3'd2:    q = (span + 1) >> 1;
+                    default: q = (span + 3) >> 2;
                 endcase
             end
+            beats_need_fn = q[LEN_FIELD_W-1:0];
         end
     endfunction
 
@@ -491,9 +500,14 @@ module dma_channel #(
             tokens <= tokens + 1'b1;
     end
 
+    // 2026-12-01 (sua loi treo, tb_dma_v2 K2): het token ma lenh ghi
+    // con thieu byte (nguon/dich lech byte -> burst doc dau mang ve it
+    // hon burst ghi can) va khong con ghi nao dang bay de tra token ->
+    // ca hai phia dung vinh vien. Cho doc khi duong ghi dang doi du lieu.
     wire token_ok = (cfg_tokens == {TOKEN_W{1'b0}}) |
                     (tokens != {TOKEN_W{1'b0}}) |
-                    (wr_remain == {LEN_FIELD_W{1'b0}});
+                    (wr_remain == {LEN_FIELD_W{1'b0}}) |
+                    ((wr_outs == {OUT_W{1'b0}}) & ~wr_has_data);
 
     // =========================================================
     // Bat tay ngoai vi
@@ -521,8 +535,8 @@ module dma_channel #(
     wire [FIFO_W-1:0] fifo_rdata;
     wire [FIFO_CNT_W-1:0] fifo_count;
 
-    wire [1:0] rx_lane = c_src_incr ? (rx_first ? w_src[1:0] : 2'b00)
-                                    : w_src[1:0];
+    wire [1:0] rx_lane = c_src_incr ? (rx_first ? rx_lb : 2'b00)
+                                    : rx_lb;
     wire [2:0] rx_room = c_src_incr ? (3'd4 - {1'b0, rx_lane}) : src_bytes;
     assign     rx_cnt  = (rx_remain < {{(LEN_FIELD_W-3){1'b0}}, rx_room})
                          ? rx_remain[2:0] : rx_room;
@@ -555,18 +569,21 @@ module dma_channel #(
         if (!rst_n) begin
             rx_first  <= 1'b1;
             rx_remain <= {LEN_FIELD_W{1'b0}};
+            rx_lb     <= 2'b00;
         end else if (state == ST_IDLE) begin
             rx_first  <= 1'b1;
             rx_remain <= {LEN_FIELD_W{1'b0}};
         end else if (start_line_load) begin
             rx_first  <= 1'b1;
             rx_remain <= w_len;
+            rx_lb     <= w_src[1:0];
         end else if (fifo_wr_en) begin
             rx_first  <= 1'b0;
             if (rx_remain == {{(LEN_FIELD_W-3){1'b0}}, rx_cnt}) begin
                 // Het mot dong 2D -> dong ke tiep bat dau lai
                 rx_remain <= w_len;
                 rx_first  <= 1'b1;
+                rx_lb     <= rx_lb + w_sstride[1:0];
             end else begin
                 rx_remain <= rx_remain - {{(LEN_FIELD_W-3){1'b0}}, rx_cnt};
             end
@@ -595,8 +612,19 @@ module dma_channel #(
 
     wire [INFL_W-1:0] fifo_free =
         FIFO_DEPTH[INFL_W-1:0] - {{(INFL_W-FIFO_CNT_W){1'b0}}, fifo_count};
-    wire fifo_has_room =
-        (fifo_free >= (rd_inflight + {{(INFL_W-BEATS_W){1'b0}}, rd_beats}));
+    // 2026-12-01 (sua loi treo, tb_dma_v2 C11 bmax 64): truoc day lenh
+    // doc chi phat khi FIFO trong du CA burst toi da (16 beat). Nguon
+    // lech byte -> sau burst dau con 1..2 word du trong FIFO, burst ghi
+    // 64 byte doi them byte, burst doc doi FIFO trong 16 muc: treo cung.
+    // Nay burst doc bi kep theo cho trong con lai (fifo_room) va phat
+    // ngay khi con >= 1 muc. Luu y timing: them mot muc so sanh vao
+    // duong rd_beats (duong gang ch_bmax -> rd_addr) - can xem lai STA.
+    wire [INFL_W-1:0] fifo_room = fifo_free - rd_inflight;
+    assign rd_beats =
+        (fifo_room < {{(INFL_W-BEATS_W){1'b0}}, rd_beats_raw}) ?
+            fifo_room[BEATS_W-1:0] : rd_beats_raw;
+    // rd_beats <= fifo_room nen dat cho ca burst luon du khi room != 0.
+    wire fifo_has_room = (fifo_room != {INFL_W{1'b0}});
 
     // =========================================================
     // Bo dong goi byte
@@ -615,8 +643,8 @@ module dma_channel #(
     // dieu kien thoat doi fifo_empty.
     assign fifo_rd_en = ~fifo_empty & (al_push_ready | (state == ST_IDLE));
 
-    wire [1:0] tx_lane = c_dst_incr ? (tx_first ? w_dst[1:0] : 2'b00)
-                                    : w_dst[1:0];
+    wire [1:0] tx_lane = c_dst_incr ? (tx_first ? tx_lb : 2'b00)
+                                    : tx_lb;
     wire [2:0] tx_room = c_dst_incr ? (3'd4 - {1'b0, tx_lane}) : dst_bytes;
     assign     tx_cnt  = (tx_remain < {{(LEN_FIELD_W-3){1'b0}}, tx_room})
                          ? tx_remain[2:0] : tx_room;
@@ -657,7 +685,7 @@ module dma_channel #(
                    - (wr_cmd_fire ? wr_payload : {LEN_FIELD_W{1'b0}});
     end
 
-    wire wr_has_data = (avail >= wr_payload);
+    assign wr_has_data = (avail >= wr_payload);
 
     // =========================================================
     // Loi
@@ -729,6 +757,7 @@ module dma_channel #(
             done_bytes   <= {LEN_FIELD_W{1'b0}};
             half_done_r  <= 1'b0;
             tx_first     <= 1'b1;
+            tx_lb        <= 2'b00;
             start_line_load <= 1'b0;
             half_pulse   <= 1'b0;
             chain_pulse  <= 1'b0;
@@ -776,6 +805,7 @@ module dma_channel #(
                         wr_remain    <= cfg_len;
                         tx_remain    <= cfg_len;
                         tx_first     <= 1'b1;
+                        tx_lb        <= cfg_dst_addr[1:0];
                         rd_line      <= c_nl_eff;
                         wr_line      <= c_nl_eff;
                         start_line_load <= 1'b1;
@@ -814,6 +844,7 @@ module dma_channel #(
                         wr_remain    <= d_len;
                         tx_remain    <= d_len;
                         tx_first     <= 1'b1;
+                        tx_lb        <= d_dst[1:0];
                         rd_line      <= d_nl_eff;
                         wr_line      <= d_nl_eff;
                         start_line_load <= 1'b1;
@@ -860,6 +891,7 @@ module dma_channel #(
                     if (tx_remain == {{(LEN_FIELD_W-3){1'b0}}, tx_cnt}) begin
                         tx_remain <= w_len;      // dong 2D ke tiep
                         tx_first  <= 1'b1;
+                        tx_lb     <= tx_lb + w_dstride[1:0];
                     end else begin
                         tx_remain <= tx_remain - {{(LEN_FIELD_W-3){1'b0}}, tx_cnt};
                         tx_first  <= 1'b0;
@@ -932,9 +964,20 @@ module dma_channel #(
                     if (tx_remain == {{(LEN_FIELD_W-3){1'b0}}, tx_cnt}) begin
                         tx_remain <= w_len;
                         tx_first  <= 1'b1;
+                        tx_lb     <= tx_lb + w_dstride[1:0];
                     end else begin
                         tx_remain <= tx_remain - {{(LEN_FIELD_W-3){1'b0}}, tx_cnt};
                         tx_first  <= 1'b0;
+                    end
+                    // 2026-12-01 (sua loi, tb_dma_v2 I2/N1): moc HALF truoc
+                    // day chi xet o ST_RUN. Transfer ngan (doc het trong
+                    // vai chu ky) gui moi beat W o ST_DRAIN -> khong bao
+                    // gio co ngat HALF.
+                    if (!half_done_r &&
+                        ((done_bytes + {{(LEN_FIELD_W-3){1'b0}}, tx_cnt})
+                          >= (w_len >> 1))) begin
+                        half_done_r <= 1'b1;
+                        half_pulse  <= 1'b1;
                     end
                 end
 
@@ -948,11 +991,29 @@ module dma_channel #(
                                 `DMA_ERR_SLVERR : `DMA_ERR_DECERR;
                     err_addr <= wr_addr;
                 end
+                // 2026-12-01 (sua loi, tb_dma_v2 Q3): IOPMP chan lenh ghi
+                // o ST_DRAIN truoc day bi bo qua -> lenh bi chan mai,
+                // wr_remain khong ve 0, kenh treo voi err = NONE. Phan lon
+                // lenh ghi cua transfer ngan phat o DRAIN.
+                if (rd_viol) begin
+                    err      <= `DMA_ERR_ACCESS;
+                    err_addr <= rd_addr;
+                end
+                if (wr_viol) begin
+                    err      <= `DMA_ERR_ACCESS;
+                    err_addr <= wr_addr;
+                end
                 if (timeout_seen)
                     err <= `DMA_ERR_TIMEOUT;
 
-                if (abort_req)
+                // 2026-12-01 (sua loi, tb_dma_v2 E14): abort o DRAIN truoc
+                // day chi chot abort_lat, err giu NONE -> transfer chua
+                // xong ma STATUS bao thanh cong (va chain/circular chay
+                // tiep). Ghi ma ABORT nhu o ST_RUN.
+                if (abort_req) begin
                     abort_lat <= 1'b1;
+                    err       <= `DMA_ERR_ABORT;
+                end
 
                 // Huy: CHI ve DONE khi moi lenh dang bay DA quay ve.
                 // Reset thang se de lai response mo coi tren bus.
@@ -998,6 +1059,7 @@ module dma_channel #(
                     wr_remain    <= w_len;
                     tx_remain    <= w_len;
                     tx_first     <= 1'b1;
+                    tx_lb        <= w_dst[1:0];
                     rd_line      <= w_nlines;
                     wr_line      <= w_nlines;
                     done_bytes   <= {LEN_FIELD_W{1'b0}};
@@ -1018,6 +1080,7 @@ module dma_channel #(
                     wr_remain    <= cfg_sh_len;
                     tx_remain    <= cfg_sh_len;
                     tx_first     <= 1'b1;
+                    tx_lb        <= cfg_sh_dst[1:0];
                     rd_line      <= 16'd1;
                     wr_line      <= 16'd1;
                     done_bytes   <= {LEN_FIELD_W{1'b0}};

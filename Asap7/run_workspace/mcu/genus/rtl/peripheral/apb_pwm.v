@@ -23,8 +23,8 @@ module apb_pwm #(
     // =========================================
     // REGISTER MAP
     // 0x00: CTRL    [0] Enable PWM
-    // 0x04: PERIOD  Chu kỳ tổng cộng của xung
-    // 0x08: DUTY    Độ rộng mức cao (phải <= PERIOD)
+    // 0x04: PERIOD  Chu kỳ tổng cộng của xung (số xung pclk; 0 coi như 1)
+    // 0x08: DUTY    Độ rộng mức cao (số xung pclk; DUTY >= PERIOD -> luôn 1)
     // 0x0C: VAL     Giá trị đếm hiện tại (Read-only)
     // =========================================
 
@@ -81,7 +81,10 @@ module apb_pwm #(
         end else begin
             if (reg_ctrl[0]) begin
                 // Bộ đếm
-                if (reg_val >= reg_period) begin
+                // Dem 0..PERIOD-1 -> chu ky = PERIOD xung pclk (2026-12-03;
+                // truoc day dem 0..PERIOD = PERIOD+1, lech header). PERIOD = 0
+                // xu ly nhu 1. 33 bit de VAL = FFFF_FFFF khong tran.
+                if ({1'b0, reg_val} + 33'd1 >= {1'b0, reg_period}) begin
                     reg_val <= 32'b0;
                 end else begin
                     reg_val <= reg_val + 1'b1;

@@ -25,6 +25,15 @@
 // issues the array read and LOOKUP resolves hit/miss.  A write hit merges the
 // stored word with the CPU byte lanes inside LOOKUP and writes the full 32-bit
 // word back, because the macro has no byte-write mask.
+//
+// G2 (2026-12-03) - DUONG NHANH: hit tra du lieu ngay chu ky dau o MEM.
+// Core gui them dia chi cua lenh dang o EX (`cpu_pre_addr`, chinh bo cong
+// rs1 + imm cua JALR) va cache DOC TRUOC mang SRAM bang dia chi do.  Khi lenh
+// sang MEM, neu {index, word} cua no khop lan doc gan nhat (`rd_word_q`,
+// `rd_tag_ok_q`, `rd_dat_ok_q`) thi so tag va tra du lieu / nhan store NGAY o IDLE, khong qua
+// LOOKUP.  Khong khop (dia chi EX sai, cong SRAM ban, vua co ghi mang...) thi
+// roi ve duong IDLE -> LOOKUP cu.  Doc truoc chi la DU DOAN: dung dan chi dua
+// vao phep so o MEM.  Xem khoi "DOC TRUOC TU EX" ben duoi.
 // =============================================================================
 module data_cache #(
     parameter C_CACHE_SIZE       = 16384,
@@ -60,6 +69,20 @@ module data_cache #(
     // LOOKUP/store buffer); `dcache_stall` KHONG nhin tin hieu nay.  Chu ky sau
     // core trap bang ban da dang ky va rut request.  Xem riscv_pipeline.v.
     input  wire                          cpu_block,
+    // -------------------------------------------------------------------------
+    // G2 (2026-12-03) - doc truoc tu tang EX.
+    //   cpu_pre_req  : lenh o ID/EX la load/store (flop id_ex_*).
+    //   cpu_pre_addr : rs1 + imm cua lenh do (TO HOP, bo cong o EX).  Chi dung
+    //                  bit {index, word} lam dia chi macro; sai cung khong sao.
+    //   cpu_fast_en  : cho phep duong nhanh.  Core ha no khi co entry PMP KHOA:
+    //                  duong nhanh khong cho `cpu_block` (to hop ~1.8 ns tu bo so
+    //                  PMP) mot chu ky o IDLE nhu pmp_d_fault_q can.  BAT BIEN:
+    //                  cpu_fast_en = 1 thi cpu_block = 0 (M-mode, khong entry
+    //                  nao khoa => PMP khong the cam truy cap du lieu).
+    // -------------------------------------------------------------------------
+    input  wire                          cpu_pre_req,
+    input  wire [C_M_AXI_ADDR_W-1:0]     cpu_pre_addr,
+    input  wire                          cpu_fast_en,
     input  wire [C_M_AXI_ADDR_W-1:0]     cpu_addr,
     input  wire [C_M_AXI_DATA_W-1:0]     cpu_write_data,
     input  wire                          mem_unsigned,
@@ -206,6 +229,11 @@ module data_cache #(
                         2'b10: res[23:16] = w_data[7:0];
                         2'b11: res[31:24] = w_data[7:0];
                     endcase
+                // 2026-12-03 (tests/tb_dcache.sv T3) - truoc day thieu default: size
+                // 11 giu word cu trong mang trong khi gen_wstrb / lane_align_wdata
+                // ghi CA word ra bus -> cache va bo nho lech nhau.  RV32 khong phat
+                // size 11, nhung giu ba ham nhat quan (giong merge_write_data cua tcm).
+                default: res = w_data;
             endcase
             write_data_with_size = res;
         end
@@ -311,6 +339,8 @@ module data_cache #(
     //     its bytes into the array, so the array is the newest copy.  A store
     //     MISS does not touch the array, but the line is invalid, so the next
     //     load to it misses and rule 2 drains the buffer before the refill.
+    //     G2: van dung voi duong nhanh - mot store hit ghi mang thi xoa
+    //     rd_dat_ok_q, nen load ngay sau no (cung word) phai doc lai mang.
     //  4. A store whose slot is unavailable (`sb_full`) simply keeps stalling
     //     in LOOKUP, which degrades to the old behaviour instead of dropping.
     //  5. P2c - `cpu_fence` waits for `sb_drained` explicitly.  Rules 1 and 2
@@ -328,12 +358,24 @@ module data_cache #(
     // =========================================================================
     localparam SB_PTR_W = $clog2(STORE_BUF_DEPTH);
 
-    localparam SB_IDLE = 2'd0,
-               SB_AW   = 2'd1,
-               SB_W    = 2'd2,
-               SB_B    = 2'd3;
-
-    reg [1:0]                    sb_state;
+    // S1 (2026-12-03) - XA PIPELINE.  Truoc day may xa chay SB_IDLE -> SB_AW ->
+    // SB_W -> SB_B, mot giao dich mot luc: CoreMark do duoc 13 chu ky / store
+    // (AW, W, 3 chu ky interconnect, ~5 chu ky axi_ram, 3 chu ky B ve, 1 chu ky
+    // IDLE), va 53 806 / 72 796 chu ky dcache_stall la store cho slot.
+    //
+    // Nay entry DAU phat AW va W CUNG chu ky (hai co sb_aw_done / sb_w_done vi
+    // AXI cho hai bat tay xong o hai chu ky khac nhau), va duoc POP ngay khi ca
+    // hai bat tay xong - khong doi B.  Du lieu luc do da nam trong FIFO W cua
+    // interconnect.  `sb_outst` dem so B con thieu; interconnect tu chan AW khi
+    // AW + B dang cho = OUTSTANDING_AMT (4), nen bo dem 3 bit la du.
+    //
+    // Thu tu: interconnect tra B theo dung thu tu AW cua MOT master (FIFO thu tu
+    // slave trong dsp_B_channel), va moi slave RAM xu ly tuan tu, nen ghi toi
+    // bo nho van theo thu tu chuong trinh.  Cac quy tac 1, 2, 5 o tren nhin
+    // `sb_drained`, ma `sb_drained` gio con doi `sb_outst == 0`: uncached, load
+    // miss va fence van doi MOI store da co B.  Loi bus van di qua B -> PLIC.
+    reg                          sb_aw_done, sb_w_done;
+    reg  [2:0]                   sb_outst;
     reg [C_M_AXI_ADDR_W-1:0]     sb_addr [0:STORE_BUF_DEPTH-1];
     reg [C_M_AXI_DATA_W-1:0]     sb_data [0:STORE_BUF_DEPTH-1];
     reg [(C_M_AXI_DATA_W/8)-1:0] sb_strb [0:STORE_BUF_DEPTH-1];
@@ -346,12 +388,20 @@ module data_cache #(
     wire                sb_empty = (sb_wptr == sb_rptr);
     wire                sb_full  = (sb_wptr[SB_PTR_W] != sb_rptr[SB_PTR_W]) &&
                                    (sb_tail == sb_head);
-    wire                sb_active = (sb_state != SB_IDLE);
+    // S1: entry dau dang so huu kenh AW/W khi buffer khong rong.  Duong FSM
+    // (uncached) chi chay khi sb_drained, nen hai ben van loai tru nhau.
+    wire                sb_active = !sb_empty;
 
-    // `sb_empty` alone is not enough to hand the write channel back: the last
-    // entry is popped when its BRESP arrives, and the drain FSM is still in
-    // SB_B at that moment.  Everything that needs the bus waits on this.
-    wire                sb_drained = sb_empty && (sb_state == SB_IDLE);
+    // S1: entry duoc pop khi W (va AW) xong, truoc khi B ve, nen `sb_empty`
+    // chua du de tra kenh ghi: con phai doi moi B dang thieu.  Everything that
+    // needs the bus waits on this.
+    wire                sb_drained = sb_empty && (sb_outst == 3'd0);
+
+    wire                sb_aw_hs  = sb_active && !sb_aw_done && m_axi_awready;
+    wire                sb_w_hs   = sb_active && !sb_w_done  && m_axi_wready;
+    wire                sb_pop    = sb_active && (sb_aw_done || sb_aw_hs) &&
+                                                 (sb_w_done  || sb_w_hs);
+    wire                sb_b_hs   = (sb_outst != 3'd0) && m_axi_bvalid;
 
     reg  [7:0] sb_err_cnt;   // stretches the imprecise error for the APB PLIC
     assign dcache_sb_error = (sb_err_cnt != 8'd0);
@@ -399,8 +449,16 @@ module data_cache #(
     reg  [1:0] amo_cnt;
     wire amo_hold = cpu_amo_req && (amo_cnt != 2'd2);
 
-    wire sb_push = (state == LOOKUP) && cpu_write_req && !uncache_en &&
-                   (cpu_addr == req_addr) && !sb_full && !amo_hold;
+    // G2 - `lookup_now`: chu ky nay mang SRAM dang mang ket qua tra cuu CUA
+    // CHINH lenh o MEM.  Hai nguon: LOOKUP cu (da doc o IDLE, cpu_addr ==
+    // req_addr chung minh van la lenh do), hoac duong nhanh o IDLE (fast_lookup,
+    // dinh nghia o khoi "DOC TRUOC TU EX").  Moi cho truoc day viet `state == LOOKUP &&
+    // cpu_addr == req_addr` cho store / doc hit gio dung tin hieu nay.
+    wire fast_lookup;
+    wire lookup_now = ((state == LOOKUP) && (cpu_addr == req_addr)) || fast_lookup;
+
+    wire sb_push = lookup_now && cpu_write_req && !uncache_en &&
+                   !sb_full && !amo_hold;
 
     // Keep the AXI payload/address datapath outside the cache control
     // combinational process.  This removes a false combinational loop between
@@ -477,13 +535,77 @@ module data_cache #(
     reg  [C_WAYS-1:0]      data_write_en;
     reg  [31:0]            data_write_word;
 
-    wire                   array_read  = (state == IDLE) &&
-                                         (cpu_read_req || cpu_write_req) && !uncache_en;
+    // =========================================================================
+    // G2 (2026-12-03) - DOC TRUOC TU EX VA DUONG NHANH O IDLE.
+    //
+    // Macro doc dong bo va GIU dataout cho toi lan doc ke tiep (doc lap voi
+    // ghi - xem tests/models/srambank_*.v).  Nen bo (rd_word_q, rd_tag_ok_q,
+    // rd_dat_ok_q) mo ta dung thu dang nam o chan ra:
+    //   rd_tag_ok_q = 1 : lan doc macro TAG cuoi cung la set rd_word_q[index]
+    //                     va tu do khong co lan ghi tag nao (DONE).
+    //   rd_dat_ok_q = 1 : lan doc macro DATA cuoi cung la dung word rd_word_q
+    //                     va tu do khong co lan ghi data nao (refill, store hit).
+    // Voi lenh o MEM co {index, word} = rd_word_q, so tag ngay bay gio cho ket
+    // qua y het LOOKUP cu: tag/du lieu ca hai way deu cua dung set/word,
+    // valid_arr doc song tu flop.  Ghi bat ky set nao cung xoa co tuong ung -
+    // bao thu nhung khong phai so dia chi.
+    //
+    // HAI MACRO DOC TACH RIENG.  Store khong bao gio ghi macro TAG (chi DONE
+    // ghi), nen khi MEM la store thi van doc truoc TAG cho lenh o EX, chi
+    // nhuong macro DATA cho phep ghi word tron.  Store NGUYEN WORD (size 1x)
+    // khong can du lieu cu de tron, nen chi can tag -> chuoi `sw; sw; sw` (dau
+    // ham) cung 1 chu ky / lenh.  Load va store byte/half thi can ca data.
+    //
+    // Ai duoc doc mang (moi chu ky toi da mot dia chi):
+    //   slow_read     : IDLE, lenh o MEM can mang ma duong nhanh khong dung duoc
+    //                   -> doc CA HAI macro bang dia chi MEM, sang LOOKUP nhu
+    //                   truoc G2.
+    //   tag_pre_read  : doc truoc TAG cho lenh o EX, khi chan ra tag khong con
+    //                   ai can: IDLE khong slow_read, hoac LOOKUP; tru khi MEM
+    //                   la store dang cho slot (sb_full - con can hit_flag de
+    //                   ghi mang khi co slot) hoac AMO (giu 3 chu ky o LOOKUP).
+    //                   LOOKUP cua lenh doc / store co slot ket thuc trong chu
+    //                   ky nay du hit hay miss (miss ma buffer chua xa thi quay
+    //                   ve IDLE tra lai, xem nhanh LOOKUP).
+    //   data_pre_read : nhu tren va THEM: MEM khong co store (store ghi macro
+    //                   data o chinh canh nay).  data_pre_read => tag_pre_read.
+    // Khong enable nao phu thuoc hit_flag: chan enable / dia chi macro khong
+    // duoc nam sau bo so tag (SRAM -> so tag -> SRAM).  Dia chi doc truoc la
+    // to hop tu bo cong o EX, chi bit {index, word} toi macro.
+    //
+    // Duong nhanh `fast_lookup` (IDLE): cacheable, khong AMO, cpu_fast_en,
+    // rd_word_q khop, tag hop le, va data hop le tru khi la store nguyen word.
+    // cpu_block khong co mat vi BAT BIEN cpu_fast_en -> !cpu_block (xem cong).
+    // =========================================================================
+    reg                    rd_tag_ok_q;
+    reg                    rd_dat_ok_q;
+    reg  [DATA_ADDR_W-1:0] rd_word_q;
+
+    wire [DATA_ADDR_W-1:0] mem_word    = cpu_addr[OFFSET_W+INDEX_W-1 : 2];
+    wire [DATA_ADDR_W-1:0] pre_word    = cpu_pre_addr[OFFSET_W+INDEX_W-1 : 2];
+    wire                   mem_req     = cpu_read_req || cpu_write_req;
+    wire                   st_word     = cpu_write_req && !cpu_read_req && mem_size[1];
+
+    assign fast_lookup = (state == IDLE) && mem_req && !uncache_en_i && !cpu_amo_req &&
+                         cpu_fast_en && rd_tag_ok_q && (rd_word_q == mem_word) &&
+                         (rd_dat_ok_q || st_word);
+
+    wire                   slow_read   = (state == IDLE) && mem_req && !uncache_en &&
+                                         !fast_lookup;
+    wire                   pre_slot    = ((state == IDLE) && !slow_read) || (state == LOOKUP);
+    wire                   tag_pre_read  = cpu_pre_req && cpu_fast_en && pre_slot &&
+                                           !cpu_amo_req && !(cpu_write_req && sb_full);
+    wire                   data_pre_read = tag_pre_read && !cpu_write_req;
+    wire                   tag_read    = slow_read || tag_pre_read;
+    wire                   data_read   = slow_read || data_pre_read;
     wire                   refill_beat = (state == R_WAIT) && !uncache_en &&
                                          m_axi_rvalid && m_axi_rready;
 
-    wire [DATA_ADDR_W-1:0] data_addr   = (state == R_WAIT) ? {index, beat_cnt}
+    wire [DATA_ADDR_W-1:0] data_addr   = (state == R_WAIT) ? {index, beat_cnt} :
+                                         data_pre_read     ? pre_word
                                                            : {index, word_idx};
+    wire [INDEX_W-1:0]     tag_addr    = tag_pre_read ? pre_word[DATA_ADDR_W-1 : WORD_IDX_W]
+                                                      : index;
 
     wire [(C_WAYS*C_M_AXI_DATA_W)-1:0] data_out_bus;
     wire [(C_WAYS*TAG_W)-1:0]          tag_out_bus;
@@ -494,7 +616,7 @@ module data_cache #(
     ) DATA_RAM (
         .clk        (clk),
         .addr       (data_addr),
-        .read       (array_read),
+        .read       (data_read),
         .write_en   (data_write_en),
         .write_data (data_write_word),
         .read_data  (data_out_bus)
@@ -506,12 +628,35 @@ module data_cache #(
         .TAG_W  (TAG_W)
     ) TAG_RAM (
         .clk       (clk),
-        .addr      (index),
-        .read      (array_read),
+        .addr      (tag_addr),
+        .read      (tag_read),
         .write_en  (way_update),
         .write_tag (tag),
         .read_tag  (tag_out_bus)
     );
+
+    // G2 - xem ghi chu dau khoi "DOC TRUOC TU EX".  Doc tag ma khong doc data
+    // (MEM la store) thi rd_word_q doi sang dia chi moi nen chan ra data khong
+    // con khop -> rd_dat_ok_q = 0.  Ghi data cung chu ky voi doc tag la binh
+    // thuong (store hit + doc truoc tag); ghi tag (DONE) va refill thi khong bao
+    // gio trung chu ky doc.
+    always @(posedge clk or negedge rst_n) begin
+        if (!rst_n) begin
+            rd_tag_ok_q <= 1'b0;
+            rd_dat_ok_q <= 1'b0;
+            rd_word_q   <= {DATA_ADDR_W{1'b0}};
+        end else begin
+            if (tag_read)
+                rd_word_q <= slow_read ? mem_word : pre_word;
+
+            if (|way_update)        rd_tag_ok_q <= 1'b0;
+            else if (tag_read)      rd_tag_ok_q <= 1'b1;
+
+            if (|data_write_en)     rd_dat_ok_q <= 1'b0;
+            else if (data_read)     rd_dat_ok_q <= 1'b1;
+            else if (tag_read)      rd_dat_ok_q <= 1'b0;
+        end
+    end
 
     integer i, w;
     always @(posedge clk or negedge rst_n) begin
@@ -551,26 +696,39 @@ module data_cache #(
                 if (uncache_en || beat_cnt == word_idx) refill_word <= m_axi_rdata;
             end
 
-            if (state == DONE && !uncache_en && cpu_read_req) begin
+            // 2026-12-02 - SUA LOI (tests/tb_dcache.sv T7/T8).  DONE + !uncache_en
+            // luon la cuoi mot refill (store cacheable di qua store buffer, khong
+            // qua DONE), va R_WAIT DA ghi de du lieu cua way nan nhan.  Truoc day:
+            //  - gate `cpu_read_req`: lenh bi huy (commit_kill) dung luc refill ->
+            //    tag/valid khong doi, tag CU cua way nan nhan van hit va tra du
+            //    lieu cua line moi;
+            //  - refill loi (bus_err_r): way_update bi chan, cung hau qua.
+            // Nay: bo gate cpu_read_req (way_update o duoi cung bo), va khi loi
+            // thi xoa valid cua way nan nhan.
+            if (state == DONE && !uncache_en) begin
                 for (w = 0; w < C_WAYS; w = w + 1)
                     if (way_update[w]) valid_arr[index][w] <= 1'b1;
+                if (bus_err_r)
+                    valid_arr[index][victim_way] <= 1'b0;
                 rr_ptr[index] <= rr_ptr[index] + 1'b1;
             end
         end
     end
 
     // =========================================================================
-    // Store-buffer FIFO and its drain FSM.
+    // Store-buffer FIFO and its drain logic.
     //
-    // The FSM is deliberately single-outstanding (one AW/W/B at a time): the
-    // win here is decoupling the CORE from the bus, not pipelining the bus, and
-    // a single outstanding write keeps store order on the wire trivially equal
-    // to program order without needing BID tracking.
+    // S1 (2026-12-03): khong con FSM mot-giao-dich.  Xem ghi chu S1 o tren:
+    // AW + W cua entry dau cung chu ky, pop khi ca hai xong, `sb_outst` dem B.
+    // Thu tu tren day = thu tu chuong trinh vi chi co MOT luong AW (FIFO) va
+    // interconnect tra B theo thu tu AW; khong can theo doi BID.
     // =========================================================================
     integer k;
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
-            sb_state   <= SB_IDLE;
+            sb_aw_done <= 1'b0;
+            sb_w_done  <= 1'b0;
+            sb_outst   <= 3'd0;
             sb_wptr    <= {(SB_PTR_W+1){1'b0}};
             sb_rptr    <= {(SB_PTR_W+1){1'b0}};
             sb_err_cnt <= 8'd0;
@@ -580,46 +738,41 @@ module data_cache #(
                 sb_strb[k] <= {(C_M_AXI_DATA_W/8){1'b0}};
             end
         end else begin
-            // Push.  req_addr is the address the array lookup used, and
-            // cpu_addr == req_addr in sb_push proves the store instruction is
-            // still the one presenting mem_size / cpu_write_data.
+            // Push.  current_addr is the address the array lookup used (G2: o
+            // IDLE duong nhanh la cpu_addr; o LOOKUP la req_addr, ma sb_push da
+            // doi cpu_addr == req_addr), nen store dang trinh mem_size /
+            // cpu_write_data van la lenh da tra cuu.
             if (sb_push) begin
-                sb_addr[sb_tail] <= {req_addr[C_M_AXI_ADDR_W-1:2], 2'b00};
+                sb_addr[sb_tail] <= {current_addr[C_M_AXI_ADDR_W-1:2], 2'b00};
                 sb_data[sb_tail] <= lane_align_wdata(cpu_write_data, mem_size);
                 sb_strb[sb_tail] <= gen_wstrb(mem_size, byte_offset);
                 sb_wptr          <= sb_wptr + 1'b1;
             end
 
-            case (sb_state)
-                SB_IDLE: if (!sb_empty) sb_state <= SB_AW;
-                SB_AW:   if (m_axi_awready) sb_state <= SB_W;
-                SB_W:    if (m_axi_wready)  sb_state <= SB_B;
-                SB_B: if (m_axi_bvalid) begin
-                    // Pop on the response, not on the W beat: the entry has to
-                    // stay addressable until the slave has taken it, and
-                    // sb_drained must not go true before the B arrives.
-                    sb_rptr  <= sb_rptr + 1'b1;
-                    sb_state <= SB_IDLE;
-                    // SLVERR (2'b10) or DECERR (2'b11); bit [1] covers both.
-                    if (m_axi_bresp[1]) sb_err_cnt <= 8'd255;
-                end
-                // R8 - khong con `default`.
-                //
-                // `sb_state` rong 2 bit va bon ma SB_IDLE/SB_AW/SB_W/SB_B phu
-                // KIN 4 gia tri, nen nhanh default khong the toi duoc va Genus
-                // bao CDFG-472 moi lan chay. No khong he la luoi an toan: thanh
-                // ghi khong the giu gia tri nao khac de ma roi vao do.
-                //
-                // Muon co phong thu that thi phai doi sang one-hot va kiem tra
-                // popcount != 1 - do la mot quyet dinh khac, khong phai mot dong
-                // `default` cho co.
+            // S1 - entry dau: nho bat tay AW / W da xong; pop khi ca hai xong
+            // (entry da nam o interconnect), dem B con thieu.
+            if (sb_pop) begin
+                sb_rptr    <= sb_rptr + 1'b1;
+                sb_aw_done <= 1'b0;
+                sb_w_done  <= 1'b0;
+            end else begin
+                if (sb_aw_hs) sb_aw_done <= 1'b1;
+                if (sb_w_hs)  sb_w_done  <= 1'b1;
+            end
+
+            case ({sb_pop, sb_b_hs})
+                2'b10:   sb_outst <= sb_outst + 3'd1;
+                2'b01:   sb_outst <= sb_outst - 3'd1;
+                default: ;
             endcase
 
+            // SLVERR (2'b10) or DECERR (2'b11); bit [1] covers both.
             // Hold the imprecise error long enough for the clk_apb PLIC gateway
             // to latch it, then release so a single fault cannot wedge the line
-            // permanently.  A new fault reloads the counter above.
-            if (sb_err_cnt != 8'd0 &&
-                !(sb_state == SB_B && m_axi_bvalid && m_axi_bresp[1]))
+            // permanently.  A new fault reloads the counter.
+            if (sb_b_hs && m_axi_bresp[1])
+                sb_err_cnt <= 8'd255;
+            else if (sb_err_cnt != 8'd0)
                 sb_err_cnt <= sb_err_cnt - 8'd1;
         end
     end
@@ -651,7 +804,7 @@ module data_cache #(
                                 !uncache_en && (cpu_addr == req_addr) && hit_flag;
 
     // 1 -> 2 khong can dieu kien them: o LOOKUP thi req_addr, hit_flag va
-    // read_word giu nguyen (array_read chi o IDLE), ex_mem_* dong bang.  Neu
+    // read_word giu nguyen (G2: khong doc truoc khi MEM la AMO), ex_mem_* dong bang.  Neu
     // lenh bi commit_kill thi cpu_read_req ha, FSM ve IDLE va dem ve 0.
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n)
@@ -666,8 +819,8 @@ module data_cache #(
 
     always @(*) begin
         cpu_read_data = {C_M_AXI_DATA_W{1'b0}};
-        if (state == LOOKUP && cpu_read_req && !uncache_en &&
-            cpu_addr == req_addr && hit_flag) begin
+        // G2: lookup_now gom LOOKUP cu va duong nhanh o IDLE.
+        if (lookup_now && cpu_read_req && !uncache_en && hit_flag) begin
             cpu_read_data = read_data_with_size(
                 read_word, mem_size, byte_offset, mem_unsigned);
         end else if (state == DONE && cpu_addr == req_addr && cpu_read_req) begin
@@ -696,9 +849,10 @@ module data_cache #(
     // The main FSM only ever drives the write channel for an UNCACHED store;
     // the drain FSM drives it for everything else.  Rules 1 and 2 make the two
     // mutually exclusive, so these are ORs, not an arbiter.
-    assign m_axi_awvalid = fsm_awvalid || (sb_state == SB_AW);
-    assign m_axi_wvalid  = fsm_wvalid  || (sb_state == SB_W);
-    assign m_axi_bready  = fsm_bready  || (sb_state == SB_B);
+    // S1: AW va W cua entry dau phat cung chu ky; bready khi con B thieu.
+    assign m_axi_awvalid = fsm_awvalid || (sb_active && !sb_aw_done);
+    assign m_axi_wvalid  = fsm_wvalid  || (sb_active && !sb_w_done);
+    assign m_axi_bready  = fsm_bready  || (sb_outst != 3'd0);
 
     always @(*) begin
         next_state    = state; dcache_hit    = 1'b0; dcache_stall  = 1'b0;
@@ -725,9 +879,33 @@ module data_cache #(
                 end
                 // Address phase: the SRAM read is issued here and resolved in
                 // LOOKUP, so even a hit costs one stall cycle.
+                // G2: tru khi mang da duoc doc truoc dung word nay
+                // (fast_lookup) - khi do tra cuu ngay tai day, y het LOOKUP.
                 else if (cpu_read_req || cpu_write_req) begin
                     dcache_stall = 1'b1;
-                    if (cpu_block) begin
+                    if (fast_lookup) begin
+                        // fast_lookup da loai uncached / AMO; cpu_block = 0 theo
+                        // bat bien cua cpu_fast_en.  Doc va ghi loai tru nhau
+                        // (chi AMO dat ca hai).
+                        if (cpu_read_req) begin
+                            if (hit_flag) begin
+                                dcache_stall = 1'b0;
+                                dcache_hit   = 1'b1;
+                            end else if (sb_drained) begin
+                                next_state = AR_REQ;   // req_addr chot o canh nay
+                            end
+                            // Miss ma buffer chua xa: o lai IDLE va tra lai o
+                            // chu ky sau (rule 2).  Khong ai ghi mang trong luc
+                            // cho nen neu chua co doc truoc chen vao thi lan sau
+                            // van di duong nhanh; neu co thi di LOOKUP.  Ca hai
+                            // deu dung.
+                        end else if (!sb_full) begin
+                            // Store: nha ngay khi co cho trong buffer; hit thi
+                            // word tron da vao mang cung canh (data_write_en).
+                            dcache_stall = 1'b0;
+                            dcache_hit   = 1'b1;
+                        end
+                    end else if (cpu_block) begin
                         // PMP chan: dung o IDLE, stall giu cao cho toi khi core
                         // trap va rut request (dung mot chu ky).
                     end else if (uncache_en) begin
@@ -763,11 +941,16 @@ module data_cache #(
                         end
                     end else if (sb_drained) begin
                         next_state = AR_REQ;
+                    end else begin
+                        // G2: KHONG giu o LOOKUP nua.  pre_read duoc phep o
+                        // LOOKUP cua mot lenh doc (khong duoc nhin hit_flag), nen
+                        // sau canh nay chan ra macro co the da la cua lenh o EX.
+                        // Ve IDLE tra cuu lai tu dau (slow_read hoac duong
+                        // nhanh) cho toi khi buffer xa.
+                        next_state = IDLE;
                     end
                     // Rule 2 again, read side: a refill must not read a line
-                    // that a still-buffered store belongs to.  Holding here is
-                    // safe because array_read only fires in IDLE, so hit_flag
-                    // and read_word keep the values this lookup produced.
+                    // that a still-buffered store belongs to.
                 end else if (cpu_write_req && cpu_addr == req_addr) begin
                     // Write-through with a store buffer: the AXI write is
                     // handed to the FIFO and the core is released now.  On a
@@ -820,7 +1003,9 @@ module data_cache #(
                 // bao. Mot lan loi bien thanh loi VINH VIEN va im lang.
                 // Du lieu da ghi vao mang o R_WAIT khong sao: valid = 0 nen khong
                 // ai doc toi.
-                if (cpu_read_req && !uncache_en && !bus_err_r) begin
+                // 2026-12-02 - khong gate cpu_read_req nua: xem ghi chu o khoi
+                // cap nhat valid_arr (lenh bi huy van phai giu line vua nap).
+                if (!uncache_en && !bus_err_r) begin
                     way_update[victim_way] = 1'b1;
                 end
 
@@ -863,7 +1048,7 @@ module data_cache #(
 
                 next_state = IDLE;
             end
-            // R8 - khong con `default`: xem ghi chu o case sb_state ben tren.
+            // R8 - khong con `default`: state rong 3 bit, xem duoi.
             // `state` rong 3 bit va tam ma IDLE..DONE (3'd0..3'd7) phu KIN 8 gia
             // tri, nen default la nhanh chet (CDFG-472). Moi ngo ra cua khoi nay
             // da duoc gan mac dinh o dau always @(*) nen bo default KHONG sinh

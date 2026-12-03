@@ -557,6 +557,213 @@ tới hạn IF đã thoáng — pipeline cache sẽ đẩy thêm logic vào đú
 
 ---
 
+### G1 — I-cache pipeline + fetch buffer (ĐÃ LÀM 2026-12-03)
+
+Làm nửa I-side của Phase G (nửa D-side là G2, xem mục kế tiếp).
+
+**Giao thức lấy lệnh mới (pipeline)** — `memory/icache.v`, cổng F của `memory/tcm.v`,
+`top_soc.v`:
+
+* Chu kỳ N: core đặt `req + addr`; `icache_stall = req && !nhận`. Cache đọc mảng SRAM
+  ngay và chốt địa chỉ.
+* Chu kỳ N+1: so tag; hit → `icache_hit` (= rvalid) + dữ liệu, **và cùng chu kỳ đó
+  nhận địa chỉ kế tiếp** → 1 word/chu kỳ. Miss → refill như cũ, trả ở `DONE`.
+* Tối đa 1 yêu cầu đang bay; mỗi yêu cầu đã nhận có đúng 1 phản hồi. Cache **không
+  còn** so `cpu_addr` với địa chỉ đang chờ — core tự bỏ phản hồi lạc đường.
+* `icache_busy` (mới) = còn phản hồi chưa trả; `top_soc` dùng cho WFI và để không
+  chuyển nguồn I-cache ↔ ITCM khi nguồn kia còn phản hồi.
+* ITCM: lần đọc F mới được nhận ngay trong `S_RESP` của lần trước (`f_cont`) khi
+  cổng D không đòi → cũng 1 word/chu kỳ.
+
+**Tầng IF** (`instruction_fetch` trong `pipeline_stage.v`): hàng đợi 3 word, `q[0]` luôn
+là word chứa `pc_in`. Phản hồi chỉ được nhận nếu địa chỉ của nó đúng là word kế tiếp
+hàng đợi cần → mọi phản hồi lạc đường (sau đổi hướng, dự đoán nhánh khi lệnh nhánh
+chưa được nhận...) tự bị bỏ. Aligner ghép lệnh 32 bit vắt biên từ v0/v1 → **bỏ hẳn
+chu kỳ realign (F3)**. Địa chỉ yêu cầu chỉ phụ thuộc flop (`pc_in`, `qn`, `ifl_*`)
+và nguồn đổi hướng đã đăng ký (`redirect_pc` không chứa `seq_pc`) → không có đường
+SRAM → SRAM. Đổi hướng (back-end hoặc BTB) phát địa chỉ đích ngay trong chu kỳ đổi
+hướng nên nhánh dự đoán đúng không mất bong bóng.
+
+`riscv_pipeline.v`: điều kiện ghi `pc_reg` tách thành `pc_we / pc_force` cho IF;
+`fetch_avail` thay `!icache_stall && !if_realign_stall`; PCU nhận `if_starved`.
+
+**Lỗi tiềm ẩn lộ ra khi lệnh chạy sát nhau** (trước G1 luôn có bong bóng giữa hai lệnh):
+
+| Lỗi | Triệu chứng | Sửa |
+|---|---|---|
+| Forward CSR chuyển giá trị **thô** (chưa WARL), forward cả `csrr` (không ghi), không thấy fflags/FS do lệnh F đặt | `tb_riscv_pipeline` 17 ô sai: `mie`=-1 thay vì 0x888, `mcause`, `csrr;csrr`, `fflags` | Bỏ forward, thay bằng interlock 1 chu kỳ `csr_raw_stall` (gộp vào `mf_alu_stall`) |
+| `csrr minstret` không đếm lệnh còn ở EX/MEM | ô 290 | `csr_raw_stall` khi đọc instret(h) |
+| Lệnh F rm=DYN đọc `frm` cũ ngay sau `csrrwi frm` | `fpu` fdiv 1/3 RTZ sai bit cuối | `csr_raw_stall` khi lệnh F ở EX sau lệnh ghi CSR, **và** chặn `fpu_start` trong chu kỳ đó (FPU chốt `rm_q` ngay khi start) |
+| `wfi` trên **đường sai** (ngay sau `jal`) vẫn đặt `sleeping_reg` | CoreMark treo ở `main` | `wfi_go` = wfi thực sự đi ID → EX |
+
+**Đo (CoreMark 1 vòng, `D:/riscv_bench`, cùng ảnh firmware, CRC và số lệnh commit 309 933 khớp baseline):**
+
+| | trước | sau G1 |
+|---|---|---|
+| RV32IM -O2 | 1.292 CM/MHz, CPI 2.73 | **1.849**, CPI 1.93 |
+| RV32IMC -O2 | 1.104 | **1.818** |
+| chu kỳ I-cache stall (IM) | 378 318 | 10 457 |
+| D-cache stall (IM) | 90 823 | 127 531 ← nút cổ chai kế tiếp (G2) |
+
+**Còn nợ:** chạy lại Genus (logic mới đi vào địa chỉ macro SRAM của I-cache: mux
+`redirect_pc`/`seq_a` → `data_addr`); cổng ID kiểm rm không hợp lệ vẫn đọc `frm`
+trước khi lệnh ghi commit (chỉ ảnh hưởng việc báo illegal với frm dự trữ).
+
+---
+
+### G2 — D-cache hit 1 chu kỳ: đọc trước từ EX (ĐÃ LÀM 2026-12-03)
+
+Nửa D-side của Phase G. Trước G2 mọi load/store cacheable tốn ≥ 2 chu kỳ ở MEM (IDLE
+phát địa chỉ SRAM, LOOKUP so tag).
+
+**Chọn hướng A (địa chỉ từ EX), nhưng dưới dạng *dự đoán*:**
+
+| | A: địa chỉ từ EX, so tag ở MEM | B: địa chỉ ở MEM, so tag ở WB |
+|---|---|---|
+| load-use | giữ 1 bong bóng | 2 bong bóng |
+| miss / lỗi bus / PMP / trap | vẫn ở MEM — mọi cơ chế hiện có giữ nguyên | lộ ra ở WB khi lệnh sau đã ở MEM (store sau phải bị chặn tổ hợp theo hit, trap phải quy cho lệnh ở WB) |
+| timing | thêm forward mux + bộ cộng trước chân địa chỉ macro | dễ |
+
+B đụng gần như mọi khối "KHOAN NO" (trap ở EX/MEM, `commit_kill`, store buffer, R11)
+và tốn thêm 1 bong bóng load-use — chọn A. Rủi ro timing của A được giảm như sau:
+
+* Không thêm bộ cộng: dùng lại `jalr_sum = alu_in1 + id_ex_ext_imm` (R2), với
+  load/store chính là địa chỉ. Chỉ bit {index, word} = [12:2] tới macro; bit thấp
+  của bộ cộng ripple ra sớm.
+* Không enable/địa chỉ macro nào phụ thuộc kết quả so tag (không có SRAM → so tag → SRAM).
+* **Đọc trước chỉ là dự đoán.** Cache nhớ `rd_word_q` (= {index, word} của lần đọc
+  macro gần nhất) và `rd_tag_ok_q` / `rd_dat_ok_q` (chân ra macro tag/data còn đúng:
+  chưa có lần đọc khác, chưa có lần ghi nào). Ở MEM: khớp → so tag và trả dữ liệu/nhận
+  store ngay trong IDLE (`fast_lookup`); không khớp → đường IDLE→LOOKUP cũ. Đúng đắn
+  chỉ dựa vào phép so ở MEM, nên địa chỉ EX sai (forward lạ, AMO có `ext_imm` rác,
+  lệnh đường sai, lệnh bị giữ ở EX) không bao giờ làm sai chức năng.
+
+**Giao thức** (`memory/dcache.v`, `top_soc.v`, `core/riscv_pipeline.v`,
+`core/block_unit/pmp_unit.v`): core thêm `dcache_pre_req` (ID/EX là load/store/fsw),
+`dcache_pre_addr` (= `jalr_target`), `dcache_fast_en`.
+
+* **Hai macro đọc tách riêng.** Store không bao giờ ghi macro tag, nên khi MEM là store
+  vẫn đọc trước *tag* cho lệnh ở EX; macro data nhường cho phép ghi word trộn. Store
+  nguyên word không cần dữ liệu cũ → chuỗi `sw; sw; sw` (prologue hàm) 1 chu kỳ/lệnh.
+* Đọc trước được phép ở IDLE (không slow_read) và ở LOOKUP — **trừ** khi MEM là AMO
+  (giữ 3 chu kỳ R1b) hoặc store đang chờ slot `sb_full` (còn cần `hit_flag`). Vì vậy
+  LOOKUP của một lệnh đọc **không còn được giữ** khi miss mà store buffer chưa xả: quay
+  về IDLE tra lại (trước G2 nó ngồi ở LOOKUP dựa vào việc mảng không bị đọc lại).
+* AMO và mọi truy cập uncached giữ nguyên đường cũ.
+* Store hit ghi mảng → `rd_dat_ok_q = 0` → load ngay sau đó đi đường chậm, đọc dữ liệu
+  mới (quy tắc 3 của store buffer vẫn đúng, không cần bypass store→load).
+
+**PMP.** `pmp_d_fault_q` (2026-09-14) dựa vào việc mọi truy cập nằm ≥ 1 chu kỳ ở IDLE.
+Đường nhanh phá giả định đó, và không thể cho `cpu_block` (so PMP ~1,8 ns) vào
+`dcache_stall` — đó đúng là đường tới hạn mà thanh ghi kia cắt đi. Core chỉ có M-mode,
+nên PMP chỉ chặn được qua entry **khoá**. `pmp_unit` xuất `d_lock_any` (L=1, A≠OFF; chỉ
+từ flop) và `dcache_fast_en = ~d_lock_any`: không có entry khoá thì `pmp_d_fault` luôn 0;
+có thì mọi truy cập quay về 2 chu kỳ và cơ chế cũ giữ nguyên. Bất biến
+`cpu_fast_en → !cpu_block` được ghi ở cổng của `dcache.v`.
+
+**Lỗi/thay đổi lộ ra khi chạy:**
+
+| Hiện tượng | Gốc | Sửa |
+|---|---|---|
+| `tb_riscv_pipeline` pha 0 treo ở vòng `lw; sw; beq` (24 ô sai từ ô 413) | Harness chỉ bật `meip` khi "load đang **stall** ở MEM"; với đường nhanh load không stall → ngắt không bao giờ tới. Ý đồ test (ngắt tới khi MEM giữ load, `irq_ok` phải hoãn) không cần stall | `rvp_core_tb.svh`: điều kiện thành `ex_mem_mem_read && ex_mem_valid`; mô hình D-cache cho stall 0 khi `dcache_fast_en` (≥ 1 khi PMP khoá/AMO/vùng lỗi) |
+| CoreMark commit 309 921 thay vì 309 933 | **Không phải lỗi.** So vết commit G1 ↔ G2 (`TRACE`): luồng lệnh giống hệt tới lệnh 309 717; mọi chênh lệch giá trị thanh ghi trước đó đều bắt nguồn từ `csrr mcycle`. 12 lệnh chênh nằm ở vòng đổi số → chữ số của `ee_printf` khi in số tick. CRC khớp | — |
+
+Không gặp hazard mới trong core (load-use, forwarding, `mem_freeze`): load 1 chu kỳ đặt
+các lệnh vào đúng vị trí tương đối như sau chu kỳ đóng băng cũ, và các khoảng cách
+lệnh sát nhau đã được G1 phơi ra với lệnh ALU.
+
+**Test mới:** `tb_dcache.sv` T12 (đường nhanh có hướng: độ trễ 0 khi khớp, 1 khi đọc
+trước sai / sau store / `fast_en`=0, miss và store miss qua đường nhanh, `sb_full`, AMO)
+và T13 (8 000 lệnh ngẫu nhiên, đọc trước ngẫu nhiên mỗi chu kỳ, bus ngẫu nhiên rồi
+nhanh; ≥ 1 000 lệnh phải qua đường nhanh — đo được 1 502).
+
+**Đo (CoreMark 1 vòng, cùng ảnh firmware, CRC khớp):**
+
+| | sau G1 | sau G2 |
+|---|---|---|
+| RV32IM -O2 | 1.849 CM/MHz, CPI 1.925, 596 911 chu kỳ | **2.049**, CPI 1.750, 542 476 chu kỳ |
+| RV32IMC -O2 | 1.818 | **2.011** |
+| dcache_stall (IM) | 127 531 | 72 796 |
+| qua đường nhanh (IM) | 0 | 54 306 / 57 741 load, 16 399 / 16 946 store |
+
+**72 796 chu kỳ stall còn lại (IM):** **53 806 = store chờ slot vì store buffer đầy**,
+10 670 = miss/bus, 3 113 = load miss chờ xả buffer, ~4 100 = đường chậm (chủ yếu load
+ngay sau store), 741 = uncached. Phần trễ hit mà G2 nhắm tới gần như đã hết; nút cổ
+chai D-side bây giờ là **băng thông xả store buffer** (máy xả một AW→W→B mỗi lần). Đó
+là lý do chưa đạt 2,2–2,4: việc kế tiếp nên là xả pipeline (AW/W cùng chu kỳ, nhiều
+giao dịch đang bay) hoặc gộp store cùng word, trước E/D. Bộ đếm phân tích nằm trong
+`D:/riscv_bench/g2/tb_coremark_g2ana.v`.
+
+**Còn nợ:** chạy lại Genus cho G1+G2 (G2 thêm `alu_in1`→`jalr_sum[12:2]`→mux→chân
+địa chỉ macro D-cache, và `tag_pre_read`/`data_pre_read` vào chân enable); TCM cổng D
+vẫn 2 chu kỳ (DTCM có thể dùng cùng cơ chế; CoreMark không dùng TCM nên chưa làm); đọc
+trước tốn năng lượng cả khi lệnh ở EX trỏ vào TCM/uncached hoặc bị giữ ở EX (cố ý không
+giải mã vùng trên địa chỉ tổ hợp để khỏi thêm logic vào chân enable).
+
+### S1 — Xả store buffer pipeline (ĐÃ LÀM 2026-12-03)
+
+Sau G2, 53 806 / 72 796 chu kỳ `dcache_stall` (IM) là store chờ slot. Đo bằng bộ đếm
+(`D:/riscv_bench/sb/ana/tb_coremark.v`): mỗi store tốn **13 chu kỳ xả** — AW, W, 3 chu kỳ
+interconnect, ~5 chu kỳ `axi_ram`, 3 chu kỳ B về, 1 chu kỳ SB_IDLE — và chỉ một giao dịch
+bay một lúc. Gộp store cùng word chỉ có cơ hội ở 1 167 / 16 468 store (7 %), nên không làm.
+
+**Thiết kế** (`memory/dcache.v`): bỏ FSM SB_IDLE/AW/W/B.
+* Entry đầu phát AW và W **cùng chu kỳ**; cờ `sb_aw_done`/`sb_w_done` vì hai bắt tay có thể
+  xong ở hai chu kỳ khác nhau.
+* Entry được **pop khi cả AW và W xong**, không đợi B (dữ liệu đã ở FIFO W của interconnect).
+  `sb_outst` (3 bit) đếm B còn thiếu; interconnect tự chặn AW khi AW + B đang chờ = 4.
+* `sb_drained = sb_empty && sb_outst == 0` → quy tắc 1, 2, 5 (uncached, load miss, fence)
+  vẫn đợi mọi store đã có B. Lỗi bus vẫn từ B → `sb_err_cnt` → PLIC.
+* Thứ tự: chỉ một luồng AW (FIFO), `dsp_B_channel` trả B theo thứ tự AW của một master,
+  slave RAM xử lý tuần tự → thứ tự ghi = thứ tự chương trình. Không cần theo dõi BID.
+* Giá: 2 + 3 flop, bỏ 2 flop trạng thái. Đường ra AXI vẫn chỉ từ flop.
+
+**Test bị ảnh hưởng (stimulus dựa vào hành vi cũ, không phải lỗi RTL):**
+* `tb_dcache.sv` slave mẫu lấy `AWADDR`/`WDATA` *sau* cạnh bắt tay — AXI không bảo đảm
+  điều đó; thiết kế cũ tình cờ giữ entry tới B. Sửa: lấy mẫu tại cạnh bắt tay.
+* `tb_dcache.sv` T4: giao dịch đang bay không còn giữ slot, nên với slave một-giao-dịch của
+  TB thì store thứ 6 (không phải thứ 5) mới phải chờ slot.
+* `tb_mem_paths.sv`: chỉ dòng in chẩn đoán (`sb_state` → `sb_outst`).
+
+**Đo (CoreMark 1 vòng, cùng ảnh firmware, CRC khớp 0xe714):**
+
+| | sau G2 | sau S1 |
+|---|---|---|
+| RV32IM -O2 | 2.050 CM/MHz, 542 476 chu kỳ | **2.267**, CPI 1.568, 486 124 chu kỳ |
+| RV32IMC -O2 | 2.012 | **2.219**, CPI 1.596 |
+| dcache_stall (IM) | 72 796 (sb_full 53 806) | 16 203 (sb_full 170) |
+
+Chu kỳ không commit còn lại (IM): **muldiv 77 825**, bong bóng 75 419 (flush nhánh 7 335 ×3,
+JAL 5 893 ×2, JALR 2 434 ×3, icache 10 966), dcache 16 203 (chủ yếu miss), load-use 6 744.
+→ Bước tiếp theo đúng như dự kiến: bộ nhân (Phase E).
+
+Regression: block 47/49 PASS — `branch_prediction_unit` FAIL **có sẵn từ trước** (đã FAIL ở log
+G2, test đang được sửa ở nơi khác); `dcache` PASS sau khi sửa TB ở trên. SoC 14/14 PASS.
+
+### E1 + D1/D2 — Bộ nhân 2 tầng, JAL qua BTB, BHT 64 (ĐÃ LÀM 2026-12-03)
+
+**E1** (`core/block_unit/multiplier_divider_unit.v`): IDLE chốt toán hạng 33 bit (mở rộng dấu theo
+loại lệnh) → MUL1: 4 tích riêng 17×17 vào thanh ghi → MUL2: cộng 64 bit → DONE. Latency 9 → 3.
+Bỏ các bộ đảo dấu 32/64 bit cũ; flop gần như không đổi (~230 vs ~262), logic tổ hợp tăng ~3–4×.
+Bộ chia giữ nguyên. Test: `LAT_MUL` 9 → 3, T4 huỷ lệnh chỉ ở chu kỳ MUL1/MUL2.
+
+**D1** (`branch_prediction_unit.v`, `pipeline_register.v`, `riscv_pipeline.v`): JAL được cấp phát
+BTB (bit `jal` mỗi entry, `id_ex_branch_target` mang `jal_target` cho JAL), entry JAL đoán nhảy
+không qua BHT; JAL đã đoán ở IF không flush ở ID/EX (`id_ex_jal_redir`). Giả định: cùng PC ⇒ cùng
+lệnh (giống nhánh điều kiện). **D2**: BHT 16 → 64, index `pc[7:2]`. BTB 32 entry đo được +1,2 %
+nữa nhưng ~940 flop trên đường tới hạn IF → chưa làm, chờ Genus. RAS chưa làm (flush_jalr 2 434 × 3).
+TB `tb_branch_prediction_unit.sv`: mô hình sửa theo đích halfword (lỗi TB có sẵn, 492 FAIL) và BHT 64.
+
+| CoreMark/MHz (CRC 0xe714) | S1 | +E1 | +D1 | +D2 (BHT 64) |
+|---|---|---|---|---|
+| RV32IM -O2 | 2.267 | 2.599 | 2.657 | **2.674** |
+| RV32IMC -O2 | 2.219 | 2.537 | — | chờ số |
+
+IM sau E1: muldiv 77 825 → 20 795 chu kỳ. Sau D1: flush_jal 5 893 → 1 443. Regression E1: block 48/49
+(BPU lỗi TB có sẵn), SoC 14/14. Regression cuối D1+D2 đang chạy lúc ghi (`D:/riscv_bench/bp/*_all.log`).
+
+---
+
 ## 10. Thay đổi core từ bản đánh giá Genus 2026-09-09
 
 Thiết kế và số đo đầy đủ ở [GENUS_REVIEW_2026-09-09.md](GENUS_REVIEW_2026-09-09.md);
@@ -668,8 +875,8 @@ và ở đó bypass `wb_write_data` đã đúng. `tb_core_jalr.sv` kiểm `ra` s
 | C1a | D-cache bus error → mcause 5/7 | B | **Xong (chưa có test riêng)** | `memory/dcache.v`, `core/riscv_pipeline.v` |
 | C1b | I-cache bus error → mcause 1 | B | **Xong (chưa có test riêng)** | `memory/icache.v`, `core/pipeline_register/pipeline_register.v` |
 | P1 | Mux sau adder ở IF | C | **Xong** | `core/pipeline_stage/pipeline_stage.v` |
-| P2 | BTB/BHT lớn hơn + RAS | D | **Đã thử và REVERT — chưa đo được** (phép đo 27 % bị đính chính ở §6) | `core/block_unit/branch_prediction_unit.v` |
-| P3 | Nhân pipeline | E | | `core/block_unit/multiplier_divider_unit.v` |
+| P2 | BTB/BHT lớn hơn + RAS | D | **2026-12-03: JAL qua BTB + BHT 64 xong (IM 2.60 → 2.67); BTB 32 chờ Genus; RAS chưa.** Trước đó: Đã thử và REVERT — chưa đo được** (phép đo 27 % bị đính chính ở §6) | `core/block_unit/branch_prediction_unit.v` |
+| P3 | Nhân pipeline | E | **Xong 2026-12-03 (E1)**: latency 9 → 3, IM 2.27 → 2.60 | `core/block_unit/multiplier_divider_unit.v` |
 | C8 | `RESET_VECTOR` | D | | `peripheral/apb_syscon.v`, `core/riscv_pipeline.v` |
 | P4 | Store buffer | F | **Xong (2026-09-08), 35 → 1 chu kỳ, fw 1.85×** | `memory/dcache.v`, `top_soc.v` |
 | P2c | `fence` xả store buffer | F | **Xong ở RTL (2026-09-11), chờ sim** | `core/block_unit/control_unit.v`, `core/pipeline_register/`, `core/pipeline_stage/`, `core/riscv_pipeline.v`, `memory/dcache.v`, `top_soc.v` |
@@ -677,7 +884,7 @@ và ở đó bypass `wb_write_data` đã đúng. `tb_core_jalr.sv` kiểm `ra` s
 | R13 | `flush_jalr` thiếu trong `flush_ex_mem` | — | **Sửa ở RTL (2026-09-11), chờ sim** — mẫu `lw; ret` tất định; +85 % là hai chuỗi lệnh khác nhau (§10) | `core/riscv_pipeline.v`, `tests/tb_core_jalr.sv` |
 | R14 | JALR `rd≠x0` ghi đích nhảy thay vì `pc+4` | — | **Sửa ở RTL (2026-09-11), chờ sim** (§10) | `core/riscv_pipeline.v`, `tests/tb_core_jalr.sv` |
 | R1b / R11 | AMO 2 chu kỳ / AMO trượt cache | — | Xong, verify bằng T10 | `core/pipeline_stage/pipeline_stage.v`, `memory/dcache.v` |
-| P5 | Pipeline hoá cache | G | Chưa — Genus đã chạy, nhưng góc SS còn +1.3 ps | `memory/icache.v`, `memory/dcache.v` |
+| P5 | Pipeline hoá cache | G | **G1 (I-side) xong 2026-12-03**: CoreMark IM 1.29 → 1.85. **G2 (D-side) xong 2026-12-03**: hit 1 chu kỳ, IM 1.85 → 2.05, IMC 1.82 → 2.01; stall còn lại chủ yếu là store buffer đầy. TCM cổng D chưa. **S1 (xả store buffer pipeline) xong 2026-12-03**: IM 2.05 → 2.27, IMC 2.01 → 2.22. Chưa chạy lại Genus cho G1+G2+S1 | `memory/icache.v`, `memory/dcache.v`, `memory/tcm.v`, `top_soc.v`, `core/pipeline_stage/pipeline_stage.v`, `core/riscv_pipeline.v`, `core/block_unit/pmp_unit.v` |
 | V | `tb_core_traps.sv` — test exception/CSR | A+B | | `genus/rtl/tests/` |
 | A6 | `CONFIG_HAS_FPU` + vá `fcsr` trong ảnh firmware | A | **Xong** | `Driver/inc/soc_config.h`, `Driver/my_soc_firmware_word.mem` |
 | — | Build lại firmware bằng toolchain RISC-V | A | **Chưa — máy không có toolchain**, hướng dẫn ở [`Driver/BUILD.md`](../../../../Driver/BUILD.md) | `Driver/` |

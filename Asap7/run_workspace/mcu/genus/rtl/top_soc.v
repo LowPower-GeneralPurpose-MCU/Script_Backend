@@ -394,7 +394,12 @@ module top_soc (
     // memory/dcache.v va nhanh 7'b0001111 trong core/block_unit/control_unit.v.
     wire cpu_data_fence;
     wire cpu_data_block;   // PMP du lieu vi pham (to hop) - xem riscv_pipeline.v trap_data_access
+    // G2 (2026-12-03) - doc truoc D-cache tu tang EX (xem memory/dcache.v).
+    wire        cpu_data_pre_req;
+    wire [31:0] cpu_data_pre_addr;
+    wire        cpu_data_fast_en;
     wire cpu_inst_error, cpu_data_error;   // C1 - loi bus tu cache ve core
+    wire cpu_inst_busy;                    // G1 - con phan hoi lenh dang bay
     wire [1:0] cpu_data_size;
     wire dbg_halt_req, dbg_resume_req, dbg_halted, dbg_reg_write_en;
     wire [15:0] dbg_reg_read_addr, dbg_reg_write_addr;
@@ -404,7 +409,9 @@ module top_soc (
     // o cho khai bao wfi_sleep_q (muc 3).
     always @(posedge clk_cpu or negedge reset_sys_n) begin
         if (!reset_sys_n) wfi_sleep_q <= 1'b0;
-        else wfi_sleep_q <= wfi_sleep_state & ~cpu_inst_stall & ~cpu_data_stall;
+        // G1: cpu_inst_stall gio chi la "yeu cau chua duoc nhan" (= 0 khi core
+        // ngu vi khong co yeu cau); thu can doi la phan hoi lenh con dang bay.
+        else wfi_sleep_q <= wfi_sleep_state & ~cpu_inst_busy & ~cpu_data_stall;
     end
 
     // --- Debug Module <-> CPU: halt / resume / halted ---
@@ -476,6 +483,9 @@ module top_soc (
         .dcache_stall       (cpu_data_stall),
         .dcache_error       (cpu_data_error),
         .dcache_block       (cpu_data_block),
+        .dcache_pre_req     (cpu_data_pre_req),
+        .dcache_pre_addr    (cpu_data_pre_addr),
+        .dcache_fast_en     (cpu_data_fast_en),
         .mem_size_top       (cpu_data_size),
         .mem_unsigned_top   (cpu_data_unsigned),
         .wfi_sleep_out      (wfi_sleep_state),
@@ -771,6 +781,19 @@ module top_soc (
     wire [31:0] itcm_f_rdata; wire itcm_f_hit; wire itcm_f_stall;
     wire [31:0] itcm_d_rdata; wire itcm_d_hit; wire itcm_d_stall;
     wire [31:0] dtcm_d_rdata; wire dtcm_d_hit; wire dtcm_d_stall;
+    wire        ic_cpu_busy;
+
+    // -------------------------------------------------------------------------
+    // G1 - giao thuc lay lenh PIPELINE (xem memory/icache.v): yeu cau o chu ky
+    // N, phan hoi o N+1 (hoac sau mot lan miss).  Yeu cau duoc chon theo dia
+    // chi HIEN TAI, nhung phan hoi den tu noi da nhan yeu cau truoc do - nen
+    // khong duoc dung if_sel_itcm de chon phan hoi.  Toi da mot yeu cau dang
+    // bay tren CA HAI nguon: khong cho yeu cau sang nguon kia khi nguon nay con
+    // phan hoi chua tra (chi ton 1 chu ky luc doi vung ROM/SDRAM <-> ITCM).
+    // -------------------------------------------------------------------------
+    reg  itcm_f_out;     // ITCM con phan hoi lenh dang bay
+    wire ic_req_ok = ~if_sel_itcm & ~(itcm_f_out  & ~itcm_f_hit);
+    wire it_req_ok =  if_sel_itcm & ~(ic_cpu_busy & ~ic_cpu_hit);
 
     // --- M0. ICACHE ---
     // =========================================================================
@@ -833,13 +856,14 @@ module top_soc (
     ) u_icache (
         .clk             (clk_cpu),              // clk da gate (cg_cpu)
         .rst_n           (reset_sys_n),
-        .cpu_read_req    (cpu_inst_req & ~if_sel_itcm),
+        .cpu_read_req    (cpu_inst_req & ic_req_ok),
         .cpu_addr        (cpu_inst_addr),
         .uncache_en_i    (ic_uncache_en),
         .cpu_read_data   (ic_cpu_rdata),
         .icache_hit      (ic_cpu_hit),
         .icache_stall    (ic_cpu_stall),
         .icache_error    (ic_cpu_error),
+        .icache_busy     (ic_cpu_busy),
         
         // Nối vào dây lõi ICache
         .m_axi_awready   (1'b0),      .m_axi_wready  (1'b0),
@@ -897,6 +921,13 @@ module top_soc (
         // KHONG gate bang ~ls_sel_tcm: xem ghi chu ls_sel_*_rsp ben tren.
         .cpu_fence       (cpu_data_fence),
         .cpu_block       (cpu_data_block),
+        // G2 - doc truoc tu EX.  KHONG gate theo vung dia chi (TCM / uncached):
+        // giai ma vung tren dia chi to hop cua bo cong EX se dat them logic vao
+        // chan enable cua macro, trong khi doc thua chi ton nang luong - phep so
+        // o MEM van loai no.
+        .cpu_pre_req     (cpu_data_pre_req),
+        .cpu_pre_addr    (cpu_data_pre_addr),
+        .cpu_fast_en     (cpu_data_fast_en),
         .cpu_addr        (cpu_data_addr),
         .cpu_write_data  (cpu_data_wdata),
         .mem_unsigned    (cpu_data_unsigned),
@@ -1040,7 +1071,7 @@ module top_soc (
     ) u_itcm (
         .clk        (clk_cpu),
         .rst_n      (reset_sys_n),
-        .f_req      (cpu_inst_req & if_sel_itcm),
+        .f_req      (cpu_inst_req & it_req_ok),
         .f_addr     (cpu_inst_addr),
         .f_rdata    (itcm_f_rdata),
         .f_hit      (itcm_f_hit),
@@ -1084,9 +1115,17 @@ module top_soc (
 
     // Core ports: exactly one responder is selected by the address, so these
     // are pure selects, not a merge of concurrent answers.
-    assign cpu_inst_data  = if_sel_itcm ? itcm_f_rdata : ic_cpu_rdata;
-    assign cpu_inst_hit   = if_sel_itcm ? itcm_f_hit   : ic_cpu_hit;
-    assign cpu_inst_stall = if_sel_itcm ? itcm_f_stall : ic_cpu_stall;
+    // G1 - phan hoi: chi mot nguon co the dang bay nen hop hai la du.
+    assign cpu_inst_data  = itcm_f_hit ? itcm_f_rdata : ic_cpu_rdata;
+    assign cpu_inst_hit   = itcm_f_hit | ic_cpu_hit;
+    assign cpu_inst_stall = cpu_inst_req & ~((ic_req_ok & ~ic_cpu_stall) |
+                                             (it_req_ok & ~itcm_f_stall));
+    assign cpu_inst_busy  = ic_cpu_busy | itcm_f_out;
+    always @(posedge clk_cpu or negedge reset_sys_n) begin
+        if (!reset_sys_n)                                  itcm_f_out <= 1'b0;
+        else if (cpu_inst_req & it_req_ok & ~itcm_f_stall) itcm_f_out <= 1'b1;
+        else if (itcm_f_hit)                               itcm_f_out <= 1'b0;
+    end
 
     assign cpu_data_rdata = ls_sel_dtcm_rsp ? dtcm_d_rdata :
                             ls_sel_itcm_rsp ? itcm_d_rdata : dc_cpu_rdata;
@@ -1112,7 +1151,7 @@ module top_soc (
     // luc do loi bi bo qua bat ke mux chon gi. Khi khong co fence, hai tin hieu
     // bang nhau. Hit/stall/rdata van phai dung _rsp (ly do P2c o tren).
     // -------------------------------------------------------------------------
-    assign cpu_inst_error = if_sel_itcm ? 1'b0 : ic_cpu_error;
+    assign cpu_inst_error = ic_cpu_error;   // G1: ITCM khong bao gio loi
     assign cpu_data_error = ls_sel_tcm ? 1'b0 : dc_cpu_error;
 
     // =========================================================================

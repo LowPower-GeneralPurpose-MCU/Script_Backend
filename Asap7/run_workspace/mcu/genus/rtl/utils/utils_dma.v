@@ -169,22 +169,26 @@ module rr_arbiter #(
     wire [2*N-1:0] req_dbl = {req, req};
 
     // Tìm bit 1 đầu tiên trong req_dbl bắt đầu từ vị trí last_grant+1
-    reg  [N_W:0]   grant_idx_dbl;  // index trong req_dbl
+    // SUA 2026-12-01 (tb_dma_v1 T17): rong them 1 bit. Voi N la luy thua 2,
+    // chi so hop le lon nhat = last_grant+N = 2N-1 = {(N_W+1){1'b1}} TRUNG
+    // sentinel -> requester N-1 xin mot minh sau khi vua duoc cap thi khong
+    // bao gio duoc cap nua (starvation).
+    reg  [N_W+1:0] grant_idx_dbl;  // index trong req_dbl
     reg  [N-1:0]   grant_next;
 
     integer k;
     always @(*) begin
-        grant_idx_dbl = {(N_W+1){1'b1}};   // sentinel: không tìm thấy
+        grant_idx_dbl = {(N_W+2){1'b1}};   // sentinel: không tìm thấy
         grant_next    = {N{1'b0}};
         for (k = 0; k < N; k = k + 1) begin
             // kiểm tra từ (last_grant+1) đến (last_grant+N)
             if (req_dbl[last_grant + 1 + k] &&
-                grant_idx_dbl == {(N_W+1){1'b1}}) begin
+                grant_idx_dbl == {(N_W+2){1'b1}}) begin
                 grant_idx_dbl = last_grant + 1 + k;
             end
         end
         // Chuyển index trong req_dbl về index thực [0..N-1]
-        if (grant_idx_dbl != {(N_W+1){1'b1}})
+        if (grant_idx_dbl != {(N_W+2){1'b1}})
             grant_next[grant_idx_dbl % N] = 1'b1;
     end
 

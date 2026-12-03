@@ -76,6 +76,11 @@ module pmp_unit #(
     input  wire        d_read,
     input  wire        d_write,
     output wire        d_fault,
+    // G2 (2026-12-03) - co it nhat mot entry KHOA dang bat (L = 1, A != OFF).
+    // Chi tu flop cfg_q.  Bang 0 thi d_fault KHONG THE len (M-mode chi bi PMP
+    // chan boi entry khoa), nen D-cache / TCM duoc di duong nhanh 1 chu ky ma
+    // khong can cho pmp_d_fault_q.  Xem cpu_fast_en trong memory/dcache.v.
+    output wire        d_lock_any,
 
     input  wire [31:0] i_addr,
     output wire        i_fault
@@ -339,6 +344,19 @@ module pmp_unit #(
     end
 
     assign d_fault = (d_read & ~d_perm[0]) | (d_write & ~d_perm[1]);
+
+    // G2 - bao thu: khong xet R/W cua entry (mot entry khoa RW day du cung tat
+    // duong nhanh).  Firmware thuong khong khoa PMP; khi khoa thi truy cap du
+    // lieu tro ve 2 chu ky nhu truoc G2, khong sai.
+    reg d_lock_any_r;
+    integer el;
+    always @(flat_cfg) begin
+        d_lock_any_r = 1'b0;
+        for (el = 0; el < PMP_ENTRIES; el = el + 1)
+            if (flat_cfg[8*el + 7] && (flat_cfg[8*el + 3 +: 2] != A_OFF))
+                d_lock_any_r = 1'b1;
+    end
+    assign d_lock_any = d_lock_any_r;
     assign i_fault = ~i_perm[2];
 
 endmodule
