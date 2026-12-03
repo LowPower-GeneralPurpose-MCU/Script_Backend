@@ -1390,6 +1390,10 @@ proc soc_island_keepouts {{grow 0.0}} {
 proc soc_add_mesh {} {
     set top [list $::SOC_TOP_MESH_W $::SOC_TOP_MESH_S $::SOC_TOP_MESH_PITCH $::SOC_TOP_MESH_OFFSET]
     set notes {}
+    # SOC_MESH_OVER_SRAM 0 (10_Macro tr.11/15): M6..M9 dung o mep tung cum SRAM.
+    # Cum noi vao luoi loi qua M6 -> V5 -> cap M5 mep trai/phai cum (KHOI 5),
+    # roi M5 -> M4 cua cum -> cap M5 tren than -> rail M4 cua SRAM.
+    set keepouts [expr {$::SOC_MESH_OVER_SRAM ? {} : [soc_island_keepouts]}]
     foreach {layer dir bottom up shape} [list \
             M7 vertical   M6 M8 {} \
             M6 horizontal M5 M7 {} \
@@ -1400,17 +1404,26 @@ proc soc_add_mesh {} {
         setAddStripeMode -allow_jog none -break_at none -split_vias true \
             -via_using_exact_crossover_size false \
             -stacked_via_bottom_layer $bottom -stacked_via_top_layer $up
-        soc_mesh_layer $layer $dir {} $shape
-        # Khong co keepout nen moi vi tri la mot cap chay suot: thieu doan la
-        # addStripe da bo (xem innovus.log), khong duoc di tiep.
-        set want [expr {2 * $::SOC_MESH_LAST_PAIRS}]
+        set areas [soc_mesh_layer $layer $dir $keepouts $shape]
         set made [expr {[soc_stripe_count $layer] - $before}]
+        if {[llength $keepouts] == 0} {
+            # Khong co keepout nen moi vi tri la mot cap chay suot: thieu doan
+            # la addStripe da bo (xem innovus.log), khong duoc di tiep.
+            set want [expr {2 * $::SOC_MESH_LAST_PAIRS}]
+        } else {
+            # Co keepout: moi vung addStripe it nhat mot cap VDD + VSS.
+            set want [expr {2 * $areas}]
+        }
         if {$made < $want} {
             error "Luoi $layer thieu stripe ($made / $want doan) - xem addStripe trong innovus.log"
         }
         lappend notes "$layer $made doan"
     }
-    puts "Luoi nguon toan chip: [join $notes {, }] (phu ca than SRAM)"
+    if {[llength $keepouts] == 0} {
+        puts "Luoi nguon toan chip: [join $notes {, }] (phu ca than SRAM)"
+    } else {
+        puts "Luoi nguon toan chip: [join $notes {, }] (tranh [llength $keepouts] cum SRAM, noi cum o mep)"
+    }
 }
 
 # Loai cut cua mot via PG, doan theo TEN (soc_count_svias cung dua vao ten):

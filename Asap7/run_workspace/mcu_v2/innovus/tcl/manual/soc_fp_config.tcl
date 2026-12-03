@@ -146,6 +146,10 @@ set SOC_TOP_MESH_W      [soc_len 0.480]
 set SOC_TOP_MESH_S      [soc_len 0.560]
 set SOC_TOP_MESH_PITCH  [soc_len 2.160]
 set SOC_TOP_MESH_OFFSET [soc_len 1.080]
+# Luoi M6..M9 tren than SRAM.  0 = kieu 10_Macro tr.11/15 (luoi chi phu vung
+# logic, dung o mep cum; cum SRAM an dong qua island M4/M5 cua KHOI 5).
+# 1 = kieu 2026-10-13 (M6..M9 phu ca die, ke ca than SRAM - IR drop thap hon).
+set SOC_MESH_OVER_SRAM 0
 
 # Luoi nguon rieng cho tung cum SRAM (thay addRing -around shared_cluster, xem
 # soc_island_pg): 1 cap VSS/VDD o moi mep cum va moi khe 4 row giua SRAM.
