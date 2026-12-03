@@ -1393,12 +1393,21 @@ proc soc_add_mesh {} {
     # SOC_MESH_OVER_SRAM 0 (10_Macro tr.11/15): M6..M9 dung o mep tung cum SRAM.
     # Cum noi vao luoi loi qua M6 -> V5 -> cap M5 mep trai/phai cum (KHOI 5),
     # roi M5 -> M4 cua cum -> cap M5 tren than -> rail M4 cua SRAM.
-    set keepouts [expr {$::SOC_MESH_OVER_SRAM ? {} : [soc_island_keepouts]}]
-    foreach {layer dir bottom up shape} [list \
-            M7 vertical   M6 M8 {} \
-            M6 horizontal M5 M7 {} \
-            M8 horizontal M7 M9 $top \
-            M9 vertical   M8 M9 $top] {
+    # SOC_MESH_OVER_SRAM 2: M6/M7 nhu 0, M8/M9 phu ca die nhu 1.  Tren cum
+    # khong co M7/M6 de ha via nen M8 ha chong via V7+V6+V5 thang xuong cap M5
+    # cua island (LEF SRAM chi OBS toi M5, M6/M7 tren than con trong).
+    set mode $::SOC_MESH_OVER_SRAM
+    set ko_low [expr {$mode == 1 ? {} : [soc_island_keepouts]}]
+    set ko_top [expr {$mode == 0 ? $ko_low : {}}]
+    set m8_bottom [expr {$mode == 2 ? "M5" : "M7"}]
+    foreach {layer dir bottom up shape keepouts} [list \
+            M7 vertical   M6 M8 {} $ko_low \
+            M6 horizontal M5 M7 {} $ko_low \
+            M8 horizontal $m8_bottom M9 $top $ko_top \
+            M9 vertical   M8 M9 $top $ko_top] {
+        if {$layer eq "M8"} {
+            set v5_before [list [soc_net_cut_count VDD V5] [soc_net_cut_count VSS V5]]
+        }
         set before [soc_stripe_count $layer]
         setAddStripeMode -reset
         setAddStripeMode -allow_jog none -break_at none -split_vias true \
@@ -1418,12 +1427,35 @@ proc soc_add_mesh {} {
             error "Luoi $layer thieu stripe ($made / $want doan) - xem addStripe trong innovus.log"
         }
         lappend notes "$layer $made doan"
+        if {$layer eq "M8" && $mode == 2} {
+            # Chong via tu dong da tung hong mot net (2026-10-13: M7->M4 VSS
+            # 122/126, VDD 0/124) -> dem V5 moi theo TUNG net, khong dem tong.
+            set add {}
+            foreach net {VDD VSS} b $v5_before {
+                lappend add [expr {[soc_net_cut_count $net V5] - $b}]
+            }
+            puts "Chong via M8->M5 tren cum SRAM: V5 moi VDD [lindex $add 0], VSS [lindex $add 1]"
+            if {[lindex $add 0] <= 0 || [lindex $add 1] <= 0} {
+                error "M8 khong ha duoc chong via xuong M5 cua cum SRAM cho mot net (V5 moi VDD [lindex $add 0], VSS [lindex $add 1]) - xem addStripe M8 trong innovus.log"
+            }
+        }
     }
-    if {[llength $keepouts] == 0} {
-        puts "Luoi nguon toan chip: [join $notes {, }] (phu ca than SRAM)"
-    } else {
-        puts "Luoi nguon toan chip: [join $notes {, }] (tranh [llength $keepouts] cum SRAM, noi cum o mep)"
+    switch -- $mode {
+        0 { set where "tranh [llength $ko_low] cum SRAM, noi cum o mep" }
+        1 { set where "phu ca than SRAM" }
+        default { set where "M6/M7 tranh [llength $ko_low] cum SRAM, M8/M9 phu ca die + chong via xuong M5 cum" }
     }
+    puts "Luoi nguon toan chip: [join $notes {, }] ($where)"
+}
+
+# So via PG cua 'net' co lop cut 'cut' (V5...).  Ten via la VIAGEN_n nen phai
+# hoi lop cut cua viaDef chu khong doan theo ten (xem soc_count_svias).
+proc soc_net_cut_count {net cut} {
+    set vias [dbGet -e [dbGet -p top.nets.name $net].sVias.via]
+    if {[llength $vias] == 0} {
+        return 0
+    }
+    return [llength [lsearch -all -exact [dbGet $vias.cutLayer.name] $cut]]
 }
 
 # Loai cut cua mot via PG, doan theo TEN (soc_count_svias cung dua vao ten):

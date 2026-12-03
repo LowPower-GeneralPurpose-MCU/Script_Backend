@@ -151,6 +151,12 @@ set SOC_TOP_MESH_OFFSET [soc_len 1.080]
 # Luoi M6..M9 tren than SRAM.  0 = kieu 10_Macro tr.11/15 (luoi chi phu vung
 # logic, dung o mep cum; cum SRAM an dong qua island M4/M5 cua KHOI 5).
 # 1 = kieu 2026-10-13 (M6..M9 phu ca die, ke ca than SRAM - IR drop thap hon).
+# 2 = lai (2026-12-03): M6/M7 nhu 0 (chi vung logic, dung o mep cum), M8/M9
+#     global phu ca die; tren cum SRAM M8 ha chong via V7+V6+V5 (dem M7/M6 tu
+#     sinh, LEF SRAM chi OBS toi M5) xuong cap M5 cua island (mep cum + tap
+#     tren than).  CHUA chay: chong via tu dong tung hong 0/124 cho VDD
+#     (M7->M4, 2026-10-13) - xem dong "chong via M8->M5" cua KHOI 6.
+#     Mac dinh 1: che do 2 phu thuoc chuoi chong via 3 lop, CHUA kiem chung.
 set SOC_MESH_OVER_SRAM 1
 
 # Luoi nguon rieng cho tung cum SRAM (thay addRing -around shared_cluster, xem
