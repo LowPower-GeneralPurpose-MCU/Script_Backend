@@ -1,0 +1,50 @@
+12-03 21:11:42 Std cell: 20728.2 um^2 (glue top-level 2529.8 um^2)
+12-03 21:11:42 ============================================================
+12-03 21:11:42 >>> KHOI 1: floorPlan
+12-03 21:11:42 ============================================================
+12-03 21:11:42 Cho danh cho SRAM RAM_LO   133.3 x 410.2   tai (2.5, 2.5)
+12-03 21:11:42 Cho danh cho SRAM RAM_HI   133.3 x 410.2   tai (440.6, 2.5)
+12-03 21:11:42 Cho danh cho SRAM CACHE    254.7 x 101.7   tai (140.8, 2.5)
+12-03 21:11:42 Cho danh cho SRAM TAG       35.2 x 79.1    tai (400.4, 2.5)
+12-03 21:11:43 >>> XONG: KHOI 1: floorPlan
+12-03 21:11:43 ============================================================
+12-03 21:11:43 >>> KHOI 2: core ring
+12-03 21:11:43 ============================================================
+12-03 21:11:43 Ring loi: le 2.484 | trong 0.200 | VSS 0.480 | trong 0.160 | VDD 0.480 | trong 1.164 -> loi
+12-03 21:11:44 Ring loi VDD: 2 doan M8, 2 doan M9
+12-03 21:11:44 Ring loi VSS: 2 doan M8, 2 doan M9
+12-03 21:11:44 >>> XONG: KHOI 2: core ring
+12-03 21:11:44 ============================================================
+12-03 21:11:44 >>> KHOI 3: dat mam 84 SRAM
+12-03 21:11:44 ============================================================
+12-03 21:11:44 Cum RAM_LO: 32 macro
+12-03 21:11:44 Cum RAM_HI: 32 macro
+12-03 21:11:44 Cum CACHE: 16 macro
+12-03 21:11:44 Cum TAG: 4 macro
+12-03 21:11:44 Kiem tra mam: 42 loi
+12-03 21:11:44 >>> XONG: KHOI 3: dat mam 84 SRAM
+12-03 21:11:44 ============================================================
+12-03 21:11:44 >>> KHOI 4: snap + FIXED + luu FloorPlan_withMacro.fp
+12-03 21:11:44 ============================================================
+12-03 21:11:44 Da luu 84 SRAM vao ./tcl/manual/soc_sram_place.tcl
+12-03 21:11:44 ERROR: u_axi_ram_lo/u_mem/G_SRAM_BANK[0].u_sram - u_axi_ram_lo/u_mem/G_SRAM_BANK[1].u_sram cach 0.972 um < 1.080
+12-03 21:11:44 ERROR: u_axi_ram_lo/u_mem/G_SRAM_BANK[2].u_sram - u_axi_ram_lo/u_mem/G_SRAM_BANK[3].u_sram cach 0.972 um < 1.080
+12-03 21:11:44 ERROR: u_axi_ram_lo/u_mem/G_SRAM_BANK[4].u_sram - u_axi_ram_lo/u_mem/G_SRAM_BANK[5].u_sram cach 0.972 um < 1.080
+12-03 21:11:44 ERROR: u_axi_ram_lo/u_mem/G_SRAM_BANK[5].u_sram - u_axi_ram_lo/u_mem/G_SRAM_BANK[6].u_sram cach 0.972 um < 1.080
+12-03 21:11:44 ERROR: u_axi_ram_lo/u_mem/G_SRAM_BANK[8].u_sram - u_axi_ram_lo/u_mem/G_SRAM_BANK[9].u_sram cach 0.972 um < 1.080
+12-03 21:11:44 ERROR: u_axi_ram_lo/u_mem/G_SRAM_BANK[10].u_sram - u_axi_ram_lo/u_mem/G_SRAM_BANK[11].u_sram cach 0.972 um < 1.080
+12-03 21:11:44 ERROR: u_axi_ram_lo/u_mem/G_SRAM_BANK[12].u_sram - u_axi_ram_lo/u_mem/G_SRAM_BANK[13].u_sram cach 0.972 um < 1.080
+12-03 21:11:44 ERROR: u_axi_ram_lo/u_mem/G_SRAM_BANK[13].u_sram - u_axi_ram_lo/u_mem/G_SRAM_BANK[14].u_sram cach 0.972 um < 1.080
+12-03 21:11:44 ERROR: u_axi_ram_lo/u_mem/G_SRAM_BANK[16].u_sram - u_axi_ram_lo/u_mem/G_SRAM_BANK[17].u_sram cach 0.972 um < 1.080
+12-03 21:11:44 ERROR: u_axi_ram_lo/u_mem/G_SRAM_BANK[18].u_sram - u_axi_ram_lo/u_mem/G_SRAM_BANK[19].u_sram cach 0.972 um < 1.080
+12-03 21:11:44 ERROR: u_axi_ram_lo/u_mem/G_SRAM_BANK[20].u_sram - u_axi_ram_lo/u_mem/G_SRAM_BANK[21].u_sram cach 0.972 um < 1.080
+12-03 21:11:44 ERROR: u_axi_ram_lo/u_mem/G_SRAM_BANK[21].u_sram - u_axi_ram_lo/u_mem/G_SRAM_BANK[22].u_sram cach 0.972 um < 1.080
+12-03 21:11:44 ERROR: u_axi_ram_lo/u_mem/G_SRAM_BANK[24].u_sram - u_axi_ram_lo/u_mem/G_SRAM_BANK[25].u_sram cach 0.972 um < 1.080
+12-03 21:11:44 ERROR: u_axi_ram_lo/u_mem/G_SRAM_BANK[26].u_sram - u_axi_ram_lo/u_mem/G_SRAM_BANK[27].u_sram cach 0.972 um < 1.080
+12-03 21:11:44 ERROR: u_axi_ram_lo/u_mem/G_SRAM_BANK[28].u_sram - u_axi_ram_lo/u_mem/G_SRAM_BANK[29].u_sram cach 0.972 um < 1.080
+12-03 21:11:44 ERROR: u_axi_ram_lo/u_mem/G_SRAM_BANK[29].u_sram - u_axi_ram_lo/u_mem/G_SRAM_BANK[30].u_sram cach 0.972 um < 1.080
+12-03 21:11:44 ERROR: u_axi_ram_hi/u_mem/G_SRAM_BANK[0].u_sram - u_axi_ram_hi/u_mem/G_SRAM_BANK[1].u_sram cach 0.972 um < 1.080
+12-03 21:11:44 ERROR: u_axi_ram_hi/u_mem/G_SRAM_BANK[2].u_sram - u_axi_ram_hi/u_mem/G_SRAM_BANK[3].u_sram cach 0.972 um < 1.080
+12-03 21:11:44 ERROR: u_axi_ram_hi/u_mem/G_SRAM_BANK[4].u_sram - u_axi_ram_hi/u_mem/G_SRAM_BANK[5].u_sram cach 0.972 um < 1.080
+12-03 21:11:44 ERROR: u_axi_ram_hi/u_mem/G_SRAM_BANK[5].u_sram - u_axi_ram_hi/u_mem/G_SRAM_BANK[6].u_sram cach 0.972 um < 1.080
+12-03 21:11:44 >>> LOI: KHOI 4: snap + FIXED + luu FloorPlan_withMacro.fp: 42 loi vi tri SRAM - quay lai LAM TAY 1

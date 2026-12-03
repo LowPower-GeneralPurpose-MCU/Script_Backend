@@ -1,0 +1,605 @@
+
+Cadence Innovus(TM) Implementation System.
+Copyright 2024 Cadence Design Systems, Inc. All rights reserved worldwide.
+
+Version:	v23.14-s088_1, built Fri Feb 28 12:25:44 PST 2025
+Options:	
+Date:		Thu Dec  3 21:07:27 2026
+Host:		user1-EliteMini (x86_64 w/Linux 7.0.0-44-generic) (6cores*12cpus*AMD Ryzen 5 7545U 1024KB)
+OS:		Ubuntu 26.04.1 LTS
+
+License:
+		[21:07:27.206234] Configured Lic search path (23.02-s006): 5280@192.168.32.10:1700@192.168.32.10
+
+		invs	Innovus Implementation System	23.1	checkout succeeded
+		8 CPU jobs allowed with the current license(s). Use setMultiCpuUsage to set your required CPU count.
+Change the soft stacksize limit to 0.2%RAM (26 mbytes). Set global soft_stack_size_limit to change the value.
+Info: Process UID = 2697467 / 43680b83-d371-424f-a853-4ffe597f1de3 / tUp0h32fjr
+source /Cadence/DDI/INNOVUS231/tools.lnx86/../etc/synth/attr_def/plus_attr_defs.tcl
+Loading attribute definitions from mini dummy db...
+Info: Defined 24215 Synthesis attributes
+Info: Skipped defining 360 Synthesis attributes already defined in Innovus
+source /Cadence/DDI/INNOVUS231/tools.lnx86/../etc/synth/attr_def/plus_msg_defs.tcl
+
+**INFO:  MMMC transition support version v31-84 
+
+<CMD> set_global _enable_mmmc_by_default_flow      $CTE::mmmc_default
+<CMD> suppressMessage ENCEXT-2799
+<CMD> getVersion
+<CMD> getVersion
+<CMD> getVersion
+[INFO] Loading PVS 21.12 fill procedures
+<CMD> win
+<CMD> setLibraryUnit -time 1ns -cap 1pf
+<CMD> set init_lef_file {/home/user1/Desktop/Script_Backend/Asap7/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_1x_201209.fixed.lef /home/user1/Desktop/asap7/asap7sc7p5t_28/LEF/asap7sc7p5t_28_R_1x_220121a.lef /home/user1/Desktop/asap7/asap7sc7p5t_28/LEF/asap7sc7p5t_28_L_1x_220121a.lef /home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x256x32x1/sram_x256x32x1.abs.lef /home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x128x20x1/sram_x128x20x1.abs.lef}
+<CMD> set init_verilog /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/outputs/top_soc_syn.v
+<CMD> set init_top_cell top_soc
+<CMD> set init_mmmc_file ./tcl/viewDefinition.tcl
+<CMD> set init_pwr_net VDD
+<CMD> set init_gnd_net VSS
+<CMD> set init_design_settop 1
+<CMD> set init_abstract_view abstract
+<CMD> set init_layout_view layout
+<CMD> set ::TimeLib::tsgMarkCellLatchConstructFlag 1
+<CMD> set conf_qxconf_file NULL
+<CMD> set conf_qxlib_file NULL
+<CMD> set defHierChar /
+<CMD> get_message -id GLOBAL-100 -suppress
+<CMD> get_message -id GLOBAL-100 -suppress
+<CMD> set latch_time_borrow_mode max_borrow
+<CMD> set init_design_uniquify 1
+<CMD> init_design
+#% Begin Load MMMC data ... (date=12/03 21:10:07, mem=2017.1M)
+#% End Load MMMC data ... (date=12/03 21:10:07, total cpu=0:00:00.1, real=0:00:00.0, peak res=2018.6M, current mem=2018.6M)
+rc_typ rc_ff rc_ss
+
+Loading LEF file /home/user1/Desktop/Script_Backend/Asap7/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_1x_201209.fixed.lef ...
+
+Loading LEF file /home/user1/Desktop/asap7/asap7sc7p5t_28/LEF/asap7sc7p5t_28_R_1x_220121a.lef ...
+Set DBUPerIGU to M1 pitch 36.
+[21:10:25.070114] Periodic Lic check successful
+[21:10:25.070128] Feature usage summary:
+[21:10:25.070128] Innovus_Impl_System
+[21:10:25.070128] Innovus_3nm_Opt
+
+(#124) This command "init_design" required an extra checkout of license invs_3nm.
+Additional license(s) checked out: 1 'invs_3nm' (Innovus_3nm_Opt; INVS03; 23.1) license(s)
+
+Loading LEF file /home/user1/Desktop/asap7/asap7sc7p5t_28/LEF/asap7sc7p5t_28_L_1x_220121a.lef ...
+
+Loading LEF file /home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x256x32x1/sram_x256x32x1.abs.lef ...
+
+Loading LEF file /home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x128x20x1/sram_x128x20x1.abs.lef ...
+
+##  Check design process and node:  
+##  Both design process and tech node are not set.
+
+Loading view definition file from ./tcl/viewDefinition.tcl
+Reading libset_ss timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_SS_ccs_211120.lib' ...
+**WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_SS_ccs_211120.lib, Line 46704)
+**WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_SS_ccs_211120.lib, Line 75658)
+Read 56 cells in library 'asap7sc7p5t_SIMPLE_RVT_SS_ccs_211120' 
+Reading libset_ss timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_INVBUF_RVT_SS_ccs_220122.lib' ...
+Read 37 cells in library 'asap7sc7p5t_INVBUF_RVT_SS_ccs_211120' 
+Reading libset_ss timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_AO_RVT_SS_ccs_211120.lib' ...
+Read 42 cells in library 'asap7sc7p5t_AO_RVT_SS_ccs_211120' 
+Reading libset_ss timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_OA_RVT_SS_ccs_211120.lib' ...
+Read 34 cells in library 'asap7sc7p5t_OA_RVT_SS_ccs_211120' 
+Reading libset_ss timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SEQ_RVT_SS_ccs_220123.lib' ...
+Read 33 cells in library 'asap7sc7p5t_SEQ_RVT_SS_ccs_220123' 
+Reading libset_ss timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_LVT_SS_ccs_211120.lib' ...
+**WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_LVT_SS_ccs_211120.lib, Line 46704)
+**WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_LVT_SS_ccs_211120.lib, Line 75658)
+Read 56 cells in library 'asap7sc7p5t_SIMPLE_LVT_SS_ccs_211120' 
+Reading libset_ss timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_INVBUF_LVT_SS_ccs_220122.lib' ...
+Read 37 cells in library 'asap7sc7p5t_INVBUF_LVT_SS_ccs_211120' 
+Reading libset_ss timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_AO_LVT_SS_ccs_211120.lib' ...
+Read 42 cells in library 'asap7sc7p5t_AO_LVT_SS_ccs_211120' 
+Reading libset_ss timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_OA_LVT_SS_ccs_211120.lib' ...
+Read 34 cells in library 'asap7sc7p5t_OA_LVT_SS_ccs_211120' 
+Reading libset_ss timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SEQ_LVT_SS_ccs_220123.lib' ...
+Read 33 cells in library 'asap7sc7p5t_SEQ_LVT_SS_ccs_220123' 
+Reading libset_ss timing library '/home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x256x32x1/sram_x256x32x1.lib' ...
+**ERROR: (TECHLIB-1173):	The 'pulling_resistance_unit' attribute has not been defined for group 'library' on line 1. This may lead to undesirable analysis results. To fix this issue, define the missing attribute in library. (File /home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x256x32x1/sram_x256x32x1.lib)
+**ERROR: (TECHLIB-704):	The voltage_map attribute with name 'VDD' referenced by the pg_pin 'vdd' in the cell 'sram_x256x32x1', is absent in the library. The required voltage_map group needs to be added. This pg_pin is ignored. Related low power constructs referencing this pg_pin may not be read correctly. (File /home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x256x32x1/sram_x256x32x1.lib, Line 89)
+**ERROR: (TECHLIB-704):	The voltage_map attribute with name 'VSS' referenced by the pg_pin 'vss' in the cell 'sram_x256x32x1', is absent in the library. The required voltage_map group needs to be added. This pg_pin is ignored. Related low power constructs referencing this pg_pin may not be read correctly. (File /home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x256x32x1/sram_x256x32x1.lib, Line 94)
+**WARN: (TECHLIB-302):	No function defined for cell 'sram_x256x32x1'. The cell will only be used for analysis. (File /home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x256x32x1/sram_x256x32x1.lib)
+Read 1 cells in library 'sram_x256x32x1_estimated' 
+Reading libset_ss timing library '/home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x128x20x1/sram_x128x20x1.lib' ...
+**ERROR: (TECHLIB-1173):	The 'pulling_resistance_unit' attribute has not been defined for group 'library' on line 1. This may lead to undesirable analysis results. To fix this issue, define the missing attribute in library. (File /home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x128x20x1/sram_x128x20x1.lib)
+**ERROR: (TECHLIB-704):	The voltage_map attribute with name 'VDD' referenced by the pg_pin 'vdd' in the cell 'sram_x128x20x1', is absent in the library. The required voltage_map group needs to be added. This pg_pin is ignored. Related low power constructs referencing this pg_pin may not be read correctly. (File /home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x128x20x1/sram_x128x20x1.lib, Line 89)
+**ERROR: (TECHLIB-704):	The voltage_map attribute with name 'VSS' referenced by the pg_pin 'vss' in the cell 'sram_x128x20x1', is absent in the library. The required voltage_map group needs to be added. This pg_pin is ignored. Related low power constructs referencing this pg_pin may not be read correctly. (File /home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x128x20x1/sram_x128x20x1.lib, Line 94)
+**WARN: (TECHLIB-302):	No function defined for cell 'sram_x128x20x1'. The cell will only be used for analysis. (File /home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x128x20x1/sram_x128x20x1.lib)
+Read 1 cells in library 'sram_x128x20x1_estimated' 
+Reading libset_ff timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_FF_ccs_211120.lib' ...
+**WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_FF_ccs_211120.lib, Line 46726)
+**WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_FF_ccs_211120.lib, Line 75682)
+Read 56 cells in library 'asap7sc7p5t_SIMPLE_RVT_FF_ccs_211120' 
+Reading libset_ff timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_INVBUF_RVT_FF_ccs_220122.lib' ...
+Read 37 cells in library 'asap7sc7p5t_INVBUF_RVT_FF_ccs_211120' 
+Reading libset_ff timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_AO_RVT_FF_ccs_211120.lib' ...
+Read 42 cells in library 'asap7sc7p5t_AO_RVT_FF_ccs_211120' 
+Reading libset_ff timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_OA_RVT_FF_ccs_211120.lib' ...
+Read 34 cells in library 'asap7sc7p5t_OA_RVT_FF_ccs_211120' 
+Reading libset_ff timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SEQ_RVT_FF_ccs_220123.lib' ...
+Read 33 cells in library 'asap7sc7p5t_SEQ_RVT_FF_ccs_220123' 
+Reading libset_ff timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_LVT_FF_ccs_211120.lib' ...
+**WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_LVT_FF_ccs_211120.lib, Line 46704)
+**WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_LVT_FF_ccs_211120.lib, Line 75658)
+Read 56 cells in library 'asap7sc7p5t_SIMPLE_LVT_FF_ccs_211120' 
+Reading libset_ff timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_INVBUF_LVT_FF_ccs_220122.lib' ...
+Read 37 cells in library 'asap7sc7p5t_INVBUF_LVT_FF_ccs_211120' 
+Reading libset_ff timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_AO_LVT_FF_ccs_211120.lib' ...
+Read 42 cells in library 'asap7sc7p5t_AO_LVT_FF_ccs_211120' 
+Reading libset_ff timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_OA_LVT_FF_ccs_211120.lib' ...
+Read 34 cells in library 'asap7sc7p5t_OA_LVT_FF_ccs_211120' 
+Reading libset_ff timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SEQ_LVT_FF_ccs_220123.lib' ...
+Read 33 cells in library 'asap7sc7p5t_SEQ_LVT_FF_ccs_220123' 
+*** End library_loading (cpu=0.44min, real=0.43min, mem=290.1M, fe_cpu=2.71min, fe_real=3.40min, fe_mem=2552.8M) ***
+#% Begin Load netlist data ... (date=12/03 21:10:51, mem=2054.9M)
+*** Begin netlist parsing (mem=2552.8M) ***
+**WARN: (IMPVL-159):	Pin 'vdd' of cell 'sram_x256x32x1' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'vss' of cell 'sram_x256x32x1' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'vdd' of cell 'sram_x128x20x1' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'vss' of cell 'sram_x128x20x1' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+Created 406 new cells from 22 timing libraries.
+Reading netlist ...
+Backslashed names will retain backslash and a trailing blank character.
+Reading verilog netlist '/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/outputs/top_soc_syn.v'
+
+*** Memory Usage v#2 (Current mem = 2552.832M, initial mem = 847.699M) ***
+*** End netlist parsing (cpu=0:00:00.6, real=0:00:00.0, mem=2552.8M) ***
+#% End Load netlist data ... (date=12/03 21:10:51, total cpu=0:00:00.6, real=0:00:00.0, peak res=2218.2M, current mem=2218.2M)
+Set top cell to top_soc.
+Hooked 810 DB cells to tlib cells.
+Starting recursive module instantiation check.
+No recursion found.
+Building hierarchical netlist for Cell top_soc ...
+***** UseNewTieNetMode *****.
+*** Netlist is unique.
+Set DBUPerIGU to techSite asap7sc7p5t width 54.
+** info: there are 4695 modules.
+** info: there are 135533 stdCell insts.
+** info: there are 135533 stdCell insts with at least one signal pin.
+** info: there are 84 macros.
+
+*** Memory Usage v#2 (Current mem = 2576.844M, initial mem = 847.699M) ***
+
+Honor LEF defined pitches for advanced node
+Start create_tracks
+Extraction setup Started for TopCell top_soc 
+Initializing multi-corner RC extraction with 3 active RC Corners ...
+Captable file(s) not specified in multi-corner setup. PreRoute extraction will use technology file. For postRoute extraction, default value for effort level would be 'medium' and effort level 'low' would not be allowed.
+Generating auto layer map file.
+Importing multi-corner technology file(s) for preRoute extraction...
+/home/user1/Desktop/asap7/asap7sc7p5t_28/qrc/qrcTechFile_typ03_unscaledV02
+Generating auto layer map file.
+
+Completed (cpu: 0:00:06.9 real: 0:00:30.0)
+Set Shrink Factor to 1.00000
+Summary of Active RC-Corners : 
+ 
+ Analysis View: view_ss
+    RC-Corner Name        : rc_ss
+    RC-Corner Index       : 0
+    RC-Corner Temperature : 100 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PreRoute Res Factor         : 1
+    RC-Corner PreRoute Cap Factor         : 1
+    RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+    RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+    RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+    RC-Corner PreRoute Clock Res Factor   : 1	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PostRoute Clock coupling capacitance Factor : 1 {1 1 1} 
+    RC-Corner Technology file: '/home/user1/Desktop/asap7/asap7sc7p5t_28/qrc/qrcTechFile_typ03_unscaledV02'
+ 
+ Analysis View: view_tt
+    RC-Corner Name        : rc_typ
+    RC-Corner Index       : 1
+    RC-Corner Temperature : 25 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PreRoute Res Factor         : 1
+    RC-Corner PreRoute Cap Factor         : 1
+    RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+    RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+    RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+    RC-Corner PreRoute Clock Res Factor   : 1	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PostRoute Clock coupling capacitance Factor : 1 {1 1 1} 
+    RC-Corner Technology file: '/home/user1/Desktop/asap7/asap7sc7p5t_28/qrc/qrcTechFile_typ03_unscaledV02'
+ 
+ Analysis View: view_ff
+    RC-Corner Name        : rc_ff
+    RC-Corner Index       : 2
+    RC-Corner Temperature : 0 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PreRoute Res Factor         : 1
+    RC-Corner PreRoute Cap Factor         : 1
+    RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+    RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+    RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+    RC-Corner PreRoute Clock Res Factor   : 1	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PostRoute Clock coupling capacitance Factor : 1 {1 1 1} 
+    RC-Corner Technology file: '/home/user1/Desktop/asap7/asap7sc7p5t_28/qrc/qrcTechFile_typ03_unscaledV02'
+Updating RC Grid density data for preRoute extraction ...
+Initializing multi-corner resistance tables ...
+Default value for postRoute extraction mode's effortLevel (-effortLevel option of setExtractRCMode) changed to 'medium'.
+*Info: initialize multi-corner CTS.
+Reading libset_tt timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_TT_ccs_211120.lib' ...
+**WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_TT_ccs_211120.lib, Line 46726)
+**WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_TT_ccs_211120.lib, Line 75682)
+Read 56 cells in library 'asap7sc7p5t_SIMPLE_RVT_TT_ccs_211120' 
+Reading libset_tt timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_INVBUF_RVT_TT_ccs_220122.lib' ...
+Read 37 cells in library 'asap7sc7p5t_INVBUF_RVT_TT_ccs_211120' 
+Reading libset_tt timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_AO_RVT_TT_ccs_211120.lib' ...
+Read 42 cells in library 'asap7sc7p5t_AO_RVT_TT_ccs_211120' 
+Reading libset_tt timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_OA_RVT_TT_ccs_211120.lib' ...
+Read 34 cells in library 'asap7sc7p5t_OA_RVT_TT_ccs_211120' 
+Reading libset_tt timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SEQ_RVT_TT_ccs_220123.lib' ...
+Read 33 cells in library 'asap7sc7p5t_SEQ_RVT_TT_ccs_220123' 
+Reading libset_tt timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_LVT_TT_ccs_211120.lib' ...
+**WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_LVT_TT_ccs_211120.lib, Line 46726)
+**WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_LVT_TT_ccs_211120.lib, Line 75682)
+Read 56 cells in library 'asap7sc7p5t_SIMPLE_LVT_TT_ccs_211120' 
+Reading libset_tt timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_INVBUF_LVT_TT_ccs_220122.lib' ...
+Read 37 cells in library 'asap7sc7p5t_INVBUF_LVT_TT_ccs_211120' 
+Reading libset_tt timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_AO_LVT_TT_ccs_211120.lib' ...
+Read 42 cells in library 'asap7sc7p5t_AO_LVT_TT_ccs_211120' 
+Reading libset_tt timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_OA_LVT_TT_ccs_211120.lib' ...
+Read 34 cells in library 'asap7sc7p5t_OA_LVT_TT_ccs_211120' 
+Reading libset_tt timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SEQ_LVT_TT_ccs_220123.lib' ...
+Read 33 cells in library 'asap7sc7p5t_SEQ_LVT_TT_ccs_220123' 
+Reading timing constraints file '/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/outputs/top_soc_syn.innovus.sdc' ...
+Current (total cpu=0:03:07, real=0:04:12, peak res=12615.1M, current mem=935.6M)
+top_soc
+**WARN: (TCLCMD-1531):	'create_generated_clock' has been applied on hierarchical pin 'cg_cpu/clk_out' (File /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/outputs/top_soc_syn.innovus.sdc, Line 19).
+
+**WARN: (TCLCMD-1531):	'create_generated_clock' has been applied on hierarchical pin 'cg_dbg/clk_out' (File /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/outputs/top_soc_syn.innovus.sdc, Line 20).
+
+**WARN: (TCLCMD-1531):	'create_generated_clock' has been applied on hierarchical pin 'cg_pwm/clk_out' (File /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/outputs/top_soc_syn.innovus.sdc, Line 21).
+
+**WARN: (TCLCMD-1531):	'create_generated_clock' has been applied on hierarchical pin 'cg_gpio/clk_out' (File /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/outputs/top_soc_syn.innovus.sdc, Line 22).
+
+**WARN: (TCLCMD-1531):	'create_generated_clock' has been applied on hierarchical pin 'cg_cordic/clk_out' (File /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/outputs/top_soc_syn.innovus.sdc, Line 23).
+
+**WARN: (TCLCMD-1531):	'create_generated_clock' has been applied on hierarchical pin 'cg_ascon/clk_out' (File /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/outputs/top_soc_syn.innovus.sdc, Line 24).
+
+**WARN: (TCLCMD-1531):	'create_generated_clock' has been applied on hierarchical pin 'cg_uart/clk_out' (File /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/outputs/top_soc_syn.innovus.sdc, Line 25).
+
+**WARN: (TCLCMD-1531):	'create_generated_clock' has been applied on hierarchical pin 'cg_spi/clk_out' (File /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/outputs/top_soc_syn.innovus.sdc, Line 26).
+
+**WARN: (TCLCMD-1531):	'create_generated_clock' has been applied on hierarchical pin 'cg_i2c/clk_out' (File /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/outputs/top_soc_syn.innovus.sdc, Line 27).
+
+**WARN: (TCLCMD-1531):	'create_generated_clock' has been applied on hierarchical pin 'cg_uart1/clk_out' (File /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/outputs/top_soc_syn.innovus.sdc, Line 28).
+
+**WARN: (TCLCMD-1531):	'create_generated_clock' has been applied on hierarchical pin 'cg_tim0/clk_out' (File /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/outputs/top_soc_syn.innovus.sdc, Line 29).
+
+**WARN: (TCLCMD-1531):	'create_generated_clock' has been applied on hierarchical pin 'cg_tim1/clk_out' (File /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/outputs/top_soc_syn.innovus.sdc, Line 30).
+
+------------------------------------------------------------------------------------
+CONSTRAINT READING SUMMARY                                                          
+------------------------------------------------------------------------------------
+Constraint                                        | Success        | Fail           
+------------------------------------------------------------------------------------
+set_clock_latency                                 | 30             | 0              
+set_clock_uncertainty                             | 30             | 0              
+set_dont_touch                                    | 1803           | 0              
+set_input_transition                              | 114            | 0              
+set_max_fanout                                    | 53             | 0              
+set_disable_timing                                | 257            | 0              
+current_design                                    | 3              | 0              
+get_cells                                         | 2060           | 0              
+get_ports                                         | 585            | 0              
+create_clock                                      | 2              | 0              
+create_generated_clock                            | 13             | 0              
+get_pins                                          | 1815           | 0              
+set_clock_gating_check                            | 13             | 0              
+set_output_delay                                  | 228            | 0              
+get_clocks                                        | 441            | 0              
+set_max_delay                                     | 2              | 0              
+set_max_transition                                | 16             | 0              
+get_lib_pins                                      | 52             | 0              
+set_false_path                                    | 4              | 0              
+set_clock_transition                              | 4              | 0              
+set_input_delay                                   | 110            | 0              
+set_load                                          | 115            | 0              
+------------------------------------------------------------------------------------
+Number of path exceptions in the constraint file = 10
+INFO (CTE): Reading of timing constraints file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/outputs/top_soc_syn.innovus.sdc completed, with 12 WARNING
+Ending "Constraint file reading stats" (total cpu=0:00:00.2, real=0:00:01.0, peak res=1008.5M, current mem=1008.5M)
+Current (total cpu=0:03:07, real=0:04:13, peak res=12615.1M, current mem=1008.5M)
+Total number of combinational cells: 338
+Total number of sequential cells: 66
+Total number of tristate cells: 0
+Total number of level shifter cells: 0
+Total number of power gating cells: 0
+Total number of isolation cells: 0
+Total number of power switch cells: 0
+Total number of pulse generator cells: 0
+Total number of always on buffers: 0
+Total number of retention cells: 0
+Total number of physical cells: 0
+List of usable buffers: BUFx10_ASAP7_75t_L BUFx12_ASAP7_75t_L BUFx12f_ASAP7_75t_L BUFx16f_ASAP7_75t_L BUFx24_ASAP7_75t_L BUFx2_ASAP7_75t_L BUFx3_ASAP7_75t_L BUFx4_ASAP7_75t_L BUFx5_ASAP7_75t_L BUFx4f_ASAP7_75t_L BUFx6f_ASAP7_75t_L BUFx8_ASAP7_75t_L HB1xp67_ASAP7_75t_L HB2xp67_ASAP7_75t_L BUFx10_ASAP7_75t_R BUFx12_ASAP7_75t_R BUFx12f_ASAP7_75t_R BUFx16f_ASAP7_75t_R BUFx2_ASAP7_75t_R BUFx3_ASAP7_75t_R BUFx5_ASAP7_75t_R BUFx4f_ASAP7_75t_R BUFx6f_ASAP7_75t_R BUFx8_ASAP7_75t_R HB1xp67_ASAP7_75t_R
+Total number of usable buffers: 25
+List of unusable buffers:
+Total number of unusable buffers: 0
+List of usable inverters: CKINVDCx10_ASAP7_75t_L CKINVDCx12_ASAP7_75t_L CKINVDCx11_ASAP7_75t_L CKINVDCx14_ASAP7_75t_L CKINVDCx16_ASAP7_75t_L CKINVDCx20_ASAP7_75t_L CKINVDCx8_ASAP7_75t_L CKINVDCx5p33_ASAP7_75t_L CKINVDCx6p67_ASAP7_75t_L CKINVDCx9p33_ASAP7_75t_L INVx11_ASAP7_75t_L INVx13_ASAP7_75t_L INVx1_ASAP7_75t_L INVx2_ASAP7_75t_L INVx3_ASAP7_75t_L INVx4_ASAP7_75t_L INVx5_ASAP7_75t_L INVx6_ASAP7_75t_L INVx8_ASAP7_75t_L INVxp67_ASAP7_75t_L INVxp33_ASAP7_75t_L CKINVDCx10_ASAP7_75t_R CKINVDCx12_ASAP7_75t_R CKINVDCx11_ASAP7_75t_R CKINVDCx14_ASAP7_75t_R CKINVDCx16_ASAP7_75t_R CKINVDCx20_ASAP7_75t_R CKINVDCx8_ASAP7_75t_R CKINVDCx5p33_ASAP7_75t_R CKINVDCx6p67_ASAP7_75t_R CKINVDCx9p33_ASAP7_75t_R INVx11_ASAP7_75t_R INVx13_ASAP7_75t_R INVx1_ASAP7_75t_R INVx2_ASAP7_75t_R INVx3_ASAP7_75t_R INVx4_ASAP7_75t_R INVx5_ASAP7_75t_R INVx6_ASAP7_75t_R INVx8_ASAP7_75t_R INVxp67_ASAP7_75t_R INVxp33_ASAP7_75t_R
+Total number of usable inverters: 42
+List of unusable inverters:
+Total number of unusable inverters: 0
+List of identified usable delay cells: HB3xp67_ASAP7_75t_L HB4xp67_ASAP7_75t_L BUFx24_ASAP7_75t_R BUFx4_ASAP7_75t_R HB2xp67_ASAP7_75t_R HB3xp67_ASAP7_75t_R HB4xp67_ASAP7_75t_R
+Total number of identified usable delay cells: 7
+List of identified unusable delay cells:
+Total number of identified unusable delay cells: 0
+#% Begin Load MMMC data post ... (date=12/03 21:11:40, mem=1019.6M)
+#% End Load MMMC data post ... (date=12/03 21:11:40, total cpu=0:00:00.1, real=0:00:01.0, peak res=1020.6M, current mem=1020.6M)
+
+*** Summary of all messages that are not suppressed in this session:
+Severity  ID               Count  Summary                                  
+WARNING   IMPVL-159            4  Pin '%s' of cell '%s' is defined in LEF ...
+WARNING   TCLCMD-1531         12  '%s' has been applied on hierarchical pi...
+WARNING   TECHLIB-302          2  No function defined for cell '%s'. The c...
+ERROR     TECHLIB-704          4  The voltage_map attribute with name '%s'...
+ERROR     TECHLIB-1173         2  The '%s' attribute has not been defined ...
+WARNING   TECHLIB-1277        12  The %s '%s' has been defined for %s %s '...
+*** Message Summary: 30 warning(s), 6 error(s)
+
+<CMD> setDesignMode -process 7
+##  Process: 7             (User Set)               
+##     Node: (not set)                           
+
+##  Check design process and node:  
+##  Design tech node is not set.
+
+Applying the recommended capacitance filtering threshold values for 7nm process node: total_c_th=0, relative_c_th=1 and coupling_c_th=0.1.
+	These values will be used by all post-route extraction engines, including TQuantus, IQuantus and Quantus QRC extraction.
+	Capacitance filtering mode(-capFilterMode option of the setExtractRCMode) is 'relAndCoup' for all engines.
+	The accuracy mode for postRoute effortLevel low extraction will be set to 'high'.
+	Default value for EffortLevel(-effortLevel option of the setExtractRCMode) in postRoute extraction mode is 'medium'.
+<CMD> setDesignMode -bottomRoutingLayer 2 -topRoutingLayer 7
+<CMD> setAnalysisMode -analysisType onChipVariation -cppr both
+<CMD> setSIMode -enable_glitch_report true
+<CMD> setMultiCpuUsage -acquireLicense 8 -localCpu 8
+<CMD> setDistributeHost -local
+The timeout for a remote job to respond is 3600 seconds.
+Submit command for task runs will be: local
+<CMD> globalNetConnect VDD -type pgpin -pin VDD -inst * -verbose
+135533 new pwr-pin connections were made to global net 'VDD'.
+<CMD> globalNetConnect VSS -type pgpin -pin VSS -inst * -verbose
+135533 new gnd-pin connections were made to global net 'VSS'.
+<CMD> globalNetConnect VDD -type pgpin -pin vdd -inst * -verbose
+84 new pwr-pin connections were made to global net 'VDD'.
+<CMD> globalNetConnect VSS -type pgpin -pin vss -inst * -verbose
+84 new gnd-pin connections were made to global net 'VSS'.
+<CMD> globalNetConnect VDD -type tiehi -inst * -verbose
+<CMD> globalNetConnect VSS -type tielo -inst * -verbose
+Multithreaded Timing Analysis is initialized with 8 threads
+
+<CMD> set_timing_derate -delay_corner dc_ss -late -cell_delay -cell_check  $SRAM_DERATE_SS $SRAM_DERATE_INSTS
+<CMD> set_timing_derate -delay_corner dc_ff -early -cell_delay -cell_check  $SRAM_DERATE_FF $SRAM_DERATE_INSTS
+<CMD> set_timing_derate -delay_corner dc_ff -early -cell_delay  $factor $lib_cells
+<CMD> report_timing_derate > ./reports/sram_derate.rpt
+<CMD> report_timing_derate -delay_corner dc_ff >> ./reports/sram_derate.rpt
+<CMD> all_constraint_modes
+mode_func
+<CMD> set_interactive_constraint_modes [all_constraint_modes]
+<CMD> set_max_fanout 1 [get_pins -of_objects $SRAM_DERATE_INSTS -filter "direction == out"]
+<CMD> set_interactive_constraint_modes {}
+<CMD> floorPlan -s 571.428 410.4 2.5 2.5 2.5 2.5
+**WARN: (IMPFP-4026):	Adjusting core to 'Left' to 2.484000 due to track/row misalignment. To force the value, specify the -noSnapToGrid option or use fpiSetSnapRule command to specify the die/core to different grid.
+**WARN: (IMPFP-4026):	Adjusting core to 'Bottom' to 2.484000 due to track/row misalignment. To force the value, specify the -noSnapToGrid option or use fpiSetSnapRule command to specify the die/core to different grid.
+**WARN: (IMPFP-4026):	Adjusting core to 'Right' to 2.484000 due to track/row misalignment. To force the value, specify the -noSnapToGrid option or use fpiSetSnapRule command to specify the die/core to different grid.
+**WARN: (IMPFP-4026):	Adjusting core to 'Top' to 2.484000 due to track/row misalignment. To force the value, specify the -noSnapToGrid option or use fpiSetSnapRule command to specify the die/core to different grid.
+
+Honor LEF defined pitches for advanced node
+Start create_tracks
+**WARN: (IMPFP-325):	Floorplan of the design is resized. All current floorplan objects are automatically derived based on specified new floorplan. This may change blocks, fixed standard cells, existing routes and blockages.
+<CMD> saveFPlan ./outputs/FloorPlan.fp
+<CMD> checkFPlan -reportUtil -outFile ./verify_rpt/reportUtil_FP.rpt
+Checking routing tracks.....
+Checking other grids.....
+Checking FINFET Grid is on Manufacture Grid.....
+Checking core/die box is on Grid.....
+Checking snap rule ......
+Checking Row is on grid......
+Checking AreaIO row.....
+Checking row out of die ...
+Checking routing blockage.....
+Checking placement blockage.....
+placeBlkGrid grid_type = 1 
+Checking components.....
+Checking IO Pads out of die...
+Checking constraints (guide/region/fence).....
+
+Checking Preroutes.....
+No. of regular pre-routes not on tracks : 0 
+
+Reporting Utilizations.....
+
+Core utilization  = 63.003409
+Effective Utilizations
+Extracting standard cell pins and blockage ...... 
+Pin and blockage extraction finished
+Extracting macro/IO cell pins and blockage ...... 
+Pin and blockage extraction finished
+Average macro density = 0.542.
+Average macro with halo density = 0.542.
+Average module density = 0.630.
+Pure std cell Density 0.192838
+ Density for the design = 0.630.
+       = (stdcell_area 1421686 sites (20728 um^2) + block_area 8712186 sites (127024 um^2)) / alloc_area 16084640 sites (234514 um^2).
+Density for the design with macro halo = 0.630.
+       = (stdcell_area 1421686 sites (20728 um^2) + block_area with halo 8712186 sites (127024 um^2)) / alloc_area 16084640 sites (234514 um^2).
+Pin Density = 0.03023.
+            = total # of pins 486262 / total area 16084640.
+*** Message Summary: 0 warning(s), 0 error(s)
+
+<CMD> editDelete -shape RING
+<CMD> setAddStripeMode -reset
+<CMD> addRing -nets VDD -type core_rings -follow core -layer {top M8 bottom M8 left M9 right M9} -width 0.48 -spacing 0.16 -offset 1.164 -snap_wire_center_to_grid Grid
+#% Begin addRing (date=12/03 21:11:43, mem=1317.1M)
+
+viaInitial starts at Thu Dec  3 21:11:43 2026
+viaInitial ends at Thu Dec  3 21:11:43 2026
+setAddStripeMode -use_exact_spacing true is set by default for this design under 20nm node. 
+Setting -use_cce to 1. ViaGen will call CCE to colorize via and may re-colorize surrounding vias to resolve color conflict within the local range.
+Setting -optimize_cross_via to 1. ViaGen will try to generate vias with the minimum enclosure.
+setViaGenMode -optimize_cross_via true is set by default for this design of 12nm node or under. 
+Setting -disable_via_merging to 1. ViaGen disables via merging with the via created earlier.
+setViaGenMode -disable_via_merging true is set by default for this design of 12nm node or under. 
+Setting -keep_existing_via to 1. ViaGen will keep the existing vias.
+setViaGenMode -keep_existing_via 1 is set by default for this design of 12nm node or under. 
+
+Loading cell geometries (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3689.0M)
+Ring generation is complete.
+vias are now being generated.
+addRing created 4 wires.
+ViaGen created 4 vias, deleted 0 via to avoid violation.
++--------+----------------+----------------+
+|  Layer |     Created    |     Deleted    |
++--------+----------------+----------------+
+|   M8   |        2       |       NA       |
+|   V8   |        4       |        0       |
+|   M9   |        2       |       NA       |
++--------+----------------+----------------+
+setAddStripeMode -use_exact_spacing is reset to default value: false.
+setViaGenMode -disable_via_merging is reset to default value: false.
+setViaGenMode -keep_existing_via is reset to default value: 0.
+setViaGenMode -optimize_cross_via is reset to default value: false.
+#% End addRing (date=12/03 21:11:44, total cpu=0:00:00.4, real=0:00:01.0, peak res=1355.1M, current mem=1355.1M)
+<CMD> addRing -nets VSS -type core_rings -follow core -layer {top M8 bottom M8 left M9 right M9} -width 0.48 -spacing 0.16 -offset 1.804 -snap_wire_center_to_grid Grid
+#% Begin addRing (date=12/03 21:11:44, mem=1355.1M)
+setAddStripeMode -use_exact_spacing true is set by default for this design under 20nm node. 
+Setting -use_cce to 1. ViaGen will call CCE to colorize via and may re-colorize surrounding vias to resolve color conflict within the local range.
+Setting -optimize_cross_via to 1. ViaGen will try to generate vias with the minimum enclosure.
+setViaGenMode -optimize_cross_via true is set by default for this design of 12nm node or under. 
+Setting -disable_via_merging to 1. ViaGen disables via merging with the via created earlier.
+setViaGenMode -disable_via_merging true is set by default for this design of 12nm node or under. 
+Setting -keep_existing_via to 1. ViaGen will keep the existing vias.
+setViaGenMode -keep_existing_via 1 is set by default for this design of 12nm node or under. 
+
+Loading cell geometries (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3689.0M)
+Ring generation is complete.
+vias are now being generated.
+addRing created 4 wires.
+ViaGen created 4 vias, deleted 0 via to avoid violation.
++--------+----------------+----------------+
+|  Layer |     Created    |     Deleted    |
++--------+----------------+----------------+
+|   M8   |        2       |       NA       |
+|   V8   |        4       |        0       |
+|   M9   |        2       |       NA       |
++--------+----------------+----------------+
+setAddStripeMode -use_exact_spacing is reset to default value: false.
+setViaGenMode -disable_via_merging is reset to default value: false.
+setViaGenMode -keep_existing_via is reset to default value: 0.
+setViaGenMode -optimize_cross_via is reset to default value: false.
+#% End addRing (date=12/03 21:11:44, total cpu=0:00:00.1, real=0:00:00.0, peak res=1355.2M, current mem=1355.2M)
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[0].u_sram} 2.484 2.484 R0
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[1].u_sram} 2.484 53.784 R0
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[2].u_sram} 2.484 105.354 R0
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[3].u_sram} 2.484 156.654 R0
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[4].u_sram} 2.484 208.224 R0
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[5].u_sram} 2.484 259.524 R0
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[6].u_sram} 2.484 310.824 R0
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[7].u_sram} 2.484 362.394 R0
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[8].u_sram} 37.692 2.484 MY
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[9].u_sram} 37.692 53.784 MY
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[10].u_sram} 37.692 105.354 MY
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[11].u_sram} 37.692 156.654 MY
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[12].u_sram} 37.692 208.224 MY
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[13].u_sram} 37.692 259.524 MY
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[14].u_sram} 37.692 310.824 MY
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[15].u_sram} 37.692 362.394 MY
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[16].u_sram} 69.66 2.484 R0
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[17].u_sram} 69.66 53.784 R0
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[18].u_sram} 69.66 105.354 R0
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[19].u_sram} 69.66 156.654 R0
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[20].u_sram} 69.66 208.224 R0
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[21].u_sram} 69.66 259.524 R0
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[22].u_sram} 69.66 310.824 R0
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[23].u_sram} 69.66 362.394 R0
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[24].u_sram} 104.868 2.484 MY
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[25].u_sram} 104.868 53.784 MY
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[26].u_sram} 104.868 105.354 MY
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[27].u_sram} 104.868 156.654 MY
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[28].u_sram} 104.868 208.224 MY
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[29].u_sram} 104.868 259.524 MY
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[30].u_sram} 104.868 310.824 MY
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[31].u_sram} 104.868 362.394 MY
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[0].u_sram} 440.64 2.484 R0
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[1].u_sram} 440.64 53.784 R0
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[2].u_sram} 440.64 105.354 R0
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[3].u_sram} 440.64 156.654 R0
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[4].u_sram} 440.64 208.224 R0
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[5].u_sram} 440.64 259.524 R0
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[6].u_sram} 440.64 310.824 R0
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[7].u_sram} 440.64 362.394 R0
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[8].u_sram} 475.848 2.484 MY
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[9].u_sram} 475.848 53.784 MY
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[10].u_sram} 475.848 105.354 MY
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[11].u_sram} 475.848 156.654 MY
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[12].u_sram} 475.848 208.224 MY
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[13].u_sram} 475.848 259.524 MY
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[14].u_sram} 475.848 310.824 MY
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[15].u_sram} 475.848 362.394 MY
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[16].u_sram} 507.816 2.484 R0
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[17].u_sram} 507.816 53.784 R0
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[18].u_sram} 507.816 105.354 R0
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[19].u_sram} 507.816 156.654 R0
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[20].u_sram} 507.816 208.224 R0
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[21].u_sram} 507.816 259.524 R0
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[22].u_sram} 507.816 310.824 R0
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[23].u_sram} 507.816 362.394 R0
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[24].u_sram} 543.024 2.484 MY
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[25].u_sram} 543.024 53.784 MY
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[26].u_sram} 543.024 105.354 MY
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[27].u_sram} 543.024 156.654 MY
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[28].u_sram} 543.024 208.224 MY
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[29].u_sram} 543.024 259.524 MY
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[30].u_sram} 543.024 310.824 MY
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[31].u_sram} 543.024 362.394 MY
+<CMD> placeInstance {u_dcache/DATA_RAM_G_DATA_WAY[0].u_sram/G_SRAM_BANK[0].u_sram} 140.778 2.484 R0
+<CMD> placeInstance {u_dcache/DATA_RAM_G_DATA_WAY[0].u_sram/G_SRAM_BANK[1].u_sram} 140.778 53.784 R0
+<CMD> placeInstance {u_dcache/DATA_RAM_G_DATA_WAY[1].u_sram/G_SRAM_BANK[0].u_sram} 172.746 2.484 MY
+<CMD> placeInstance {u_dcache/DATA_RAM_G_DATA_WAY[1].u_sram/G_SRAM_BANK[1].u_sram} 172.746 53.784 MY
+<CMD> placeInstance {u_dtcm/u_mem/G_SRAM_BANK[0].u_sram} 204.714 2.484 R0
+<CMD> placeInstance {u_dtcm/u_mem/G_SRAM_BANK[1].u_sram} 204.714 53.784 R0
+<CMD> placeInstance {u_dtcm/u_mem/G_SRAM_BANK[2].u_sram} 236.682 2.484 MY
+<CMD> placeInstance {u_dtcm/u_mem/G_SRAM_BANK[3].u_sram} 236.682 53.784 MY
+<CMD> placeInstance {u_icache/DATA_RAM_G_DATA_WAY[0].u_sram/G_SRAM_BANK[0].u_sram} 268.65 2.484 R0
+<CMD> placeInstance {u_icache/DATA_RAM_G_DATA_WAY[0].u_sram/G_SRAM_BANK[1].u_sram} 268.65 53.784 R0
+<CMD> placeInstance {u_icache/DATA_RAM_G_DATA_WAY[1].u_sram/G_SRAM_BANK[0].u_sram} 300.618 2.484 MY
+<CMD> placeInstance {u_icache/DATA_RAM_G_DATA_WAY[1].u_sram/G_SRAM_BANK[1].u_sram} 300.618 53.784 MY
+<CMD> placeInstance {u_itcm/u_mem/G_SRAM_BANK[0].u_sram} 332.586 2.484 R0
+<CMD> placeInstance {u_itcm/u_mem/G_SRAM_BANK[1].u_sram} 332.586 53.784 R0
+<CMD> placeInstance {u_itcm/u_mem/G_SRAM_BANK[2].u_sram} 364.554 2.484 MY
+<CMD> placeInstance {u_itcm/u_mem/G_SRAM_BANK[3].u_sram} 364.554 53.784 MY
+<CMD> placeInstance {u_dcache/TAG_RAM_G_TAG_WAY[0].G_TAG_MACRO.u_sram/u_sram} 400.41 2.484 R0
+<CMD> placeInstance {u_dcache/TAG_RAM_G_TAG_WAY[1].G_TAG_MACRO.u_sram/u_sram} 400.41 42.444 R0
+<CMD> placeInstance {u_icache/TAG_RAM_G_TAG_WAY[0].G_TAG_MACRO.u_sram/u_sram} 418.554 2.484 MY
+<CMD> placeInstance {u_icache/TAG_RAM_G_TAG_WAY[1].G_TAG_MACRO.u_sram/u_sram} 418.554 42.444 MY
+<CMD> addHaloToBlock -allBlock 0.54 0.54 0.54 0.54
+<CMD> snapFPlan -block
+42 loi vi tri SRAM - quay lai LAM TAY 1
+KHOI TRUOC DA LOI nen khong chay "KHOI 5: luoi nguon M4/M5 cho tung cum SRAM".
+  Loi do: KHOI 4: snap + FIXED + luu FloorPlan_withMacro.fp: 42 loi vi tri SRAM - quay lai LAM TAY 1
+  Sua nguyen nhan (hoac restoreDesign checkpoint gan nhat) roi go co: soc_flow_ok
+KHOI TRUOC DA LOI nen khong chay "KHOI 6: luoi M6/M7/M8/M9".
+  Loi do: KHOI 4: snap + FIXED + luu FloorPlan_withMacro.fp: 42 loi vi tri SRAM - quay lai LAM TAY 1
+  Sua nguyen nhan (hoac restoreDesign checkpoint gan nhat) roi go co: soc_flow_ok
+KHOI TRUOC DA LOI nen khong chay "KHOI 7: blockage + pin".
+  Loi do: KHOI 4: snap + FIXED + luu FloorPlan_withMacro.fp: 42 loi vi tri SRAM - quay lai LAM TAY 1
+  Sua nguyen nhan (hoac restoreDesign checkpoint gan nhat) roi go co: soc_flow_ok
