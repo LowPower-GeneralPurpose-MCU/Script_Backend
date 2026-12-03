@@ -3,7 +3,7 @@
 ==================================================================================
 === CALIBRE::DRC-H SUMMARY REPORT
 ===
-Execution Date/Time:       Tue Dec  1 22:12:29 2026
+Execution Date/Time:       Wed Dec  2 23:13:29 2026
 Calibre Version:           v2025.2_38.18    Mon Jun 2 16:41:43 PDT 2025
 Rule File Pathname:        run.drc.m4_m5.cal
 Rule File Title:           
@@ -20,19 +20,19 @@ Text Depth:                PRIMARY
 Summary Report File:       top_soc.m4_m5.drc.sum (REPLACE)
 Geometry Flagging:         ACUTE = NO  SKEW = NO  ANGLED = NO  OFFGRID = NO
                            NONSIMPLE POLYGON = NO  NONSIMPLE PATH = NO
-Excluded Cells:           
+Excluded Cells:            srambank_128x4x20_6t122 srambank_256x4x32_6t122
 CheckText Mapping:         COMMENT TEXT + RULE FILE INFORMATION
 Layers:                    MEMORY-BASED
 Keep Empty Checks:         YES
 ----------------------------------------------------------------------------------
 --- RUNTIME WARNINGS
 ---
+Maximum result count of 1000 exceeded in DRC RuleCheck M4.W.5.
 Maximum result count of 1000 exceeded in DRC RuleCheck M4.S.5.
 Maximum result count of 1000 exceeded in DRC RuleCheck M4.AUX.1.
 Maximum result count of 1000 exceeded in DRC RuleCheck M5.AUX.1.
+Maximum result count of 1000 exceeded in DRC RuleCheck V4.M4.EN.1.
 Maximum result count of 1000 exceeded in DRC RuleCheck V4.M5.EN.2.
-Maximum result count of 1000 exceeded in DRC RuleCheck M5.AUX.2.
-Maximum result count of 1000 exceeded in DRC RuleCheck M4.W.3.
 ----------------------------------------------------------------------------------
 --- ORIGINAL LAYER STATISTICS
 ---
@@ -44,17 +44,17 @@ LAYER LISD ..... TOTAL Original Geometry Count = 3317    (1997301)
 LAYER LIG ...... TOTAL Original Geometry Count = 1676    (5526258)
 LAYER V0 ....... TOTAL Original Geometry Count = 7248    (8581403)
 LAYER M1 ....... TOTAL Original Geometry Count = 1149749 (7380037)
-LAYER M4 ....... TOTAL Original Geometry Count = 541695  (865198)
-LAYER M5 ....... TOTAL Original Geometry Count = 451993  (595102)
+LAYER M4 ....... TOTAL Original Geometry Count = 541444  (853174)
+LAYER M5 ....... TOTAL Original Geometry Count = 451960  (593906)
 LAYER M6 ....... TOTAL Original Geometry Count = 620214  (647423)
 LAYER M7 ....... TOTAL Original Geometry Count = 586794  (612422)
 LAYER M2 ....... TOTAL Original Geometry Count = 1530007 (2725064)
-LAYER M3 ....... TOTAL Original Geometry Count = 1173155 (1958117)
+LAYER M3 ....... TOTAL Original Geometry Count = 1172471 (1922397)
 LAYER M8 ....... TOTAL Original Geometry Count = 337     (107914)
 LAYER V1 ....... TOTAL Original Geometry Count = 59476   (1008357)
 LAYER V2 ....... TOTAL Original Geometry Count = 2       (557114)
-LAYER V3 ....... TOTAL Original Geometry Count = 720     (229660)
-LAYER V4 ....... TOTAL Original Geometry Count = 37837   (157922)
+LAYER V3 ....... TOTAL Original Geometry Count = 2       (192816)
+LAYER V4 ....... TOTAL Original Geometry Count = 37802   (156718)
 LAYER V5 ....... TOTAL Original Geometry Count = 7086    (30116)
 LAYER V6 ....... TOTAL Original Geometry Count = 10661   (14840)
 LAYER V7 ....... TOTAL Original Geometry Count = 12      (257400)
@@ -269,16 +269,16 @@ RULECHECK V3.AUX.1 ................... NOT EXECUTED
 RULECHECK V3.M4.AUX.2 ................ NOT EXECUTED
 RULECHECK M4.W.1 ..................... TOTAL Result Count = 0    (0)
 RULECHECK M4.W.2 ..................... TOTAL Result Count = 0    (0)
-RULECHECK M4.W.3 ..................... TOTAL Result Count = 1000 (41033)
+RULECHECK M4.W.3 ..................... TOTAL Result Count = 0    (0)
 RULECHECK M4.W.4 ..................... TOTAL Result Count = 0    (0)
-RULECHECK M4.W.5 ..................... TOTAL Result Count = 0    (0)
+RULECHECK M4.W.5 ..................... TOTAL Result Count = 1000 (1000)
 RULECHECK M4.S.1 ..................... TOTAL Result Count = 0    (0)
-RULECHECK M4.S.2 ..................... TOTAL Result Count = 0    (0)
-RULECHECK M4.S.3 ..................... TOTAL Result Count = 0    (0)
-RULECHECK M4.S.4 ..................... TOTAL Result Count = 495  (495)
+RULECHECK M4.S.2 ..................... TOTAL Result Count = 6    (6)
+RULECHECK M4.S.3 ..................... TOTAL Result Count = 12   (12)
+RULECHECK M4.S.4 ..................... TOTAL Result Count = 494  (494)
 RULECHECK M4.S.5 ..................... TOTAL Result Count = 1000 (1000)
 RULECHECK M4.AUX.1 ................... TOTAL Result Count = 1000 (1000)
-RULECHECK M4.AUX.2 ................... TOTAL Result Count = 336  (336)
+RULECHECK M4.AUX.2 ................... TOTAL Result Count = 150  (150)
 RULECHECK M4.AUX.3 ................... TOTAL Result Count = 0    (0)
 RULECHECK M4.AUX.4 ................... NOT EXECUTED
 RULECHECK M5.W.1 ..................... TOTAL Result Count = 0    (0)
@@ -287,12 +287,12 @@ RULECHECK M5.W.3 ..................... TOTAL Result Count = 0    (0)
 RULECHECK M5.W.4 ..................... TOTAL Result Count = 0    (0)
 RULECHECK M5.W.5 ..................... TOTAL Result Count = 0    (0)
 RULECHECK M5.S.1 ..................... TOTAL Result Count = 0    (0)
-RULECHECK M5.S.2 ..................... TOTAL Result Count = 0    (0)
-RULECHECK M5.S.3 ..................... TOTAL Result Count = 0    (0)
-RULECHECK M5.S.4 ..................... TOTAL Result Count = 58   (58)
-RULECHECK M5.S.5 ..................... TOTAL Result Count = 281  (281)
+RULECHECK M5.S.2 ..................... TOTAL Result Count = 7    (7)
+RULECHECK M5.S.3 ..................... TOTAL Result Count = 4    (4)
+RULECHECK M5.S.4 ..................... TOTAL Result Count = 59   (59)
+RULECHECK M5.S.5 ..................... TOTAL Result Count = 282  (282)
 RULECHECK M5.AUX.1 ................... TOTAL Result Count = 1000 (1000)
-RULECHECK M5.AUX.2 ................... TOTAL Result Count = 1000 (1000)
+RULECHECK M5.AUX.2 ................... TOTAL Result Count = 326  (326)
 RULECHECK M5.AUX.3 ................... TOTAL Result Count = 0    (0)
 RULECHECK M5.AUX.4 ................... NOT EXECUTED
 RULECHECK M6.W.1 ..................... NOT EXECUTED
@@ -327,7 +327,7 @@ RULECHECK V4.W.1 ..................... TOTAL Result Count = 0    (0)
 RULECHECK V4.S.1 ..................... TOTAL Result Count = 0    (0)
 RULECHECK V4.S.2 ..................... TOTAL Result Count = 0    (0)
 RULECHECK V4.S.3 ..................... TOTAL Result Count = 0    (0)
-RULECHECK V4.M4.EN.1 ................. TOTAL Result Count = 260  (260)
+RULECHECK V4.M4.EN.1 ................. TOTAL Result Count = 1000 (1000)
 RULECHECK V4.M5.EN.2 ................. TOTAL Result Count = 1000 (1000)
 RULECHECK V4.AUX.1 ................... TOTAL Result Count = 0    (0)
 RULECHECK V4.M5.AUX.2 ................ TOTAL Result Count = 0    (0)
@@ -400,27 +400,27 @@ RULECHECK V9.AUX.1 ................... NOT EXECUTED
 ----------------------------------------------------------------------------------
 --- RULECHECK RESULTS STATISTICS (BY CELL)
 ---
-CELL srambank_256x4x32_6t122 ... TOTAL Result Count = 505  (40400)
-    RULECHECK M4.W.3 ........... TOTAL Result Count = 505  (40400)
-CELL srambank_128x4x20_6t122 ... TOTAL Result Count = 46   (184)
-    RULECHECK M4.W.3 ........... TOTAL Result Count = 46   (184)
-CELL top_soc ................... TOTAL Result Count = 6879 (6879)
-    RULECHECK M4.S.5 ........... TOTAL Result Count = 1000 (1000)
-    RULECHECK M4.AUX.1 ......... TOTAL Result Count = 1000 (1000)
-    RULECHECK M5.AUX.1 ......... TOTAL Result Count = 1000 (1000)
-    RULECHECK M4.S.4 ........... TOTAL Result Count = 495  (495)
-    RULECHECK M5.S.5 ........... TOTAL Result Count = 281  (281)
-    RULECHECK V4.M4.EN.1 ....... TOTAL Result Count = 260  (260)
-    RULECHECK M5.S.4 ........... TOTAL Result Count = 58   (58)
-    RULECHECK V4.M5.EN.2 ....... TOTAL Result Count = 1000 (1000)
-    RULECHECK M5.AUX.2 ......... TOTAL Result Count = 1000 (1000)
-    RULECHECK M4.W.3 ........... TOTAL Result Count = 449  (449)
-    RULECHECK M4.AUX.2 ......... TOTAL Result Count = 336  (336)
+CELL top_soc ............... TOTAL Result Count = 7340 (7340)
+    RULECHECK M4.W.5 ....... TOTAL Result Count = 1000 (1000)
+    RULECHECK M4.S.2 ....... TOTAL Result Count = 6    (6)
+    RULECHECK M4.S.5 ....... TOTAL Result Count = 1000 (1000)
+    RULECHECK M4.AUX.1 ..... TOTAL Result Count = 1000 (1000)
+    RULECHECK M5.S.2 ....... TOTAL Result Count = 7    (7)
+    RULECHECK M5.AUX.1 ..... TOTAL Result Count = 1000 (1000)
+    RULECHECK M4.S.3 ....... TOTAL Result Count = 12   (12)
+    RULECHECK M4.S.4 ....... TOTAL Result Count = 494  (494)
+    RULECHECK M5.S.5 ....... TOTAL Result Count = 282  (282)
+    RULECHECK V4.M4.EN.1 ... TOTAL Result Count = 1000 (1000)
+    RULECHECK V4.M5.EN.2 ... TOTAL Result Count = 1000 (1000)
+    RULECHECK M5.S.3 ....... TOTAL Result Count = 4    (4)
+    RULECHECK M5.S.4 ....... TOTAL Result Count = 59   (59)
+    RULECHECK M5.AUX.2 ..... TOTAL Result Count = 326  (326)
+    RULECHECK M4.AUX.2 ..... TOTAL Result Count = 150  (150)
 ----------------------------------------------------------------------------------
 --- SUMMARY
 ---
-TOTAL CPU Time:                  76709
-TOTAL REAL Time:                 62683
-TOTAL Original Layer Geometries: 6189965 (51097165)
+TOTAL CPU Time:                  79518
+TOTAL REAL Time:                 66253
+TOTAL Original Layer Geometries: 6188244 (51010177)
 TOTAL DRC RuleChecks Executed:   34
-TOTAL DRC Results Generated:     7430 (47463)
+TOTAL DRC Results Generated:     7340 (7340)

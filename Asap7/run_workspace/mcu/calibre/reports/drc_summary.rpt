@@ -1,0 +1,60 @@
+FAIL
+Calibre DRC top_soc - 2026-12-03 17:37
+  GDS     : /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu/innovus/outputs/top_soc.gds (2026-10-21 01:31)
+  deck    : /home/user1/Desktop/Script_Backend/Asap7/asap7/asap7sc7p5t_28/rul/calibreDRC.rul (run_drc/asap7_drc.rul: 6 lenh dac ta da comment)
+  exclude : EXCLUDE CELL srambank_256x4x32_6t122 srambank_128x4x20_6t122 (hop den SRAM, khong kiem ben trong)
+  dbu     : 2000 dbu/um (ban ghi UNITS cua GDS) = LAYOUT PRECISION, PRECISION deck 10000 (x5)
+  offset  : VAR_M4_YOFFSET=270: DEF TRACKS Y 39 STEP 48 LAYER M4 (UNITS 1000) = track dau 0.0390 um, rong day 240 x 0.1 nm - canh day khong nam tren luoi 24 nm: M4.AUX.1 va M4.AUX.2 khong the cung qua (VAR uu tien AUX.2)
+  offset  : VAR_M5_XOFFSET=240: DEF TRACKS X 36 STEP 48 LAYER M5 (UNITS 1000) = track dau 0.0360 um, rong day 240 x 0.1 nm
+  offset  : VAR_M6_YOFFSET=200: DEF TRACKS Y 36 STEP 64 LAYER M6 (UNITS 1000) = track dau 0.0360 um, rong day 320 x 0.1 nm - canh day khong nam tren luoi 32 nm: M6.AUX.1 va M6.AUX.2 khong the cung qua (VAR uu tien AUX.2)
+  offset  : VAR_M7_XOFFSET=200: DEF TRACKS X 36 STEP 64 LAYER M7 (UNITS 1000) = track dau 0.0360 um, rong day 320 x 0.1 nm - canh day khong nam tren luoi 32 nm: M7.AUX.1 va M7.AUX.2 khong the cung qua (VAR uu tien AUX.2)
+  magnify : AUTO -> 5 (dong '--- LAYOUT MAGNIFICATION' -> 'MAGNIFICATION:' cua log)
+  nhom    : (run_drc/groups.list; chay lai mot nhom: make drc DRC_GROUPS=<nhom>)
+    feol    153 rule  KHONG XONG (OPS COMPLETE = 375 OF 402 sau 0h03m, 149 rule da ra ket qua, so lay tu log): 1216 vi pham (1216 phang)
+    m1_m3    51 rule  CHUA CHAY (make drc DRC_GROUPS=m1_m3)
+    m4_m5    34 rule  xong sau 18h24m: 7340 vi pham (7340 phang)
+    m6_m7    42 rule  CHUA CHAY (make drc DRC_GROUPS=m6_m7)
+    m8_m9    50 rule  CHUA CHAY (make drc DRC_GROUPS=m8_m9)
+    aux4      4 rule  CHUA CHAY (make drc DRC_GROUPS=aux4)
+  ket qua : 8556 vi pham theo phan cap (8556 phang), 17 rule co vi pham / 183 rule co ket qua / 334 rule - CO NHOM CHUA XONG / CU, KHONG KET LUAN DUOC
+  chi tiet: reports/top_soc.<nhom>.drc.sum, run_drc/top_soc.<nhom>.drc.db (Calibre RVE), logs/calibre_drc_<nhom>.log
+  (*) = cham DRC MAXIMUM RESULTS 1000: so that co the lon hon
+
+Theo lop / nhom luat (so phang):
+  FIN              1000
+  GATE              216
+  M4               3662
+  M5               1678
+  V4               2000
+
+Rule co vi pham, giam dan theo so phang (phan cap / phang):
+  FIN.S.1                    1000*       1000   Exact vertical FIN pitch is 27 nm.
+  M4.W.5                     1000*       1000   Minimum horizontal width of M4 is 44 nm.
+  M4.S.5                     1000*       1000   Minimum parallel run length of two M4 layer polygons on adjacent
+  M4.AUX.1                   1000*       1000   M4 horizontal edges must be at a grid of 24 nm.
+  M5.AUX.1                   1000*       1000   M5 vertical edges must be at a grid of 24 nm.
+  V4.M4.EN.1                 1000*       1000   Minimum enclosure of V4 by M4 on at least two opposite sides is 11 nm.
+  V4.M5.EN.2                 1000*       1000   Minimum enclosure of V4 by M5 on two opposite sides is 11 nm.
+  M4.S.4                      494         494   Minimum tip-to-tip spacing between two M4 layer polygons——that
+  M5.AUX.2                    326         326   Minimum width M5 tracks must lie along the vertical routing tracks.
+  M5.S.5                      282         282   Minimum parallel run length of two M5 layer polygons on adjacent
+  GATE.S.3                    216         216   Every GATE (not cut by GCUT and not interacting with the layer SRAMDRC)
+  M4.AUX.2                    150         150   Minimum width M4 tracks must lie along the horizontal routing tracks.
+  M5.S.4                       59          59   Minimum tip-to-tip spacing between two M5 layer polygons——that
+  M4.S.3                       12          12   Minimum tip-to-tip spacing between two M4 layer polygons——that do not
+  M5.S.2                        7           7   Minimum vertical spacing between two M5 layer polygons'
+  M4.S.2                        6           6   Minimum horizontal spacing between two M4 layer polygons'
+  M5.S.3                        4           4   Minimum tip-to-tip spacing between two M5 layer polygons——that do not
+
+Cell co vi pham (10 cell nhieu nhat, so phan cap, chi nhom da xong; top_soc = hinh o muc top):
+  top_soc                                7340   M4.W.5=1000, M4.S.5=1000, M4.AUX.1=1000, M5.AUX.1=1000, V4.M4.EN.1=1000, V4.M5.EN.2=1000
+
+RUNTIME WARNINGS (20 dong dau moi nhom):
+  Maximum result count of 1000 exceeded in DRC RuleCheck M4.W.5.
+  Maximum result count of 1000 exceeded in DRC RuleCheck M4.S.5.
+  Maximum result count of 1000 exceeded in DRC RuleCheck M4.AUX.1.
+  Maximum result count of 1000 exceeded in DRC RuleCheck M5.AUX.1.
+  Maximum result count of 1000 exceeded in DRC RuleCheck V4.M4.EN.1.
+  Maximum result count of 1000 exceeded in DRC RuleCheck V4.M5.EN.2.
+
+So hinh goc theo lop (phang): GCUT 7127060, GATE 5689875, ACTIVE 664952, SDT 2123724, LISD 1997301, LIG 5526258, V0 8581403, M1 7380037, M4 853174, M5 593906, M6 647423, M7 612422, M2 2725064, M3 1922397, M8 107914, V1 1008357, V2 557114, V3 192816, V4 156718, V5 30116, V6 14840, V7 257400, M9 86656, V8 2153250

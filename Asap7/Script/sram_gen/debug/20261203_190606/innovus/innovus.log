@@ -1,0 +1,207 @@
+sh: 1: Syntax error: Bad fd number
+
+Cadence Innovus(TM) Implementation System.
+Copyright 2024 Cadence Design Systems, Inc. All rights reserved worldwide.
+
+Version:	v23.14-s088_1, built Fri Feb 28 12:25:44 PST 2025
+Options:	-no_gui -files run.tcl 
+Date:		Thu Dec  3 19:06:37 2026
+Host:		user1-EliteMini (x86_64 w/Linux 7.0.0-44-generic) (6cores*12cpus*AMD Ryzen 5 7545U 1024KB)
+OS:		Ubuntu 26.04.1 LTS
+
+License:
+		[19:06:38.206298] Configured Lic search path (23.02-s006): 5280@192.168.32.10:1700@192.168.32.10
+
+		invs	Innovus Implementation System	23.1	checkout succeeded
+		8 CPU jobs allowed with the current license(s). Use setMultiCpuUsage to set your required CPU count.
+Create and set the environment variable TMPDIR to /home/user1/Desktop/OpenFinRAM/build/tmp/innovus_20261203_190606/innovus_temp_2106287_2be703e4-6684-4fe0-8ff8-969df7aba11b_user1-EliteMini_user1_omnSch.
+
+Change the soft stacksize limit to 0.2%RAM (26 mbytes). Set global soft_stack_size_limit to change the value.
+Info: Process UID = 2106287 / 2be703e4-6684-4fe0-8ff8-969df7aba11b / uo34YytEUX
+source /Cadence/DDI/INNOVUS231/tools.lnx86/../etc/synth/attr_def/plus_attr_defs.tcl
+Loading attribute definitions from mini dummy db...
+Info: Defined 24215 Synthesis attributes
+Info: Skipped defining 360 Synthesis attributes already defined in Innovus
+source /Cadence/DDI/INNOVUS231/tools.lnx86/../etc/synth/attr_def/plus_msg_defs.tcl
+
+**INFO:  MMMC transition support version v31-84 
+
+[INFO] Loading PVS 21.12 fill procedures
+**WARN: Tk package not loaded. The PVS fill DRC monitor is disabled.
+Sourcing file "run.tcl" ...
+innovus 1> source run.tcl
+Setting releaseMultiCpuLicenseMode to false.
+The timeout for a remote job to respond is 3600 seconds.
+Submit command for task runs will be: local
+#% Begin Load MMMC data ... (date=12/03 19:06:56, mem=1756.0M)
+#% End Load MMMC data ... (date=12/03 19:06:56, total cpu=0:00:00.0, real=0:00:00.0, peak res=1757.4M, current mem=1757.4M)
+
+Loading LEF file /home/user1/Desktop/OpenFinRAM/build/tech/lef/asap7_tech.lef ...
+
+Loading LEF file /home/user1/Desktop/OpenFinRAM/build/tech/lef/asap7sc7p5t_28_R.lef ...
+**WARN: (IMPLF-108):	There is no overlap layer defined in any LEF file
+so you are unable to create rectilinear partition in a hierarchical flow.
+Set DBUPerIGU to M1 pitch 36.
+[19:07:15.241202] Periodic Lic check successful
+[19:07:15.765505] Feature usage summary:
+[19:07:15.765505] Innovus_Impl_System
+[19:07:15.765506] Innovus_3nm_Opt
+
+(#124) This command "init_design" required an extra checkout of license invs_3nm.
+Additional license(s) checked out: 1 'invs_3nm' (Innovus_3nm_Opt; INVS03; 23.1) license(s)
+
+##  Check design process and node:  
+##  Both design process and tech node are not set.
+
+Loading view definition file from Default.view
+Starting library reading in 'Multi-threaded flow' (with '8' threads)
+Reading AllLib timing library /home/user1/Desktop/OpenFinRAM/build/tech/lib/asap7sc7p5t_AO_RVT_TT.lib.
+Read 42 cells in library asap7sc7p5t_AO_RVT_TT.
+Reading AllLib timing library /home/user1/Desktop/OpenFinRAM/build/tech/lib/asap7sc7p5t_INVBUF_RVT_TT.lib.
+Read 37 cells in library asap7sc7p5t_INVBUF_RVT_TT.
+Reading AllLib timing library /home/user1/Desktop/OpenFinRAM/build/tech/lib/asap7sc7p5t_OA_RVT_TT.lib.
+Read 34 cells in library asap7sc7p5t_OA_RVT_TT.
+Reading AllLib timing library /home/user1/Desktop/OpenFinRAM/build/tech/lib/asap7sc7p5t_SEQ_RVT_TT.lib.
+**WARN: (TECHLIB-302):	No function defined for cell 'ICGx8DC_ASAP7_75t_R'. The cell will only be used for analysis. (File /home/user1/Desktop/OpenFinRAM/build/tech/lib/asap7sc7p5t_SEQ_RVT_TT.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'ICGx6p67DC_ASAP7_75t_R'. The cell will only be used for analysis. (File /home/user1/Desktop/OpenFinRAM/build/tech/lib/asap7sc7p5t_SEQ_RVT_TT.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'ICGx5p33DC_ASAP7_75t_R'. The cell will only be used for analysis. (File /home/user1/Desktop/OpenFinRAM/build/tech/lib/asap7sc7p5t_SEQ_RVT_TT.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'ICGx5_ASAP7_75t_R'. The cell will only be used for analysis. (File /home/user1/Desktop/OpenFinRAM/build/tech/lib/asap7sc7p5t_SEQ_RVT_TT.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'ICGx4_ASAP7_75t_R'. The cell will only be used for analysis. (File /home/user1/Desktop/OpenFinRAM/build/tech/lib/asap7sc7p5t_SEQ_RVT_TT.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'ICGx4DC_ASAP7_75t_R'. The cell will only be used for analysis. (File /home/user1/Desktop/OpenFinRAM/build/tech/lib/asap7sc7p5t_SEQ_RVT_TT.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'ICGx3_ASAP7_75t_R'. The cell will only be used for analysis. (File /home/user1/Desktop/OpenFinRAM/build/tech/lib/asap7sc7p5t_SEQ_RVT_TT.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'ICGx2p67DC_ASAP7_75t_R'. The cell will only be used for analysis. (File /home/user1/Desktop/OpenFinRAM/build/tech/lib/asap7sc7p5t_SEQ_RVT_TT.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'ICGx2_ASAP7_75t_R'. The cell will only be used for analysis. (File /home/user1/Desktop/OpenFinRAM/build/tech/lib/asap7sc7p5t_SEQ_RVT_TT.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'ICGx1_ASAP7_75t_R'. The cell will only be used for analysis. (File /home/user1/Desktop/OpenFinRAM/build/tech/lib/asap7sc7p5t_SEQ_RVT_TT.lib)
+Read 33 cells in library asap7sc7p5t_SEQ_RVT_TT.
+Reading AllLib timing library /home/user1/Desktop/OpenFinRAM/build/tech/lib/asap7sc7p5t_SIMPLE_RVT_TT.lib.
+Read 56 cells in library asap7sc7p5t_SIMPLE_RVT_TT.
+Library reading multithread flow ended.
+*** End library_loading (cpu=0.09min, real=0.02min, mem=551.1M, fe_cpu=0.35min, fe_real=0.65min, fe_mem=2314.5M) ***
+#% Begin Load netlist data ... (date=12/03 19:07:16, mem=1795.3M)
+*** Begin netlist parsing (mem=2314.5M) ***
+Created 202 new cells from 5 timing libraries.
+Reading netlist ...
+Backslashed names will retain backslash and a trailing blank character.
+Reading verilog netlist '/home/user1/Desktop/OpenFinRAM/build/tmp/syn_20261203_190606/netlist.v'
+
+*** Memory Usage v#2 (Current mem = 2314.504M, initial mem = 839.699M) ***
+*** End netlist parsing (cpu=0:00:00.0, real=0:00:00.0, mem=2314.5M) ***
+#% End Load netlist data ... (date=12/03 19:07:16, total cpu=0:00:00.1, real=0:00:00.0, peak res=1830.1M, current mem=1830.1M)
+Set top cell to ctrl_decode.
+Hooked 202 DB cells to tlib cells.
+Starting recursive module instantiation check.
+No recursion found.
+Building hierarchical netlist for Cell ctrl_decode ...
+***** UseNewTieNetMode *****.
+*** Netlist is unique.
+Set DBUPerIGU to techSite asap7sc7p5t width 54.
+** info: there are 213 modules.
+** info: there are 409 stdCell insts.
+** info: there are 409 stdCell insts with at least one signal pin.
+
+*** Memory Usage v#2 (Current mem = 2314.504M, initial mem = 839.699M) ***
+
+Honor LEF defined pitches for advanced node
+Start create_tracks
+Extraction setup Started for TopCell ctrl_decode 
+Initializing multi-corner RC extraction with 1 active RC Corners ...
+Captable file(s) not specified in multi-corner setup. PreRoute extraction will use technology file. For postRoute extraction, default value for effort level would be 'medium' and effort level 'low' would not be allowed.
+Generating auto layer map file.
+Importing multi-corner technology file(s) for preRoute extraction...
+/home/user1/Desktop/OpenFinRAM/build/tech/qrc/qrcTechFile_typ03_unscaledV02
+Generating auto layer map file.
+Completed (cpu: 0:00:07.0 real: 0:00:32.0)
+Set Shrink Factor to 1.00000
+Summary of Active RC-Corners : 
+ 
+ Analysis View: typical_view
+    RC-Corner Name        : typical_rc
+    RC-Corner Index       : 0
+    RC-Corner Temperature : 25 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PreRoute Res Factor         : 1
+    RC-Corner PreRoute Cap Factor         : 1
+    RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+    RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+    RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+    RC-Corner PreRoute Clock Res Factor   : 1	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PostRoute Clock coupling capacitance Factor : 1 {1 1 1} 
+    RC-Corner Technology file: '/home/user1/Desktop/OpenFinRAM/build/tech/qrc/qrcTechFile_typ03_unscaledV02'
+Updating RC Grid density data for preRoute extraction ...
+Initializing multi-corner resistance tables ...
+Default value for postRoute extraction mode's effortLevel (-effortLevel option of setExtractRCMode) changed to 'medium'.
+*Info: initialize multi-corner CTS.
+Multithreaded Timing Analysis is initialized with 8 threads
+
+Reading timing constraints file '/home/user1/Desktop/OpenFinRAM/build/tmp/syn_20261203_190606/timing.sdc' ...
+Current (total cpu=0:00:29.3, real=0:01:13, peak res=10974.8M, current mem=541.7M)
+**WARN: (TCLCMD-1461):	Skipped unsupported command: set_units (File /home/user1/Desktop/OpenFinRAM/build/tmp/syn_20261203_190606/timing.sdc, Line 9).
+
+**WARN: (TCLCMD-1461):	Skipped unsupported command: set_units (File /home/user1/Desktop/OpenFinRAM/build/tmp/syn_20261203_190606/timing.sdc, Line 10).
+
+ctrl_decode
+INFO (CTE): Reading of timing constraints file /home/user1/Desktop/OpenFinRAM/build/tmp/syn_20261203_190606/timing.sdc completed, with 2 WARNING
+Ending "Constraint file reading stats" (total cpu=0:00:00.1, real=0:00:01.0, peak res=577.1M, current mem=577.1M)
+Current (total cpu=0:00:29.4, real=0:01:14, peak res=10974.8M, current mem=577.1M)
+Total number of combinational cells: 169
+Total number of sequential cells: 33
+Total number of tristate cells: 0
+Total number of level shifter cells: 0
+Total number of power gating cells: 0
+Total number of isolation cells: 0
+Total number of power switch cells: 0
+Total number of pulse generator cells: 0
+Total number of always on buffers: 0
+Total number of retention cells: 0
+Total number of physical cells: 0
+List of usable buffers: BUFx10_ASAP7_75t_R BUFx12_ASAP7_75t_R BUFx12f_ASAP7_75t_R BUFx16f_ASAP7_75t_R BUFx24_ASAP7_75t_R BUFx2_ASAP7_75t_R BUFx3_ASAP7_75t_R BUFx4_ASAP7_75t_R BUFx5_ASAP7_75t_R BUFx4f_ASAP7_75t_R BUFx6f_ASAP7_75t_R BUFx8_ASAP7_75t_R HB1xp67_ASAP7_75t_R HB2xp67_ASAP7_75t_R
+Total number of usable buffers: 14
+List of unusable buffers:
+Total number of unusable buffers: 0
+List of usable inverters: CKINVDCx10_ASAP7_75t_R CKINVDCx12_ASAP7_75t_R CKINVDCx11_ASAP7_75t_R CKINVDCx14_ASAP7_75t_R CKINVDCx16_ASAP7_75t_R CKINVDCx20_ASAP7_75t_R CKINVDCx8_ASAP7_75t_R CKINVDCx5p33_ASAP7_75t_R CKINVDCx6p67_ASAP7_75t_R CKINVDCx9p33_ASAP7_75t_R INVx11_ASAP7_75t_R INVx13_ASAP7_75t_R INVx1_ASAP7_75t_R INVx2_ASAP7_75t_R INVx3_ASAP7_75t_R INVx4_ASAP7_75t_R INVx5_ASAP7_75t_R INVx6_ASAP7_75t_R INVx8_ASAP7_75t_R INVxp67_ASAP7_75t_R INVxp33_ASAP7_75t_R
+Total number of usable inverters: 21
+List of unusable inverters:
+Total number of unusable inverters: 0
+List of identified usable delay cells: HB3xp67_ASAP7_75t_R HB4xp67_ASAP7_75t_R
+Total number of identified usable delay cells: 2
+List of identified unusable delay cells:
+Total number of identified unusable delay cells: 0
+
+*** Summary of all messages that are not suppressed in this session:
+Severity  ID               Count  Summary                                  
+WARNING   IMPLF-108            1  There is no overlap layer defined in any...
+WARNING   TCLCMD-1461          2  Skipped unsupported command: %s          
+WARNING   TECHLIB-302         10  No function defined for cell '%s'. The c...
+*** Message Summary: 13 warning(s), 0 error(s)
+
+
+Honor LEF defined pitches for advanced node
+Start create_tracks
+**WARN: (IMPFP-325):	Floorplan of the design is resized. All current floorplan objects are automatically derived based on specified new floorplan. This may change blocks, fixed standard cells, existing routes and blockages.
+For 112 new insts, Inserted 112 well-taps <TAPCELL_ASAP7_75t_R> cells (prefix WELLTAP).
+**ERROR: (IMPSYC-109):	Net 'wlt[0]' was not found.
+**ERROR: (IMPSYT-6692):	Invalid return code while executing 'run.tcl' was returned and script processing was stopped. Review the following error in 'run.tcl' then restart.
+Error info: run.tcl: 
+    while executing
+"createPhysicalPin wlt[0] -allowOutsideBoundary -layer 3 -rect 0.207 -0.150 0.225 15.270"
+    (file "run.tcl" line 39)
+    invoked from within
+"::se_source_orig run.tcl"
+    ("uplevel" body line 1)
+    invoked from within
+"uplevel [concat ::se_source_orig  $args] "
+    (procedure "source" line 225)
+    invoked from within
+"source run.tcl"
+    invoked from within
+"::se::run_command_from_console "source run.tcl""
+    ("eval" body line 1)
+    invoked from within
+"eval {::se::run_command_from_console "source run.tcl"}"
+    (in namespace inscope "::" script line 1)
+    invoked from within
+"namespace inscope :: eval "::se::run_command_from_console \"source $fileName\""".
+innovus 2> 

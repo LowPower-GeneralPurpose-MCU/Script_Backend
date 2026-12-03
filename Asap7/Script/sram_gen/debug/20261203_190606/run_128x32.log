@@ -1,0 +1,85 @@
+2026-12-03 19:06:06.082 INFO  [2103394] [main@52] Starting OpenFinRAM application
+2026-12-03 19:06:06.085 DEBUG [2103394] [parseMainCliOptions@162] Configuration: num_wls=128, num_data_bits=32, num_banks=1, single_port=1, skip_characterization=1, output_sp_name=sram.sp, output_gds_name=sram.gds, spice_only=0, use_yosys=0, use_openroad=0, openroad_path=openroad, platform_path=openroad/platform/asap7
+2026-12-03 19:06:06.085 INFO  [2103394] [main@58] === Generating SPICE Netlist ===
+2026-12-03 19:06:06.085 DEBUG [2103394] [OpenFinRAM::SpiceGenerator::generate@496] Creating tmp directory: /home/user1/Desktop/OpenFinRAM/build/tmp
+2026-12-03 19:06:06.085 DEBUG [2103394] [OpenFinRAM::SpiceGenerator::generate_spice_content@439] Generating single-port SRAM SPICE netlist...
+2026-12-03 19:06:06.087 INFO  [2103394] [OpenFinRAM::SpiceGenerator::generate@520] ✓ Generated SPICE netlist: /home/user1/Desktop/OpenFinRAM/build/tmp/sram_colgrp_20261203_190606.sp
+2026-12-03 19:06:06.087 INFO  [2103394] [OpenFinRAM::SpiceGenerator::generate@521]   Number of wordlines: 128
+2026-12-03 19:06:06.087 INFO  [2103394] [OpenFinRAM::SpiceGenerator::generate@522]   Number of data bits: 16
+2026-12-03 19:06:06.087 INFO  [2103394] [OpenFinRAM::SpiceGenerator::generate@523]   Number of banks: 1
+2026-12-03 19:06:06.087 INFO  [2103394] [main@61] SPICE netlist generation completed successfully.
+2026-12-03 19:06:06.087 DEBUG [2103394] [SynthesisManager::SynthesisManager@36] Creating synthesis directory: /home/user1/Desktop/OpenFinRAM/build/tmp/syn_20261203_190606
+2026-12-03 19:06:06.087 DEBUG [2103394] [SynthesisManager::run_synthesis@218] ######################################################################
+2026-12-03 19:06:06.087 DEBUG [2103394] [SynthesisManager::run_synthesis@219] # Parameterized Design Synthesis Flow
+2026-12-03 19:06:06.087 DEBUG [2103394] [SynthesisManager::run_synthesis@220] ######################################################################
+2026-12-03 19:06:06.087 DEBUG [2103394] [SynthesisManager::predict_capacitance@255] ======================================================================
+2026-12-03 19:06:06.087 DEBUG [2103394] [SynthesisManager::predict_capacitance@256] Predicting Capacitance using Statistical Model
+2026-12-03 19:06:06.087 DEBUG [2103394] [SynthesisManager::predict_capacitance@257] ======================================================================
+2026-12-03 19:06:06.087 DEBUG [2103394] [SynthesisManager::predict_capacitance@259]   Configuration: num_wls * 2=256, num_data_bits=32
+2026-12-03 19:06:06.087 DEBUG [2103394] [SynthesisManager::predict_capacitance@281] 
+  Predicted Capacitances:
+2026-12-03 19:06:06.087 DEBUG [2103394] [SynthesisManager::predict_capacitance@291]     blprechtn           : 0.001299 pF
+2026-12-03 19:06:06.087 DEBUG [2103394] [SynthesisManager::predict_capacitance@291]     blprechbn           : 0.001299 pF
+2026-12-03 19:06:06.087 DEBUG [2103394] [SynthesisManager::predict_capacitance@291]     sae                 : 0.001557 pF
+2026-12-03 19:06:06.087 DEBUG [2103394] [SynthesisManager::predict_capacitance@291]     saprechn            : 0.001557 pF
+2026-12-03 19:06:06.087 DEBUG [2103394] [SynthesisManager::predict_capacitance@291]     oeb_out             : 0.001557 pF
+2026-12-03 19:06:06.087 DEBUG [2103394] [SynthesisManager::predict_capacitance@291]     oe_out              : 0.001557 pF
+2026-12-03 19:06:06.087 DEBUG [2103394] [SynthesisManager::predict_capacitance@291]     wlt                 : 0.001176 pF
+2026-12-03 19:06:06.087 DEBUG [2103394] [SynthesisManager::predict_capacitance@291]     wlb                 : 0.001176 pF
+2026-12-03 19:06:06.087 DEBUG [2103394] [SynthesisManager::predict_capacitance@291]     wrena               : 0.001086 pF
+2026-12-03 19:06:06.087 DEBUG [2103394] [SynthesisManager::predict_capacitance@291]     wrenan              : 0.001086 pF
+2026-12-03 19:06:06.087 DEBUG [2103394] [SynthesisManager::predict_capacitance@291]     yselt               : 0.000734 pF
+2026-12-03 19:06:06.087 DEBUG [2103394] [SynthesisManager::predict_capacitance@291]     yseltn              : 0.000734 pF
+2026-12-03 19:06:06.087 DEBUG [2103394] [SynthesisManager::predict_capacitance@291]     yselb               : 0.000734 pF
+2026-12-03 19:06:06.087 DEBUG [2103394] [SynthesisManager::predict_capacitance@291]     yselbn              : 0.000734 pF
+2026-12-03 19:06:06.087 DEBUG [2103394] [SynthesisManager::generate_synthesis_script@117] ======================================================================
+2026-12-03 19:06:06.087 DEBUG [2103394] [SynthesisManager::generate_synthesis_script@118] Generating Synthesis Script
+2026-12-03 19:06:06.087 DEBUG [2103394] [SynthesisManager::generate_synthesis_script@119] ======================================================================
+2026-12-03 19:06:06.087 DEBUG [2103394] [SynthesisManager::run_design_compiler@145] 
+======================================================================
+2026-12-03 19:06:06.087 DEBUG [2103394] [SynthesisManager::run_design_compiler@146] Running Design Compiler
+2026-12-03 19:06:06.087 DEBUG [2103394] [SynthesisManager::run_design_compiler@147] ======================================================================
+2026-12-03 19:06:06.087 DEBUG [2103394] [SynthesisManager::run_design_compiler@162]   ▶ Running: tcsh -c 'cd /home/user1/Desktop/OpenFinRAM/build/tmp/syn_20261203_190606 && dc_shell -f syn_auto.tcl -output_log_file syn_auto.log' > /dev/null 2>&1
+2026-12-03 19:06:33.190 DEBUG [2103394] [SynthesisManager::run_design_compiler@172]   ✓ Design Compiler completed successfully
+2026-12-03 19:06:33.190 DEBUG [2103394] [SynthesisManager::verify_synthesis_output@177] 
+======================================================================
+2026-12-03 19:06:33.190 DEBUG [2103394] [SynthesisManager::verify_synthesis_output@178] Verifying Synthesis Output
+2026-12-03 19:06:33.190 DEBUG [2103394] [SynthesisManager::verify_synthesis_output@179] ======================================================================
+2026-12-03 19:06:33.190 DEBUG [2103394] [SynthesisManager::verify_synthesis_output@207]   ✓ Netlist generated successfully
+2026-12-03 19:06:33.190 DEBUG [2103394] [SynthesisManager::verify_synthesis_output@208]   → /home/user1/Desktop/OpenFinRAM/build/tmp/syn_20261203_190606/netlist.v
+2026-12-03 19:06:33.190 DEBUG [2103394] [SynthesisManager::verify_synthesis_output@209]   File size: 33882 bytes
+2026-12-03 19:06:33.190 DEBUG [2103394] [SynthesisManager::fix_assign_statements@308] 
+======================================================================
+2026-12-03 19:06:33.190 DEBUG [2103394] [SynthesisManager::fix_assign_statements@309] Checking and Fixing Assign Statements
+2026-12-03 19:06:33.190 DEBUG [2103394] [SynthesisManager::fix_assign_statements@310] ======================================================================
+2026-12-03 19:06:33.190 DEBUG [2103394] [SynthesisManager::fix_assign_statements@356]   ⚠ Found 1 assign statement(s)
+2026-12-03 19:06:33.190 DEBUG [2103394] [SynthesisManager::fix_assign_statements@357]   Converting to HB1xp67_ASAP7_75t_R buffers...
+2026-12-03 19:06:33.190 DEBUG [2103394] [SynthesisManager::fix_assign_statements@429]   • Line 40: saprechn[0] = sae → u_buf_assign_0
+2026-12-03 19:06:33.194 DEBUG [2103394] [SynthesisManager::fix_assign_statements@443]   ✓ Created backup: /home/user1/Desktop/OpenFinRAM/build/tmp/syn_20261203_190606/netlist.v.backup
+2026-12-03 19:06:33.195 DEBUG [2103394] [SynthesisManager::fix_assign_statements@458]   ✓ Fixed 1 assign statement(s)
+2026-12-03 19:06:33.195 DEBUG [2103394] [SynthesisManager::fix_assign_statements@459]   → Updated netlist: /home/user1/Desktop/OpenFinRAM/build/tmp/syn_20261203_190606/netlist.v
+2026-12-03 19:06:33.195 DEBUG [2103394] [SynthesisManager::run_synthesis@247] ======================================================================
+2026-12-03 19:06:33.195 DEBUG [2103394] [SynthesisManager::run_synthesis@248] ✓ Synthesis Complete
+2026-12-03 19:06:33.195 DEBUG [2103394] [SynthesisManager::run_synthesis@249] ======================================================================
+2026-12-03 19:06:33.195 INFO  [2103394] [OpenFinRAM::InnovusTclGenerator::parse_qor_report@157] Parsed QoR report successfully:
+2026-12-03 19:06:33.195 INFO  [2103394] [OpenFinRAM::InnovusTclGenerator::parse_qor_report@158]   Cell Area: 408 um^2
+2026-12-03 19:06:33.196 DEBUG [2103394] [InnovusManager::run_innovus_flow@32] Creating Innovus output directory: /home/user1/Desktop/OpenFinRAM/build/tmp/innovus_20261203_190606
+2026-12-03 19:06:33.196 INFO  [2103394] [OpenFinRAM::InnovusTclGenerator::calculate_floorplan_height@200] Initial utilization 98.1879% exceeds maximum 90%, increasing height...
+2026-12-03 19:06:33.196 INFO  [2103394] [OpenFinRAM::InnovusTclGenerator::calculate_floorplan_height@214] Calculated floorplan height:
+2026-12-03 19:06:33.196 INFO  [2103394] [OpenFinRAM::InnovusTclGenerator::calculate_floorplan_height@215]   Cell Area: 408 um^2
+2026-12-03 19:06:33.196 INFO  [2103394] [OpenFinRAM::InnovusTclGenerator::calculate_floorplan_height@216]   Width: 30.78 um
+2026-12-03 19:06:33.196 INFO  [2103394] [OpenFinRAM::InnovusTclGenerator::calculate_floorplan_height@217]   Min Height: 13.2554 um
+2026-12-03 19:06:33.196 INFO  [2103394] [OpenFinRAM::InnovusTclGenerator::calculate_floorplan_height@218]   Aligned Height: 15.12 um (56 rows)
+2026-12-03 19:06:33.196 INFO  [2103394] [OpenFinRAM::InnovusTclGenerator::calculate_floorplan_height@220]   Utilization: 87.6677 %
+2026-12-03 19:06:33.196 INFO  [2103394] [OpenFinRAM::InnovusTclGenerator::generate_run_tcl@296] Output directory ready: /home/user1/Desktop/OpenFinRAM/build/tmp/innovus_20261203_190606
+2026-12-03 19:06:33.196 INFO  [2103394] [OpenFinRAM::InnovusTclGenerator::generate_run_tcl@537] Generated 128 WLT pins, 128 WLB pins, 4 ysel pins per group
+2026-12-03 19:06:33.196 INFO  [2103394] [OpenFinRAM::InnovusTclGenerator::generate_run_tcl@744] Generated run.tcl: /home/user1/Desktop/OpenFinRAM/build/tmp/innovus_20261203_190606/run.tcl
+2026-12-03 19:06:33.196 INFO  [2103394] [OpenFinRAM::InnovusTclGenerator::generate_run_tcl@745]   Design: ctrl_decode
+2026-12-03 19:06:33.196 INFO  [2103394] [OpenFinRAM::InnovusTclGenerator::generate_run_tcl@746]   Floorplan: 30.78 x 15.12 um
+2026-12-03 19:06:33.196 INFO  [2103394] [OpenFinRAM::InnovusTclGenerator::generate_run_tcl@747]   Site: asap7sc7p5t (height: 0.27 um)
+2026-12-03 19:06:33.196 INFO  [2103394] [InnovusManager::run_innovus_flow@62] run.tcl generated successfully at: /home/user1/Desktop/OpenFinRAM/build/tmp/innovus_20261203_190606/run.tcl
+2026-12-03 19:06:33.196 INFO  [2103394] [OpenFinRAM::InnovusTclGenerator::run_innovus@865] Running Innovus...
+2026-12-03 19:06:33.196 INFO  [2103394] [OpenFinRAM::InnovusTclGenerator::run_innovus@866]   TCL file: /home/user1/Desktop/OpenFinRAM/build/tmp/innovus_20261203_190606/run.tcl
+2026-12-03 19:06:33.196 INFO  [2103394] [OpenFinRAM::InnovusTclGenerator::run_innovus@867]   Work directory: /home/user1/Desktop/OpenFinRAM/build/tmp/innovus_20261203_190606
+2026-12-03 19:06:33.196 INFO  [2103394] [OpenFinRAM::InnovusTclGenerator::run_innovus@868]   Log file: /home/user1/Desktop/OpenFinRAM/build/tmp/innovus_20261203_190606/innovus.log
+2026-12-03 19:06:33.196 INFO  [2103394] [OpenFinRAM::InnovusTclGenerator::run_innovus@876] Executing command: tcsh -c 'cd /home/user1/Desktop/OpenFinRAM/build/tmp/innovus_20261203_190606 && innovus -no_gui -files run.tcl' > /home/user1/Desktop/OpenFinRAM/build/tmp/innovus_20261203_190606/innovus.log 2>&1
