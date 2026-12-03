@@ -1,0 +1,66 @@
+#!/bin/bash
+# Fake dc_shell for OpenFinRAM: runs Cadence Genus instead of Synopsys DC.
+# OpenFinRAM calls:  dc_shell -f syn_auto.tcl -output_log_file syn_auto.log
+# (cwd = <build>/tmp/syn_<timestamp>).  Outputs required by later steps:
+#   netlist.v, timing.sdc, qor_report.txt (with a "Cell Area:" line).
+# Usage: export PATH=/path/to/openfinram_genus:$PATH  before ./OpenFinRAM
+
+DC_TCL=""; LOG="syn_auto.log"
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -f) DC_TCL="$2"; shift 2 ;;
+    -output_log_file) LOG="$2"; shift 2 ;;
+    *) shift ;;
+  esac
+done
+[ -f "$DC_TCL" ] || { echo "dc_shell-shim: no -f script" >&2; exit 1; }
+
+SYN=$(pwd)
+BUILD=$(cd "$SYN/../.." && pwd)
+TECH="$BUILD/tech"
+if grep -q verilog_dp "$DC_TCL"; then RTL="$TECH/verilog_dp"; else RTL="$TECH/verilog_sp"; fi
+
+# elaborate ctrl_decode -parameters "A=1,B=2"  ->  {{A 1} {B 2}}
+PARAMS=$(grep -oE 'elaborate +ctrl_decode +-parameters +"[^"]*"' "$DC_TCL" | sed -E 's/.*"([^"]*)"/\1/')
+GPARAMS=""
+IFS=',' read -ra KV <<< "$PARAMS"
+for kv in "${KV[@]}"; do
+  k=$(echo "${kv%%=*}" | tr -d ' '); v=$(echo "${kv#*=}" | tr -d ' ')
+  [ -n "$k" ] && GPARAMS="$GPARAMS {$k $v}"
+done
+
+PERIOD=$(grep -oE 'create_clock[^#]*-period +[0-9.]+' "$DC_TCL" | grep -oE '[0-9.]+$' | head -1)
+PERIOD=${PERIOD:-0.2}
+DONT_USE=$(grep -oE 'set_dont_use[^#]*' "$DC_TCL" | grep -oE '/[A-Za-z0-9_]+' | tr -d '/' | sort -u | tr '\n' ' ')
+LIBS=$(ls "$TECH"/lib/asap7sc7p5t_*_RVT_TT.lib* 2>/dev/null | tr '\n' ' ')
+RTL_FILES=$(grep -oE 'analyze[^{]*\{[^}]*\}' "$DC_TCL" | sed -E 's/.*\{([^}]*)\}/\1/')
+RTL_FILES=${RTL_FILES:-"sram_control.v delay_cell.v"}
+
+cat > "$SYN/genus_shim.tcl" <<EOF
+set_db init_hdl_search_path {$RTL}
+read_libs {$LIBS}
+read_hdl -sv {$RTL_FILES}
+elaborate ctrl_decode -parameters {$GPARAMS}
+catch { rename_obj [get_db designs] ctrl_decode }
+create_clock -name clk -period $PERIOD [get_ports clk]
+set_clock_uncertainty 0.02 [get_clocks clk]
+set_input_transition 0.01 [all_inputs]
+foreach c {$DONT_USE} { catch { set_db [get_db lib_cells */\$c] .dont_use true } }
+syn_generic
+syn_map
+syn_opt
+catch { ungroup -all -flatten }
+catch { update_names -verilog }
+report_area > $SYN/genus_area.rpt
+write_hdl > $SYN/netlist.v
+write_sdc > $SYN/timing.sdc
+exit
+EOF
+
+genus -no_gui -files "$SYN/genus_shim.tcl" -log "$SYN/genus_shim" > "$SYN/$LOG" 2>&1
+[ -s "$SYN/netlist.v" ] || { echo "dc_shell-shim: Genus produced no netlist, see $SYN/$LOG" >&2; exit 1; }
+
+# DC-style QoR line for OpenFinRAM's parse_qor_report
+AREA=$(awk '$1 ~ /^ctrl_decode/ && NF >= 3 {print $3; exit}' "$SYN/genus_area.rpt")
+echo "  Cell Area:                 ${AREA:-0}" > "$SYN/qor_report.txt"
+exit 0
