@@ -302,8 +302,20 @@ if {$MULTI_VT} {
 # ------------------------------------------------------------------------
 # ASAP7: RingOscillator instantiate thang cell chuan. SYNTHESIS: bo monitor mo phong.
 
+# MCU_UPF (MCU_POWER_INTENT=1): pd_iso_cell thanh day noi, pd_power_switch giu
+# cho BUFx2 cho net ack - isolation that do commit_power_intent chen o duoi.
+set HDL_DEFINES {ASAP7 SYNTHESIS}
+if {$MCU_POWER_INTENT} {
+    lappend HDL_DEFINES MCU_UPF
+    foreach required [concat [list $MCU_UPF_FILE] $LP_CELL_LIBS [list $LP_CELL_LEF]] {
+        if {![file isfile $required]} {
+            error "MCU_POWER_INTENT=1 nhung thieu [file normalize $required]\
+ (upf/cells: python3 gen_lp_cells.py) - hoac export MCU_POWER_INTENT=0"
+        }
+    }
+}
 foreach rtl $RTL_FILES {
-    read_hdl -define {ASAP7 SYNTHESIS} $rtl
+    read_hdl -define $HDL_DEFINES $rtl
 }
 elaborate $TOP
 uniquify $TOP
@@ -319,6 +331,14 @@ set PRESERVE_MODULES {
     RingOscillator xilinx_not xilinx_nand
     xilinx_primitive_not xilinx_primitive_nand
     puf_ro_cell puf_nand puf_not puf_counter
+}
+# Power intent: ranh gioi mien (pd_acc) va hai khoi dieu khien phai con la
+# hierarchy - UPF tro toi u_pd_acc, Innovus KHOI 8B tro toi u_sw_acc/u_ack_ph
+# va hai net top acc_pwr_en / acc_pwr_ack.  Run 2026-12-03 (khong UPF) da
+# flatten u_pd_acc thanh u_pd_acc_u_apb_ascon_*.
+set LP_PRESERVE_MODULES {pd_acc pmu_pd_ctrl pd_power_switch}
+if {$MCU_POWER_INTENT} {
+    set PRESERVE_MODULES [concat $PRESERVE_MODULES $LP_PRESERVE_MODULES]
 }
 set ALL_MODULES [get_db modules]
 foreach module_pattern $PRESERVE_MODULES {
@@ -356,6 +376,41 @@ if {[llength $RO_INSTS] != $RO_EXPECTED_CELLS || [llength $RO_NANDS] != $RO_EXPE
 }
 foreach inst_obj $RO_INSTS {
     set_db $inst_obj .preserve true
+}
+
+# ------------------------------------------------------------------------
+# 8b. POWER INTENT (UPF) - doc + ap ngay sau elaborate, TRUOC moi lenh doi ten
+#     (apply_power_intent tim doi tuong theo ten RTL - genus_comref).
+# ------------------------------------------------------------------------
+set LP_SUMMARY "tat (MCU_POWER_INTENT=0)"
+if {$MCU_POWER_INTENT} {
+    # Khong cho toi uu xuyen ranh gioi mien: hang so / dao pha qua port
+    # u_pd_acc se lam isolation chen sai cho.
+    foreach module_obj $ALL_MODULES {
+        set module_name [get_db $module_obj .name]
+        foreach lp_mod $LP_PRESERVE_MODULES {
+            if {$module_name eq $lp_mod || [string match "${lp_mod}_*" $module_name]} {
+                if {[catch {set_db $module_obj .boundary_opto false} bo_err]} {
+                    puts "WARNING: boundary_opto false tren $module_name: $bo_err"
+                }
+            }
+        }
+    }
+    # BUFx2 giu cho net ack: khong co tai logic nao doi no ngoai FSM PMU, nhung
+    # syn_opt co the gop / doi kich thuoc.  Innovus KHOI 8B xoa dung ten nay.
+    set lp_holder {}
+    foreach inst_obj [get_db insts] {
+        if {[string match "*/[lindex [split $LP_ACK_HOLDER /] 0]/[lindex [split $LP_ACK_HOLDER /] 1]" $inst_obj]} {
+            lappend lp_holder $inst_obj
+        }
+    }
+    if {[llength $lp_holder] != 1} {
+        error "Power intent: can dung 1 instance $LP_ACK_HOLDER (pd_power_switch.v, MCU_UPF), thay [llength $lp_holder]: $lp_holder"
+    }
+    set_db $lp_holder .preserve true
+
+    read_power_intent -1801 -module $TOP $MCU_UPF_FILE
+    apply_power_intent -summary
 }
 
 init_design
@@ -489,6 +544,13 @@ if {$GENUS_PHYSICAL} {
 set_db / .syn_generic_effort $SYN_EFFORT
 syn_generic
 
+# Chen isolation (va level shifter neu co - o day khong co) theo UPF.  Genus LP
+# guide: commit_power_intent truoc syn_map de cell ISO duoc toi uu cung.
+if {$MCU_POWER_INTENT} {
+    commit_power_intent
+    catch {report_power_intent_instances > ./reports/lp_instances_generic.rpt}
+}
+
 set_db / .syn_map_effort $SYN_EFFORT
 syn_map
 
@@ -560,6 +622,17 @@ set MAPPED_NETLIST [file join $GENUS_DIR outputs ${TOP}_syn.v]
 set MAPPED_SDC     [file join $GENUS_DIR outputs ${TOP}_syn.sdc]
 write_hdl > $MAPPED_NETLIST
 write_sdc -view view_tt > $MAPPED_SDC
+# UPF sau tong hop (ten da cap nhat).  Innovus mac dinh doc upf/top_soc.upf
+# goc (ten u_pd_acc / acc_* duoc giu nguyen); file nay de so sanh hoac de
+# Conformal LP 'compare power intent'.
+set MAPPED_UPF ""
+if {$MCU_POWER_INTENT} {
+    if {[catch {write_power_intent -1801 -base_name [file join $GENUS_DIR outputs ${TOP}_syn] -overwrite} wpi_err]} {
+        puts "WARNING: write_power_intent that bai: $wpi_err"
+    } else {
+        set MAPPED_UPF [lindex [glob -nocomplain [file join $GENUS_DIR outputs ${TOP}_syn*.upf]] 0]
+    }
+}
 
 # ------------------------------------------------------------------------
 # 13. REPORTS - loi o mot bao cao khong dung flow
@@ -661,6 +734,28 @@ if {[file isfile ./reports/drc_syn.rpt]} {
 
 write_do_lec -revised_design $MAPPED_NETLIST -logfile ./logs/lec_genus.log > ./outputs/genus_mapping_hints.do
 
+# Kiem cau truc low-power bang Conformal Low Power (can license CLP).  Khong
+# co license thi chi canh bao: so cell + ten net o muc 14 van chan cung.
+set LP_CHECK "khong chay"
+if {$MCU_POWER_INTENT} {
+    catch {report_power_intent_instances > ./reports/lp_instances_syn.rpt}
+    file mkdir ./logs/clp
+    if {[catch {check_power_structure -lp_only -post_synthesis -detail \
+            -run_dir ./logs/clp > ./reports/power_structure_syn.rpt} cps_err]} {
+        set LP_CHECK "LOI/KHONG LICENSE ($cps_err) - xem reports/power_structure_syn.rpt"
+        puts "WARNING: check_power_structure: $cps_err"
+    } else {
+        set fp [open ./reports/power_structure_syn.rpt r]
+        set cps_text [read $fp]
+        close $fp
+        set cps_err_n 0
+        foreach {-> n} [regexp -all -inline -nocase -- {(\d+)\s+errors?} $cps_text] {
+            incr cps_err_n $n
+        }
+        set LP_CHECK "$cps_err_n error (xem reports/power_structure_syn.rpt)"
+    }
+}
+
 # ------------------------------------------------------------------------
 # 14. KIEM SO MACRO SRAM TRONG NETLIST (dem theo cau lenh, khong theo dong)
 # ------------------------------------------------------------------------
@@ -677,6 +772,36 @@ foreach {master expected} $SRAM_MASTERS {
     lappend sram_summary "$sram_mapped x $master"
 }
 
+# Power intent: dung 71 cell isolation (moi bit ra cua pd_acc.v mot cell), mot
+# BUFx2 giu cho ack, va ba net dieu khien con ten RTL - Innovus KHOI 8B va
+# upf/top_soc.upf tro thang toi chung.  Sai o day thi Innovus se hong muon hon.
+if {$MCU_POWER_INTENT} {
+    set iso_counts {}
+    set iso_total 0
+    foreach iso_cell $LP_ISO_CELLS {
+        set n [llength [regexp -all -inline -- "; ?$iso_cell " $netlist_flat]]
+        lappend iso_counts "$n x $iso_cell"
+        incr iso_total $n
+    }
+    set lp_problems {}
+    if {$iso_total != $LP_ISO_EXPECTED} {
+        lappend lp_problems "$iso_total cell isolation ([join $iso_counts {, }]), doi $LP_ISO_EXPECTED"
+    }
+    set holder_leaf [lindex [split $LP_ACK_HOLDER /] end]
+    if {![regexp -- "BUFx2_ASAP7_75t_R $holder_leaf ?\\(" $netlist_flat]} {
+        lappend lp_problems "khong thay BUFx2_ASAP7_75t_R $holder_leaf (giu cho ack)"
+    }
+    foreach net [list $LP_EN_NET $LP_ACK_NET $LP_ISO_NET] {
+        if {![regexp -- "\\m$net\\M" $netlist_flat]} {
+            lappend lp_problems "net $net khong con trong netlist"
+        }
+    }
+    if {[llength $lp_problems] > 0} {
+        error "Power intent (PD_ACC) sai sau tong hop:\n  [join $lp_problems "\n  "]"
+    }
+    set LP_SUMMARY "[join $iso_counts { + }], CLP: $LP_CHECK, UPF ra: [expr {$MAPPED_UPF ne "" ? [file tail $MAPPED_UPF] : "KHONG"}]"
+}
+
 puts "============================================================"
 puts "GENUS MCU SYNTHESIS COMPLETED"
 puts " - Netlist : [file normalize $MAPPED_NETLIST]"
@@ -685,4 +810,5 @@ puts " - Gating  : $icg_count ICG, $sdfh_count SDFH"
 puts " - DRC     : [join $drc_summary {, }]"
 puts " - Margin  : [llength $SYN_MARGIN_EXCEPTIONS] path_adjust -$SYN_MARGIN_PS ps, con sot trong report: $margin_residual"
 puts " - SAIF    : [expr {$SAIF_ANNOTATED ? "co" : "khong (dynamic power khong dung duoc)"}]"
+puts " - PD_ACC  : $LP_SUMMARY"
 puts "============================================================"

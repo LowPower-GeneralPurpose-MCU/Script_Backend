@@ -370,6 +370,58 @@ set ALL_TIMING_LIBS_SS [concat $STD_LIBS_SS [list $SRAM_LIB $SRAM_TAG_LIB]]
 set ALL_TIMING_LIBS_FF [concat $STD_LIBS_FF [list $SRAM_LIB $SRAM_TAG_LIB]]
 
 # -----------------------------------------------------------------------------
+# Power intent - mien tat duoc PD_ACC (CORDIC + ASCON/TRNG), giai doan 2.
+#
+#   MCU_POWER_INTENT = 1 (mac dinh): Genus doc upf/top_soc.upf, chen 71 cell
+#     isolation; Innovus doc cung file, dat fence PD_ACC + chuoi header switch
+#     (KHOI 8B).  RTL duoc doc voi `define MCU_UPF (pd_iso_cell thanh day noi,
+#     pd_power_switch giu cho BUFx2 cho net ack).
+#   MCU_POWER_INTENT = 0: flow cu, mot mien, isolation la AND/OR trong RTL.
+#     export MCU_POWER_INTENT=0
+# Phai chay lai tu Genus khi doi: netlist hai che do khac nhau.
+#
+# ASAP7 7.5T khong co cell switch / isolation -> 3 cell tu lam trong
+# upf/cells (mo hinh viet tay, xem README.md o do).  Chi co LEF 1x.
+# -----------------------------------------------------------------------------
+set MCU_POWER_INTENT 1
+if {[info exists ::env(MCU_POWER_INTENT)] && $::env(MCU_POWER_INTENT) ne ""} {
+    set MCU_POWER_INTENT [expr {$::env(MCU_POWER_INTENT) ? 1 : 0}]
+}
+set MCU_UPF_DIR [file normalize [file join $FLOW_ROOT upf]]
+set MCU_UPF_FILE [mcu_resolve_path MCU_UPF_FILE {MCU_UPF_FILE} \
+    [file join $MCU_UPF_DIR top_soc.upf]]
+set LP_CELL_DIR [file join $MCU_UPF_DIR cells]
+set LP_CELL_LIBS [list [file join $LP_CELL_DIR asap7_lp_cells_RVT_TT_ccs_hand.lib]]
+set LP_CELL_LEF  [file join $LP_CELL_DIR asap7_lp_cells_1x.lef]
+# Ten cell va ten chan: UPF (map_*), genus.tcl va innovus KHOI 8B dung chung.
+set LP_SWITCH_CELL   HDRSWx1_ASAP7_75t_R
+set LP_SWITCH_EN_IN  NSLEEPIN
+set LP_SWITCH_EN_OUT NSLEEPOUT
+set LP_ISO_CELLS     {ISOLOx1_ASAP7_75t_R ISOHIx1_ASAP7_75t_R}
+# 71 bit ra cua pd_acc.v: prdata 32 + 32, pready/pslverr/active x2, irq.
+set LP_ISO_EXPECTED  71
+set LP_PD_TOP        PD_TOP
+set LP_PD_ACC        PD_ACC
+set LP_PD_ACC_INST   u_pd_acc
+set LP_VDD_ACC       VDD_ACC
+set LP_EN_NET        acc_pwr_en
+set LP_ACK_NET       acc_pwr_ack
+set LP_ISO_NET       acc_iso_en
+# BUFx2 giu cho net ack trong netlist Genus (pd_power_switch.v, MCU_UPF).
+set LP_ACK_HOLDER    u_sw_acc/u_ack_ph
+
+if {$MCU_POWER_INTENT} {
+    if {$MCU_SCALE != 1} {
+        error "MCU_POWER_INTENT=1 chi co LEF 1x cho cell tu lam ($LP_CELL_LEF) -\
+ dat MCU_SCALE=1 hoac MCU_POWER_INTENT=0"
+    }
+    set ALL_TIMING_LIBS    [concat $ALL_TIMING_LIBS    $LP_CELL_LIBS]
+    set ALL_TIMING_LIBS_SS [concat $ALL_TIMING_LIBS_SS [mcu_corner_lib_list $LP_CELL_LIBS SS]]
+    set ALL_TIMING_LIBS_FF [concat $ALL_TIMING_LIBS_FF [mcu_corner_lib_list $LP_CELL_LIBS FF]]
+    lappend CELL_LEFS $LP_CELL_LEF
+}
+
+# -----------------------------------------------------------------------------
 # Derate bu cho goc .lib con thieu cua 84 macro SRAM.
 #
 # Ba library_set o tren deu tro toi CUNG hai file .lib, nen 84 macro co dung

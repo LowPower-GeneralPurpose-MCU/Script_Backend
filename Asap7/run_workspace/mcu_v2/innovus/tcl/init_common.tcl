@@ -138,6 +138,65 @@ globalNetConnect VDD -type tiehi -inst * -verbose
 globalNetConnect VSS -type tielo -inst * -verbose
 
 # ------------------------------------------------------------------------
+# POWER INTENT - mien tat duoc PD_ACC (MCU_POWER_INTENT, them 2026-12-03)
+# ------------------------------------------------------------------------
+# Innovus UG "Low Power Support for IEEE 1801": init_design -> read_power_intent
+# -1801 -> commit_power_intent.  commit tao power domain (group), dung lai row
+# theo mien (mac dinh, khong -keepRows - KHOI 1 floorPlan cung ve lai row) va
+# sinh luat noi PG theo mien.  Doc file UPF GOC (upf/top_soc.upf): Genus giu
+# ten u_pd_acc / acc_pwr_en / acc_pwr_ack / acc_iso_en nen file goc khop
+# netlist; genus/outputs/top_soc_syn*.upf la ban de so sanh.
+# Phan vat ly (fence, switch, stripe VDD/VDD_ACC) o KHOI 8B / KHOI 10.
+if {$MCU_POWER_INTENT} {
+    if {![file isfile $MCU_UPF_FILE]} {
+        error "MCU_POWER_INTENT=1 nhung khong co $MCU_UPF_FILE"
+    }
+    # Netlist phai la ban Genus chay VOI power intent: co 71 isolation va BUFx2
+    # giu cho ack.  Netlist cu (khong UPF) van nap duoc nhung KHOI 8B se hong.
+    set lp_iso 0
+    foreach lp_cell $LP_ISO_CELLS {
+        incr lp_iso [llength [dbGet -e top.insts.cell.name $lp_cell]]
+    }
+    if {$lp_iso != $LP_ISO_EXPECTED ||
+        [llength [dbGet -e top.insts.name $LP_ACK_HOLDER]] != 1} {
+        error "Netlist $SYN_NETLIST khong phai ban tong hop voi power intent:\
+ $lp_iso cell isolation (doi $LP_ISO_EXPECTED), $LP_ACK_HOLDER\
+ [expr {[llength [dbGet -e top.insts.name $LP_ACK_HOLDER]] ? "co" : "KHONG co"}].
+  Chay lai Genus (MCU_POWER_INTENT=1), hoac export MCU_POWER_INTENT=0 roi mo lai Innovus."
+    }
+    read_power_intent -1801 $MCU_UPF_FILE
+    commit_power_intent
+
+    # Bind thu vien cho TUNG mien o moi delay corner (UG: bat buoc khi co power
+    # domain).  Mot dien ap -> ca hai mien dung chung library_set cua goc.
+    set lp_corners {}
+    catch {set lp_corners [all_delay_corners]}
+    if {[llength $lp_corners] == 0} {
+        set lp_corners {dc_tt dc_ss dc_ff}
+    }
+    foreach lp_dc {dc_tt dc_ss dc_ff} lp_ls {libset_tt libset_ss libset_ff} {
+        if {[lsearch -exact $lp_corners $lp_dc] < 0} {
+            continue
+        }
+        foreach lp_pd [list $LP_PD_TOP $LP_PD_ACC] {
+            update_delay_corner -name $lp_dc -power_domain $lp_pd -library_set $lp_ls
+        }
+    }
+
+    # Cell trong PD_ACC: chan VDD -> VDD_ACC (luat -inst * o tren da dat VDD).
+    # Lap lai trong soc_global_pg_connect (soc_fp_procs.tcl) sau moi lan chen cell.
+    globalNetConnect $LP_VDD_ACC -type pgpin -pin VDD -powerDomain $LP_PD_ACC -override -verbose
+    globalNetConnect $LP_VDD_ACC -type tiehi -powerDomain $LP_PD_ACC -override -verbose
+    applyGlobalNets
+
+    catch {reportPowerDomain -file ./reports/power_domain_init.rpt}
+    puts "Power intent: [file tail $MCU_UPF_FILE] (PD_TOP + PD_ACC), $lp_iso cell isolation,\
+ bind thu vien o: $lp_corners"
+} else {
+    puts "Power intent: TAT (MCU_POWER_INTENT=0) - mot mien VDD"
+}
+
+# ------------------------------------------------------------------------
 # DERATE CHO MACRO SRAM - phai khop khoi 9c cua Genus
 # ------------------------------------------------------------------------
 # Ca ba library_set tro toi cung hai file .lib SRAM (xem project_config.tcl),

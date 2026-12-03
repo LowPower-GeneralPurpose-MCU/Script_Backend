@@ -1366,8 +1366,8 @@ proc soc_island_keepouts {{grow 0.0}} {
 #   M7 doc   0.16 / 8.64  via len ring M8 (va luoi M8 ve sau)
 #   M6 ngang 0.16 / 8.64  via len M7, via V5 xuong MOI day M5 cung net no cat:
 #                         cap M5 tren than SRAM, cap M5 mep / khe cum
-#   M8 ngang 0.48 / 2.16  via xuong M7, via len ring M9 trai / phai
-#   M9 doc   0.48 / 2.16  via xuong luoi M8 va ring M8 tren / duoi
+#   M8 ngang 0.48 / 4.32  via xuong M7, via len ring M9 trai / phai
+#   M9 doc   0.48 / 4.32  via xuong luoi M8 va ring M8 tren / duoi
 # Thu tu M7, M6, M8, M9: addStripe chi ha via xuong hinh DA co.
 #
 # Truoc 2026-10-13 chi co M7 / M6 va chung dung o mep cum SRAM: ca cum (tuong
@@ -1393,12 +1393,21 @@ proc soc_add_mesh {} {
     # SOC_MESH_OVER_SRAM 0 (10_Macro tr.11/15): M6..M9 dung o mep tung cum SRAM.
     # Cum noi vao luoi loi qua M6 -> V5 -> cap M5 mep trai/phai cum (KHOI 5),
     # roi M5 -> M4 cua cum -> cap M5 tren than -> rail M4 cua SRAM.
-    set keepouts [expr {$::SOC_MESH_OVER_SRAM ? {} : [soc_island_keepouts]}]
-    foreach {layer dir bottom up shape} [list \
-            M7 vertical   M6 M8 {} \
-            M6 horizontal M5 M7 {} \
-            M8 horizontal M7 M9 $top \
-            M9 vertical   M8 M9 $top] {
+    # SOC_MESH_OVER_SRAM 2: M6/M7 nhu 0, M8/M9 phu ca die nhu 1.  Tren cum
+    # khong co M7/M6 de ha via nen M8 ha chong via V7+V6+V5 thang xuong cap M5
+    # cua island (LEF SRAM chi OBS toi M5, M6/M7 tren than con trong).
+    set mode $::SOC_MESH_OVER_SRAM
+    set ko_low [expr {$mode == 1 ? {} : [soc_island_keepouts]}]
+    set ko_top [expr {$mode == 0 ? $ko_low : {}}]
+    set m8_bottom [expr {$mode == 2 ? "M5" : "M7"}]
+    foreach {layer dir bottom up shape keepouts} [list \
+            M7 vertical   M6 M8 {} $ko_low \
+            M6 horizontal M5 M7 {} $ko_low \
+            M8 horizontal $m8_bottom M9 $top $ko_top \
+            M9 vertical   M8 M9 $top $ko_top] {
+        if {$layer eq "M8"} {
+            set v5_before [list [soc_net_cut_count VDD V5] [soc_net_cut_count VSS V5]]
+        }
         set before [soc_stripe_count $layer]
         setAddStripeMode -reset
         setAddStripeMode -allow_jog none -break_at none -split_vias true \
@@ -1418,12 +1427,35 @@ proc soc_add_mesh {} {
             error "Luoi $layer thieu stripe ($made / $want doan) - xem addStripe trong innovus.log"
         }
         lappend notes "$layer $made doan"
+        if {$layer eq "M8" && $mode == 2} {
+            # Chong via tu dong da tung hong mot net (2026-10-13: M7->M4 VSS
+            # 122/126, VDD 0/124) -> dem V5 moi theo TUNG net, khong dem tong.
+            set add {}
+            foreach net {VDD VSS} b $v5_before {
+                lappend add [expr {[soc_net_cut_count $net V5] - $b}]
+            }
+            puts "Chong via M8->M5 tren cum SRAM: V5 moi VDD [lindex $add 0], VSS [lindex $add 1]"
+            if {[lindex $add 0] <= 0 || [lindex $add 1] <= 0} {
+                error "M8 khong ha duoc chong via xuong M5 cua cum SRAM cho mot net (V5 moi VDD [lindex $add 0], VSS [lindex $add 1]) - xem addStripe M8 trong innovus.log"
+            }
+        }
     }
-    if {[llength $keepouts] == 0} {
-        puts "Luoi nguon toan chip: [join $notes {, }] (phu ca than SRAM)"
-    } else {
-        puts "Luoi nguon toan chip: [join $notes {, }] (tranh [llength $keepouts] cum SRAM, noi cum o mep)"
+    switch -- $mode {
+        0 { set where "tranh [llength $ko_low] cum SRAM, noi cum o mep" }
+        1 { set where "phu ca than SRAM" }
+        default { set where "M6/M7 tranh [llength $ko_low] cum SRAM, M8/M9 phu ca die + chong via xuong M5 cum" }
     }
+    puts "Luoi nguon toan chip: [join $notes {, }] ($where)"
+}
+
+# So via PG cua 'net' co lop cut 'cut' (V5...).  Ten via la VIAGEN_n nen phai
+# hoi lop cut cua viaDef chu khong doan theo ten (xem soc_count_svias).
+proc soc_net_cut_count {net cut} {
+    set vias [dbGet -e [dbGet -p top.nets.name $net].sVias.via]
+    if {[llength $vias] == 0} {
+        return 0
+    }
+    return [llength [lsearch -all -exact [dbGet $vias.cutLayer.name] $cut]]
 }
 
 # Loai cut cua mot via PG, doan theo TEN (soc_count_svias cung dua vao ten):
@@ -1666,7 +1698,24 @@ proc soc_notch_boxes {} {
 proc soc_stdcell_followpins {} {
     setSrouteMode -reset
     setSrouteMode -viaConnectToShape {noshape}
-    sroute -nets {VDD VSS} \
+    if {![soc_pd_on]} {
+        sroute -nets {VDD VSS} \
+            -connect {corePin} \
+            -corePinCheckStdcellGeoms \
+            -allowJogging 0 \
+            -allowLayerChange 0
+        return
+    }
+    # Hai mien: rail cua row trong fence PD_ACC la VDD_ACC (cung la rail VDDV
+    # cua switch), ngoai fence la VDD.  VSS chung.
+    sroute -nets {VDD VSS} -powerDomains [list $::LP_PD_TOP] \
+        -connect {corePin} \
+        -corePinCheckStdcellGeoms \
+        -allowJogging 0 \
+        -allowLayerChange 0
+    setSrouteMode -reset
+    setSrouteMode -viaConnectToShape {noshape}
+    sroute -nets [list $::LP_VDD_ACC VSS] -powerDomains [list $::LP_PD_ACC] \
         -connect {corePin} \
         -corePinCheckStdcellGeoms \
         -allowJogging 0 \
@@ -1693,6 +1742,15 @@ proc soc_stdcell_rails {} {
     foreach k [soc_sram_no_std_boxes] {
         lassign $k x0 y0 x1 y1
         lappend keepouts [list $x0 [expr {$y0 + $R}] $x1 [expr {$y1 - $R}]]
+    }
+    # Stripe M5 VDD std cell khong duoc chay qua fence PD_ACC (rail trong do la
+    # VDD_ACC); mien co stripe M5 VDD_ACC/VSS rieng (soc_pd_acc_m5).  Noi rong
+    # them minGap de stripe VDD khong nam sat mep fence.
+    if {[soc_pd_on]} {
+        lassign [soc_pd_acc_fence_box] x0 y0 x1 y1
+        set g $::SOC_PD_ACC_MINGAP
+        lappend keepouts [list [expr {$x0 - $g}] [expr {$y0 - $g}] \
+            [expr {$x1 + $g}] [expr {$y1 + $g}]]
     }
     # CHONG VIA M1->M6 PHAI DUNG VIA NHO (sua 2026-09-30).  Tech 1x KHONG co
     # VIARULE GENERATE mac dinh cho M2-M3 / M3-M4, chi co M3_M2widePWR0p936 /
@@ -1727,7 +1785,16 @@ proc soc_stdcell_rails {} {
         error $n5
     }
     puts "Stripe M5 std cell: $n5 vung (tranh [llength $keepouts] cum SRAM + khe)"
-    editTrim -nets {VDD VSS}
+    if {[soc_pd_on]} {
+        set rc [catch {soc_pd_acc_m5} npd]
+        setViaGenMode -reset
+        if {$rc} {
+            error $npd
+        }
+        editTrim -nets [list VDD VSS $::LP_VDD_ACC]
+    } else {
+        editTrim -nets {VDD VSS}
+    }
     set wide [expr {[soc_count_svias $wide_pats] - $wide0}]
     set pg [expr {[soc_count_svias $pg_pats] - $pg0}]
     puts "Chong via stripe M5: $wide via widePWR moi (phai 0), $pg via *_PG moi"
@@ -2711,6 +2778,9 @@ proc soc_global_pg_connect {} {
     globalNetConnect VSS -type pgpin -pin vss -inst * -override
     globalNetConnect VDD -type tiehi -inst * -override
     globalNetConnect VSS -type tielo -inst * -override
+    # MCU_POWER_INTENT: cell trong PD_ACC sang VDD_ACC, switch noi tung chan.
+    # Phai SAU bon luat '-inst *' o tren (chung -override moi thu ve VDD).
+    soc_pd_acc_pg_connect
     applyGlobalNets
 }
 
@@ -3411,4 +3481,444 @@ proc soc_write_gds_map {file} {
         }
     }
     close $fp
+}
+
+# ==========================================================================
+# MIEN NGUON PD_ACC (giai doan 2, upf/top_soc.upf)          (them 2026-12-03)
+# ==========================================================================
+# Chi co tac dung khi MCU_POWER_INTENT = 1.  UPF da duoc doc + commit o KHOI 0
+# (init_common.tcl); cac proc duoi day lam phan vat ly:
+#   soc_pd_acc_fence    : fence PD_ACC trong vung logic          (KHOI 8B)
+#   soc_pd_acc_switches : cot header switch + mot chuoi en->ack   (KHOI 8B)
+#   soc_pd_acc_vdd_cols : stripe M3 VDD tren moi cot switch       (KHOI 8B)
+#   soc_pd_acc_m5       : stripe M5 VDD_ACC/VSS cua mien          (KHOI 10)
+#   soc_pd_acc_verify   : chuoi, net nguon, isolation, VDD_ACC    (8B/10/15)
+# CHUA CHAY TREN INNOVUS (viet 2026-12-03 tu tai lieu 23.14 offline): lenh
+# nao sai cu phap thi soc_block dung ngay o khoi do.
+
+proc soc_pd_on {} {
+    return [expr {[info exists ::MCU_POWER_INTENT] && $::MCU_POWER_INTENT}]
+}
+
+# Noi chan nguon theo mien.  Goi SAU cac luat '-inst *' (chung dat VDD cho
+# moi cell) - luat sau co -override nen thang.
+proc soc_pd_acc_pg_connect {} {
+    if {![soc_pd_on]} {
+        return
+    }
+    globalNetConnect $::LP_VDD_ACC -type pgpin -pin VDD -powerDomain $::LP_PD_ACC -override
+    globalNetConnect $::LP_VDD_ACC -type tiehi -powerDomain $::LP_PD_ACC -override
+    globalNetConnect VSS -type tielo -powerDomain $::LP_PD_ACC -override
+    # Switch nam o top (logic PD_TOP) nhung dat trong fence: noi tung chan.
+    set sw "$::SOC_PD_ACC_SW_PREFIX*"
+    if {[llength [dbGet -e top.insts.name $sw]] > 0} {
+        globalNetConnect VDD            -type pgpin -pin VDD  -instanceBasename $sw -override
+        globalNetConnect $::LP_VDD_ACC  -type pgpin -pin VDDV -instanceBasename $sw -override
+        globalNetConnect VSS            -type pgpin -pin VSS  -instanceBasename $sw -override
+    }
+}
+
+# Hop vung logic (tuyet doi) tren loi HIEN TAI - nhu KHOI 3, khong doi bien
+# override toan cuc.
+proc soc_logic_box {} {
+    set save_w $::MCU_CORE_WIDTH_OVERRIDE
+    set save_h $::MCU_CORE_HEIGHT_OVERRIDE
+    set ::MCU_CORE_WIDTH_OVERRIDE  [dbGet top.fPlan.coreBox_sizex]
+    set ::MCU_CORE_HEIGHT_OVERRIDE [dbGet top.fPlan.coreBox_sizey]
+    set rc [catch {soc_layout 0.0} L]
+    set ::MCU_CORE_WIDTH_OVERRIDE  $save_w
+    set ::MCU_CORE_HEIGHT_OVERRIDE $save_h
+    if {$rc} {
+        error "soc_logic_box: $L"
+    }
+    lassign [dict get $L logic] x0 y0 x1 y1
+    set cx [dbGet top.fPlan.coreBox_llx]
+    set cy [dbGet top.fPlan.coreBox_lly]
+    return [list [expr {$cx + $x0}] [expr {$cy + $y0}] [expr {$cx + $x1}] [expr {$cy + $y1}]]
+}
+
+# Hop fence muon dat: SOC_PD_ACC_BOX neu ban dat tay, khong thi tinh tu dien
+# tich std cell cua u_pd_acc.  Rong = boi cua pitch cot switch, cao = boi cua
+# 2 row (row duoi cung cua fence cung huong voi row loi), goc tren-phai vung
+# logic lui vao SOC_PD_ACC_INSET.
+proc soc_pd_acc_box {} {
+    if {[llength $::SOC_PD_ACC_BOX] == 4} {
+        return $::SOC_PD_ACC_BOX
+    }
+    set areas [soc_std_area_by_top_inst]
+    if {![dict exists $areas $::LP_PD_ACC_INST]} {
+        error "Khong co std cell nao duoi $::LP_PD_ACC_INST/ - Genus da flatten\
+ u_pd_acc? (genus.tcl PRESERVE_MODULES, MCU_POWER_INTENT=1)"
+    }
+    set std [dict get $areas $::LP_PD_ACC_INST]
+    set a [expr {$std / $::SOC_PD_ACC_UTIL}]
+    set pitch $::SOC_PD_ACC_SW_PITCH
+    set w [soc_snap_up [expr {sqrt($a)}] $pitch]
+    set h [soc_snap_up [expr {$a / $w}] [expr {2.0 * $::SOC_ROW_H}]]
+    lassign [soc_logic_box] lx0 ly0 lx1 ly1
+    set cx [dbGet top.fPlan.coreBox_llx]
+    set cy [dbGet top.fPlan.coreBox_lly]
+    set x1 [expr {$cx + [soc_snap_down [expr {$lx1 - $::SOC_PD_ACC_INSET - $cx}] $::SOC_SITE_W]}]
+    set y1 [expr {$cy + [soc_snap_down [expr {$ly1 - $::SOC_PD_ACC_INSET - $cy}] [expr {2.0 * $::SOC_ROW_H}]]}]
+    set x0 [expr {$x1 - $w}]
+    set y0 [expr {$y1 - $h}]
+    puts [format "PD_ACC: std cell %.1f um^2 / util %.2f -> fence %.3f x %.3f um" \
+        $std $::SOC_PD_ACC_UTIL $w $h]
+    if {$x0 < $lx0 || $y0 < $ly0} {
+        error [format "Fence PD_ACC %.2f x %.2f khong lot vung logic %.2f %.2f %.2f %.2f -\
+ dat SOC_PD_ACC_BOX bang tay" $w $h $lx0 $ly0 $lx1 $ly1]
+    }
+    return [list $x0 $y0 $x1 $y1]
+}
+
+# Hop fence DANG CO trong database (sau soc_pd_acc_fence / restoreDesign).
+proc soc_pd_acc_fence_box {} {
+    set boxes {}
+    catch {set boxes [dbGet [dbGet -p top.pds.name $::LP_PD_ACC].group.boxes]}
+    if {[llength $boxes] == 0 || $boxes eq "0x0"} {
+        if {[info exists ::SOC_PD_ACC_FENCE]} {
+            return $::SOC_PD_ACC_FENCE
+        }
+        error "Chua co fence $::LP_PD_ACC - chay KHOI 8B"
+    }
+    if {[llength $boxes] != 1} {
+        error "Fence $::LP_PD_ACC co [llength $boxes] hop, can dung 1: $boxes"
+    }
+    return [lindex $boxes 0]
+}
+
+proc soc_pd_acc_fence {} {
+    set box [soc_pd_acc_box]
+    setObjFPlanBox Group $::LP_PD_ACC {*}$box
+    set g $::SOC_PD_ACC_MINGAP
+    modifyPowerDomainAttr $::LP_PD_ACC -minGaps $g $g $g $g
+    set ::SOC_PD_ACC_FENCE $box
+    # Row trong fence: thuoc PD_ACC (rail VDD_ACC).  Khong co row nao thi
+    # dung - placement se khong co cho cho mien.
+    lassign $box x0 y0 x1 y1
+    set nrow 0
+    foreach r [dbGet -e top.fPlan.rows.box] {
+        lassign $r rx0 ry0 rx1 ry1
+        if {$ry0 >= $y0 - $::SOC_EPS && $ry1 <= $y1 + $::SOC_EPS &&
+            $rx0 < $x1 && $rx1 > $x0} {
+            incr nrow
+        }
+    }
+    puts [format "PD_ACC fence %.3f %.3f %.3f %.3f, %d doan row trong fence" \
+        $x0 $y0 $x1 $y1 $nrow]
+    if {$nrow == 0} {
+        error "Fence PD_ACC khong chua row nao - kiem tra bang GUI (Floorplan View)"
+    }
+    return $box
+}
+
+# Net noi vao chan 'pin' cua instance 'inst' ("" neu khong co).
+proc soc_term_net {inst pin} {
+    set p [dbGet -e -p top.insts.name $inst]
+    if {$p eq ""} {
+        return ""
+    }
+    set t [dbGet -e -p $p.instTerms.name "$inst/$pin"]
+    if {$t eq ""} {
+        return ""
+    }
+    return [dbGet -e $t.net.name]
+}
+
+# Danh sach switch {ten x y} sap theo chuoi: cot trai -> phai, cot chan di
+# len, cot le di xuong (ziczac, day noi chuoi ngan nhat).
+proc soc_pd_acc_switch_order {} {
+    set recs {}
+    # -p2: doi tuong cach thuoc tinh 2 cap = inst (-p chi la cell).
+    foreach ip [dbGet -e -p2 top.insts.cell.name $::LP_SWITCH_CELL] {
+        lappend recs [list [dbGet $ip.name] [dbGet $ip.box_llx] [dbGet $ip.box_lly]]
+    }
+    set cols [dict create]
+    foreach r $recs {
+        dict lappend cols [format %.3f [lindex $r 1]] $r
+    }
+    set out {}
+    set k 0
+    foreach x [lsort -real [dict keys $cols]] {
+        set col [lsort -real -index 2 [dict get $cols $x]]
+        if {$k % 2} {
+            set col [lreverse $col]
+        }
+        set out [concat $out $col]
+        incr k
+    }
+    return $out
+}
+
+# Tam x cac cot switch (cho stripe M3 VDD va cho khe stripe M5).
+proc soc_pd_acc_columns {} {
+    set w [dbGet [dbGetCellByName $::LP_SWITCH_CELL].size_x]
+    set xs {}
+    foreach r [soc_pd_acc_switch_order] {
+        lappend xs [format %.4f [expr {[lindex $r 1] + 0.5 * $w}]]
+    }
+    return [lsort -real -unique $xs]
+}
+
+proc soc_pd_acc_switches {} {
+    lassign [soc_pd_acc_fence_box] x0 y0 x1 y1
+    if {[llength [dbGet -e top.insts.cell.name $::LP_SWITCH_CELL]] > 0} {
+        error "Da co cell $::LP_SWITCH_CELL - KHOI 8B da chay.  restoreDesign\
+ ./saved/${::TOP}_powerplan.enc.dat $::TOP roi paste lai KHOI 8B"
+    }
+    set cell [dbGetCellByName $::LP_SWITCH_CELL]
+    if {$cell eq "" || $cell eq "0x0"} {
+        error "Khong co cell $::LP_SWITCH_CELL - LEF $::LP_CELL_LEF chua nap?"
+    }
+    set sw_w  [dbGet $cell.size_x]
+    set pitch $::SOC_PD_ACC_SW_PITCH
+    # Tam cot dau o giua cap M5 thu nhat va thu hai cua mien (soc_pd_acc_m5
+    # dat cap M5 tu mep trai fence moi SOC_M5_PITCH).
+    set off   [soc_snap_down [expr {0.5 * $pitch - 0.5 * $sw_w}] $::SOC_SITE_W]
+    set W [expr {$x1 - $x0}]
+    set H [expr {$y1 - $y0}]
+    set ncols [expr {int(floor(($W - $off - $sw_w) / $pitch)) + 1}]
+    set nrows [expr {int(round($H / $::SOC_ROW_H))}]
+    set per_col [expr {int(ceil(double($::SOC_PD_ACC_SW_TARGET) / $ncols))}]
+    set skip [expr {max(1, $nrows / $per_col - 1)}]
+    puts "PD_ACC switch: $ncols cot, pitch $pitch, leftOffset $off, $nrows row,\
+ skipRows $skip (~$per_col cell/cot)"
+
+    # BUFx2 giu cho net ack (pd_power_switch.v, MCU_UPF) phai di truoc: net
+    # acc_pwr_ack chi duoc co MOT driver la cell cuoi chuoi.
+    if {[llength [dbGet -e top.insts.name $::LP_ACK_HOLDER]] != 1} {
+        error "Khong thay $::LP_ACK_HOLDER trong netlist - Genus chay voi\
+ MCU_POWER_INTENT=1 chua?"
+    }
+    deleteInst $::LP_ACK_HOLDER
+
+    addPowerSwitch -column -powerDomain $::LP_PD_ACC \
+        -globalSwitchCellName $::LP_SWITCH_CELL \
+        -enablePinIn $::LP_SWITCH_EN_IN -enablePinOut $::LP_SWITCH_EN_OUT \
+        -enableNetIn $::LP_EN_NET -enableNetOut ${::SOC_PD_ACC_SW_PREFIX}col \
+        -horizontalPitch $pitch -leftOffset $off -skipRows $skip \
+        -instancePrefix $::SOC_PD_ACC_SW_PREFIX \
+        -reportFile ./reports/pd_acc_switch_insert.rpt
+
+    set order [soc_pd_acc_switch_order]
+    set n [llength $order]
+    if {$n == 0} {
+        error "addPowerSwitch khong chen switch nao - xem innovus.log (IMPPSO-*)"
+    }
+    if {$n > $::SOC_PD_ACC_SW_MAX} {
+        error "$n switch > SOC_PD_ACC_SW_MAX $::SOC_PD_ACC_SW_MAX: chuoi ack se khong\
+ lot 1 chu ky (pmu_pd_ctrl khong dong bo ack).  Giam SOC_PD_ACC_SW_TARGET"
+    }
+    # Mot chuoi duy nhat acc_pwr_en -> ... -> acc_pwr_ack (addPowerSwitch
+    # -column cho moi cot mot net ra rieng, <base>_<cot>).
+    set names {}
+    foreach r $order {
+        lappend names [lindex $r 0]
+    }
+    rechainPowerSwitch -unchainByInstances -chainByInstances -cascade \
+        -switchInstances $names \
+        -enablePinIn $::LP_SWITCH_EN_IN -enablePinOut $::LP_SWITCH_EN_OUT \
+        -enableNetIn $::LP_EN_NET -enableNetOut $::LP_ACK_NET \
+        -reportFile ./reports/pd_acc_switch_chain.rpt
+
+    foreach ip [dbGet -e -p2 top.insts.cell.name $::LP_SWITCH_CELL] {
+        dbSet $ip.pStatus fixed
+    }
+    soc_pd_acc_pg_connect
+    applyGlobalNets
+    return $n
+}
+
+# Kiem chuoi: switch dau an acc_pwr_en, moi NSLEEPOUT vao NSLEEPIN ke tiep,
+# switch cuoi ra acc_pwr_ack.  Tra ve danh sach loi.
+proc soc_pd_acc_chain_problems {} {
+    set names {}
+    foreach r [soc_pd_acc_switch_order] {
+        lappend names [lindex $r 0]
+    }
+    set probs {}
+    if {[llength $names] == 0} {
+        return [list "khong co switch $::LP_SWITCH_CELL"]
+    }
+    # Thu tu that cua chuoi: di theo net tu acc_pwr_en, khong tin thu tu toa do.
+    set by_in [dict create]
+    foreach n $names {
+        dict set by_in [soc_term_net $n $::LP_SWITCH_EN_IN] $n
+    }
+    set net $::LP_EN_NET
+    set seen 0
+    while {[dict exists $by_in $net] && $seen <= [llength $names]} {
+        set inst [dict get $by_in $net]
+        dict unset by_in $net
+        incr seen
+        set net [soc_term_net $inst $::LP_SWITCH_EN_OUT]
+        if {$net eq ""} {
+            lappend probs "$inst/$::LP_SWITCH_EN_OUT ho"
+            break
+        }
+    }
+    if {$seen != [llength $names]} {
+        lappend probs "chuoi tu $::LP_EN_NET chi qua $seen / [llength $names] switch"
+    }
+    if {$net ne $::LP_ACK_NET} {
+        lappend probs "cuoi chuoi la net '$net', khong phai $::LP_ACK_NET"
+    }
+    if {[llength [dbGet -e top.insts.name $::LP_ACK_HOLDER]] > 0} {
+        lappend probs "$::LP_ACK_HOLDER (giu cho ack) van con"
+    }
+    return $probs
+}
+
+# Stripe M3 VDD (luon song) tren tam moi cot switch, chong via xuong thanh M2
+# VDD cua switch (-skip_via_on_pin {} : cho phep via len chan std cell) va
+# len luoi VDD M6 (KHOI 6).
+proc soc_pd_acc_vdd_cols {} {
+    lassign [soc_pd_acc_fence_box] x0 y0 x1 y1
+    set W3 $::SOC_PD_ACC_M3_W
+    setAddStripeMode -reset
+    setAddStripeMode -allow_jog none -allow_nonpreferred_dir none -break_at none \
+        -extend_to_closest_target none \
+        -skip_via_on_pin {} \
+        -stacked_via_bottom_layer M2 -stacked_via_top_layer M6
+    set n 0
+    foreach xc [soc_pd_acc_columns] {
+        set a [expr {$xc - 0.5 * $W3}]
+        addStripe -nets {VDD} -layer M3 -direction vertical -width $W3 \
+            -number_of_sets 1 -start_from left -start_offset 0 \
+            -area [list $a $y0 [expr {$a + $W3}] $y1]
+        incr n
+    }
+    setAddStripeMode -reset
+    return $n
+}
+
+# So via VDD co lop duoi M2 nam trong fence (= chan VDD switch da noi).
+proc soc_pd_acc_vdd_pin_vias {} {
+    lassign [soc_pd_acc_fence_box] x0 y0 x1 y1
+    set n 0
+    foreach v [dbGet -e -p [dbGet -p top.nets.name VDD].sVias] {
+        if {[dbGet $v.via.botLayer.name] ne "M2"} {
+            continue
+        }
+        set x [dbGet $v.pt_x]
+        set y [dbGet $v.pt_y]
+        if {$x >= $x0 && $x <= $x1 && $y >= $y0 && $y <= $y1} {
+            incr n
+        }
+    }
+    return $n
+}
+
+# Stripe M5 VDD_ACC/VSS cua mien: cung be rong/pitch voi stripe M5 std cell
+# (SOC_M5_*), dat tu mep trai fence, bo khe SOC_PD_ACC_M5_CLEAR quanh moi cot
+# switch (stripe M3 VDD + chong via M3->M6 cua no).  Chong via M1->M6: VDD_ACC
+# xuong rail M1 cua mien, VSS len luoi VSS M6.
+proc soc_pd_acc_m5 {} {
+    if {![soc_pd_on]} {
+        return 0
+    }
+    lassign [soc_pd_acc_fence_box] x0 y0 x1 y1
+    set W $::SOC_M5_W
+    set S $::SOC_M5_S
+    set E $::SOC_PG_EPS
+    set pair [expr {2.0 * $W + $S}]
+    set blocked {}
+    foreach xc [soc_pd_acc_columns] {
+        lappend blocked [list [expr {$xc - $::SOC_PD_ACC_M5_CLEAR}] [expr {$xc + $::SOC_PD_ACC_M5_CLEAR}]]
+    }
+    setAddStripeMode -reset
+    setAddStripeMode -allow_jog none -allow_nonpreferred_dir none -break_at none \
+        -extend_to_closest_target area_boundary \
+        -stacked_via_bottom_layer M1 -stacked_via_top_layer M6
+    set n 0
+    foreach iv [soc_free_intervals $x0 $x1 $blocked] {
+        lassign $iv a b
+        if {$b - $a < $pair + 2.0 * $E} {
+            continue
+        }
+        if {[llength $::SOC_PG_STACK_VIAS] > 0} {
+            setViaGenMode -disable_via_merging true -viarule_preference $::SOC_PG_STACK_VIAS
+        }
+        addStripe -nets [list $::LP_VDD_ACC VSS] -layer M5 -direction vertical \
+            -width $W -spacing $S -set_to_set_distance $::SOC_M5_PITCH \
+            -start_from left -start_offset $E -area [list $a $y0 $b $y1] \
+            -snap_wire_center_to_grid Grid -allow_snapping_override_custom_spacing 1
+        incr n
+    }
+    setViaGenMode -reset
+    puts "Stripe M5 PD_ACC (VDD_ACC/VSS): $n vung"
+    if {$n == 0} {
+        error "Khong dat duoc stripe M5 nao trong fence PD_ACC - rail VDD_ACC se ho"
+    }
+    return $n
+}
+
+# Kiem toan bo mien.  tag: hau to ten report.  Loi cung -> error.
+#   - chuoi switch dung (soc_pd_acc_chain_problems)
+#   - LP_ISO_EXPECTED cell isolation trong netlist
+#   - moi cell duoi u_pd_acc/ co chan VDD tren VDD_ACC
+#   - (rails = 1) verifyConnectivity VDD_ACC sach (sau KHOI 10)
+# verifyPowerDomain / verifyPowerSwitch ghi report de doc, khong chan (dinh
+# dang chua tung thay).
+proc soc_pd_acc_verify {tag {rails 0}} {
+    if {![soc_pd_on]} {
+        return
+    }
+    set probs [soc_pd_acc_chain_problems]
+
+    set iso 0
+    foreach c $::LP_ISO_CELLS {
+        incr iso [llength [dbGet -e top.insts.cell.name $c]]
+    }
+    if {$iso != $::LP_ISO_EXPECTED} {
+        lappend probs "$iso cell isolation ($::LP_ISO_CELLS), doi $::LP_ISO_EXPECTED"
+    }
+
+    if {[catch {
+        set bad 0
+        set total 0
+        foreach p [dbGet -e -p top.insts.name $::LP_PD_ACC_INST/*] {
+            foreach t [dbGet -e -p $p.pgInstTerms] {
+                if {[dbGet $t.term.name] ne "VDD"} {
+                    continue
+                }
+                incr total
+                if {[dbGet -e $t.net.name] ne $::LP_VDD_ACC} {
+                    incr bad
+                }
+            }
+        }
+        if {$total == 0} {
+            lappend probs "khong doc duoc chan VDD nao duoi $::LP_PD_ACC_INST/"
+        } elseif {$bad > 0} {
+            lappend probs "$bad / $total chan VDD duoi $::LP_PD_ACC_INST/ khong noi $::LP_VDD_ACC"
+        }
+    } pg_err]} {
+        puts "WARNING: soc_pd_acc_verify khong doc duoc pgInstTerms ($pg_err) - kiem tay\
+ reportPowerDomain -inst <cell trong u_pd_acc> -verbose"
+    }
+
+    if {$rails} {
+        set rpt ./verify_rpt/connectivity_${tag}_vdd_acc.rpt
+        clearDrc
+        verifyConnectivity -net [list $::LP_VDD_ACC] -type all -error 100000 -warning 1000 -report $rpt
+        set n [soc_vfc_count $rpt {IMPVFC-96 IMPVFC-200}]
+        if {$n > 0} {
+            lappend probs "$n chan VDD_ACC ho (xem $rpt)"
+        }
+    }
+
+    catch {verifyPowerSwitch -powerDomain $::LP_PD_ACC -checkAll \
+        -reportFile ./verify_rpt/pd_acc_switch_${tag}.rpt}
+    catch {verifyPowerDomain -bind -gconn -isoNetPD ./verify_rpt/pd_acc_iso_${tag}.rpt \
+        -place -place_rpt ./verify_rpt/pd_acc_place_${tag}.rpt \
+        > ./verify_rpt/pd_acc_domain_${tag}.rpt}
+    catch {reportPowerDomain -file ./reports/pd_acc_domain_${tag}.rpt}
+
+    if {[llength $probs] > 0} {
+        error "Mien PD_ACC ($tag) sai:\n  [join $probs "\n  "]"
+    }
+    puts "Mien PD_ACC ($tag): chuoi [llength [soc_pd_acc_switch_order]] switch,\
+ $iso isolation, chan VDD duoi $::LP_PD_ACC_INST deu tren $::LP_VDD_ACC\
+ [expr {$rails ? "+ VDD_ACC sach" : ""}].  Doc them verify_rpt/pd_acc_*_${tag}.rpt"
 }

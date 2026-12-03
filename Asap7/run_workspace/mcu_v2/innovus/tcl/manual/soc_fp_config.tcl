@@ -103,7 +103,7 @@ set SOC_SRAM_PLACE_FILE ./tcl/manual/soc_sram_place.tcl
 #   3. M8/M9 chi co ring 0.136 (1.7 ohm/um), chan PG chi o canh tren.
 # Thiet ke moi, tu tren xuong:
 #   ring M8/M9 0.48           chan PG tren ca 4 canh (soc_add_pg_pins)
-#   luoi M8 ngang / M9 doc    0.48, buoc 2.16, phu ca die (SOC_TOP_MESH_*)
+#   luoi M8 ngang / M9 doc    0.48, buoc 4.32, phu ca die (SOC_TOP_MESH_*)
 #   luoi M7 doc / M6 ngang    0.16, buoc 8.64, nay phu ca than SRAM
 #   M5 doc tren than SRAM     0.024, 7 cap / SRAM lon, cao het than: via V4
 #                             xuong MOI rail M4 (SOC_BODY_TAP_X)
@@ -139,16 +139,24 @@ set SOC_MESH_PITCH  [soc_len 8.640]
 set SOC_MESH_OFFSET [soc_len 4.320]
 # Luoi tren cung M8 ngang / M9 doc.  Tin hieu chi route toi M7 (KHOI 13:
 # -topRoutingLayer 7) nen hai lop nay chi de cap nguon.  Trong mot cap VDD cach
-# VSS S: W + S = 1.04 = 13 track; buoc 2.16 = 27 track.  Mat do kim loai
-# 2 x 0.48 / 2.16 = 44 % moi lop (tran tu dat cua metal fill la 55 %).
-# Muon nhe hon: buoc 4.32 voi S 1.68 (22 %), sut ap M8/M9 gap doi.
+# VSS S: W + S = 2.16 = 27 track; buoc 4.32 = 54 track (chia het buoc M7 8.64).
+# Mat do kim loai 2 x 0.48 / 4.32 = 22 % moi lop.
+# 2026-12-03: nhe tu buoc 2.16 / S 0.56 (44 %, ca die thanh mang dac tren GUI).
+# Sut ap M8/M9 uoc ~12 mV (gap doi ~6 mV cu) voi 127 mA can tren cua .lib
+# SRAM, van xa nguong Voltus 50 mV.  Can Voltus xac nhan lai.
 set SOC_TOP_MESH_W      [soc_len 0.480]
-set SOC_TOP_MESH_S      [soc_len 0.560]
-set SOC_TOP_MESH_PITCH  [soc_len 2.160]
+set SOC_TOP_MESH_S      [soc_len 1.680]
+set SOC_TOP_MESH_PITCH  [soc_len 4.320]
 set SOC_TOP_MESH_OFFSET [soc_len 1.080]
 # Luoi M6..M9 tren than SRAM.  0 = kieu 10_Macro tr.11/15 (luoi chi phu vung
 # logic, dung o mep cum; cum SRAM an dong qua island M4/M5 cua KHOI 5).
 # 1 = kieu 2026-10-13 (M6..M9 phu ca die, ke ca than SRAM - IR drop thap hon).
+# 2 = lai (2026-12-03): M6/M7 nhu 0 (chi vung logic, dung o mep cum), M8/M9
+#     global phu ca die; tren cum SRAM M8 ha chong via V7+V6+V5 (dem M7/M6 tu
+#     sinh, LEF SRAM chi OBS toi M5) xuong cap M5 cua island (mep cum + tap
+#     tren than).  CHUA chay: chong via tu dong tung hong 0/124 cho VDD
+#     (M7->M4, 2026-10-13) - xem dong "chong via M8->M5" cua KHOI 6.
+#     Mac dinh 1: che do 2 phu thuoc chuoi chong via 3 lop, CHUA kiem chung.
 set SOC_MESH_OVER_SRAM 1
 
 # Luoi nguon rieng cho tung cum SRAM (thay addRing -around shared_cluster, xem
@@ -459,3 +467,33 @@ set SOC_STRIPE_VIAPREF {}
 # {} = de viaGen tu chon nhu cac run 4x cu.
 set SOC_PG_STACK_VIAS [expr {$MCU_SCALE == 1 ?
     {VIA12_PG VIA23_PG VIA34_PG VIA45_PG VIA56} : {}}]
+
+# ---- Mien nguon PD_ACC (giai doan 2, upf/top_soc.upf) ---------------------
+# Chi dung khi MCU_POWER_INTENT = 1 (genus/rtl/flow/project_config.tcl).
+#
+# Fence: hinh vuong, dien tich = dien tich std cell cua u_pd_acc (doc tu
+# netlist) / SOC_PD_ACC_UTIL, dat o goc TREN-PHAI vung logic (xa cum SRAM,
+# gan APB), cach mep vung logic SOC_PD_ACC_INSET.  Muon dat tay: dat
+# SOC_PD_ACC_BOX {x0 y0 x1 y1} (toa do tuyet doi, um) truoc KHOI 8B.
+set SOC_PD_ACC_UTIL   0.50
+set SOC_PD_ACC_INSET  [soc_len 4.32]
+set SOC_PD_ACC_BOX    {}
+# Khe giu cho quanh fence (modifyPowerDomainAttr -minGaps): cell mien khac
+# khong vao; rail VDD/VDD_ACC hai ben khong cham nhau.  2 row.
+set SOC_PD_ACC_MINGAP [soc_len 0.54]
+#
+# Chuoi header switch (HDRSWx1_ASAP7_75t_R, cot doc trong fence).
+#   pitch cot = 2 x pitch stripe M5 std cell: stripe M5 VDD_ACC/VSS cua mien
+#   nam giua hai cot, stripe M3 VDD cua cot khong chong len chung.
+#   So switch toi da: chuoi ack la duong dong bo acc_pwr_en (flop PMU) ->
+#   N cell -> acc_pwr_ack (flop PMU), PHAI lot trong 1 chu ky 4 ns o SS
+#   (~25 ps/cell o TT, x1.4 o SS + day) - pmu_pd_ctrl khong co bo dong bo
+#   cho ack.  48 cell ~ 1.7 ns SS; KHOI 8B chan neu vuot SOC_PD_ACC_SW_MAX.
+set SOC_PD_ACC_SW_PITCH  [expr {2.0 * $SOC_M5_PITCH}]
+set SOC_PD_ACC_SW_TARGET 48
+set SOC_PD_ACC_SW_MAX    96
+set SOC_PD_ACC_SW_PREFIX acc_psw_
+# Stripe M3 VDD (luon song) doc theo moi cot switch: via M2 xuong thanh VDD
+# cua switch, chong via len luoi VDD M6.  Cach stripe M5 cua mien >= khe nay.
+set SOC_PD_ACC_M3_W      [soc_len 0.072]
+set SOC_PD_ACC_M5_CLEAR  [soc_len 1.0]

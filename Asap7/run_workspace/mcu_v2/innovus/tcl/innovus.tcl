@@ -381,6 +381,66 @@ Tiep theo: KHOI 9 (placement), KHOI 10 (rail M1 + stripe M5 std cell)"
 
 
 # ==========================================================================
+# KHOI 8B - Mien nguon PD_ACC: fence + chuoi header switch + cot VDD
+# ==========================================================================
+# Chi khi MCU_POWER_INTENT = 1 (mac dinh, genus/rtl/flow/project_config.tcl);
+# = 0 thi khoi nay khong lam gi.  UPF (upf/top_soc.upf) da doc o KHOI 0.
+# Lam SAU luoi M6..M9 (KHOI 6: stripe M3 VDD chong via len M6) va TRUOC
+# placement (KHOI 9: fence phai co truoc khi dat cell; switch FIXED).
+#   1. Fence PD_ACC goc tren-phai vung logic (SOC_PD_ACC_* trong
+#      soc_fp_config.tcl), minGap 2 row.
+#   2. Xoa BUFx2 giu cho u_sw_acc/u_ack_ph, chen cot HDRSWx1 (addPowerSwitch
+#      -column) roi noi MOT chuoi acc_pwr_en -> ... -> acc_pwr_ack
+#      (rechainPowerSwitch).  So switch <= SOC_PD_ACC_SW_MAX: chuoi ack la
+#      duong timing 1 chu ky cua pmu_pd_ctrl.
+#   3. Stripe M3 VDD tren moi cot: via xuong thanh M2 VDD (luon song) cua
+#      switch, chong via len luoi VDD M6.  Rail M1 cua row trong fence la
+#      VDD_ACC (rail VDDV cua switch), lam o KHOI 10 cung stripe M5 VDD_ACC.
+# Chay lai: restoreDesign ./saved/${TOP}_powerplan.enc.dat $TOP, source 3 file
+# (project_config/fp_config/fp_procs), paste lai KHOI 8B.
+soc_block "KHOI 8B: mien nguon PD_ACC (fence + switch)" {
+    if {![soc_pd_on]} {
+        puts "MCU_POWER_INTENT = 0 - bo qua KHOI 8B"
+    } else {
+        soc_check_core_ring
+        set soc_pd_box [soc_pd_acc_fence]
+        set soc_pd_nsw [soc_pd_acc_switches]
+        set soc_pd_probs [soc_pd_acc_chain_problems]
+        if {[llength $soc_pd_probs] > 0} {
+            error "Chuoi switch PD_ACC sai:\n  [join $soc_pd_probs "\n  "]\n  Xem reports/pd_acc_switch_chain.rpt"
+        }
+        set soc_pd_ncol [soc_pd_acc_vdd_cols]
+        set soc_pd_vias [soc_pd_acc_vdd_pin_vias]
+        puts "PD_ACC: $soc_pd_nsw switch, $soc_pd_ncol cot M3 VDD, $soc_pd_vias via M2-M3 VDD trong fence"
+        if {$soc_pd_vias < $soc_pd_nsw} {
+            error "Chi $soc_pd_vias via M2-M3 VDD cho $soc_pd_nsw switch - chan VDD (luon\
+ song) cua switch chua noi.  Kiem stripe M3 trong GUI (layer M3, net VDD) va\
+ IMPPP-* trong innovus.log"
+        }
+        clearDrc
+        verifyConnectivity -type special -net {VDD VSS} -noUnroutedNet \
+            -error 100000 -warning 1000 \
+            -report ./verify_rpt/connectivity_pd_acc.rpt
+        set soc_drc_pd [soc_verify_drc ./verify_rpt/drc_pd_acc.rpt -limit 500000]
+        soc_pd_acc_verify pd 0
+        if {$soc_drc_pd > 0} {
+            error "$soc_drc_pd vi pham DRC sau KHOI 8B - xem verify_rpt/drc_pd_acc.rpt"
+        }
+        saveDesign ./saved/${TOP}_pd_acc.enc
+
+        soc_banner "MIEN PD_ACC XONG - saved/${TOP}_pd_acc.enc
+  fence      : [format {%.3f %.3f %.3f %.3f} {*}$soc_pd_box]
+  switch     : $soc_pd_nsw x $LP_SWITCH_CELL, chuoi $LP_EN_NET -> $LP_ACK_NET
+               (reports/pd_acc_switch_chain.rpt)
+  verify_rpt/pd_acc_switch_pd.rpt / pd_acc_domain_pd.rpt : doc bang mat
+  verify_rpt/drc_pd_acc.rpt : phai 0
+  GUI: Power > Multiple Supply Voltage > Power Domain de xem fence
+Tiep theo: KHOI 9 (placement) - checkpoint powerplan cu KHONG co mien nay"
+    }
+}
+
+
+# ==========================================================================
 # KHOI 9 - Placement std cell   (theo sram_axi/innovus_pnr.tcl da chay sach)
 # ==========================================================================
 # - Cat row trong cum SRAM + khe 4.32 quanh cum: khong std cell nao nam o noi
@@ -542,6 +602,9 @@ soc_block "KHOI 10: rail M1 + stripe M5 std cell" {
  verify_rpt/drc_place.rpt.  Sua xong: restoreDesign\
  ./saved/${TOP}_placed.enc.dat $TOP, source 3 file, paste lai KHOI 10."
     }
+    # Mien PD_ACC: rail VDD_ACC + stripe M5 VDD_ACC/VSS vua lam o
+    # soc_stdcell_rails; chan VDD_ACC ho thi dung truoc CTS.
+    soc_pd_acc_verify place 1
     saveDesign ./saved/${TOP}_placed_pg.enc
 
     soc_banner "PLACEMENT XONG - saved/${TOP}_placed_pg.enc
@@ -923,6 +986,10 @@ MINIMUMDENSITY trong tech LEF - chi doc phan $SOC_DENSITY_LAYERS."
     # Slew chan clk SRAM nam o cot "Total" (remark C) nen cong o tren khong
     # bat; in rieng - day la cau hoi ma banner cuoi KHOI 15 van hoi bang tay.
     soc_sram_clk_slew ./reports/timing_final final
+    # Mien PD_ACC: chi CANH BAO o day (KHOI 15 khong chay lai duoc); KHOI 16 chan.
+    if {[catch {soc_pd_acc_verify final 1} soc_pd_err]} {
+        puts "WARNING: $soc_pd_err"
+    }
     # Mac dinh report_power lay view setup dau tien (view_ss 0.63 V); cong suat
     # danh nghia tinh o TT.  Chua co VCD: activity mac dinh 0.2.
     set_power_analysis_mode -analysis_view view_tt
@@ -992,6 +1059,8 @@ soc_block "KHOI 16: xuat netlist, SDF, SPEF, DEF, SDC, GDS, LEF" {
     # LEF SRAM lech manufacturing grid / SITE khong ton tai thi GDS hop den ve
     # tu chinh LEF do cung hong.
     soc_require_sram_lef_clean
+    # Mien PD_ACC (chuoi switch, 71 isolation, VDD_ACC) - cong cung.
+    soc_pd_acc_verify final 1
     soc_report_escaped_names ./reports/escaped_names.rpt
     extractRC
     foreach rc {rc_typ rc_ss rc_ff} {
@@ -1003,6 +1072,11 @@ soc_block "KHOI 16: xuat netlist, SDF, SPEF, DEF, SDC, GDS, LEF" {
     # Netlist mo phong / LEC; ban _pg co VDD/VSS + tap/filler cho LVS
     saveNetlist ./outputs/${TOP}_pnr.v -excludeLeafCell
     saveNetlist ./outputs/${TOP}_pnr_pg.v -includePowerGround -includePhysicalInst -excludeLeafCell
+    # UPF sau P&R cho Tempus / Voltus / Conformal LP (co switch that).  3 cell
+    # tu lam (upf/cells) KHONG co GDS: streamOut ben duoi se bao thieu cell.
+    if {[soc_pd_on]} {
+        write_power_intent ./outputs/${TOP}_pnr.upf -1801
+    }
     # Chan PG VDD/VSS tren ring M8/M9, ca 4 canh (09_PnR tr.21) - sau moi lenh
     # editTrim/sroute.  Ghi kem outputs/<top>_pg_ring.txt cho Voltus.
     soc_add_pg_pins
