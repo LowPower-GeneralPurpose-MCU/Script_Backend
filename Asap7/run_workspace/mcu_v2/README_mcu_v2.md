@@ -92,6 +92,16 @@ git add -f Asap7/run_workspace/mcu_v2/genus/reports Asap7/run_workspace/mcu_v2/i
 git commit -m "mcu_v2 run" && git push
 ```
 
+## LEF abstract chi tiết (2026-12-03)
+
+LEF gốc của OpenFinRAM phủ OBS kín M1–M5 và chân nguồn chỉ là 2 sợi M3 18 nm ở
+mép trái, nên chân D/Q (M3 giữa thân) không route được và không đặt được cặp M5
+nguồn trên thân. `innovus/scripts/ofr_lef_abstract.py` sinh `<m>.abs.lef` từ GDS:
+OBS M3/M4/M5/V3/V4 theo hình thật, mỗi rail M4 của OpenFinRAM (32+32 / 20+20)
+thành port của `vdd`/`vss`. Flow đọc `Asap7/Script/sram_gen/macros/<m>/<m>.abs.lef`
+trước, `<m>.lef` gốc chỉ là dự phòng. `SOC_BODY_TAP_X` = `auto`: tự chọn khe M5
+trống (data 6 kênh, tag 2 kênh).
+
 ## Chỗ có thể dừng và cách sửa
 
 | Dừng ở | Nguyên nhân có thể | Sửa |

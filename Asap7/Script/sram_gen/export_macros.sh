@@ -39,6 +39,8 @@ for m in $MASTERS; do
     echo "source: $d"; ls -la "$d"
     python3 "$PREP" "$DEST/$m.raw.lef" "$DEST/$m.lef" --grid 0.001
     python3 "$PREP" "$DEST/$m.raw.lef" "$DEST/$m.4x.lef" --grid 0.004 --scale 4 | head -3
+    # Abstract chi tiet tu GDS (mcu_v2 doc <m>.abs.lef truoc): can python gdstk
+    python3 "$(dirname "$PREP")/ofr_lef_abstract.py" "$DEST/$m.raw.lef" "$DEST/$m.gds" "$DEST/$m.abs.lef"       || echo "KHONG sinh duoc $m.abs.lef (pip install --user gdstk)"
     echo "== GDS"
     python3 - "$DEST/$m.gds" <<'PY'
 import sys

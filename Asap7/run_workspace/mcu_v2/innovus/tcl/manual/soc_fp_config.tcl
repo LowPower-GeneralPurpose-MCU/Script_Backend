@@ -181,9 +181,12 @@ set SOC_BODY_TAP_GUARD [soc_len 0.500]   ;# cach cot giua (OBS/chan M5) toi thie
 # va DUNG KHOI 5 neu kenh nao cham - khi do sua theo "x-range M5" trong
 # macros/<m>.report.txt (export_macros.sh in ra).
 array set SOC_BODY_TAP_X {
-    big {1.5 4.5 7.5 -7.5 -4.5 -1.5 -0.294}
-    tag {1.5 -1.5 -0.294}
+    big auto
+    tag auto
 }
+# mcu_v2 "auto": tam kenh cach nhau >= 3 um, toi da 7 kenh / macro (nhu srambank).
+set SOC_BODY_TAP_AUTO_PITCH 3.0
+set SOC_BODY_TAP_AUTO_MAX   7
 
 # Chan PG VDD/VSS cua top (09_PnR tr.21 createPGPin): MOI doan ring loi tren
 # cac lop nay la mot hinh cua chan (M8 = canh tren + duoi, M9 = trai + phai) -

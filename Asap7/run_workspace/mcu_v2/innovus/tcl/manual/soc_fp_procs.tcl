@@ -835,16 +835,54 @@ proc soc_lef_layer_xrange {file layer} {
     return [list $lo $hi]
 }
 
-# Kenh dat cap M5 tren than mot SRAM (big | tag), tu SOC_BODY_TAP_X: danh sach
-# {lo hi} tinh tu mep trai hop SRAM, tang dan.  <w> la be rong macro, <m5> la
-# {lo hi} cua moi hinh M5 trong LEF macro ({} = khong co).  Loi khi mot kenh:
-#   - lo ra ngoai than SRAM,
-#   - cham cot M5 cua macro (OBS + chan tin hieu), ke ca khi macro lat MY,
-#   - de len / sat kenh ben canh.
+# Moi khoang x {lo hi} (da gop) cua cac RECT tren <layer> trong LEF (chan + OBS).
+# mcu_v2: macro OpenFinRAM co M5 rai rac trong ctrl_decode (3.8..26.6 um tren
+# macro 30.9 um) - mot khoang [lo hi] duy nhat nhu soc_lef_layer_xrange se cam
+# gan het than; can tung khe.
+proc soc_lef_layer_xintervals {file layer} {
+    set fp [open $file]
+    set ivs {}
+    set cur ""
+    while {[gets $fp line] >= 0} {
+        set w [regexp -inline -all {\S+} $line]
+        switch -- [lindex $w 0] {
+            LAYER { set cur [lindex $w 1] }
+            RECT {
+                if {$cur ne $layer} {
+                    continue
+                }
+                set nums {}
+                foreach t [lrange $w 1 end] {
+                    if {[string is double -strict $t]} {
+                        lappend nums $t
+                    }
+                }
+                if {[llength $nums] < 4} {
+                    continue
+                }
+                lassign [lrange $nums end-3 end] x0 y0 x1 y1
+                lappend ivs [list $x0 $x1]
+            }
+        }
+    }
+    close $fp
+    return [soc_merge_intervals $ivs]
+}
+
+# Kenh dat cap M5 tren than mot SRAM (big | tag): danh sach {lo hi} tinh tu mep
+# trai hop SRAM, tang dan.  <w> la be rong macro, <m5> la danh sach {lo hi}
+# moi khoang M5 cua LEF macro (soc_lef_layer_xintervals; {} = khong co).
+# SOC_BODY_TAP_X(kind):
+#   danh sach tam kenh (um 1x, am = tinh tu mep PHAI) - kiem va bao loi nhu cu;
+#   "auto" - mcu_v2: tu chon tam kenh trong cac khe M5 trong, cach nhau it nhat
+#            SOC_BODY_TAP_AUTO_PITCH, toi da SOC_BODY_TAP_AUTO_MAX kenh.
+# Loi khi mot kenh lo ra ngoai than, cham M5 cua macro (ke ca khi lat MY, kem
+# SOC_BODY_TAP_GUARD), hoac de len kenh ben canh.
 # Khong goi lenh Innovus nao nen thu duoc bang tclsh.
 proc soc_body_tap_layout {kind w m5} {
     set half $::SOC_BODY_TAP_HALF
     set E $::SOC_PG_EPS
+    set g $::SOC_BODY_TAP_GUARD
     set pair [expr {2.0 * $::SOC_ISLAND_PG_W + $::SOC_ISLAND_PG_S}]
     if {2.0 * $half <= $pair} {
         error "SOC_BODY_TAP_HALF $half: kenh hep hon mot cap VSS/VDD ($pair)"
@@ -852,13 +890,48 @@ proc soc_body_tap_layout {kind w m5} {
     if {![info exists ::SOC_BODY_TAP_X($kind)] || [llength $::SOC_BODY_TAP_X($kind)] == 0} {
         error "SOC_BODY_TAP_X($kind) rong - SRAM loai '$kind' se khong co cap M5 nao tren than"
     }
+    # Vung cam: moi khoang M5 o R0 va o MY (x -> w - x), no them guard.
     set forbid {}
-    if {[llength $m5] == 2} {
-        lassign $m5 a b
-        set g $::SOC_BODY_TAP_GUARD
-        # hop R0 va hop lat MY (x -> w - x)
-        set forbid [list [expr {min($a, $w - $b) - $g}] [expr {max($b, $w - $a) + $g}]]
+    foreach iv $m5 {
+        lassign $iv a b
+        lappend forbid [list [expr {$a - $g}] [expr {$b + $g}]]
+        lappend forbid [list [expr {$w - $b - $g}] [expr {$w - $a + $g}]]
     }
+    set forbid [soc_merge_intervals $forbid]
+    set lo_ok [expr {$E + $half}]
+    set hi_ok [expr {$w - $E - $half}]
+
+    if {$::SOC_BODY_TAP_X($kind) eq "auto"} {
+        set step [soc_len 0.048]
+        set pitch [soc_len $::SOC_BODY_TAP_AUTO_PITCH]
+        set centers {}
+        set last -1e9
+        set nstep [expr {int(floor(($hi_ok - $lo_ok) / $step + 1e-6))}]
+        for {set k 0} {$k <= $nstep} {incr k} {
+            set c [expr {double([format %.4f [expr {$lo_ok + $k * $step}]])}]
+            if {[llength $centers] >= $::SOC_BODY_TAP_AUTO_MAX} { break }
+            if {$c - $last < $pitch - $::SOC_EPS} { continue }
+            set z0 [expr {$c - $half}]
+            set z1 [expr {$c + $half}]
+            set hit 0
+            foreach f $forbid {
+                if {$z1 > [lindex $f 0] && $z0 < [lindex $f 1]} { set hit 1; break }
+            }
+            if {!$hit} {
+                lappend centers $c
+                set last $c
+            }
+        }
+        if {[llength $centers] == 0} {
+            error "SOC_BODY_TAP_X($kind) auto: khong co khe M5 nao rong >= [expr {2*($half+$g)}] um tren macro rong $w"
+        }
+        set zones {}
+        foreach c $centers {
+            lappend zones [list [expr {$c - $half}] [expr {$c + $half}]]
+        }
+        return $zones
+    }
+
     set zones {}
     foreach c $::SOC_BODY_TAP_X($kind) {
         set center [expr {$c < 0 ? $w - [soc_len [expr {-$c}]] : [soc_len $c]}]
@@ -868,10 +941,12 @@ proc soc_body_tap_layout {kind w m5} {
             error [format "SOC_BODY_TAP_X(%s) %s: kenh %.3f..%.3f lo ra ngoai than SRAM rong %.3f" \
                 $kind $c $z0 $z1 $w]
         }
-        if {[llength $forbid] == 2 && $z1 > [lindex $forbid 0] && $z0 < [lindex $forbid 1]} {
-            error [format "SOC_BODY_TAP_X(%s) %s: kenh %.3f..%.3f cham cot M5 cua macro\
- (OBS / chan tin hieu, R0 + MY, kem khoang cach %.3f: %.3f..%.3f) - cap M5 nguon se\
- short voi chan SRAM" $kind $c $z0 $z1 $::SOC_BODY_TAP_GUARD {*}$forbid]
+        foreach f $forbid {
+            if {$z1 > [lindex $f 0] && $z0 < [lindex $f 1]} {
+                error [format "SOC_BODY_TAP_X(%s) %s: kenh %.3f..%.3f cham M5 cua macro\
+ (R0 + MY, kem khoang cach %.3f: %.3f..%.3f) - cap M5 nguon se short voi chan/OBS SRAM" \
+                    $kind $c $z0 $z1 $g {*}$f]
+            }
         }
         lappend zones [list $z0 $z1]
     }
@@ -885,8 +960,8 @@ proc soc_body_tap_layout {kind w m5} {
     return $zones
 }
 
-# soc_body_tap_layout voi be rong va cot M5 doc tu LEF that; nho ket qua theo
-# cau hinh (soc_island_pg goi mot lan moi SRAM).
+# soc_body_tap_layout voi be rong va cac khoang M5 doc tu LEF that; nho ket
+# qua theo cau hinh (soc_island_pg goi mot lan moi SRAM).
 proc soc_body_tap_zones {kind} {
     set key [list $kind $::SOC_BODY_TAP_X($kind) $::SOC_BODY_TAP_HALF $::SOC_BODY_TAP_GUARD]
     if {[info exists ::SOC_BODY_TAP_CACHE($key)]} {
@@ -894,8 +969,11 @@ proc soc_body_tap_zones {kind} {
     }
     set lef [expr {$kind eq "tag" ? $::SRAM_TAG_LEF : $::SRAM_LEF}]
     set w [lindex [soc_macro_size $kind] 0]
-    set zones [soc_body_tap_layout $kind $w [soc_lef_layer_xrange $lef M5]]
+    set zones [soc_body_tap_layout $kind $w [soc_lef_layer_xintervals $lef M5]]
     set ::SOC_BODY_TAP_CACHE($key) $zones
+    set txt {}
+    foreach z $zones { lappend txt [format "%.3f..%.3f" {*}$z] }
+    puts "Cap M5 tren than SRAM ($kind, rong $w): [llength $zones] kenh: [join $txt {, }]"
     return $zones
 }
 

@@ -318,6 +318,15 @@ proc mcu_ofr_file {master ext} {
 }
 proc mcu_ofr_lef {master} {
     if {$::MCU_SCALE == 1} {
+        # <m>.abs.lef = abstract chi tiet sinh tu GDS (innovus/scripts/
+        # ofr_lef_abstract.py): OBS M3/M4/M5 theo hinh that, rail M4 la chan
+        # vdd/vss.  LEF goc OpenFinRAM phu OBS kin M1..M5 -> D/Q khong route
+        # duoc, khong dat duoc cap M5 nguon tren than.
+        set abs [mcu_ofr_file $master abs.lef]
+        if {[file isfile $abs]} {
+            return $abs
+        }
+        puts "WARNING: khong co $abs - dung LEF goc OpenFinRAM (OBS kin M1..M5)"
         return [mcu_ofr_file $master lef]
     }
     return [mcu_ofr_file $master 4x.lef]
