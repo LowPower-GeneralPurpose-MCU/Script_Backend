@@ -550,4 +550,119 @@ Tiep theo: KHOI 11 (CTS)
 12-04 00:13:47   net  u_itcm/u_mem/G_SRAM_BANK[1].macro_q[13]        1
 12-04 00:13:47   -> 5 vi pham that (0 bo qua: net {}, loai {OFFGRID}; 0 OFFGRID M4 tai chan macro)
 12-04 00:13:47 >>> LOI: KHOI 14: optDesign postRoute: Con 5 vi pham DRC sau ecoRoute - xem verify_rpt/drc_postRoute.rpt truoc khi sang KHOI 15
-12-04 00:13:47 innovus 183> 
+12-04 00:13:47 innovus 183> 12-04 01:19:07 --- ./verify_rpt/drc_postRoute.rpt
+12-04 01:19:07   loai EndOfLine                       1
+12-04 01:19:07   net  u_icache/DATA_RAM_G_DATA_WAY[1].u_sram/G_SRAM_BANK[0].macro_q[0]        1
+12-04 01:19:07   -> 1 vi pham that (0 bo qua: net {}, loai {moi loai}; 0 OFFGRID M4 tai chan macro)
+12-04 01:25:28 --- ./verify_rpt/drc_postRoute.rpt
+12-04 01:25:28   0 vi pham
+12-04 01:53:41 soc_flow_ok: go co loi "KHOI 14: optDesign postRoute: Con 5 vi pham DRC sau ecoRoute - xem verify_rpt/drc_postRoute.rpt truoc khi sang KHOI 15" - paste khoi tiep theo duoc
+12-04 01:54:14   postRoute SETUP: WNS 0.334 TNS 0.0, 0 duong vi pham -> DAT
+12-04 01:55:24   postRoute HOLD: WNS 0.015 TNS 0.0, 0 duong vi pham -> DAT
+12-04 02:07:18 ============================================================
+12-04 02:07:18 >>> KHOI 15: filler + verify
+12-04 02:07:18 ============================================================
+12-04 02:07:18 Filler cell: FILLER_ASAP7_75t_R FILLERxp5_ASAP7_75t_R
+12-04 02:08:25 --- ./verify_rpt/drc_final.rpt
+12-04 02:08:25   0 vi pham
+12-04 02:08:33 soc_metal_fill: SOC_FILL_LAYERS = M1 0.018 0.234 0.072 0.037 1.25 0.036 0.036 25 60 40 M2 0.018 0.234 0.072 0.037 1.25 0.036 0.036 25 60 40 M3 0.018 0.234 0.072 0.037 1.25 0.036 0.036 25 60 40 M4 0.024 0.312 0.096 0.096 1.25 0.048 0.048 10 35 25 M5 0.024 0.312 0.096 0.096 1.25 0.048 0.048 15 90 25 M6 0.032 0.416 0.128 0.128 1.25 0.075 0.075 25 55 40 M7 0.032 0.416 0.128 0.128 1.25 0.075 0.075 25 55 40 M8 0.04 0.625 0.04 0.24 1.25 0.16 0.16 25 55 40 M9 0.04 0.625 0.04 0.24 1.25 0.16 0.16 25 55 40 Pad 0.2 2.0 0.04 2.24 2.24 2.04 2.04 20 80 25
+12-04 02:08:33 soc_metal_fill: bao cao on-track (tham khao, khong con chan)
+12-04 02:08:33   M1: pitch 0.0360 | buoc fill 0.0540 (1.50 track) | cach day that 0.0540 (1.50 track) | mat do toi da 33.3%
+12-04 02:08:33   M2: pitch 0.0360 | buoc fill 0.0540 (1.50 track) | cach day that 0.0540 (1.50 track) | mat do toi da 33.3%
+12-04 02:08:33   M3: pitch 0.0360 | buoc fill 0.0540 (1.50 track) | cach day that 0.0540 (1.50 track) | mat do toi da 33.3%
+12-04 02:08:33   M4: pitch 0.0480 | buoc fill 0.0720 (1.50 track) | cach day that 0.0720 (1.50 track) | mat do toi da 33.3%
+12-04 02:08:33   M5: pitch 0.0480 | buoc fill 0.0720 (1.50 track) | cach day that 0.0720 (1.50 track) | mat do toi da 33.3%
+12-04 02:08:33   M6: pitch 0.0640 | buoc fill 0.1070 (1.67 track) | cach day that 0.1070 (1.67 track) | mat do toi da 29.9%
+12-04 02:08:33   M7: pitch 0.0640 | buoc fill 0.1070 (1.67 track) | cach day that 0.1070 (1.67 track) | mat do toi da 29.9%
+12-04 02:08:33   M8: pitch 0.0800 | buoc fill 0.2000 (2.50 track) | cach day that 0.2000 (2.50 track) | mat do toi da 20.0%
+12-04 02:08:33   M9: pitch 0.0800 | buoc fill 0.2000 (2.50 track) | cach day that 0.2000 (2.50 track) | mat do toi da 20.0%
+12-04 02:08:33   Pad: pitch 2.2400 | buoc fill 2.2400 (1.00 track) | cach day that 2.2400 (1.00 track) | mat do toi da 8.9%
+12-04 02:08:33 WARNING: setMetalFill -reset: 
+12-04 02:10:42 # soc_fill_report doc lai ./top_soc.metalfill.rpt
+12-04 02:10:42 Ket qua addMetalFill theo tung layer.  Nguong cua layer ngoai M5/Pad la so TU DAT trong SOC_FILL_LAYERS, khong phai luat foundry.
+12-04 02:10:42   layer   duoi min (truoc -> sau)      vuot max (truoc -> sau)
+12-04 02:10:42   M1        42 -> 0      (min 25%)        0 -> 0      (max 60%)   /88 window
+12-04 02:10:42   M2        44 -> 1      (min 25%)        0 -> 0      (max 60%)   /88 window
+12-04 02:10:42   M3        88 -> 41     (min 25%)        0 -> 0      (max 60%)   /88 window
+12-04 02:10:42   M4        80 -> 4      (min 10%)        0 -> 0      (max 35%)   /88 window
+12-04 02:10:42   M5      2267 -> 1315   (min 15%)        0 -> 0      (max 90%)   /2337 window
+12-04 02:10:42   M6        88 -> 0      (min 25%)        0 -> 0      (max 55%)   /88 window
+12-04 02:10:42   M7        88 -> 0      (min 25%)        0 -> 0      (max 55%)   /88 window
+12-04 02:10:42   M8         0 -> 0      (min 25%)        0 -> 0      (max 55%)   /88 window
+12-04 02:10:42   M9         0 -> 0      (min 25%)        0 -> 0      (max 55%)   /88 window
+12-04 02:10:42   Pad       88 -> 0      (min 20%)        0 -> 0      (max 80%)   /88 window
+12-04 02:10:42 WARNING: 4 layer chua dat nguong sau fill.  Doc tiep verify_rpt/density_summary.rpt: o do window duoi nguong da duoc tach thanh 'de len macro SRAM' (P&R khong sua duoc) va 'trong vung logic' (moi la loi cua metal fill).
+12-04 02:10:42   da ghi ./verify_rpt/fill_summary.rpt
+12-04 02:11:04 --- ./verify_rpt/drc_fill.rpt
+12-04 02:11:04   0 vi pham
+12-04 02:11:11 Mat do - layer doc: M5
+12-04 02:11:11   M5   duoi min: 1315 tren macro SRAM + 0 trong vung logic
+12-04 02:11:11   vung logic: dat nguong o moi window
+12-04 02:11:11   1315 window de len macro SRAM: PENDING_MERGED_GDS_SIGNOFF (abstract khong co metal trong macro)
+12-04 02:11:11   da ghi ./verify_rpt/density_summary.rpt
+12-04 02:11:11   density signoff: PENDING_MERGED_GDS_SIGNOFF
+12-04 02:11:54 Mat do - layer doc: M1 M2 M3 M4 M5 M6 M7 M8 M9 Pad
+12-04 02:11:54   M1   duoi min: 0 tren macro SRAM + 0 trong vung logic
+12-04 02:11:54   M2   duoi min: 0 tren macro SRAM + 1 trong vung logic (thap nhat 22.03%)
+12-04 02:11:54   M3   duoi min: 41 tren macro SRAM + 0 trong vung logic
+12-04 02:11:54   M4   duoi min: 4 tren macro SRAM + 0 trong vung logic
+12-04 02:11:54   M5   duoi min: 1315 tren macro SRAM + 0 trong vung logic
+12-04 02:11:54   M6   duoi min: 0 tren macro SRAM + 0 trong vung logic
+12-04 02:11:54   M7   duoi min: 0 tren macro SRAM + 0 trong vung logic
+12-04 02:11:54   M8   duoi min: 0 tren macro SRAM + 0 trong vung logic
+12-04 02:11:54   M9   duoi min: 0 tren macro SRAM + 0 trong vung logic
+12-04 02:11:54   Pad  duoi min: 0 tren macro SRAM + 0 trong vung logic
+12-04 02:11:54 WARNING: 1 window vung logic duoi nguong - metal fill chua du, xem lai SOC_FILL_LAYERS (nhat la -maxWidth / -decrement)
+12-04 02:11:54   1360 window de len macro SRAM: PENDING_MERGED_GDS_SIGNOFF (abstract khong co metal trong macro)
+12-04 02:11:54   da ghi ./verify_rpt/density_all_summary.rpt
+12-04 02:14:35   final SETUP: WNS 0.334 TNS 0.0, 0 duong vi pham -> DAT
+12-04 02:14:35   final HOLD: WNS 0.015 TNS 0.0, 0 duong vi pham -> DAT
+12-04 02:14:35   Slew chan macro SRAM: khong chan nao vuot gioi han Liberty
+12-04 02:15:22   Cong suat: 12.56 mW, trong do macro SRAM 0.25 mW (2.0%)
+12-04 02:15:22   -> CHUA co VCD/TCF: activity mac dinh 0.2 cho moi chan, tuc coi
+12-04 02:15:22      ca 84 macro SRAM deu bi truy cap cung luc.  RTL chi bat mot
+12-04 02:15:22      bank moi lan doc/ghi -> con so tren la CAN TREN, khong phai
+12-04 02:15:22      cong suat cua thiet ke.  Muon so that: chay mo phong lay VCD
+12-04 02:15:22      roi read_activity_file truoc report_power.
+12-04 02:15:29 ============================================================
+12-04 02:15:29 PNR XONG - saved/top_soc_final.enc
+  verify_rpt/drc_final.rpt           : DRC design that, phai 0
+  verify_rpt/drc_fill.rpt            : DRC sau metal fill, phai 0
+  verify_rpt/connectivity_final.rpt  : 0 open/short
+  verify_rpt/welltap_final.rpt       : 0 cell xa tap qua 30.0 um
+  verify_rpt/density_final.rpt       : chi layer M5 co luat
+  verify_rpt/fill_summary.rpt        : so window duoi min / vuot max CUA
+                                       TUNG layer sau addMetalFill
+  verify_rpt/density_all_summary.rpt : cung so do nhung da tach macro SRAM
+                                       / vung logic - vung logic phai 0
+  reports/timing_final*/             : WNS setup/hold >= 0, DRV Real = 0
+                                       (soc_check_timing o tren moi CANH BAO;
+                                        KHOI 16 moi chan xuat GDS)
+  reports/timing_final/final.tran.gz : slew chan clk SRAM - soc_sram_clk_slew
+                                       da in so o tren, khong phai mo file
+  reports/power_final.rpt            : can tren (chua co VCD), xem ghi chu
+  logs/soc_flow.log                  : toan bo ket luan cua cac cong kiem tra
+Tiep theo: KHOI 16 (xuat file)
+12-04 02:15:29 ============================================================
+12-04 02:15:29 >>> XONG: KHOI 15: filler + verify
+12-04 02:15:30 innovus 208> 12-04 02:22:48 ============================================================
+12-04 02:22:48 >>> KHOI 16: xuat netlist, SDF, SPEF, DEF, SDC, GDS, LEF
+12-04 02:22:48 ============================================================
+12-04 02:22:48   ./verify_rpt/drc_final.rpt: sach (0 vi pham waive theo SOC_DRC_WAIVE_* trong soc_fp_config.tcl)
+12-04 02:22:48   ./verify_rpt/drc_fill.rpt: sach (0 vi pham waive theo SOC_DRC_WAIVE_* trong soc_fp_config.tcl)
+12-04 02:22:48   final SETUP: WNS 0.334 TNS 0.0, 0 duong vi pham -> DAT
+12-04 02:22:48   final HOLD: WNS 0.015 TNS 0.0, 0 duong vi pham -> DAT
+12-04 02:22:48   sram_x256x32x1.abs.lef: toa do tren grid, SITE hop le
+12-04 02:22:48   sram_x128x20x1.abs.lef: toa do tren grid, SITE hop le
+12-04 02:22:50 Ten se bi escape khi ghi netlist: 97960 (xem ./reports/escaped_names.rpt)
+12-04 02:22:50   -> ten trong .v bi escape (them backslash o dau, them mot dau
+12-04 02:22:50      cach o cuoi) nen khong khop truc tiep ten trong DEF/GDS.
+12-04 02:22:50      Khai bao cho LVS / Conformal truoc khi so netlist.
+12-04 02:24:46 WARNING: createPGPin VDD voi 4 -geom bi tu choi () - thu tung hinh
+12-04 02:24:46 Chan PG VDD: 4 / 4 doan ring (M8 0.862 415.156 575.53 415.636; M9 0.836 0.842 1.316 415.63; M9 575.076 0.842 575.556 415.63; M8 0.862 0.836 575.53 1.316)
+12-04 02:24:46 WARNING: createPGPin VSS voi 4 -geom bi tu choi () - thu tung hinh
+12-04 02:24:46 Chan PG VSS: 4 / 4 doan ring (M8 0.222 415.796 576.17 416.276; M9 0.196 0.202 0.676 416.27; M9 575.716 0.202 576.196 416.27; M8 0.222 0.196 576.17 0.676)
+12-04 02:24:46 Doan ring loi: ./outputs/top_soc_pg_ring.txt
+12-04 02:25:00 Chan PG VDD trong top_soc.lef: 4 hinh (ring 4 doan)
+12-04 02:25:00 Chan PG VSS trong top_soc.lef: 4 hinh (ring 4 doan)
+12-04 02:25:00 >>> XONG: KHOI 16: xuat netlist, SDF, SPEF, DEF, SDC, GDS, LEF

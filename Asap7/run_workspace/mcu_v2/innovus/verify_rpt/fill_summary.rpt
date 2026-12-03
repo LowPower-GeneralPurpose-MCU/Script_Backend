@@ -1,0 +1,14 @@
+# soc_fill_report doc lai ./top_soc.metalfill.rpt
+Ket qua addMetalFill theo tung layer.  Nguong cua layer ngoai M5/Pad la so TU DAT trong SOC_FILL_LAYERS, khong phai luat foundry.
+  layer   duoi min (truoc -> sau)      vuot max (truoc -> sau)
+  M1        42 -> 0      (min 25%)        0 -> 0      (max 60%)   /88 window
+  M2        44 -> 1      (min 25%)        0 -> 0      (max 60%)   /88 window
+  M3        88 -> 41     (min 25%)        0 -> 0      (max 60%)   /88 window
+  M4        80 -> 4      (min 10%)        0 -> 0      (max 35%)   /88 window
+  M5      2267 -> 1315   (min 15%)        0 -> 0      (max 90%)   /2337 window
+  M6        88 -> 0      (min 25%)        0 -> 0      (max 55%)   /88 window
+  M7        88 -> 0      (min 25%)        0 -> 0      (max 55%)   /88 window
+  M8         0 -> 0      (min 25%)        0 -> 0      (max 55%)   /88 window
+  M9         0 -> 0      (min 25%)        0 -> 0      (max 55%)   /88 window
+  Pad       88 -> 0      (min 20%)        0 -> 0      (max 80%)   /88 window
+WARNING: 4 layer chua dat nguong sau fill.  Doc tiep verify_rpt/density_summary.rpt: o do window duoi nguong da duoc tach thanh 'de len macro SRAM' (P&R khong sua duoc) va 'trong vung logic' (moi la loi cua metal fill).
