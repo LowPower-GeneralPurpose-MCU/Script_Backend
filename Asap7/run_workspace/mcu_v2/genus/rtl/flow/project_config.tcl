@@ -304,13 +304,23 @@ proc mcu_sram_lef_path {sram_root master} {
 # .lib chi la UOC LUONG (OpenFinRAM --skip-characterization: TT, clk->Q 0.218 ns
 # hang so): timing qua macro de dinh huong, KHONG phai signoff.
 # -----------------------------------------------------------------------------
-set MCU_MACRO_DIR [mcu_resolve_path MCU_MACRO_DIR {MCU_MACRO_DIR} \
-    [file join $FLOW_ROOT macros]]
+set MCU_MACRO_DIR [mcu_resolve_path MCU_MACRO_DIR {MCU_MACRO_DIR}     [file join $FLOW_ROOT macros]]
+# Noi macro dang nam trong repo (nguoi dung chep tay 2026-12-03):
+#   Asap7/Script/sram_gen/macros/<m>/<m>.{lef,lib,gds}
+set MCU_OFR_MACRO_DIR [mcu_resolve_path MCU_OFR_MACRO_DIR {MCU_OFR_MACRO_DIR}     [file join $FLOW_ROOT .. .. Script sram_gen macros]]
+# Tim file macro: macros/<m>.<ext> cua mcu_v2 (export_macros.sh) truoc, roi
+# Script/sram_gen/macros/<m>/<m>.<ext>.
+proc mcu_ofr_file {master ext} {
+    foreach f [list [file join $::MCU_MACRO_DIR "$master.$ext"]                     [file join $::MCU_OFR_MACRO_DIR $master "$master.$ext"]] {
+        if {[file isfile $f]} { return [file normalize $f] }
+    }
+    return [file normalize [file join $::MCU_OFR_MACRO_DIR $master "$master.$ext"]]
+}
 proc mcu_ofr_lef {master} {
     if {$::MCU_SCALE == 1} {
-        return [file join $::MCU_MACRO_DIR "$master.lef"]
+        return [mcu_ofr_file $master lef]
     }
-    return [file join $::MCU_MACRO_DIR "$master.4x.lef"]
+    return [mcu_ofr_file $master 4x.lef]
 }
 # SIZE w h cua LEF, quy ve micron 1x ({} neu chua co file).
 proc mcu_ofr_lef_size {lef} {
@@ -324,18 +334,18 @@ proc mcu_ofr_lef_size {lef} {
 }
 
 set SRAM_LIB [mcu_resolve_path SRAM_LIB {ASAP7_SRAM_LIB_FILE} \
-    [file join $MCU_MACRO_DIR "$SRAM_MASTER.lib"]]
+    [mcu_ofr_file $SRAM_MASTER lib]]
 set SRAM_LEF [mcu_resolve_path SRAM_LEF {ASAP7_SRAM_LEF_FILE} \
     [mcu_ofr_lef $SRAM_MASTER]]
 set SRAM_GDS [mcu_resolve_path SRAM_GDS {ASAP7_SRAM_GDS_FILE} \
-    [file join $MCU_MACRO_DIR "$SRAM_MASTER.gds"]]
+    [mcu_ofr_file $SRAM_MASTER gds]]
 
 set SRAM_TAG_LIB [mcu_resolve_path SRAM_TAG_LIB {ASAP7_SRAM_TAG_LIB_FILE} \
-    [file join $MCU_MACRO_DIR "$SRAM_TAG_MASTER.lib"]]
+    [mcu_ofr_file $SRAM_TAG_MASTER lib]]
 set SRAM_TAG_LEF [mcu_resolve_path SRAM_TAG_LEF {ASAP7_SRAM_TAG_LEF_FILE} \
     [mcu_ofr_lef $SRAM_TAG_MASTER]]
 set SRAM_TAG_GDS [mcu_resolve_path SRAM_TAG_GDS {ASAP7_SRAM_TAG_GDS_FILE} \
-    [file join $MCU_MACRO_DIR "$SRAM_TAG_MASTER.gds"]]
+    [mcu_ofr_file $SRAM_TAG_MASTER gds]]
 
 # Chan nguon cua macro OpenFinRAM ten chu thuong (vdd/vss), std cell la VDD/VSS.
 set SRAM_PG_PINS {vdd vss}
