@@ -4,17 +4,17 @@ Copyright 2024 Cadence Design Systems, Inc. All rights reserved worldwide.
 
 Version:	v23.14-s088_1, built Fri Feb 28 12:25:44 PST 2025
 Options:	
-Date:		Thu Dec  3 21:07:27 2026
+Date:		Thu Dec  3 21:18:49 2026
 Host:		user1-EliteMini (x86_64 w/Linux 7.0.0-44-generic) (6cores*12cpus*AMD Ryzen 5 7545U 1024KB)
 OS:		Ubuntu 26.04.1 LTS
 
 License:
-		[21:07:27.206234] Configured Lic search path (23.02-s006): 5280@192.168.32.10:1700@192.168.32.10
+		[21:18:50.206218] Configured Lic search path (23.02-s006): 5280@192.168.32.10:1700@192.168.32.10
 
 		invs	Innovus Implementation System	23.1	checkout succeeded
 		8 CPU jobs allowed with the current license(s). Use setMultiCpuUsage to set your required CPU count.
 Change the soft stacksize limit to 0.2%RAM (26 mbytes). Set global soft_stack_size_limit to change the value.
-Info: Process UID = 2697467 / 43680b83-d371-424f-a853-4ffe597f1de3 / tUp0h32fjr
+Info: Process UID = 2752134 / 2da2735f-7250-4bbd-876d-1eb3b1a2262b / dGK1iY9Xj9
 source /Cadence/DDI/INNOVUS231/tools.lnx86/../etc/synth/attr_def/plus_attr_defs.tcl
 Loading attribute definitions from mini dummy db...
 Info: Defined 24215 Synthesis attributes
@@ -49,18 +49,18 @@ source /Cadence/DDI/INNOVUS231/tools.lnx86/../etc/synth/attr_def/plus_msg_defs.t
 <CMD> set latch_time_borrow_mode max_borrow
 <CMD> set init_design_uniquify 1
 <CMD> init_design
-#% Begin Load MMMC data ... (date=12/03 21:10:07, mem=2017.1M)
-#% End Load MMMC data ... (date=12/03 21:10:07, total cpu=0:00:00.1, real=0:00:00.0, peak res=2018.6M, current mem=2018.6M)
+#% Begin Load MMMC data ... (date=12/03 21:21:18, mem=2012.8M)
+#% End Load MMMC data ... (date=12/03 21:21:18, total cpu=0:00:00.1, real=0:00:00.0, peak res=2014.7M, current mem=2014.7M)
 rc_typ rc_ff rc_ss
 
 Loading LEF file /home/user1/Desktop/Script_Backend/Asap7/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_1x_201209.fixed.lef ...
 
 Loading LEF file /home/user1/Desktop/asap7/asap7sc7p5t_28/LEF/asap7sc7p5t_28_R_1x_220121a.lef ...
 Set DBUPerIGU to M1 pitch 36.
-[21:10:25.070114] Periodic Lic check successful
-[21:10:25.070128] Feature usage summary:
-[21:10:25.070128] Innovus_Impl_System
-[21:10:25.070128] Innovus_3nm_Opt
+[21:21:35.117283] Periodic Lic check successful
+[21:21:35.641577] Feature usage summary:
+[21:21:35.641577] Innovus_Impl_System
+[21:21:35.641578] Innovus_3nm_Opt
 
 (#124) This command "init_design" required an extra checkout of license invs_3nm.
 Additional license(s) checked out: 1 'invs_3nm' (Innovus_3nm_Opt; INVS03; 23.1) license(s)
@@ -135,9 +135,9 @@ Reading libset_ff timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/C
 Read 34 cells in library 'asap7sc7p5t_OA_LVT_FF_ccs_211120' 
 Reading libset_ff timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SEQ_LVT_FF_ccs_220123.lib' ...
 Read 33 cells in library 'asap7sc7p5t_SEQ_LVT_FF_ccs_220123' 
-*** End library_loading (cpu=0.44min, real=0.43min, mem=290.1M, fe_cpu=2.71min, fe_real=3.40min, fe_mem=2552.8M) ***
-#% Begin Load netlist data ... (date=12/03 21:10:51, mem=2054.9M)
-*** Begin netlist parsing (mem=2552.8M) ***
+*** End library_loading (cpu=0.45min, real=0.47min, mem=282.1M, fe_cpu=2.72min, fe_real=3.23min, fe_mem=2544.7M) ***
+#% Begin Load netlist data ... (date=12/03 21:22:03, mem=2047.3M)
+*** Begin netlist parsing (mem=2544.7M) ***
 **WARN: (IMPVL-159):	Pin 'vdd' of cell 'sram_x256x32x1' is defined in LEF but not in the timing library.
 Type 'man IMPVL-159' for more detail.
 **WARN: (IMPVL-159):	Pin 'vss' of cell 'sram_x256x32x1' is defined in LEF but not in the timing library.
@@ -151,9 +151,9 @@ Reading netlist ...
 Backslashed names will retain backslash and a trailing blank character.
 Reading verilog netlist '/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/outputs/top_soc_syn.v'
 
-*** Memory Usage v#2 (Current mem = 2552.832M, initial mem = 847.699M) ***
-*** End netlist parsing (cpu=0:00:00.6, real=0:00:00.0, mem=2552.8M) ***
-#% End Load netlist data ... (date=12/03 21:10:51, total cpu=0:00:00.6, real=0:00:00.0, peak res=2218.2M, current mem=2218.2M)
+*** Memory Usage v#2 (Current mem = 2544.746M, initial mem = 839.699M) ***
+*** End netlist parsing (cpu=0:00:00.6, real=0:00:00.0, mem=2544.7M) ***
+#% End Load netlist data ... (date=12/03 21:22:03, total cpu=0:00:00.7, real=0:00:00.0, peak res=2210.8M, current mem=2210.8M)
 Set top cell to top_soc.
 Hooked 810 DB cells to tlib cells.
 Starting recursive module instantiation check.
@@ -167,7 +167,7 @@ Set DBUPerIGU to techSite asap7sc7p5t width 54.
 ** info: there are 135533 stdCell insts with at least one signal pin.
 ** info: there are 84 macros.
 
-*** Memory Usage v#2 (Current mem = 2576.844M, initial mem = 847.699M) ***
+*** Memory Usage v#2 (Current mem = 2568.758M, initial mem = 839.699M) ***
 
 Honor LEF defined pitches for advanced node
 Start create_tracks
@@ -179,7 +179,7 @@ Importing multi-corner technology file(s) for preRoute extraction...
 /home/user1/Desktop/asap7/asap7sc7p5t_28/qrc/qrcTechFile_typ03_unscaledV02
 Generating auto layer map file.
 
-Completed (cpu: 0:00:06.9 real: 0:00:30.0)
+Completed (cpu: 0:00:06.0 real: 0:00:25.0)
 Set Shrink Factor to 1.00000
 Summary of Active RC-Corners : 
  
@@ -262,7 +262,7 @@ Read 34 cells in library 'asap7sc7p5t_OA_LVT_TT_ccs_211120'
 Reading libset_tt timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SEQ_LVT_TT_ccs_220123.lib' ...
 Read 33 cells in library 'asap7sc7p5t_SEQ_LVT_TT_ccs_220123' 
 Reading timing constraints file '/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/outputs/top_soc_syn.innovus.sdc' ...
-Current (total cpu=0:03:07, real=0:04:12, peak res=12615.1M, current mem=935.6M)
+Current (total cpu=0:03:07, real=0:03:58, peak res=13586.5M, current mem=932.1M)
 top_soc
 **WARN: (TCLCMD-1531):	'create_generated_clock' has been applied on hierarchical pin 'cg_cpu/clk_out' (File /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/outputs/top_soc_syn.innovus.sdc, Line 19).
 
@@ -318,8 +318,8 @@ set_load                                          | 115            | 0
 ------------------------------------------------------------------------------------
 Number of path exceptions in the constraint file = 10
 INFO (CTE): Reading of timing constraints file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/outputs/top_soc_syn.innovus.sdc completed, with 12 WARNING
-Ending "Constraint file reading stats" (total cpu=0:00:00.2, real=0:00:01.0, peak res=1008.5M, current mem=1008.5M)
-Current (total cpu=0:03:07, real=0:04:13, peak res=12615.1M, current mem=1008.5M)
+Ending "Constraint file reading stats" (total cpu=0:00:00.2, real=0:00:01.0, peak res=1005.1M, current mem=1005.1M)
+Current (total cpu=0:03:07, real=0:03:59, peak res=13586.5M, current mem=1005.1M)
 Total number of combinational cells: 338
 Total number of sequential cells: 66
 Total number of tristate cells: 0
@@ -343,8 +343,8 @@ List of identified usable delay cells: HB3xp67_ASAP7_75t_L HB4xp67_ASAP7_75t_L B
 Total number of identified usable delay cells: 7
 List of identified unusable delay cells:
 Total number of identified unusable delay cells: 0
-#% Begin Load MMMC data post ... (date=12/03 21:11:40, mem=1019.6M)
-#% End Load MMMC data post ... (date=12/03 21:11:40, total cpu=0:00:00.1, real=0:00:01.0, peak res=1020.6M, current mem=1020.6M)
+#% Begin Load MMMC data post ... (date=12/03 21:22:48, mem=1016.3M)
+#% End Load MMMC data post ... (date=12/03 21:22:48, total cpu=0:00:00.1, real=0:00:00.0, peak res=1017.4M, current mem=1017.4M)
 
 *** Summary of all messages that are not suppressed in this session:
 Severity  ID               Count  Summary                                  
@@ -449,10 +449,10 @@ Pin Density = 0.03023.
 <CMD> editDelete -shape RING
 <CMD> setAddStripeMode -reset
 <CMD> addRing -nets VDD -type core_rings -follow core -layer {top M8 bottom M8 left M9 right M9} -width 0.48 -spacing 0.16 -offset 1.164 -snap_wire_center_to_grid Grid
-#% Begin addRing (date=12/03 21:11:43, mem=1317.1M)
+#% Begin addRing (date=12/03 21:22:51, mem=1313.9M)
 
-viaInitial starts at Thu Dec  3 21:11:43 2026
-viaInitial ends at Thu Dec  3 21:11:43 2026
+viaInitial starts at Thu Dec  3 21:22:51 2026
+viaInitial ends at Thu Dec  3 21:22:51 2026
 setAddStripeMode -use_exact_spacing true is set by default for this design under 20nm node. 
 Setting -use_cce to 1. ViaGen will call CCE to colorize via and may re-colorize surrounding vias to resolve color conflict within the local range.
 Setting -optimize_cross_via to 1. ViaGen will try to generate vias with the minimum enclosure.
@@ -462,7 +462,7 @@ setViaGenMode -disable_via_merging true is set by default for this design of 12n
 Setting -keep_existing_via to 1. ViaGen will keep the existing vias.
 setViaGenMode -keep_existing_via 1 is set by default for this design of 12nm node or under. 
 
-Loading cell geometries (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3689.0M)
+Loading cell geometries (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3687.9M)
 Ring generation is complete.
 vias are now being generated.
 addRing created 4 wires.
@@ -478,9 +478,9 @@ setAddStripeMode -use_exact_spacing is reset to default value: false.
 setViaGenMode -disable_via_merging is reset to default value: false.
 setViaGenMode -keep_existing_via is reset to default value: 0.
 setViaGenMode -optimize_cross_via is reset to default value: false.
-#% End addRing (date=12/03 21:11:44, total cpu=0:00:00.4, real=0:00:01.0, peak res=1355.1M, current mem=1355.1M)
+#% End addRing (date=12/03 21:22:51, total cpu=0:00:00.4, real=0:00:00.0, peak res=1349.2M, current mem=1349.2M)
 <CMD> addRing -nets VSS -type core_rings -follow core -layer {top M8 bottom M8 left M9 right M9} -width 0.48 -spacing 0.16 -offset 1.804 -snap_wire_center_to_grid Grid
-#% Begin addRing (date=12/03 21:11:44, mem=1355.1M)
+#% Begin addRing (date=12/03 21:22:51, mem=1349.2M)
 setAddStripeMode -use_exact_spacing true is set by default for this design under 20nm node. 
 Setting -use_cce to 1. ViaGen will call CCE to colorize via and may re-colorize surrounding vias to resolve color conflict within the local range.
 Setting -optimize_cross_via to 1. ViaGen will try to generate vias with the minimum enclosure.
@@ -490,7 +490,7 @@ setViaGenMode -disable_via_merging true is set by default for this design of 12n
 Setting -keep_existing_via to 1. ViaGen will keep the existing vias.
 setViaGenMode -keep_existing_via 1 is set by default for this design of 12nm node or under. 
 
-Loading cell geometries (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3689.0M)
+Loading cell geometries (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3687.9M)
 Ring generation is complete.
 vias are now being generated.
 addRing created 4 wires.
@@ -506,100 +506,91 @@ setAddStripeMode -use_exact_spacing is reset to default value: false.
 setViaGenMode -disable_via_merging is reset to default value: false.
 setViaGenMode -keep_existing_via is reset to default value: 0.
 setViaGenMode -optimize_cross_via is reset to default value: false.
-#% End addRing (date=12/03 21:11:44, total cpu=0:00:00.1, real=0:00:00.0, peak res=1355.2M, current mem=1355.2M)
-<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[0].u_sram} 2.484 2.484 R0
-<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[1].u_sram} 2.484 53.784 R0
-<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[2].u_sram} 2.484 105.354 R0
-<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[3].u_sram} 2.484 156.654 R0
-<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[4].u_sram} 2.484 208.224 R0
-<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[5].u_sram} 2.484 259.524 R0
-<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[6].u_sram} 2.484 310.824 R0
-<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[7].u_sram} 2.484 362.394 R0
-<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[8].u_sram} 37.692 2.484 MY
-<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[9].u_sram} 37.692 53.784 MY
-<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[10].u_sram} 37.692 105.354 MY
-<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[11].u_sram} 37.692 156.654 MY
-<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[12].u_sram} 37.692 208.224 MY
-<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[13].u_sram} 37.692 259.524 MY
-<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[14].u_sram} 37.692 310.824 MY
-<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[15].u_sram} 37.692 362.394 MY
-<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[16].u_sram} 69.66 2.484 R0
-<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[17].u_sram} 69.66 53.784 R0
-<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[18].u_sram} 69.66 105.354 R0
-<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[19].u_sram} 69.66 156.654 R0
-<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[20].u_sram} 69.66 208.224 R0
-<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[21].u_sram} 69.66 259.524 R0
-<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[22].u_sram} 69.66 310.824 R0
-<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[23].u_sram} 69.66 362.394 R0
-<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[24].u_sram} 104.868 2.484 MY
-<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[25].u_sram} 104.868 53.784 MY
-<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[26].u_sram} 104.868 105.354 MY
-<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[27].u_sram} 104.868 156.654 MY
-<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[28].u_sram} 104.868 208.224 MY
-<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[29].u_sram} 104.868 259.524 MY
-<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[30].u_sram} 104.868 310.824 MY
-<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[31].u_sram} 104.868 362.394 MY
-<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[0].u_sram} 440.64 2.484 R0
-<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[1].u_sram} 440.64 53.784 R0
-<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[2].u_sram} 440.64 105.354 R0
-<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[3].u_sram} 440.64 156.654 R0
-<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[4].u_sram} 440.64 208.224 R0
-<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[5].u_sram} 440.64 259.524 R0
-<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[6].u_sram} 440.64 310.824 R0
-<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[7].u_sram} 440.64 362.394 R0
-<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[8].u_sram} 475.848 2.484 MY
-<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[9].u_sram} 475.848 53.784 MY
-<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[10].u_sram} 475.848 105.354 MY
-<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[11].u_sram} 475.848 156.654 MY
-<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[12].u_sram} 475.848 208.224 MY
-<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[13].u_sram} 475.848 259.524 MY
-<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[14].u_sram} 475.848 310.824 MY
-<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[15].u_sram} 475.848 362.394 MY
-<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[16].u_sram} 507.816 2.484 R0
-<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[17].u_sram} 507.816 53.784 R0
-<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[18].u_sram} 507.816 105.354 R0
-<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[19].u_sram} 507.816 156.654 R0
-<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[20].u_sram} 507.816 208.224 R0
-<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[21].u_sram} 507.816 259.524 R0
-<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[22].u_sram} 507.816 310.824 R0
-<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[23].u_sram} 507.816 362.394 R0
-<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[24].u_sram} 543.024 2.484 MY
-<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[25].u_sram} 543.024 53.784 MY
-<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[26].u_sram} 543.024 105.354 MY
-<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[27].u_sram} 543.024 156.654 MY
-<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[28].u_sram} 543.024 208.224 MY
-<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[29].u_sram} 543.024 259.524 MY
-<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[30].u_sram} 543.024 310.824 MY
-<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[31].u_sram} 543.024 362.394 MY
-<CMD> placeInstance {u_dcache/DATA_RAM_G_DATA_WAY[0].u_sram/G_SRAM_BANK[0].u_sram} 140.778 2.484 R0
-<CMD> placeInstance {u_dcache/DATA_RAM_G_DATA_WAY[0].u_sram/G_SRAM_BANK[1].u_sram} 140.778 53.784 R0
-<CMD> placeInstance {u_dcache/DATA_RAM_G_DATA_WAY[1].u_sram/G_SRAM_BANK[0].u_sram} 172.746 2.484 MY
-<CMD> placeInstance {u_dcache/DATA_RAM_G_DATA_WAY[1].u_sram/G_SRAM_BANK[1].u_sram} 172.746 53.784 MY
-<CMD> placeInstance {u_dtcm/u_mem/G_SRAM_BANK[0].u_sram} 204.714 2.484 R0
-<CMD> placeInstance {u_dtcm/u_mem/G_SRAM_BANK[1].u_sram} 204.714 53.784 R0
-<CMD> placeInstance {u_dtcm/u_mem/G_SRAM_BANK[2].u_sram} 236.682 2.484 MY
-<CMD> placeInstance {u_dtcm/u_mem/G_SRAM_BANK[3].u_sram} 236.682 53.784 MY
-<CMD> placeInstance {u_icache/DATA_RAM_G_DATA_WAY[0].u_sram/G_SRAM_BANK[0].u_sram} 268.65 2.484 R0
-<CMD> placeInstance {u_icache/DATA_RAM_G_DATA_WAY[0].u_sram/G_SRAM_BANK[1].u_sram} 268.65 53.784 R0
-<CMD> placeInstance {u_icache/DATA_RAM_G_DATA_WAY[1].u_sram/G_SRAM_BANK[0].u_sram} 300.618 2.484 MY
-<CMD> placeInstance {u_icache/DATA_RAM_G_DATA_WAY[1].u_sram/G_SRAM_BANK[1].u_sram} 300.618 53.784 MY
-<CMD> placeInstance {u_itcm/u_mem/G_SRAM_BANK[0].u_sram} 332.586 2.484 R0
-<CMD> placeInstance {u_itcm/u_mem/G_SRAM_BANK[1].u_sram} 332.586 53.784 R0
-<CMD> placeInstance {u_itcm/u_mem/G_SRAM_BANK[2].u_sram} 364.554 2.484 MY
-<CMD> placeInstance {u_itcm/u_mem/G_SRAM_BANK[3].u_sram} 364.554 53.784 MY
-<CMD> placeInstance {u_dcache/TAG_RAM_G_TAG_WAY[0].G_TAG_MACRO.u_sram/u_sram} 400.41 2.484 R0
-<CMD> placeInstance {u_dcache/TAG_RAM_G_TAG_WAY[1].G_TAG_MACRO.u_sram/u_sram} 400.41 42.444 R0
-<CMD> placeInstance {u_icache/TAG_RAM_G_TAG_WAY[0].G_TAG_MACRO.u_sram/u_sram} 418.554 2.484 MY
-<CMD> placeInstance {u_icache/TAG_RAM_G_TAG_WAY[1].G_TAG_MACRO.u_sram/u_sram} 418.554 42.444 MY
+#% End addRing (date=12/03 21:22:52, total cpu=0:00:00.1, real=0:00:00.0, peak res=1349.3M, current mem=1349.3M)
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[0].u_sram} 2.4840 2.4840 R0
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[1].u_sram} 2.4840 53.7840 R0
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[2].u_sram} 2.4840 105.3540 R0
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[3].u_sram} 2.4840 156.6540 R0
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[4].u_sram} 2.4840 208.2240 R0
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[5].u_sram} 2.4840 259.5240 R0
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[6].u_sram} 2.4840 310.8240 R0
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[7].u_sram} 2.4840 362.3940 R0
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[8].u_sram} 37.6920 2.4840 MY
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[9].u_sram} 37.6920 53.7840 MY
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[10].u_sram} 37.6920 105.3540 MY
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[11].u_sram} 37.6920 156.6540 MY
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[12].u_sram} 37.6920 208.2240 MY
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[13].u_sram} 37.6920 259.5240 MY
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[14].u_sram} 37.6920 310.8240 MY
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[15].u_sram} 37.6920 362.3940 MY
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[16].u_sram} 69.6600 2.4840 R0
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[17].u_sram} 69.6600 53.7840 R0
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[18].u_sram} 69.6600 105.3540 R0
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[19].u_sram} 69.6600 156.6540 R0
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[20].u_sram} 69.6600 208.2240 R0
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[21].u_sram} 69.6600 259.5240 R0
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[22].u_sram} 69.6600 310.8240 R0
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[23].u_sram} 69.6600 362.3940 R0
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[24].u_sram} 104.8680 2.4840 MY
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[25].u_sram} 104.8680 53.7840 MY
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[26].u_sram} 104.8680 105.3540 MY
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[27].u_sram} 104.8680 156.6540 MY
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[28].u_sram} 104.8680 208.2240 MY
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[29].u_sram} 104.8680 259.5240 MY
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[30].u_sram} 104.8680 310.8240 MY
+<CMD> placeInstance {u_axi_ram_lo/u_mem/G_SRAM_BANK[31].u_sram} 104.8680 362.3940 MY
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[0].u_sram} 440.6400 2.4840 R0
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[1].u_sram} 440.6400 53.7840 R0
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[2].u_sram} 440.6400 105.3540 R0
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[3].u_sram} 440.6400 156.6540 R0
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[4].u_sram} 440.6400 208.2240 R0
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[5].u_sram} 440.6400 259.5240 R0
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[6].u_sram} 440.6400 310.8240 R0
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[7].u_sram} 440.6400 362.3940 R0
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[8].u_sram} 475.8480 2.4840 MY
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[9].u_sram} 475.8480 53.7840 MY
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[10].u_sram} 475.8480 105.3540 MY
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[11].u_sram} 475.8480 156.6540 MY
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[12].u_sram} 475.8480 208.2240 MY
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[13].u_sram} 475.8480 259.5240 MY
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[14].u_sram} 475.8480 310.8240 MY
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[15].u_sram} 475.8480 362.3940 MY
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[16].u_sram} 507.8160 2.4840 R0
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[17].u_sram} 507.8160 53.7840 R0
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[18].u_sram} 507.8160 105.3540 R0
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[19].u_sram} 507.8160 156.6540 R0
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[20].u_sram} 507.8160 208.2240 R0
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[21].u_sram} 507.8160 259.5240 R0
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[22].u_sram} 507.8160 310.8240 R0
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[23].u_sram} 507.8160 362.3940 R0
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[24].u_sram} 543.0240 2.4840 MY
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[25].u_sram} 543.0240 53.7840 MY
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[26].u_sram} 543.0240 105.3540 MY
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[27].u_sram} 543.0240 156.6540 MY
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[28].u_sram} 543.0240 208.2240 MY
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[29].u_sram} 543.0240 259.5240 MY
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[30].u_sram} 543.0240 310.8240 MY
+<CMD> placeInstance {u_axi_ram_hi/u_mem/G_SRAM_BANK[31].u_sram} 543.0240 362.3940 MY
+<CMD> placeInstance {u_dcache/DATA_RAM_G_DATA_WAY[0].u_sram/G_SRAM_BANK[0].u_sram} 140.7780 2.4840 R0
+<CMD> placeInstance {u_dcache/DATA_RAM_G_DATA_WAY[0].u_sram/G_SRAM_BANK[1].u_sram} 140.7780 53.7840 R0
+<CMD> placeInstance {u_dcache/DATA_RAM_G_DATA_WAY[1].u_sram/G_SRAM_BANK[0].u_sram} 172.7460 2.4840 MY
+<CMD> placeInstance {u_dcache/DATA_RAM_G_DATA_WAY[1].u_sram/G_SRAM_BANK[1].u_sram} 172.7460 53.7840 MY
+<CMD> placeInstance {u_dtcm/u_mem/G_SRAM_BANK[0].u_sram} 204.7140 2.4840 R0
+<CMD> placeInstance {u_dtcm/u_mem/G_SRAM_BANK[1].u_sram} 204.7140 53.7840 R0
+<CMD> placeInstance {u_dtcm/u_mem/G_SRAM_BANK[2].u_sram} 236.6820 2.4840 MY
+<CMD> placeInstance {u_dtcm/u_mem/G_SRAM_BANK[3].u_sram} 236.6820 53.7840 MY
+<CMD> placeInstance {u_icache/DATA_RAM_G_DATA_WAY[0].u_sram/G_SRAM_BANK[0].u_sram} 268.6500 2.4840 R0
+<CMD> placeInstance {u_icache/DATA_RAM_G_DATA_WAY[0].u_sram/G_SRAM_BANK[1].u_sram} 268.6500 53.7840 R0
+<CMD> placeInstance {u_icache/DATA_RAM_G_DATA_WAY[1].u_sram/G_SRAM_BANK[0].u_sram} 300.6180 2.4840 MY
+<CMD> placeInstance {u_icache/DATA_RAM_G_DATA_WAY[1].u_sram/G_SRAM_BANK[1].u_sram} 300.6180 53.7840 MY
+<CMD> placeInstance {u_itcm/u_mem/G_SRAM_BANK[0].u_sram} 332.5860 2.4840 R0
+<CMD> placeInstance {u_itcm/u_mem/G_SRAM_BANK[1].u_sram} 332.5860 53.7840 R0
+<CMD> placeInstance {u_itcm/u_mem/G_SRAM_BANK[2].u_sram} 364.5540 2.4840 MY
+<CMD> placeInstance {u_itcm/u_mem/G_SRAM_BANK[3].u_sram} 364.5540 53.7840 MY
+<CMD> placeInstance {u_dcache/TAG_RAM_G_TAG_WAY[0].G_TAG_MACRO.u_sram/u_sram} 400.4100 2.4840 R0
+<CMD> placeInstance {u_dcache/TAG_RAM_G_TAG_WAY[1].G_TAG_MACRO.u_sram/u_sram} 400.4100 42.4440 R0
+<CMD> placeInstance {u_icache/TAG_RAM_G_TAG_WAY[0].G_TAG_MACRO.u_sram/u_sram} 418.5540 2.4840 MY
+<CMD> placeInstance {u_icache/TAG_RAM_G_TAG_WAY[1].G_TAG_MACRO.u_sram/u_sram} 418.5540 42.4440 MY
 <CMD> addHaloToBlock -allBlock 0.54 0.54 0.54 0.54
 <CMD> snapFPlan -block
 42 loi vi tri SRAM - quay lai LAM TAY 1
-KHOI TRUOC DA LOI nen khong chay "KHOI 5: luoi nguon M4/M5 cho tung cum SRAM".
-  Loi do: KHOI 4: snap + FIXED + luu FloorPlan_withMacro.fp: 42 loi vi tri SRAM - quay lai LAM TAY 1
-  Sua nguyen nhan (hoac restoreDesign checkpoint gan nhat) roi go co: soc_flow_ok
-KHOI TRUOC DA LOI nen khong chay "KHOI 6: luoi M6/M7/M8/M9".
-  Loi do: KHOI 4: snap + FIXED + luu FloorPlan_withMacro.fp: 42 loi vi tri SRAM - quay lai LAM TAY 1
-  Sua nguyen nhan (hoac restoreDesign checkpoint gan nhat) roi go co: soc_flow_ok
-KHOI TRUOC DA LOI nen khong chay "KHOI 7: blockage + pin".
-  Loi do: KHOI 4: snap + FIXED + luu FloorPlan_withMacro.fp: 42 loi vi tri SRAM - quay lai LAM TAY 1
-  Sua nguyen nhan (hoac restoreDesign checkpoint gan nhat) roi go co: soc_flow_ok
