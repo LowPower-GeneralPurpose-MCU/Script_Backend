@@ -103,7 +103,7 @@ set SOC_SRAM_PLACE_FILE ./tcl/manual/soc_sram_place.tcl
 #   3. M8/M9 chi co ring 0.136 (1.7 ohm/um), chan PG chi o canh tren.
 # Thiet ke moi, tu tren xuong:
 #   ring M8/M9 0.48           chan PG tren ca 4 canh (soc_add_pg_pins)
-#   luoi M8 ngang / M9 doc    0.48, buoc 2.16, phu ca die (SOC_TOP_MESH_*)
+#   luoi M8 ngang / M9 doc    0.48, buoc 4.32, phu ca die (SOC_TOP_MESH_*)
 #   luoi M7 doc / M6 ngang    0.16, buoc 8.64, nay phu ca than SRAM
 #   M5 doc tren than SRAM     0.024, 7 cap / SRAM lon, cao het than: via V4
 #                             xuong MOI rail M4 (SOC_BODY_TAP_X)
@@ -139,12 +139,14 @@ set SOC_MESH_PITCH  [soc_len 8.640]
 set SOC_MESH_OFFSET [soc_len 4.320]
 # Luoi tren cung M8 ngang / M9 doc.  Tin hieu chi route toi M7 (KHOI 13:
 # -topRoutingLayer 7) nen hai lop nay chi de cap nguon.  Trong mot cap VDD cach
-# VSS S: W + S = 1.04 = 13 track; buoc 2.16 = 27 track.  Mat do kim loai
-# 2 x 0.48 / 2.16 = 44 % moi lop (tran tu dat cua metal fill la 55 %).
-# Muon nhe hon: buoc 4.32 voi S 1.68 (22 %), sut ap M8/M9 gap doi.
+# VSS S: W + S = 2.16 = 27 track; buoc 4.32 = 54 track (chia het buoc M7 8.64).
+# Mat do kim loai 2 x 0.48 / 4.32 = 22 % moi lop.
+# 2026-12-03: nhe tu buoc 2.16 / S 0.56 (44 %, ca die thanh mang dac tren GUI).
+# Sut ap M8/M9 uoc ~12 mV (gap doi ~6 mV cu) voi 127 mA can tren cua .lib
+# SRAM, van xa nguong Voltus 50 mV.  Can Voltus xac nhan lai.
 set SOC_TOP_MESH_W      [soc_len 0.480]
-set SOC_TOP_MESH_S      [soc_len 0.560]
-set SOC_TOP_MESH_PITCH  [soc_len 2.160]
+set SOC_TOP_MESH_S      [soc_len 1.680]
+set SOC_TOP_MESH_PITCH  [soc_len 4.320]
 set SOC_TOP_MESH_OFFSET [soc_len 1.080]
 # Luoi M6..M9 tren than SRAM.  0 = kieu 10_Macro tr.11/15 (luoi chi phu vung
 # logic, dung o mep cum; cum SRAM an dong qua island M4/M5 cua KHOI 5).

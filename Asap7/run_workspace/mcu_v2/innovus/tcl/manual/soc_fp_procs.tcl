@@ -1366,8 +1366,8 @@ proc soc_island_keepouts {{grow 0.0}} {
 #   M7 doc   0.16 / 8.64  via len ring M8 (va luoi M8 ve sau)
 #   M6 ngang 0.16 / 8.64  via len M7, via V5 xuong MOI day M5 cung net no cat:
 #                         cap M5 tren than SRAM, cap M5 mep / khe cum
-#   M8 ngang 0.48 / 2.16  via xuong M7, via len ring M9 trai / phai
-#   M9 doc   0.48 / 2.16  via xuong luoi M8 va ring M8 tren / duoi
+#   M8 ngang 0.48 / 4.32  via xuong M7, via len ring M9 trai / phai
+#   M9 doc   0.48 / 4.32  via xuong luoi M8 va ring M8 tren / duoi
 # Thu tu M7, M6, M8, M9: addStripe chi ha via xuong hinh DA co.
 #
 # Truoc 2026-10-13 chi co M7 / M6 va chung dung o mep cum SRAM: ca cum (tuong
