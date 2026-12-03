@@ -60,6 +60,12 @@ EOF
 genus -no_gui -files "$SYN/genus_shim.tcl" -log "$SYN/genus_shim" > "$SYN/$LOG" 2>&1
 [ -s "$SYN/netlist.v" ] || { echo "dc_shell-shim: Genus produced no netlist, see $SYN/$LOG" >&2; exit 1; }
 
+# Genus keeps the bank index of unpacked-array ports in the name
+# (output [127:0] \wlt[0] ;) while DC (and OpenFinRAM's run.tcl) use a plain
+# bus wlt[127:0].  With one bank, rename every escaped port "\NAME[0] " to NAME.
+cp "$SYN/netlist.v" "$SYN/netlist.v.genus"
+perl -0pi -e 'my %p; while (/^\s*(?:input|output|inout)\b[^;]*;/mg) { my $d=$&; $p{$1}=1 while $d=~/\x5c(\w+)\[0\] /g; } for my $n (keys %p) { s/\x5c\Q$n\E\[0\] /$n /g; print STDERR "dc_shell-shim: renamed port $n\n"; }' "$SYN/netlist.v" 2>> "$SYN/$LOG"
+
 # DC-style QoR line for OpenFinRAM's parse_qor_report
 AREA=$(awk '$1 ~ /^ctrl_decode/ && NF >= 3 {print $3; exit}' "$SYN/genus_area.rpt")
 echo "  Cell Area:                 ${AREA:-0}" > "$SYN/qor_report.txt"
