@@ -39,19 +39,24 @@ module multiplier (
     // Huy lenh: nhu cu, md_type/md_operation khong con la MUL o MUL1/MUL2 ->
     // ve IDLE, md_result_reg khong doi.
     // -------------------------------------------------------------------------
+    // E2 (2026-12-03) - LATENCY 3 -> 1.  CoreMark IM con ~21k chu ky muldiv
+    // stall / iteration (9.5k MUL x ~2.2).
+    //   START (IDLE): bon tich rieng 17x17 tinh THANG tu toan hang da forward
+    //                 (alu_in1/alu_in2) va chot vao pp_* -> 1 chu ky stall.
+    //   DONE        : cong 4 tich rieng (to hop) -> md_result -> alu_result.
+    // Doi lai hai duong dai hon ban E1: forward-mux -> nhan 17x17 -> flop, va
+    // pp flop -> cong 64 bit 4 so hang -> mux alu_result -> EX/MEM.  CAN Genus
+    // xac nhan timing; ban E1 (3 chu ky) luu o D:/riscv_bench/e2/orig/.
+    // Thoat DONE khi ID/EX nha lenh (nhu cu).
     wire mul_inst_w = md_type & (~md_operation[2]);
 
-    localparam STATE_IDLE = 2'b00;
-    localparam STATE_MUL1 = 2'b01;
-    localparam STATE_MUL2 = 2'b11;
-    localparam STATE_DONE = 2'b10;
+    localparam STATE_IDLE = 1'b0;
+    localparam STATE_DONE = 1'b1;
 
-    reg [1:0]  state;
-    reg [32:0] a_q, b_q;
+    reg        state;
     reg        hi_q;               // 1: MULH/MULHSU/MULHU lay [63:32]
     reg [31:0] pp_ll;              // aL * bL (khong dau)
     reg [33:0] pp_hl, pp_lh, pp_hh;// co dau
-    reg [31:0] md_result_reg;
 
     wire start_mul = (state == STATE_IDLE) && mul_inst_w;
 
@@ -59,10 +64,10 @@ module multiplier (
     wire a_sgn = (md_operation == 3'b001) || (md_operation == 3'b010);
     wire b_sgn = (md_operation == 3'b001);
 
-    wire        [15:0] aL = a_q[15:0];
-    wire        [15:0] bL = b_q[15:0];
-    wire signed [16:0] aH = a_q[32:16];
-    wire signed [16:0] bH = b_q[32:16];
+    wire        [15:0] aL = alu_in1[15:0];
+    wire        [15:0] bL = alu_in2[15:0];
+    wire signed [16:0] aH = {a_sgn & alu_in1[31], alu_in1[31:16]};
+    wire signed [16:0] bH = {b_sgn & alu_in2[31], alu_in2[31:16]};
 
     wire        [31:0] pp_ll_w = aL * bL;
     wire signed [33:0] pp_hl_w = aH * $signed({1'b0, bL});
@@ -76,37 +81,21 @@ module multiplier (
 
     always @(posedge clk or negedge reset_n) begin
         if (!reset_n) begin
-            state         <= STATE_IDLE;
-            a_q           <= 33'b0;
-            b_q           <= 33'b0;
-            hi_q          <= 1'b0;
-            pp_ll         <= 32'b0;
-            pp_hl         <= 34'b0;
-            pp_lh         <= 34'b0;
-            pp_hh         <= 34'b0;
-            md_result_reg <= 32'b0;
+            state <= STATE_IDLE;
+            hi_q  <= 1'b0;
+            pp_ll <= 32'b0;
+            pp_hl <= 34'b0;
+            pp_lh <= 34'b0;
+            pp_hh <= 34'b0;
         end else begin
             case (state)
                 STATE_IDLE: if (start_mul) begin
-                    a_q   <= {a_sgn & alu_in1[31], alu_in1};
-                    b_q   <= {b_sgn & alu_in2[31], alu_in2};
-                    hi_q  <= (md_operation[1:0] != 2'b00);
-                    state <= STATE_MUL1;
-                end
-                STATE_MUL1: if (!mul_inst_w) begin
-                    state <= STATE_IDLE;
-                end else begin
                     pp_ll <= pp_ll_w;
                     pp_hl <= pp_hl_w;
                     pp_lh <= pp_lh_w;
                     pp_hh <= pp_hh_w;
-                    state <= STATE_MUL2;
-                end
-                STATE_MUL2: if (!mul_inst_w) begin
-                    state <= STATE_IDLE;
-                end else begin
-                    md_result_reg <= hi_q ? prod[63:32] : prod[31:0];
-                    state         <= STATE_DONE;
+                    hi_q  <= (md_operation[1:0] != 2'b00);
+                    state <= STATE_DONE;
                 end
                 // Chi thoat khi ID/EX nha lenh.
                 STATE_DONE: if (!stall_id_ex) state <= STATE_IDLE;
@@ -115,8 +104,8 @@ module multiplier (
     end
 
     assign md_alu_done  = (state == STATE_DONE);
-    assign md_alu_stall = (state == STATE_MUL1) || (state == STATE_MUL2) || start_mul;
-    assign md_result    = md_result_reg;
+    assign md_alu_stall = start_mul;
+    assign md_result    = hi_q ? prod[63:32] : prod[31:0];
 
 endmodule
 

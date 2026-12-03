@@ -60,8 +60,12 @@ module branch_target_buffer (
     output btb_hit,
     output btb_jal                 // D1: hit va entry la JAL
 );
-    parameter ENTRY = 16;
-    parameter INDEX = 4;
+    // D3 (2026-12-03): 16 -> 64 entry.  CoreMark IM (-O2 -funroll-all-loops
+    // -finline-functions, sau E2): 16 = 2.963, 32 = 3.000, 64 = 3.017 CM/MHz.
+    // Gia: ~1 900 flop va mux doc 64:1 tren duong IF - CHUA qua Genus.  Neu
+    // khong dat timing thi lui ve 32 (INDEX 5).
+    parameter ENTRY = 64;
+    parameter INDEX = 6;
     parameter TAG = 30 - INDEX;
     // 2026-12-03 (CoreMark rv32imc treo trong core_list_init): dich luu theo
     // HALFWORD (target[31:1]). Truoc day chi luu target[31:2] va tra ve
