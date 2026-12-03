@@ -102,6 +102,25 @@ thành port của `vdd`/`vss`. Flow đọc `Asap7/Script/sram_gen/macros/<m>/<m>
 trước, `<m>.lef` gốc chỉ là dự phòng. `SOC_BODY_TAP_X` = `auto`: tự chọn khe M5
 trống (data 6 kênh, tag 2 kênh).
 
+## Miền nguồn PD_ACC – giai đoạn 2 (UPF, 2026-12-03)
+
+ASCON/TRNG/PUF + CORDIC (`u_pd_acc`) là miền tắt được, nguồn `VDD_ACC` lấy từ
+`VDD` qua chuỗi header switch. Bật/tắt mặc định bằng `MCU_POWER_INTENT`
+(`genus/rtl/flow/project_config.tcl`, mặc định 1; `export MCU_POWER_INTENT=0`
+về flow một miền cũ — phải chạy lại từ Genus khi đổi).
+
+| Phần | File |
+|---|---|
+| Power intent (UPF 2.0) | `upf/top_soc.upf`: PD_TOP / PD_ACC, `SW_ACC` (en `acc_pwr_en`, ack `acc_pwr_ack`), isolation `ISO_ACC_LO` (clamp 0) / `ISO_ACC_HI` (pready, pslverr clamp 1), enable `acc_iso_en`, `-location parent` |
+| Cell tự làm | `upf/cells/` – `HDRSWx1`, `ISOLOx1`, `ISOHIx1` (`_ASAP7_75t_R`), Liberty TT/SS/FF + LEF 1x, **mô hình viết tay**, xem `upf/cells/README.md` |
+| RTL | `define MCU_UPF` (chỉ Genus): `pd_iso_cell` thành dây nối (isolation do UPF chèn), `pd_power_switch` giữ BUFx2 `u_sw_acc/u_ack_ph` làm driver tạm cho `acc_pwr_ack`. Mô phỏng / Vivado không đổi |
+| Genus | giữ hierarchy `pd_acc`, `pmu_pd_ctrl`, `pd_power_switch`; `read_power_intent` + `apply_power_intent` sau elaborate, `commit_power_intent` sau `syn_generic`; dừng nếu netlist không có đúng 71 isolation / BUFx2 giữ chỗ / ba net điều khiển; `check_power_structure` (cần license Conformal LP) → `reports/power_structure_syn.rpt`; `outputs/top_soc_syn*.upf` |
+| Innovus | KHỐI 0 đọc + commit UPF, bind thư viện từng miền; **KHỐI 8B** (mới, sau KHỐI 8): fence góc trên-phải vùng logic, xoá BUFx2 giữ chỗ, `addPowerSwitch -column` + `rechainPowerSwitch` thành MỘT chuỗi `acc_pwr_en → … → acc_pwr_ack` (≤ 96 switch để chuỗi ack lọt 1 chu kỳ), stripe M3 VDD trên mỗi cột switch; KHỐI 10 rail M1 `VDD_ACC` + stripe M5 `VDD_ACC/VSS` trong fence; `soc_pd_acc_verify` chặn ở KHỐI 8B/10/16; KHỐI 16 ghi `outputs/top_soc_pnr.upf` |
+
+Thứ tự chạy Innovus: KHỐI 0 → 8, **8B**, 9 → 16 (checkpoint mới `saved/top_soc_pd_acc.enc`).
+Chưa chạy trên Genus/Innovus thật: các lệnh low-power viết theo tài liệu 23.14
+(`D:/Subject/DocCadence`), cú pháp Tcl đã kiểm bằng `info complete`.
+
 ## Chỗ có thể dừng và cách sửa
 
 | Dừng ở | Nguyên nhân có thể | Sửa |

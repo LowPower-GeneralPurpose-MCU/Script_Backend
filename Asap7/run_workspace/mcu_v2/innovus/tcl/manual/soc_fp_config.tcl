@@ -459,3 +459,33 @@ set SOC_STRIPE_VIAPREF {}
 # {} = de viaGen tu chon nhu cac run 4x cu.
 set SOC_PG_STACK_VIAS [expr {$MCU_SCALE == 1 ?
     {VIA12_PG VIA23_PG VIA34_PG VIA45_PG VIA56} : {}}]
+
+# ---- Mien nguon PD_ACC (giai doan 2, upf/top_soc.upf) ---------------------
+# Chi dung khi MCU_POWER_INTENT = 1 (genus/rtl/flow/project_config.tcl).
+#
+# Fence: hinh vuong, dien tich = dien tich std cell cua u_pd_acc (doc tu
+# netlist) / SOC_PD_ACC_UTIL, dat o goc TREN-PHAI vung logic (xa cum SRAM,
+# gan APB), cach mep vung logic SOC_PD_ACC_INSET.  Muon dat tay: dat
+# SOC_PD_ACC_BOX {x0 y0 x1 y1} (toa do tuyet doi, um) truoc KHOI 8B.
+set SOC_PD_ACC_UTIL   0.50
+set SOC_PD_ACC_INSET  [soc_len 4.32]
+set SOC_PD_ACC_BOX    {}
+# Khe giu cho quanh fence (modifyPowerDomainAttr -minGaps): cell mien khac
+# khong vao; rail VDD/VDD_ACC hai ben khong cham nhau.  2 row.
+set SOC_PD_ACC_MINGAP [soc_len 0.54]
+#
+# Chuoi header switch (HDRSWx1_ASAP7_75t_R, cot doc trong fence).
+#   pitch cot = 2 x pitch stripe M5 std cell: stripe M5 VDD_ACC/VSS cua mien
+#   nam giua hai cot, stripe M3 VDD cua cot khong chong len chung.
+#   So switch toi da: chuoi ack la duong dong bo acc_pwr_en (flop PMU) ->
+#   N cell -> acc_pwr_ack (flop PMU), PHAI lot trong 1 chu ky 4 ns o SS
+#   (~25 ps/cell o TT, x1.4 o SS + day) - pmu_pd_ctrl khong co bo dong bo
+#   cho ack.  48 cell ~ 1.7 ns SS; KHOI 8B chan neu vuot SOC_PD_ACC_SW_MAX.
+set SOC_PD_ACC_SW_PITCH  [expr {2.0 * $SOC_M5_PITCH}]
+set SOC_PD_ACC_SW_TARGET 48
+set SOC_PD_ACC_SW_MAX    96
+set SOC_PD_ACC_SW_PREFIX acc_psw_
+# Stripe M3 VDD (luon song) doc theo moi cot switch: via M2 xuong thanh VDD
+# cua switch, chong via len luoi VDD M6.  Cach stripe M5 cua mien >= khe nay.
+set SOC_PD_ACC_M3_W      [soc_len 0.072]
+set SOC_PD_ACC_M5_CLEAR  [soc_len 1.0]

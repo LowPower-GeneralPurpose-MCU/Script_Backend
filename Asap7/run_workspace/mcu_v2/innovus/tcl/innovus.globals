@@ -7,6 +7,11 @@ set init_verilog $SYN_NETLIST
 set init_top_cell $TOP
 set init_mmmc_file ./tcl/viewDefinition.tcl
 set init_pwr_net {VDD}
+# MCU_POWER_INTENT: net nguon ao cua mien PD_ACC (upf/top_soc.upf) - tao san
+# de globalNetConnect / sroute / addStripe dung duoc truoc va sau commit.
+if {$MCU_POWER_INTENT} {
+    lappend init_pwr_net $LP_VDD_ACC
+}
 set init_gnd_net {VSS}
 set init_design_settop 1
 set init_abstract_view {abstract}

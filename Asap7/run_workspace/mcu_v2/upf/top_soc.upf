@@ -1,0 +1,117 @@
+##############################################################################
+## top_soc.upf - power intent cua mcu_v2 (giai doan 2 cua mien PD_ACC)
+##
+## Hai mien, MOT dien ap (0.7 V, khong level shifter, khong retention):
+##   PD_TOP : toan bo chip, LUON SONG, nguon VDD.
+##   PD_ACC : u_pd_acc (CORDIC + ASCON/TRNG/PUF), nguon VDD_ACC = VDD qua chuoi
+##            header switch (cell tu lam HDRSWx1_ASAP7_75t_R, upf/cells/).
+##
+## Tin hieu dieu khien deu la NET o top, do u_pmu_acc (pmu_pd_ctrl) phat ra,
+## nam trong PD_TOP va chay bang clk khong gate:
+##   acc_pwr_en  : 1 = dong switch (cap nguon)   -> chan NSLEEPIN cell switch dau
+##   acc_pwr_ack : ack tu cell switch CUOI chuoi -> u_pmu_acc.i_pwr_ack
+##   acc_iso_en  : 1 = kep dau ra cua PD_ACC (isolation dat o PD_TOP)
+## Thu tu bat/tat la cua pmu_pd_ctrl.v (iso -> tat clock -> giu reset -> cat
+## nguon; bat nguoc lai) va da co SVA kiem trong mo phong; UPF chi mo ta cau truc.
+##
+## Isolation: MOI dau ra cua u_pd_acc, dat o phia cha (-location parent, tuc
+## PD_TOP, nguon VDD luon song).  Gia tri clamp PHAI khop pd_iso_cell trong
+## top_soc.v - khong phai cu clamp 0 la xong:
+##   pready = 1, pslverr = 1 : CPU truy cap mien dang tat nhan loi bus ngay,
+##                             khong treo APB.
+##   prdata = 0, irq = 0, active = 0 (active = 0 de khong giu clock gate mo).
+## Khi Genus doc UPF nay, pd_iso_cell bien thanh day noi (`ifdef MCU_UPF) va
+## isolation that do commit_power_intent chen.
+##
+## upf_version 2.0: Genus 23.14 chi ho tro IEEE 1801-2009 (read_power_intent
+## trong genus_comref), Innovus 23.14 ho tro tap 2.0 + mot phan 2.1.
+##############################################################################
+
+upf_version 2.0
+
+# ---------------------------------------------------------------------------
+# Nguon
+# ---------------------------------------------------------------------------
+create_supply_port VDD
+create_supply_net  VDD
+connect_supply_net VDD -ports VDD
+
+create_supply_port VSS
+create_supply_net  VSS
+connect_supply_net VSS -ports VSS
+
+# VDD ao cua PD_ACC - chi do chuoi switch cap, khong co port ra ngoai chip.
+create_supply_net  VDD_ACC
+
+create_supply_set SS_TOP -function {power VDD}     -function {ground VSS}
+create_supply_set SS_ACC -function {power VDD_ACC} -function {ground VSS}
+
+# ---------------------------------------------------------------------------
+# Mien nguon
+# ---------------------------------------------------------------------------
+# u_pmu_acc, u_sw_acc, 71 isolation, clock gate cg_cordic/cg_ascon va reset
+# rieng (acc_rst_n) deu nam o top -> PD_TOP.
+create_power_domain PD_TOP -include_scope       -supply {primary SS_TOP}
+create_power_domain PD_ACC -elements {u_pd_acc} -supply {primary SS_ACC}
+
+# Port top thuoc PD_TOP qua -include_scope.  KHONG dung set_port_attributes
+# [find_objects ... -object_type port]: Genus 23.14 chi ho tro find_objects
+# cho instance va pin (Genus Low Power guide, Appendix B).
+
+# ---------------------------------------------------------------------------
+# Trang thai nguon (0.7 V = goc TT cua ASAP7; SS 0.63 / FF 0.77 la goc thu
+# vien, khong phai trang thai khac cua thiet ke)
+# ---------------------------------------------------------------------------
+add_power_state SS_TOP \
+    -state ON  {-supply_expr {power == `{FULL_ON, 0.7} && ground == `{FULL_ON, 0.0}} -simstate NORMAL}
+add_power_state SS_ACC \
+    -state ON  {-supply_expr {power == `{FULL_ON, 0.7} && ground == `{FULL_ON, 0.0}} -simstate NORMAL} \
+    -state OFF {-supply_expr {power == `{OFF} && ground == `{FULL_ON, 0.0}} -simstate CORRUPT}
+
+add_power_state PD_TOP -state RUN     {-logic_expr {SS_TOP == ON && SS_ACC == ON}}
+add_power_state PD_TOP -state ACC_OFF {-logic_expr {SS_TOP == ON && SS_ACC == OFF}} -update
+
+# ---------------------------------------------------------------------------
+# Power switch: header, VDD -> VDD_ACC, dong khi acc_pwr_en = 1
+# ---------------------------------------------------------------------------
+# -ack_port: chuoi switch tra acc_pwr_en ve qua acc_pwr_ack khi da sac xong
+# (cell cuoi chuoi).  Innovus KHOI 8B dat chuoi that (addPowerSwitch -column
+# + rechainPowerSwitch); den luc do net nay do BUFx2 giu cho u_sw_acc/u_ack_ph
+# lai (pd_power_switch.v).
+create_power_switch SW_ACC -domain PD_ACC \
+    -input_supply_port  {vin  VDD} \
+    -output_supply_port {vout VDD_ACC} \
+    -control_port       {sw_en acc_pwr_en} \
+    -ack_port           {sw_ack acc_pwr_ack} \
+    -on_state           {full_on vin {sw_en}} \
+    -off_state          {full_off {!sw_en}}
+
+map_power_switch SW_ACC -domain PD_ACC -lib_cells {HDRSWx1_ASAP7_75t_R}
+
+# ---------------------------------------------------------------------------
+# Isolation: hai chien luoc theo gia tri clamp, liet ke TUNG port de khong
+# phu thuoc thu tu uu tien giua -elements va -applies_to.  Hai danh sach phai
+# phu du 9 port ra cua pd_acc.v (71 bit): genus.tcl dem so cell sau khi chen.
+# ---------------------------------------------------------------------------
+set_isolation ISO_ACC_LO -domain PD_ACC \
+    -elements {u_pd_acc/cordic_prdata u_pd_acc/cordic_active \
+               u_pd_acc/ascon_prdata  u_pd_acc/ascon_irq u_pd_acc/ascon_active} \
+    -applies_to outputs \
+    -clamp_value 0 \
+    -isolation_supply_set SS_TOP \
+    -isolation_signal acc_iso_en -isolation_sense high \
+    -location parent \
+    -name_prefix acc_iso_lo_
+
+set_isolation ISO_ACC_HI -domain PD_ACC \
+    -elements {u_pd_acc/cordic_pready u_pd_acc/cordic_pslverr \
+               u_pd_acc/ascon_pready  u_pd_acc/ascon_pslverr} \
+    -applies_to outputs \
+    -clamp_value 1 \
+    -isolation_supply_set SS_TOP \
+    -isolation_signal acc_iso_en -isolation_sense high \
+    -location parent \
+    -name_prefix acc_iso_hi_
+
+map_isolation_cell ISO_ACC_LO -domain PD_ACC -lib_cells {ISOLOx1_ASAP7_75t_R}
+map_isolation_cell ISO_ACC_HI -domain PD_ACC -lib_cells {ISOHIx1_ASAP7_75t_R}
