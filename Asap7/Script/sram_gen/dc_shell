@@ -55,8 +55,15 @@ catch { set ofr_ph [get_db hinsts -if {.base_name == *u_phase_*}] }
 set ofr_leaf {}
 foreach h \$ofr_ph { catch { set ofr_leaf [concat \$ofr_leaf [get_db insts [get_db \$h .name]/*]] } }
 puts "dc_shell-shim: preserve [llength \$ofr_ph] hinst u_phase_*, [llength \$ofr_leaf] inst ben trong"
-if {[llength \$ofr_ph]} { set_db \$ofr_ph .preserve true }
-if {[llength \$ofr_leaf]} { set_db \$ofr_leaf .preserve true }
+# Hinst chua map het khong nhan 'true' (TUI-214, run 2026-12-04 21:02):
+# thu true -> map_size_ok -> size_ok cho tung doi tuong.
+set ofr_kept 0
+foreach o [concat \$ofr_ph \$ofr_leaf] {
+  foreach v {true map_size_ok size_ok} {
+    if {![catch { set_db \$o .preserve \$v }]} { incr ofr_kept; break }
+  }
+}
+puts "dc_shell-shim: preserve dat cho \$ofr_kept / [llength [concat \$ofr_ph \$ofr_leaf]] doi tuong"
 syn_generic
 syn_map
 syn_opt
