@@ -1,0 +1,30 @@
+== /home/user1/Desktop/OpenFinRAM/build/tmp/innovus_20261204_202636/innovus.log
+      2 ERROR     IMPTR-2101           1  Layer %s: Pitch=%dx%d is still less than...
+      2 **ERROR: (IMPTR-2101):	Layer M10: Pitch=720x9 is still less than min width=2000 + min spacing=40.
+      1 **ERROR: (TCLCMD-917):	Cannot find 'pins' that match 'u_phase_*/A'
+      1 **ERROR: (TCLCMD-917):	Cannot find 'pins or timing arcs' that match ''
+== /home/user1/Desktop/OpenFinRAM/build/tmp/innovus_20261204_202636/innovus.log1
+      2 ERROR     IMPTR-2101           1  Layer %s: Pitch=%dx%d is still less than...
+      2 **ERROR: (IMPTR-2101):	Layer M10: Pitch=720x9 is still less than min width=2000 + min spacing=40.
+      1 **ERROR: (TCLCMD-917):	Cannot find 'pins' that match 'u_phase_*/A'
+      1 **ERROR: (TCLCMD-917):	Cannot find 'pins or timing arcs' that match ''
+== /home/user1/Desktop/OpenFinRAM/build/tmp/innovus_20261204_202636/innovus.logv1
+      1 [12/04 20:29:30     85s] ERROR     TCLCMD-917           2  Cannot find '%s' that match '%s'         
+      1 [12/04 20:29:30     85s] ERROR     IMPTR-2101           2  Layer %s: Pitch=%dx%d is still less than...
+      1 [12/04 20:28:40     55s] ERROR     IMPTR-2101           1  Layer %s: Pitch=%dx%d is still less than...
+      1 [12/04 20:28:39     54s] **ERROR: (IMPTR-2101):	Layer M10: Pitch=720x9 is still less than min width=2000 + min spacing=40.
+      1 [12/04 20:28:31     38s] ERROR     IMPTR-2101           1  Layer %s: Pitch=%dx%d is still less than...
+      1 [12/04 20:28:31     38s] **ERROR: (TCLCMD-917):	Cannot find 'pins' that match 'u_phase_*/A'
+      1 [12/04 20:28:31     38s] **ERROR: (TCLCMD-917):	Cannot find 'pins or timing arcs' that match ''
+      1 [12/04 20:28:26     33s] **ERROR: (IMPTR-2101):	Layer M10: Pitch=720x9 is still less than min width=2000 + min spacing=40.
+== /home/user1/Desktop/OpenFinRAM/build/tmp/syn_20261204_202636/genus_shim.log
+== /home/user1/Desktop/OpenFinRAM/build/tmp/syn_20261204_202636/syn_auto.log
+== /home/user1/Desktop/OpenFinRAM/build/run_128x32.log
+== /home/user1/Desktop/OpenFinRAM/build/run_256x32.log
+      1 2026-12-03 19:27:05.791 ERROR [2193711] [SpiceIntegrator::integrate_sram@622]   ✗ Error: Control netlist not found: /home/user1/Desktop/OpenFinRAM/build/tmp/innovus_20261203_192358/netlist_for_lvs.sp (also checked /home/user1/Desktop/OpenFinRAM/build/tmp/openroad_20261203_192358/netlist_for_lvs.sp)
+      1 2026-12-03 19:27:05.790 ERROR [2193711] [OpenFinRAM::InnovusTclGenerator::run_v2lvs@925] v2lvs execution failed with exit code: 512
+      1 2026-12-03 19:27:05.790 ERROR [2193711] [InnovusManager::run_innovus_flow@84] v2lvs failed.
+== /home/user1/Desktop/OpenFinRAM/build/run_64x20.log
+      1 2026-12-03 19:34:40.625 ERROR [2237674] [SpiceIntegrator::integrate_sram@622]   ✗ Error: Control netlist not found: /home/user1/Desktop/OpenFinRAM/build/tmp/innovus_20261203_193204/netlist_for_lvs.sp (also checked /home/user1/Desktop/OpenFinRAM/build/tmp/openroad_20261203_193204/netlist_for_lvs.sp)
+      1 2026-12-03 19:34:40.625 ERROR [2237674] [OpenFinRAM::InnovusTclGenerator::run_v2lvs@925] v2lvs execution failed with exit code: 512
+      1 2026-12-03 19:34:40.625 ERROR [2237674] [InnovusManager::run_innovus_flow@84] v2lvs failed.
