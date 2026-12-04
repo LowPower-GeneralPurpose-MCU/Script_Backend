@@ -1,0 +1,193 @@
+*----------------------------------------------------------------------------------------
+*	Voltus IC Power Integrity Solution 23.15-s108_1 (64bit) 07/22/2025 11:26 (Linux 3.10.0-693.el7.x86_64)
+*	
+*
+* 	Date & Time:	2026-Dec-04 20:20:23 (2026-Dec-04 11:20:23 GMT)
+*
+*----------------------------------------------------------------------------------------
+*
+*	Design: top_soc
+*
+*	Liberty Libraries used: 
+*	        default_emulate_view: /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_TT_ccs_211120.lib
+*	        default_emulate_view: /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_INVBUF_RVT_TT_ccs_220122.lib
+*	        default_emulate_view: /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_AO_RVT_TT_ccs_211120.lib
+*	        default_emulate_view: /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_OA_RVT_TT_ccs_211120.lib
+*	        default_emulate_view: /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SEQ_RVT_TT_ccs_220123.lib
+*	        default_emulate_view: /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_LVT_TT_ccs_211120.lib
+*	        default_emulate_view: /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_INVBUF_LVT_TT_ccs_220122.lib
+*	        default_emulate_view: /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_AO_LVT_TT_ccs_211120.lib
+*	        default_emulate_view: /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_OA_LVT_TT_ccs_211120.lib
+*	        default_emulate_view: /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SEQ_LVT_TT_ccs_220123.lib
+*	        default_emulate_view: /home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x256x32x1/sram_x256x32x1.lib
+*	        default_emulate_view: /home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x128x20x1/sram_x128x20x1.lib
+*	        default_emulate_view: /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/upf/cells/asap7_lp_cells_RVT_TT_ccs_hand.lib
+*
+*	Power Domain used: 
+*              Rail:        VDD      Voltage:        0.7 
+*
+*	Parasitic Files used: 
+*	        /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/quantus/outputs/top_soc_quantus_rc_typ.spef
+*
+*	DEF Files used: 
+*	        /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/outputs/top_soc_pnr.def
+*
+*       Power View : default_emulate_view
+*
+*       User-Defined Activity : N.A.
+*
+*       Activity File: N.A.
+*
+*       Hierarchical Global Activity: N.A.
+*
+*       Global Activity: N.A.
+*
+*       Sequential Element Activity: N.A.
+*
+*       Primary Input Activity: 0.200000
+*
+*       Default icg ratio: N.A.
+*
+*       Global Comb ClockGate Ratio: N.A.
+*
+*	Power Units = 1mW
+*
+*	Time Units = 1e-09 secs 
+*
+*       report_power -outfile /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/voltus/reports/power_static.rpt -view default_emulate_view
+*
+-----------------------------------------------------------------------------------------
+
+
+Total Power 
+-----------------------------------------------------------------------------------------
+Total Internal Power:        4.29837522 	   56.9082%
+Total Switching Power:       3.21014509 	   42.5006%
+Total Leakage Power:         0.04465405 	    0.5912%
+Total Power:                 7.55317437 
+-----------------------------------------------------------------------------------------
+
+
+Group                           Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+Sequential                         2.368       0.137     0.01169       2.517       33.32 
+Macro                                  0      0.1213           0      0.1213       1.606 
+IO                                     0           0           0           0           0 
+Combinational                     0.5673       1.312     0.02619       1.906       25.23 
+Clock (Combinational)                1.1       1.527    0.001267       2.628        34.8 
+Clock (Sequential)                0.2628      0.1127    0.005502       0.381       5.045 
+-----------------------------------------------------------------------------------------
+Total                              4.298        3.21     0.04465       7.553         100 
+-----------------------------------------------------------------------------------------
+
+
+Rail                  Voltage   Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+VDD                       0.7      4.298        3.21     0.04465       7.553         100 
+
+
+Clock                           Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+CLK_GPIO                         0.01237     0.01467   3.362e-05     0.02707      0.3584 
+CLK_TIM1                        0.007088    0.009141   4.838e-05     0.01628      0.2155 
+CLK_CPU                           0.2119      0.2665   0.0008594      0.4792       6.345 
+CLK_CORDIC                      0.006166    0.007897   3.738e-05      0.0141      0.1867 
+CLK_TCK                         0.000434   0.0004379   4.669e-05   0.0009186     0.01216 
+CLK_SYS                           0.9853       1.166    0.004725       2.156       28.54 
+CLK_UART1                        0.02008     0.02281   0.0001742     0.04306      0.5701 
+CLK_UART                         0.01952     0.02309   0.0001734     0.04278      0.5664 
+CLK_TIM0                        0.007422    0.009975   5.033e-05     0.01745       0.231 
+CLK_ASCON                        0.04618     0.06712   0.0001609      0.1135       1.502 
+CLK_SPI                           0.0164     0.01957   0.0001708     0.03613      0.4784 
+CLK_DBG                          0.01269     0.01299   9.461e-05     0.02578      0.3413 
+CLK_PWM                         0.003143     0.00323   3.355e-05    0.006406     0.08481 
+CLK_I2C                          0.01424     0.01627   0.0001616     0.03067      0.4061 
+-----------------------------------------------------------------------------------------
+Total (excluding duplicates)       1.363        1.64    0.006769       3.009       39.84 
+-----------------------------------------------------------------------------------------
+Clock: CLK_GPIO
+Clock Period: 0.004000 usec 
+Clock Toggle Rate:   500.0000 Mhz 
+Clock Static Probability:  0.5000
+
+Clock: CLK_TIM1
+Clock Period: 0.004000 usec 
+Clock Toggle Rate:   500.0000 Mhz 
+Clock Static Probability:  0.5000
+
+Clock: CLK_CPU
+Clock Period: 0.004000 usec 
+Clock Toggle Rate:   500.0000 Mhz 
+Clock Static Probability:  0.5000
+
+Clock: CLK_CORDIC
+Clock Period: 0.004000 usec 
+Clock Toggle Rate:   500.0000 Mhz 
+Clock Static Probability:  0.5000
+
+Clock: CLK_TCK
+Clock Period: 0.100000 usec 
+Clock Toggle Rate:    20.0000 Mhz 
+Clock Static Probability:  0.5000
+
+Clock: CLK_SYS
+Clock Period: 0.004000 usec 
+Clock Toggle Rate:   500.0000 Mhz 
+Clock Static Probability:  0.5000
+
+Clock: CLK_UART1
+Clock Period: 0.004000 usec 
+Clock Toggle Rate:   500.0000 Mhz 
+Clock Static Probability:  0.5000
+
+Clock: CLK_UART
+Clock Period: 0.004000 usec 
+Clock Toggle Rate:   500.0000 Mhz 
+Clock Static Probability:  0.5000
+
+Clock: CLK_TIM0
+Clock Period: 0.004000 usec 
+Clock Toggle Rate:   500.0000 Mhz 
+Clock Static Probability:  0.5000
+
+Clock: CLK_ASCON
+Clock Period: 0.004000 usec 
+Clock Toggle Rate:   500.0000 Mhz 
+Clock Static Probability:  0.5000
+
+Clock: CLK_SPI
+Clock Period: 0.004000 usec 
+Clock Toggle Rate:   500.0000 Mhz 
+Clock Static Probability:  0.5000
+
+Clock: CLK_DBG
+Clock Period: 0.004000 usec 
+Clock Toggle Rate:   500.0000 Mhz 
+Clock Static Probability:  0.5000
+
+Clock: CLK_PWM
+Clock Period: 0.004000 usec 
+Clock Toggle Rate:   500.0000 Mhz 
+Clock Static Probability:  0.5000
+
+Clock: CLK_I2C
+Clock Period: 0.004000 usec 
+Clock Toggle Rate:   500.0000 Mhz 
+Clock Static Probability:  0.5000
+
+
+
+-----------------------------------------------------------------------------------------
+*	Power Distribution Summary: 
+*                Highest Average Power: u_dtcm/u_mem/CTS_ccl_buf_00777 (BUFx24_ASAP7_75t_R):         0.006753 
+*                Highest Leakage Power: u_axi_interconnect/SA_GEN[1].genblk1.slave_arbitration_AW_channel_slv_skid_buffer_cg_icg__RC_CG_HIER_INST844/RC_CGIC_INST (ICGx8DC_ASAP7_75t_L):        1.009e-05 
+*          Total Cap:      3.97055e-10 F
+*          Total instances in design: 157759
+*          Total instances in design with no power:     0
+*          Total instances in design with no activity:     0
+*          Total Fillers and Decap:     0
+-----------------------------------------------------------------------------------------
+

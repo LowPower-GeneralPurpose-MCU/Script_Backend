@@ -1,0 +1,120 @@
+* * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+*  Voltus Scheduler (RC extraction scheduler)
+*  Copyright 2013 Cadence Design Systems, Inc.
+*  Version: v23.15-s090_1 (07/17/2025 20:53:35)
+*  Excecutable: /Cadence/SSV/tools.lnx86/ssvtools/bin/64bit/voltus_scheduler
+*  Command Line: -nt 1 -session_file ./work/sfe.session -prev_session_file ./work/sfe.session.prev -cmd ./work/voltus_scheduler.cmd 
+*  Run by user1 on Fri Dec  4 20:28:55 2026
+*  Hostname: user1-EliteMini
+* * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+Started Voltus Scheduler at 20:28:54 12/04/2026
+
+Extraction option setup as:
+setenv gray_data NONE
+setenv enable_cluster_overhang_via false
+setenv enable_dfm_mask_conflict_shape false
+Begin Preparing Data for Parasitic Extraction
+ * Begin Load cell library
+ * Ended Load cell library: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=24.65MB/unknown/unknown) TimeFromStart: 3.15s Mem: 24.65MB
+
+ * Begin Pre-parse DEF and build hierachy
+ * Ended Pre-parse DEF and build hierachy: (cpu=0:00:08, real=0:00:08, mem(process/total/peak)=484.86MB/unknown/unknown) TimeFromStart: 12.76s Mem: 484.86MB
+
+ * Begin Flatten, partition and dump design
+ * Ended Flatten, partition and dump design: (cpu=0:00:13, real=0:00:12, mem(process/total/peak)=863.87MB/unknown/unknown) TimeFromStart: 25.56s Mem: 863.87MB
+
+Extracting following DFM effects:
+MetalFill        : ON
+WEE Effects      : n/a
+Erosion Effects  : n/a
+T/B Enlargements : ON
+R(w) Effects     : ON
+R(w,s) Effects   : n/a
+R(sw,st) Effects : n/a
+TC(w) Effects    : n/a
+Some effects indicate n/a because of non-availability of relevant input data (or) requested to be off.
+Ended Preparing Data for Parasitic Extraction: (cpu=0:00:22, real=0:00:22, mem(process/total/peak)=72.94MB/unknown/unknown)
+
+Finished Voltus Scheduler at 20:29:19 12/04/2026 (cpu=0:00:24, real=0:00:25, peak mem=0.00MB)
+Current Voltus resource usage: (total cpu=0:00:00, real=0:00:00, mem=0.00MB)
+
+* * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+*  Voltus Scheduler (RC extraction scheduler)
+*  Copyright 2013 Cadence Design Systems, Inc.
+*  Version: v23.15-s090_1 (07/17/2025 20:53:35)
+*  Excecutable: /Cadence/SSV/tools.lnx86/ssvtools/bin/64bit/voltus_scheduler
+*  Command Line: -skip_prep -nt 1 -session_file ./work/sfe.session -prev_session_file ./work/sfe.session.prev -cmd ./work/voltus_scheduler.cmd -zx /Cadence/SSV/tools.lnx86/ssvtools/bin/64bit/voltus_extractor 
+*  Run by user1 on Fri Dec  4 20:29:19 2026
+*  Hostname: user1-EliteMini
+* * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+Started Voltus Scheduler at 20:29:18 12/04/2026
+
+Extraction option setup as:
+setenv gray_data NONE
+setenv enable_cluster_overhang_via false
+setenv enable_dfm_mask_conflict_shape false
+Begin Parasitic Extraction
+Extracting Progress:
+    0% at 20:29:19 12/04/2026
+Extraction command for partition 22: /Cadence/SSV/tools.lnx86/ssvtools/bin/64bit/voltus_extractor -vstorm -partition 22 -partition_bbox 0 3272082 5763960 3420813 -sfedb ./work/SFEDB -cachedir /tmp/ssv_tmpdir_1017200_a2ce145f-23bf-4475-9a82-630bfeb6b5e8_SRg6Cg/zx_tmp_user1-EliteMini_1068504/fXAZXD -cmd ./work/voltus_scheduler.cmd
+Extraction command for partition 26: /Cadence/SSV/tools.lnx86/ssvtools/bin/64bit/voltus_extractor -vstorm -partition 26 -partition_bbox 0 3867006 5763960 4015737 -sfedb ./work/SFEDB -cachedir /tmp/ssv_tmpdir_1017200_a2ce145f-23bf-4475-9a82-630bfeb6b5e8_SRg6Cg/zx_tmp_user1-EliteMini_1068504/fXAZXD -cmd ./work/voltus_scheduler.cmd
+Extraction command for partition 25: /Cadence/SSV/tools.lnx86/ssvtools/bin/64bit/voltus_extractor -vstorm -partition 25 -partition_bbox 0 3718275 5763960 3867006 -sfedb ./work/SFEDB -cachedir /tmp/ssv_tmpdir_1017200_a2ce145f-23bf-4475-9a82-630bfeb6b5e8_SRg6Cg/zx_tmp_user1-EliteMini_1068504/fXAZXD -cmd ./work/voltus_scheduler.cmd
+Extraction command for partition 23: /Cadence/SSV/tools.lnx86/ssvtools/bin/64bit/voltus_extractor -vstorm -partition 23 -partition_bbox 0 3420813 5763960 3569544 -sfedb ./work/SFEDB -cachedir /tmp/ssv_tmpdir_1017200_a2ce145f-23bf-4475-9a82-630bfeb6b5e8_SRg6Cg/zx_tmp_user1-EliteMini_1068504/fXAZXD -cmd ./work/voltus_scheduler.cmd
+Extraction command for partition 24: /Cadence/SSV/tools.lnx86/ssvtools/bin/64bit/voltus_extractor -vstorm -partition 24 -partition_bbox 0 3569544 5763960 3718275 -sfedb ./work/SFEDB -cachedir /tmp/ssv_tmpdir_1017200_a2ce145f-23bf-4475-9a82-630bfeb6b5e8_SRg6Cg/zx_tmp_user1-EliteMini_1068504/fXAZXD -cmd ./work/voltus_scheduler.cmd
+Extraction command for partition 21: /Cadence/SSV/tools.lnx86/ssvtools/bin/64bit/voltus_extractor -vstorm -partition 21 -partition_bbox 0 3123351 5763960 3272082 -sfedb ./work/SFEDB -cachedir /tmp/ssv_tmpdir_1017200_a2ce145f-23bf-4475-9a82-630bfeb6b5e8_SRg6Cg/zx_tmp_user1-EliteMini_1068504/fXAZXD -cmd ./work/voltus_scheduler.cmd
+Extraction command for partition 20: /Cadence/SSV/tools.lnx86/ssvtools/bin/64bit/voltus_extractor -vstorm -partition 20 -partition_bbox 0 2974620 5763960 3123351 -sfedb ./work/SFEDB -cachedir /tmp/ssv_tmpdir_1017200_a2ce145f-23bf-4475-9a82-630bfeb6b5e8_SRg6Cg/zx_tmp_user1-EliteMini_1068504/fXAZXD -cmd ./work/voltus_scheduler.cmd
+Extraction command for partition 19: /Cadence/SSV/tools.lnx86/ssvtools/bin/64bit/voltus_extractor -vstorm -partition 19 -partition_bbox 0 2825889 5763960 2974620 -sfedb ./work/SFEDB -cachedir /tmp/ssv_tmpdir_1017200_a2ce145f-23bf-4475-9a82-630bfeb6b5e8_SRg6Cg/zx_tmp_user1-EliteMini_1068504/fXAZXD -cmd ./work/voltus_scheduler.cmd
+Extraction command for partition 18: /Cadence/SSV/tools.lnx86/ssvtools/bin/64bit/voltus_extractor -vstorm -partition 18 -partition_bbox 0 2677158 5763960 2825889 -sfedb ./work/SFEDB -cachedir /tmp/ssv_tmpdir_1017200_a2ce145f-23bf-4475-9a82-630bfeb6b5e8_SRg6Cg/zx_tmp_user1-EliteMini_1068504/fXAZXD -cmd ./work/voltus_scheduler.cmd
+Extraction command for partition 27: /Cadence/SSV/tools.lnx86/ssvtools/bin/64bit/voltus_extractor -vstorm -partition 27 -partition_bbox 0 4015737 5763960 2147483647 -sfedb ./work/SFEDB -cachedir /tmp/ssv_tmpdir_1017200_a2ce145f-23bf-4475-9a82-630bfeb6b5e8_SRg6Cg/zx_tmp_user1-EliteMini_1068504/fXAZXD -cmd ./work/voltus_scheduler.cmd
+Extraction command for partition 17: /Cadence/SSV/tools.lnx86/ssvtools/bin/64bit/voltus_extractor -vstorm -partition 17 -partition_bbox 0 2528427 5763960 2677158 -sfedb ./work/SFEDB -cachedir /tmp/ssv_tmpdir_1017200_a2ce145f-23bf-4475-9a82-630bfeb6b5e8_SRg6Cg/zx_tmp_user1-EliteMini_1068504/fXAZXD -cmd ./work/voltus_scheduler.cmd
+Extraction command for partition 11: /Cadence/SSV/tools.lnx86/ssvtools/bin/64bit/voltus_extractor -vstorm -partition 11 -partition_bbox 0 1636041 5763960 1784772 -sfedb ./work/SFEDB -cachedir /tmp/ssv_tmpdir_1017200_a2ce145f-23bf-4475-9a82-630bfeb6b5e8_SRg6Cg/zx_tmp_user1-EliteMini_1068504/fXAZXD -cmd ./work/voltus_scheduler.cmd
+Extraction command for partition 10: /Cadence/SSV/tools.lnx86/ssvtools/bin/64bit/voltus_extractor -vstorm -partition 10 -partition_bbox 0 1487310 5763960 1636041 -sfedb ./work/SFEDB -cachedir /tmp/ssv_tmpdir_1017200_a2ce145f-23bf-4475-9a82-630bfeb6b5e8_SRg6Cg/zx_tmp_user1-EliteMini_1068504/fXAZXD -cmd ./work/voltus_scheduler.cmd
+Extraction command for partition 16: /Cadence/SSV/tools.lnx86/ssvtools/bin/64bit/voltus_extractor -vstorm -partition 16 -partition_bbox 0 2379696 5763960 2528427 -sfedb ./work/SFEDB -cachedir /tmp/ssv_tmpdir_1017200_a2ce145f-23bf-4475-9a82-630bfeb6b5e8_SRg6Cg/zx_tmp_user1-EliteMini_1068504/fXAZXD -cmd ./work/voltus_scheduler.cmd
+Extraction command for partition 15: /Cadence/SSV/tools.lnx86/ssvtools/bin/64bit/voltus_extractor -vstorm -partition 15 -partition_bbox 0 2230965 5763960 2379696 -sfedb ./work/SFEDB -cachedir /tmp/ssv_tmpdir_1017200_a2ce145f-23bf-4475-9a82-630bfeb6b5e8_SRg6Cg/zx_tmp_user1-EliteMini_1068504/fXAZXD -cmd ./work/voltus_scheduler.cmd
+Extraction command for partition 12: /Cadence/SSV/tools.lnx86/ssvtools/bin/64bit/voltus_extractor -vstorm -partition 12 -partition_bbox 0 1784772 5763960 1933503 -sfedb ./work/SFEDB -cachedir /tmp/ssv_tmpdir_1017200_a2ce145f-23bf-4475-9a82-630bfeb6b5e8_SRg6Cg/zx_tmp_user1-EliteMini_1068504/fXAZXD -cmd ./work/voltus_scheduler.cmd
+Extraction command for partition 8: /Cadence/SSV/tools.lnx86/ssvtools/bin/64bit/voltus_extractor -vstorm -partition 8 -partition_bbox 0 1189848 5763960 1338579 -sfedb ./work/SFEDB -cachedir /tmp/ssv_tmpdir_1017200_a2ce145f-23bf-4475-9a82-630bfeb6b5e8_SRg6Cg/zx_tmp_user1-EliteMini_1068504/fXAZXD -cmd ./work/voltus_scheduler.cmd
+Extraction command for partition 9: /Cadence/SSV/tools.lnx86/ssvtools/bin/64bit/voltus_extractor -vstorm -partition 9 -partition_bbox 0 1338579 5763960 1487310 -sfedb ./work/SFEDB -cachedir /tmp/ssv_tmpdir_1017200_a2ce145f-23bf-4475-9a82-630bfeb6b5e8_SRg6Cg/zx_tmp_user1-EliteMini_1068504/fXAZXD -cmd ./work/voltus_scheduler.cmd
+Extraction command for partition 14: /Cadence/SSV/tools.lnx86/ssvtools/bin/64bit/voltus_extractor -vstorm -partition 14 -partition_bbox 0 2082234 5763960 2230965 -sfedb ./work/SFEDB -cachedir /tmp/ssv_tmpdir_1017200_a2ce145f-23bf-4475-9a82-630bfeb6b5e8_SRg6Cg/zx_tmp_user1-EliteMini_1068504/fXAZXD -cmd ./work/voltus_scheduler.cmd
+Extraction command for partition 13: /Cadence/SSV/tools.lnx86/ssvtools/bin/64bit/voltus_extractor -vstorm -partition 13 -partition_bbox 0 1933503 5763960 2082234 -sfedb ./work/SFEDB -cachedir /tmp/ssv_tmpdir_1017200_a2ce145f-23bf-4475-9a82-630bfeb6b5e8_SRg6Cg/zx_tmp_user1-EliteMini_1068504/fXAZXD -cmd ./work/voltus_scheduler.cmd
+Extraction command for partition 7: /Cadence/SSV/tools.lnx86/ssvtools/bin/64bit/voltus_extractor -vstorm -partition 7 -partition_bbox 0 1041117 5763960 1189848 -sfedb ./work/SFEDB -cachedir /tmp/ssv_tmpdir_1017200_a2ce145f-23bf-4475-9a82-630bfeb6b5e8_SRg6Cg/zx_tmp_user1-EliteMini_1068504/fXAZXD -cmd ./work/voltus_scheduler.cmd
+Extraction command for partition 6: /Cadence/SSV/tools.lnx86/ssvtools/bin/64bit/voltus_extractor -vstorm -partition 6 -partition_bbox 0 892386 5763960 1041117 -sfedb ./work/SFEDB -cachedir /tmp/ssv_tmpdir_1017200_a2ce145f-23bf-4475-9a82-630bfeb6b5e8_SRg6Cg/zx_tmp_user1-EliteMini_1068504/fXAZXD -cmd ./work/voltus_scheduler.cmd
+Extraction command for partition 5: /Cadence/SSV/tools.lnx86/ssvtools/bin/64bit/voltus_extractor -vstorm -partition 5 -partition_bbox 0 743655 5763960 892386 -sfedb ./work/SFEDB -cachedir /tmp/ssv_tmpdir_1017200_a2ce145f-23bf-4475-9a82-630bfeb6b5e8_SRg6Cg/zx_tmp_user1-EliteMini_1068504/fXAZXD -cmd ./work/voltus_scheduler.cmd
+Extraction command for partition 2: /Cadence/SSV/tools.lnx86/ssvtools/bin/64bit/voltus_extractor -vstorm -partition 2 -partition_bbox 0 297462 5763960 446193 -sfedb ./work/SFEDB -cachedir /tmp/ssv_tmpdir_1017200_a2ce145f-23bf-4475-9a82-630bfeb6b5e8_SRg6Cg/zx_tmp_user1-EliteMini_1068504/fXAZXD -cmd ./work/voltus_scheduler.cmd
+Extraction command for partition 3: /Cadence/SSV/tools.lnx86/ssvtools/bin/64bit/voltus_extractor -vstorm -partition 3 -partition_bbox 0 446193 5763960 594924 -sfedb ./work/SFEDB -cachedir /tmp/ssv_tmpdir_1017200_a2ce145f-23bf-4475-9a82-630bfeb6b5e8_SRg6Cg/zx_tmp_user1-EliteMini_1068504/fXAZXD -cmd ./work/voltus_scheduler.cmd
+Extraction command for partition 4: /Cadence/SSV/tools.lnx86/ssvtools/bin/64bit/voltus_extractor -vstorm -partition 4 -partition_bbox 0 594924 5763960 743655 -sfedb ./work/SFEDB -cachedir /tmp/ssv_tmpdir_1017200_a2ce145f-23bf-4475-9a82-630bfeb6b5e8_SRg6Cg/zx_tmp_user1-EliteMini_1068504/fXAZXD -cmd ./work/voltus_scheduler.cmd
+Extraction command for partition 1: /Cadence/SSV/tools.lnx86/ssvtools/bin/64bit/voltus_extractor -vstorm -partition 1 -partition_bbox 0 148731 5763960 297462 -sfedb ./work/SFEDB -cachedir /tmp/ssv_tmpdir_1017200_a2ce145f-23bf-4475-9a82-630bfeb6b5e8_SRg6Cg/zx_tmp_user1-EliteMini_1068504/fXAZXD -cmd ./work/voltus_scheduler.cmd
+Extraction command for partition 0: /Cadence/SSV/tools.lnx86/ssvtools/bin/64bit/voltus_extractor -vstorm -partition 0 -partition_bbox 0 -2147483648 5763960 148731 -sfedb ./work/SFEDB -cachedir /tmp/ssv_tmpdir_1017200_a2ce145f-23bf-4475-9a82-630bfeb6b5e8_SRg6Cg/zx_tmp_user1-EliteMini_1068504/fXAZXD -cmd ./work/voltus_scheduler.cmd
+    3% at 20:29:45 12/04/2026
+    7% at 20:30:01 12/04/2026
+   10% at 20:30:18 12/04/2026
+   14% at 20:30:35 12/04/2026
+   17% at 20:30:52 12/04/2026
+   21% at 20:31:08 12/04/2026
+   25% at 20:31:25 12/04/2026
+   28% at 20:31:42 12/04/2026
+   32% at 20:31:58 12/04/2026
+   35% at 20:32:15 12/04/2026
+   39% at 20:32:32 12/04/2026
+   42% at 20:32:48 12/04/2026
+   46% at 20:33:05 12/04/2026
+   50% at 20:33:16 12/04/2026
+   53% at 20:33:26 12/04/2026
+   57% at 20:33:43 12/04/2026
+   60% at 20:33:54 12/04/2026
+   64% at 20:34:04 12/04/2026
+   67% at 20:34:15 12/04/2026
+   71% at 20:34:26 12/04/2026
+   75% at 20:34:36 12/04/2026
+   78% at 20:34:42 12/04/2026
+   82% at 20:34:47 12/04/2026
+   85% at 20:34:53 12/04/2026
+   89% at 20:34:58 12/04/2026
+   92% at 20:35:04 12/04/2026
+   96% at 20:35:09 12/04/2026
+  100% at 20:35:14 12/04/2026
+Ended Parasitic Extraction: (cpu=0:03:44, real=0:05:55, mem(process/total/peak)=18.78MB/unknown/unknown)
+
+Finished Voltus Scheduler at 20:35:14 12/04/2026 (cpu=0:03:44, real=0:05:56, peak mem=0.00MB)
+Current Voltus resource usage: (total cpu=0:00:00, real=0:00:00, mem=0.00MB)
