@@ -4,12 +4,12 @@ Copyright 2024 Cadence Design Systems, Inc. All rights reserved worldwide.
 
 Version:	v23.15-s108_1, built Tue Jul 22 11:26:13 PDT 2025
 Options:	-nowin -init voltus.tcl -log logs/voltus 
-Date:		Fri Dec  4 20:18:22 2026
+Date:		Sat Dec  5 00:34:58 2026
 Host:		user1-EliteMini (x86_64 w/Linux 7.0.0-44-generic) (6cores*12cpus*AMD Ryzen 5 7545U 1024KB)
 OS:		Ubuntu 26.04.1 LTS
 
 License:
-		[20:18:22.206202] Configured Lic search path (23.02-s006): 5280@192.168.32.10:1700@192.168.32.10
+		[00:34:58.206242] Configured Lic search path (23.02-s006): 5280@192.168.32.10:1700@192.168.32.10
 
 		vtsxl	Voltus Power Integrity Solution XL	23.1	checkout succeeded
 		8 CPU jobs allowed with the current license(s). Use set_multi_cpu_usage to set your required CPU count.
@@ -19,7 +19,7 @@ Type 'man IMPOAX-124' for more detail.
 Type 'man IMPOAX-332' for more detail.
 INFO: OA features are disabled in this session.
 Change the soft stacksize limit to 0.2%RAM (26 mbytes). Set global soft_stack_size_limit to change the value.
-environment variable TMPDIR is '/tmp/ssv_tmpdir_1017200_a2ce145f-23bf-4475-9a82-630bfeb6b5e8_SRg6Cg'.
+environment variable TMPDIR is '/tmp/ssv_tmpdir_2239333_76e83510-44f1-45db-ae28-3223975b028c_ZWVWLo'.
 #@ Processing -files option
 Sourcing tcl/tk file 'voltus.tcl' ...
 <CMD> set_multi_cpu_usage -localCpu 1
@@ -30,9 +30,9 @@ Sourcing tcl/tk file 'voltus.tcl' ...
 <CMD> set_top_module top_soc
 **ERROR: (IMPOAX-124):	OpenAccess (OA) shared library installation is older than the one that was used to build this Voltus IC Power Integrity Solution version. For using the OA installation built and tested with this Voltus IC Power Integrity Solution version, unset the shell variable OA_HOME. For using 'p025' or higher version of OA, reset OA_HOME to point to that installation.
 **ERROR: (IMPOAX-332):	Failed to initialize OpenAccess (OA) database. OA related commands cannot be run in this session. Confirm that the OA shared library is installed and OA_HOME is set correctly. Typically the OA_HOME environment variable should not be set.
-#% Begin Load MMMC data ... (date=12/04 20:18:35, mem=1612.3M)
+#% Begin Load MMMC data ... (date=12/05 00:35:11, mem=1612.7M)
 Number of views requested 1 are allowed with the current licenses... continuing with set_analysis_view.
-#% End Load MMMC data ... (date=12/04 20:18:35, total cpu=0:00:00.1, real=0:00:00.0, peak res=1613.5M, current mem=1613.5M)
+#% End Load MMMC data ... (date=12/05 00:35:11, total cpu=0:00:00.1, real=0:00:00.0, peak res=1613.9M, current mem=1613.9M)
 default_emulate_early_rc_corner default_emulate_late_rc_corner default_emulate_rc_corner
 
 Loading LEF file /home/user1/Desktop/Script_Backend/Asap7/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_1x_201209.fixed.lef ...
@@ -51,7 +51,7 @@ Loading LEF file /home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros
 ##  Check design process and node:  
 ##  Both design process and tech node are not set.
 
-Loading view definition file from .ssv_emulate_view_definition_1017200_a2ce145f-23bf-4475-9a82-630bfeb6b5e8.tcl
+Loading view definition file from .ssv_emulate_view_definition_2239333_76e83510-44f1-45db-ae28-3223975b028c.tcl
 Reading default_emulate_libset_max timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_TT_ccs_211120.lib' ...
 **WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_TT_ccs_211120.lib, Line 46726)
 **WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_TT_ccs_211120.lib, Line 75682)
@@ -90,18 +90,18 @@ Reading default_emulate_libset_max timing library '/home/user1/Desktop/Script_Ba
 Read 1 cells in library 'sram_x128x20x1_estimated' 
 Reading default_emulate_libset_max timing library '/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/upf/cells/asap7_lp_cells_RVT_TT_ccs_hand.lib' ...
 Read 3 cells in library 'asap7_lp_cells_RVT_TT_ccs_hand' 
-*** End library_loading (cpu=0.21min, real=0.22min, mem=362.0M, fe_cpu=0.43min, fe_real=0.43min, fe_mem=2064.5M) ***
-#% Begin Load netlist data ... (date=12/04 20:18:48, mem=1702.7M)
-*** Begin netlist parsing (mem=2064.5M) ***
+*** End library_loading (cpu=0.21min, real=0.22min, mem=363.0M, fe_cpu=0.42min, fe_real=0.43min, fe_mem=2065.2M) ***
+#% Begin Load netlist data ... (date=12/05 00:35:24, mem=1700.0M)
+*** Begin netlist parsing (mem=2065.2M) ***
 **WARN: (IMPVL-159):	Pin 'vdd' of cell 'sram_x256x32x1' is defined in LEF but not in the timing library.
 **WARN: (IMPVL-159):	Pin 'vss' of cell 'sram_x256x32x1' is defined in LEF but not in the timing library.
 **WARN: (IMPVL-159):	Pin 'vdd' of cell 'sram_x128x20x1' is defined in LEF but not in the timing library.
 **WARN: (IMPVL-159):	Pin 'vss' of cell 'sram_x128x20x1' is defined in LEF but not in the timing library.
 Reading verilog netlist '/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/outputs/top_soc_pnr.v'
 
-*** Memory Usage v#1 (Current mem = 2308.512M, initial mem = 836.656M) ***
-*** End netlist parsing (cpu=0:00:00.7, real=0:00:01.0, mem=2308.5M) ***
-#% End Load netlist data ... (date=12/04 20:18:49, total cpu=0:00:00.9, real=0:00:01.0, peak res=1919.7M, current mem=1919.7M)
+*** Memory Usage v#1 (Current mem = 2309.238M, initial mem = 836.656M) ***
+*** End netlist parsing (cpu=0:00:00.8, real=0:00:01.0, mem=2309.2M) ***
+#% End Load netlist data ... (date=12/05 00:35:25, total cpu=0:00:01.1, real=0:00:01.0, peak res=1917.1M, current mem=1917.1M)
 Set top cell to top_soc.
 Starting consistency checks on late and early library sets of delay corner 'default_emulate_delay_corner'
 late library set: default_emulate_libset_max
@@ -120,7 +120,7 @@ Set DBUPerIGU to techSite asap7sc7p5t width 54.
 ** info: there are 157675 stdCell insts with at least one signal pin.
 ** info: there are 84 macros.
 
-*** Memory Usage v#1 (Current mem = 2669.523M, initial mem = 836.656M) ***
+*** Memory Usage v#1 (Current mem = 2669.250M, initial mem = 836.656M) ***
 
 Honor LEF defined pitches for advanced node
 Start create_tracks
@@ -143,7 +143,7 @@ late library set: default_emulate_libset_max
 early library set: default_emulate_libset_min
 Completed consistency checks. Status: Successful
 Reading timing constraints file '/dev/null' ...
-Current (total cpu=0:00:28.2, real=0:00:28.0, peak res=2754.0M, current mem=2754.0M)
+Current (total cpu=0:00:28.2, real=0:00:28.0, peak res=2751.5M, current mem=2751.5M)
 Total number of combinational cells: 338
 Total number of sequential cells: 66
 Total number of tristate cells: 0
@@ -213,7 +213,7 @@ default_emulate_libset_max default_emulate_libset_min
 ##  Design tech node is not set.
 
 <CMD> read_def /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/outputs/top_soc_pnr.def
-Reading DEF file '/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/outputs/top_soc_pnr.def', current time is Fri Dec  4 20:18:51 2026 ...
+Reading DEF file '/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/outputs/top_soc_pnr.def', current time is Sat Dec  5 00:35:27 2026 ...
 --- DIVIDERCHAR '/'
 --- UnitsPerDBU = 1.0000
 
@@ -493,10 +493,10 @@ defIn read 14200000 lines...
 defIn read 14300000 lines...
 defIn read 14400000 lines...
 defIn read 14500000 lines...
-DEF file '/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/outputs/top_soc_pnr.def' is parsed, current time is Fri Dec  4 20:19:13 2026.
+DEF file '/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/outputs/top_soc_pnr.def' is parsed, current time is Sat Dec  5 00:35:50 2026.
 Updating the floorplan ...
 <CMD> read_sdc /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/outputs/top_soc_pnr.sdc
-Current (total cpu=0:00:54.9, real=0:00:52.0, peak res=4015.4M, current mem=3986.7M)
+Current (total cpu=0:00:55.5, real=0:00:53.0, peak res=4015.9M, current mem=3987.2M)
 top_soc
 **WARN: (TCLCMD-1531):	'create_generated_clock' has been applied on hierarchical pin 'cg_cpu/clk_out' (File /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/outputs/top_soc_pnr.sdc, Line 36).
 
@@ -553,13 +553,13 @@ set_disable_timing                                | 257            | 0
 ------------------------------------------------------------------------------------
 Number of path exceptions in the constraint file = 6
 INFO (CTE): Reading of timing constraints file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/outputs/top_soc_pnr.sdc completed, with 12 WARNING
-Ending "Constraint file reading stats" (total cpu=0:00:00.1, real=0:00:00.0, peak res=4002.6M, current mem=4002.6M)
-Current (total cpu=0:00:55.1, real=0:00:52.0, peak res=4015.4M, current mem=4002.6M)
+Ending "Constraint file reading stats" (total cpu=0:00:00.2, real=0:00:00.0, peak res=4003.1M, current mem=4003.1M)
+Current (total cpu=0:00:55.7, real=0:00:53.0, peak res=4015.9M, current mem=4003.1M)
 <CMD> read_spef /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/quantus/outputs/top_soc_quantus_rc_typ.spef
 
 SPEF files for RC Corner default_emulate_rc_corner:
 Top-level spef file '/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/quantus/outputs/top_soc_quantus_rc_typ.spef'.
-Start spef parsing (MEM=4489.97).
+Start spef parsing (MEM=4489.7).
 The SPEF file, '/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/quantus/outputs/top_soc_quantus_rc_typ.spef', has encountered the error/warning message(s) during its reading.
 **WARN: (SPEF-1152):	Net 'flash_io_i[3] ( having pins flash_io_i[3] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
 **WARN: (SPEF-1152):	Net 'flash_io_i[2] ( having pins flash_io_i[2] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
@@ -569,7 +569,7 @@ Number of Resistors     : 1817731
 Number of Ground Caps   : 1284632
 Number of Coupling Caps : 128074
 
-End spef parsing (MEM=4612.25 CPU=0:00:08.7 REAL=0:00:03.0).
+End spef parsing (MEM=4611.98 CPU=0:00:08.5 REAL=0:00:03.0).
 558 nets are missing in SPEF file. The names of these nets are saved in ./default_emulate_rc_corner.missing_nets.rpt.gz.
 <CMD> set_power_analysis_mode -method static -corner max -create_binary_db true -write_static_currents true
 <CMD> set_power_output_dir /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/voltus/outputs/power
@@ -582,7 +582,7 @@ Power Net Detected:
            0.7V	    VDD
 Using Power View: default_emulate_view.
 AAE_INFO: opIsDesignInPostRouteState() is 1
-AAE DB initialization (MEM=4113.644531 CPU=0:00:00.1 REAL=0:00:00.0) 
+AAE DB initialization (MEM=4116.277344 CPU=0:00:00.1 REAL=0:00:01.0) 
 #################################################################################
 # Design Name: top_soc
 # Design Mode: 7nm
@@ -590,25 +590,25 @@ AAE DB initialization (MEM=4113.644531 CPU=0:00:00.1 REAL=0:00:00.0)
 # Parasitics Mode: SPEF/RCDB 
 # Signoff Settings: SI Off 
 #################################################################################
+Using master clock 'CLK_SYS' for generated clock 'CLK_CPU' in view 'default_emulate_view'
+Using master clock 'CLK_SYS' for generated clock 'CLK_SDRAM_OUT' in view 'default_emulate_view'
+Using master clock 'CLK_SYS' for generated clock 'CLK_TIM0' in view 'default_emulate_view'
+Using master clock 'CLK_SYS' for generated clock 'CLK_ASCON' in view 'default_emulate_view'
+Using master clock 'CLK_SYS' for generated clock 'CLK_DBG' in view 'default_emulate_view'
+Using master clock 'CLK_SYS' for generated clock 'CLK_UART' in view 'default_emulate_view'
+Using master clock 'CLK_SYS' for generated clock 'CLK_CORDIC' in view 'default_emulate_view'
 Using master clock 'CLK_SYS' for generated clock 'CLK_GPIO' in view 'default_emulate_view'
 Using master clock 'CLK_SYS' for generated clock 'CLK_TIM1' in view 'default_emulate_view'
 Using master clock 'CLK_SYS' for generated clock 'CLK_I2C' in view 'default_emulate_view'
 Using master clock 'CLK_SYS' for generated clock 'CLK_SPI' in view 'default_emulate_view'
 Using master clock 'CLK_SYS' for generated clock 'CLK_PWM' in view 'default_emulate_view'
 Using master clock 'CLK_SYS' for generated clock 'CLK_UART1' in view 'default_emulate_view'
-Using master clock 'CLK_SYS' for generated clock 'CLK_TIM0' in view 'default_emulate_view'
-Using master clock 'CLK_SYS' for generated clock 'CLK_CPU' in view 'default_emulate_view'
-Using master clock 'CLK_SYS' for generated clock 'CLK_SDRAM_OUT' in view 'default_emulate_view'
-Using master clock 'CLK_SYS' for generated clock 'CLK_ASCON' in view 'default_emulate_view'
-Using master clock 'CLK_SYS' for generated clock 'CLK_UART' in view 'default_emulate_view'
-Using master clock 'CLK_SYS' for generated clock 'CLK_CORDIC' in view 'default_emulate_view'
-Using master clock 'CLK_SYS' for generated clock 'CLK_DBG' in view 'default_emulate_view'
-Start delay calculation (fullDC) (1 T). (MEM=4107.75)
+Start delay calculation (fullDC) (1 T). (MEM=4110.27)
 /dev/null
-End delay calculation. (MEM=4259.29 CPU=0:00:33.3 REAL=0:00:34.0)
+End delay calculation. (MEM=4281.84 CPU=0:00:33.6 REAL=0:00:34.0)
 Begin loading slews from CTE ...
 Loading slews from CTE completed...
-End delay calculation (fullDC). (MEM=4240.79 CPU=0:00:34.7 REAL=0:00:35.0)
+End delay calculation (fullDC). (MEM=4263.36 CPU=0:00:35.0 REAL=0:00:35.0)
 
 Begin Power Analysis
 
@@ -617,105 +617,103 @@ Begin Power Analysis
 
 Begin Processing Timing Library for Power Calculation
 
-Ended Processing Timing Library for Power Calculation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=4246.45MB/unknown/unknown)
+Ended Processing Timing Library for Power Calculation: (cpu=0:00:01, real=0:00:00, mem(process/total/peak)=4269.48MB/unknown/unknown)
 
 
 
 Begin Processing Power Net/Grid for Power Calculation
 
-Ended Processing Power Net/Grid for Power Calculation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=4246.45MB/unknown/unknown)
+Ended Processing Power Net/Grid for Power Calculation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=4269.48MB/unknown/unknown)
 
 Begin Processing Timing Window Data for Power Calculation
 
-CLK_UART1(250MHz) CLK_UART(250MHz) CLK_TIM1(250MHz) CLK_TIM0(250MHz) CLK_SYS(250MHz) CLK_SPI(250MHz) CLK_SDRAM_OUT(250MHz) CLK_PWM(250MHz) CLK_I2C(250MHz) CLK_GPIO(250MHz) CLK_DBG(250MHz) CLK_CPU(250MHz) CLK_CORDIC(250MHz) CLK_ASCON(250MHz) CLK_TCK(10MHz) Ended Processing Timing Window Data for Power Calculation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=4266.45MB/unknown/unknown)
+CLK_UART1(250MHz) CLK_UART(250MHz) CLK_TIM1(250MHz) CLK_TIM0(250MHz) CLK_SYS(250MHz) CLK_SPI(250MHz) CLK_SDRAM_OUT(250MHz) CLK_PWM(250MHz) CLK_I2C(250MHz) CLK_GPIO(250MHz) CLK_DBG(250MHz) CLK_CPU(250MHz) CLK_CORDIC(250MHz) CLK_ASCON(250MHz) CLK_TCK(10MHz) Ended Processing Timing Window Data for Power Calculation: (cpu=0:00:01, real=0:00:01, mem(process/total/peak)=4289.54MB/unknown/unknown)
 
 Begin Processing User Attributes
 
-Ended Processing User Attributes: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=4266.59MB/unknown/unknown)
+Ended Processing User Attributes: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=4289.54MB/unknown/unknown)
 
 Begin Processing Signal Activity
 
 
 Starting Levelizing
-2026-Dec-04 20:20:02 (2026-Dec-04 11:20:02 GMT)
-2026-Dec-04 20:20:02 (2026-Dec-04 11:20:02 GMT): 10%
-2026-Dec-04 20:20:02 (2026-Dec-04 11:20:02 GMT): 20%
-2026-Dec-04 20:20:02 (2026-Dec-04 11:20:02 GMT): 30%
-2026-Dec-04 20:20:02 (2026-Dec-04 11:20:02 GMT): 40%
-2026-Dec-04 20:20:02 (2026-Dec-04 11:20:02 GMT): 50%
-2026-Dec-04 20:20:02 (2026-Dec-04 11:20:02 GMT): 60%
-2026-Dec-04 20:20:02 (2026-Dec-04 11:20:02 GMT): 70%
-2026-Dec-04 20:20:02 (2026-Dec-04 11:20:02 GMT): 80%
-2026-Dec-04 20:20:02 (2026-Dec-04 11:20:02 GMT): 90%
+2026-Dec-05 00:36:39 (2026-Dec-04 15:36:39 GMT)
+2026-Dec-05 00:36:39 (2026-Dec-04 15:36:39 GMT): 10%
+2026-Dec-05 00:36:39 (2026-Dec-04 15:36:39 GMT): 20%
+2026-Dec-05 00:36:39 (2026-Dec-04 15:36:39 GMT): 30%
+2026-Dec-05 00:36:39 (2026-Dec-04 15:36:39 GMT): 40%
+2026-Dec-05 00:36:39 (2026-Dec-04 15:36:39 GMT): 50%
+2026-Dec-05 00:36:40 (2026-Dec-04 15:36:40 GMT): 60%
+2026-Dec-05 00:36:40 (2026-Dec-04 15:36:40 GMT): 70%
+2026-Dec-05 00:36:40 (2026-Dec-04 15:36:40 GMT): 80%
+2026-Dec-05 00:36:40 (2026-Dec-04 15:36:40 GMT): 90%
 
 Finished Levelizing
-2026-Dec-04 20:20:03 (2026-Dec-04 11:20:03 GMT)
+2026-Dec-05 00:36:40 (2026-Dec-04 15:36:40 GMT)
 
 Starting Activity Propagation
-2026-Dec-04 20:20:03 (2026-Dec-04 11:20:03 GMT)
+2026-Dec-05 00:36:40 (2026-Dec-04 15:36:40 GMT)
 ** INFO:  (VOLTUS_POWR-1356): No default input activity has been set. Defaulting to 0.2.
 Use 'set_default_switching_activity -input_activity' command to change the default activity value.
 
-2026-Dec-04 20:20:04 (2026-Dec-04 11:20:04 GMT): 10%
-2026-Dec-04 20:20:04 (2026-Dec-04 11:20:04 GMT): 20%
-2026-Dec-04 20:20:04 (2026-Dec-04 11:20:04 GMT): 30%
-2026-Dec-04 20:20:05 (2026-Dec-04 11:20:05 GMT): 40%
-2026-Dec-04 20:20:05 (2026-Dec-04 11:20:05 GMT): 50%
-2026-Dec-04 20:20:06 (2026-Dec-04 11:20:06 GMT): 60%
-2026-Dec-04 20:20:06 (2026-Dec-04 11:20:06 GMT): 70%
-2026-Dec-04 20:20:07 (2026-Dec-04 11:20:07 GMT): 80%
-2026-Dec-04 20:20:07 (2026-Dec-04 11:20:07 GMT): 90%
+2026-Dec-05 00:36:41 (2026-Dec-04 15:36:41 GMT): 10%
+2026-Dec-05 00:36:42 (2026-Dec-04 15:36:42 GMT): 20%
+2026-Dec-05 00:36:42 (2026-Dec-04 15:36:42 GMT): 30%
+2026-Dec-05 00:36:43 (2026-Dec-04 15:36:43 GMT): 40%
+2026-Dec-05 00:36:43 (2026-Dec-04 15:36:43 GMT): 50%
+2026-Dec-05 00:36:43 (2026-Dec-04 15:36:43 GMT): 60%
+2026-Dec-05 00:36:44 (2026-Dec-04 15:36:44 GMT): 70%
+2026-Dec-05 00:36:44 (2026-Dec-04 15:36:44 GMT): 80%
+2026-Dec-05 00:36:45 (2026-Dec-04 15:36:45 GMT): 90%
 
 Finished Activity Propagation
-2026-Dec-04 20:20:07 (2026-Dec-04 11:20:07 GMT)
-Ended Processing Signal Activity: (cpu=0:00:05, real=0:00:05, mem(process/total/peak)=4298.05MB/unknown/unknown)
+2026-Dec-05 00:36:45 (2026-Dec-04 15:36:45 GMT)
+Ended Processing Signal Activity: (cpu=0:00:05, real=0:00:06, mem(process/total/peak)=4320.97MB/unknown/unknown)
 
 Begin Power Computation
 
       ----------------------------------------------------------
       # of cell(s) missing both power/leakage table: 0
-      # of cell(s) missing power table: 4
+      # of cell(s) missing power table: 2
       # of cell(s) missing leakage table: 0
       ----------------------------------------------------------
 CellName                                  Missing Table(s)
 TIEHIx1_ASAP7_75t_R                       internal power, 
 TIELOx1_ASAP7_75t_R                       internal power, 
-sram_x128x20x1                            internal power, 
-sram_x256x32x1                            internal power, 
 
 
 
 Starting Calculating power
-2026-Dec-04 20:20:07 (2026-Dec-04 11:20:07 GMT)
+2026-Dec-05 00:36:45 (2026-Dec-04 15:36:45 GMT)
  ... Calculating switching power
-2026-Dec-04 20:20:07 (2026-Dec-04 11:20:07 GMT): 10%
-2026-Dec-04 20:20:07 (2026-Dec-04 11:20:07 GMT): 20%
-2026-Dec-04 20:20:08 (2026-Dec-04 11:20:08 GMT): 30%
-2026-Dec-04 20:20:08 (2026-Dec-04 11:20:08 GMT): 40%
-2026-Dec-04 20:20:08 (2026-Dec-04 11:20:08 GMT): 50%
+2026-Dec-05 00:36:45 (2026-Dec-04 15:36:45 GMT): 10%
+2026-Dec-05 00:36:45 (2026-Dec-04 15:36:45 GMT): 20%
+2026-Dec-05 00:36:45 (2026-Dec-04 15:36:45 GMT): 30%
+2026-Dec-05 00:36:45 (2026-Dec-04 15:36:45 GMT): 40%
+2026-Dec-05 00:36:46 (2026-Dec-04 15:36:46 GMT): 50%
  ... Calculating internal and leakage power
-2026-Dec-04 20:20:11 (2026-Dec-04 11:20:11 GMT): 60%
-2026-Dec-04 20:20:14 (2026-Dec-04 11:20:14 GMT): 70%
-2026-Dec-04 20:20:17 (2026-Dec-04 11:20:17 GMT): 80%
-2026-Dec-04 20:20:20 (2026-Dec-04 11:20:20 GMT): 90%
+2026-Dec-05 00:36:49 (2026-Dec-04 15:36:49 GMT): 60%
+2026-Dec-05 00:36:52 (2026-Dec-04 15:36:52 GMT): 70%
+2026-Dec-05 00:36:54 (2026-Dec-04 15:36:54 GMT): 80%
+2026-Dec-05 00:36:57 (2026-Dec-04 15:36:57 GMT): 90%
 
 Finished Calculating power
-2026-Dec-04 20:20:23 (2026-Dec-04 11:20:23 GMT)
+2026-Dec-05 00:37:01 (2026-Dec-04 15:37:01 GMT)
       # of MSMV cell(s) missing power_level: 0
-Ended Power Computation: (cpu=0:00:15, real=0:00:15, mem(process/total/peak)=4307.43MB/unknown/unknown)
+Ended Power Computation: (cpu=0:00:16, real=0:00:15, mem(process/total/peak)=4328.88MB/unknown/unknown)
 
 Begin Processing User Attributes
 
 Begin Processing set_power
 Ended Processing set_power: (cpu=0:00:00, real=0:00:00,
-mem(process/total/peak)=4307.43MB/unknown/unknown)
-Ended Processing User Attributes: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=4307.43MB/unknown/unknown)
+mem(process/total/peak)=4328.88MB/unknown/unknown)
+Ended Processing User Attributes: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=4328.88MB/unknown/unknown)
 
-Ended Power Analysis: (cpu=0:00:23, real=0:00:23, mem(process/total/peak)=4307.43MB/unknown/unknown)
+Ended Power Analysis: (cpu=0:00:24, real=0:00:23, mem(process/total/peak)=4328.88MB/unknown/unknown)
 
 Begin Boundary Leakage Calculation
 Ended Boundary Leakage Calculation: (cpu=0:00:00, real=0:00:00,
-mem(process/total/peak)=4307.43MB/unknown/unknown)
+mem(process/total/peak)=4328.88MB/unknown/unknown)
 Begin Static Power Report Generation
 *
 
@@ -723,50 +721,50 @@ Begin Static Power Report Generation
 
 Total Power
 -----------------------------------------------------------------------------------------
-Total Internal Power:        4.29837522 	   56.9082%
-Total Switching Power:       3.21014509 	   42.5006%
-Total Leakage Power:         0.04465405 	    0.5912%
-Total Power:                 7.55317437
+Total Internal Power:        5.87357727 	   64.3296%
+Total Switching Power:       3.21014509 	   35.1587%
+Total Leakage Power:         0.04672177 	    0.5117%
+Total Power:                 9.13044413
 -----------------------------------------------------------------------------------------
-** WARN:  (VOLTUS_POWR-3424): Cell A2O1A1Ixp33_ASAP7_75t_L has no power pin defined in LEF/PGV.
+** WARN:  (VOLTUS_POWR-3424): Cell sram_x128x20x1 has no power pin defined in LEF/PGV.
 
-** WARN:  (VOLTUS_POWR-3424): Cell OAI211xp5_ASAP7_75t_L has no power pin defined in LEF/PGV.
+** WARN:  (VOLTUS_POWR-3424): Cell AO332x1_ASAP7_75t_R has no power pin defined in LEF/PGV.
 
-** WARN:  (VOLTUS_POWR-3424): Cell OAI22xp33_ASAP7_75t_L has no power pin defined in LEF/PGV.
+** WARN:  (VOLTUS_POWR-3424): Cell AOI311xp33_ASAP7_75t_R has no power pin defined in LEF/PGV.
 
-** WARN:  (VOLTUS_POWR-3424): Cell AOI332xp33_ASAP7_75t_R has no power pin defined in LEF/PGV.
+** WARN:  (VOLTUS_POWR-3424): Cell BUFx4_ASAP7_75t_R has no power pin defined in LEF/PGV.
 
-** WARN:  (VOLTUS_POWR-3424): Cell NOR3xp33_ASAP7_75t_R has no power pin defined in LEF/PGV.
+** WARN:  (VOLTUS_POWR-3424): Cell AOI222xp33_ASAP7_75t_R has no power pin defined in LEF/PGV.
 
-** WARN:  (VOLTUS_POWR-3424): Cell OAI222xp33_ASAP7_75t_R has no power pin defined in LEF/PGV.
+** WARN:  (VOLTUS_POWR-3424): Cell O2A1O1Ixp33_ASAP7_75t_L has no power pin defined in LEF/PGV.
 
-** WARN:  (VOLTUS_POWR-3424): Cell DFFASRHQNx1_ASAP7_75t_R has no power pin defined in LEF/PGV.
+** WARN:  (VOLTUS_POWR-3424): Cell NAND2xp33_ASAP7_75t_L has no power pin defined in LEF/PGV.
 
-** WARN:  (VOLTUS_POWR-3424): Cell NAND2x2_ASAP7_75t_L has no power pin defined in LEF/PGV.
+** WARN:  (VOLTUS_POWR-3424): Cell OAI21xp33_ASAP7_75t_L has no power pin defined in LEF/PGV.
 
-** WARN:  (VOLTUS_POWR-3424): Cell OAI32xp33_ASAP7_75t_R has no power pin defined in LEF/PGV.
+** WARN:  (VOLTUS_POWR-3424): Cell AOI322xp5_ASAP7_75t_R has no power pin defined in LEF/PGV.
 
-** WARN:  (VOLTUS_POWR-3424): Cell HB3xp67_ASAP7_75t_L has no power pin defined in LEF/PGV.
+** WARN:  (VOLTUS_POWR-3424): Cell OAI31xp33_ASAP7_75t_R has no power pin defined in LEF/PGV.
 
-** WARN:  (VOLTUS_POWR-3424): Cell INVx2_ASAP7_75t_L has no power pin defined in LEF/PGV.
+** WARN:  (VOLTUS_POWR-3424): Cell TIEHIx1_ASAP7_75t_R has no power pin defined in LEF/PGV.
 
-** WARN:  (VOLTUS_POWR-3424): Cell AO21x2_ASAP7_75t_L has no power pin defined in LEF/PGV.
+** WARN:  (VOLTUS_POWR-3424): Cell AOI22xp5_ASAP7_75t_L has no power pin defined in LEF/PGV.
 
-** WARN:  (VOLTUS_POWR-3424): Cell A2O1A1O1Ixp25_ASAP7_75t_R has no power pin defined in LEF/PGV.
+** WARN:  (VOLTUS_POWR-3424): Cell AOI32xp33_ASAP7_75t_R has no power pin defined in LEF/PGV.
 
-** WARN:  (VOLTUS_POWR-3424): Cell OA33x2_ASAP7_75t_R has no power pin defined in LEF/PGV.
+** WARN:  (VOLTUS_POWR-3424): Cell AOI22xp5_ASAP7_75t_R has no power pin defined in LEF/PGV.
 
-** WARN:  (VOLTUS_POWR-3424): Cell DFFASRHQNx1_ASAP7_75t_L has no power pin defined in LEF/PGV.
+** WARN:  (VOLTUS_POWR-3424): Cell INVxp33_ASAP7_75t_L has no power pin defined in LEF/PGV.
 
-** WARN:  (VOLTUS_POWR-3424): Cell BUFx12f_ASAP7_75t_R has no power pin defined in LEF/PGV.
+** WARN:  (VOLTUS_POWR-3424): Cell AO33x2_ASAP7_75t_R has no power pin defined in LEF/PGV.
 
-** WARN:  (VOLTUS_POWR-3424): Cell AO31x2_ASAP7_75t_R has no power pin defined in LEF/PGV.
+** WARN:  (VOLTUS_POWR-3424): Cell OAI331xp33_ASAP7_75t_R has no power pin defined in LEF/PGV.
 
-** WARN:  (VOLTUS_POWR-3424): Cell AO32x2_ASAP7_75t_L has no power pin defined in LEF/PGV.
+** WARN:  (VOLTUS_POWR-3424): Cell AOI331xp33_ASAP7_75t_L has no power pin defined in LEF/PGV.
 
-** WARN:  (VOLTUS_POWR-3424): Cell AND4x1_ASAP7_75t_R has no power pin defined in LEF/PGV.
+** WARN:  (VOLTUS_POWR-3424): Cell AO331x1_ASAP7_75t_R has no power pin defined in LEF/PGV.
 
-** WARN:  (VOLTUS_POWR-3424): Cell AOI21xp5_ASAP7_75t_L has no power pin defined in LEF/PGV.
+** WARN:  (VOLTUS_POWR-3424): Cell AO22x2_ASAP7_75t_L has no power pin defined in LEF/PGV.
 
 ** WARN:  (EMS-27): Message (VOLTUS_POWR-3424) has exceeded the current message display limit of 20.
 To increase the message display limit, refer to the product command reference manual.
@@ -774,11 +772,11 @@ To increase the message display limit, refer to the product command reference ma
 ** INFO:  (VOLTUS_POWR-3465): There are 0 decaps and 0 fillers in the design
 
 Ended Static Power Report Generation: (cpu=0:00:01, real=0:00:01,
-mem(process/total/peak)=4373.65MB/unknown/unknown)
+mem(process/total/peak)=4393.21MB/unknown/unknown)
 
 Begin Creating Binary Database
-Ended Creating Binary Database: (cpu=0:00:04, real=0:00:03,
-mem(process/total/peak)=4919.95MB/unknown/unknown)
+Ended Creating Binary Database: (cpu=0:00:03, real=0:00:04,
+mem(process/total/peak)=4941.88MB/unknown/unknown)
 
 Output file is
 /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/voltus/reports/power_static.rpt.
@@ -791,7 +789,7 @@ Output file is
 <CMD> set_power_data -reset
 <CMD> set_power_data -format current -scale 1 {/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/voltus/reports/static_VDD.ptiavg /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/voltus/reports/static_VSS.ptiavg}
 <CMD> analyze_rail -type net -output /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/voltus/outputs/rail_VDD VDD
-Started PGV Library Generator at 20:20:28 12/04/2026
+Started PGV Library Generator at 00:37:06 12/05/2026
 
 ** INFO:  (VOLTUS_LGEN-3599): Library generation settings: 
 	Mode: TECH 
@@ -813,15 +811,15 @@ Started PGV Library Generator at 20:20:28 12/04/2026
 Power Grid View Generation Statistics:
         # Total number of cells: 429 
         # TECH view created: 429 (100%)
-Finished PGV Library Generator at 20:20:36 12/04/2026 (cpu=0:00:01, real=0:00:08)
+Finished PGV Library Generator at 00:37:14 12/05/2026 (cpu=0:00:01, real=0:00:08)
 
 Begin ERA Data Preparation
 All Virtual Vias and Virtual followpins have been skipped. No incremental def would be generated.
-Ended ERA Data Preparation: (cpu=0:00:06, real=0:00:07, mem(process/total/peak)=5101.33MB/8286.50MB/5101.33MB)
+Ended ERA Data Preparation: (cpu=0:00:06, real=0:00:06, mem(process/total/peak)=5417.55MB/8314.57MB/5417.55MB)
 
 
 
-Started Rail Analysis at 20:20:43 12/04/2026
+Started Rail Analysis at 00:37:20 12/05/2026
 
 
 Multi-CPU Configuration:
@@ -841,7 +839,7 @@ Multi-CPU Configuration:
 *** Warning: turn off distributed RLRP due to non-cellID flow.
 
 Analyze Rail Settings:
-	Temp directory: /tmp/ssv_tmpdir_1017200_a2ce145f-23bf-4475-9a82-630bfeb6b5e8_SRg6Cg
+	Temp directory: /tmp/ssv_tmpdir_2239333_76e83510-44f1-45db-ae28-3223975b028c_ZWVWLo
 	Output directory: /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/voltus/outputs/rail_VDD
 	Run directory: /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/voltus/outputs/rail_VDD/VDD_25C_avg_1
 
@@ -865,7 +863,7 @@ R(w,s) Effects   : n/a
 R(sw,st) Effects : n/a
 TC(w) Effects    : n/a
 Some effects indicate n/a because of non-availability of relevant input data (or) requested to be off.
-Ended Preparing Data for Parasitic Extraction: (cpu=0:00:23, real=0:00:22, mem(process/total/peak)=73.11MB/unknown/unknown)
+Ended Preparing Data for Parasitic Extraction: (cpu=0:00:21, real=0:00:21, mem(process/total/peak)=72.79MB/unknown/unknown)
 
 Extraction option setup as:
 setenv gray_data NONE
@@ -873,50 +871,50 @@ setenv enable_cluster_overhang_via false
 setenv enable_dfm_mask_conflict_shape false
 Begin Parasitic Extraction
 Extracting Progress:
-    0% at 20:21:11 12/04/2026
-    3% at 20:21:30 12/04/2026
-    7% at 20:21:53 12/04/2026
-   10% at 20:22:10 12/04/2026
-   14% at 20:22:27 12/04/2026
-   17% at 20:22:43 12/04/2026
-   21% at 20:23:00 12/04/2026
-   25% at 20:23:17 12/04/2026
-   28% at 20:23:33 12/04/2026
-   32% at 20:23:50 12/04/2026
-   35% at 20:24:07 12/04/2026
-   39% at 20:24:23 12/04/2026
-   42% at 20:24:40 12/04/2026
-   46% at 20:24:51 12/04/2026
-   50% at 20:25:01 12/04/2026
-   53% at 20:25:12 12/04/2026
-   57% at 20:25:29 12/04/2026
-   60% at 20:25:39 12/04/2026
-   64% at 20:25:50 12/04/2026
-   67% at 20:26:01 12/04/2026
-   71% at 20:26:11 12/04/2026
-   75% at 20:26:22 12/04/2026
-   78% at 20:26:27 12/04/2026
-   82% at 20:26:33 12/04/2026
-   85% at 20:26:38 12/04/2026
-   89% at 20:26:44 12/04/2026
-   92% at 20:26:49 12/04/2026
-   96% at 20:26:55 12/04/2026
-  100% at 20:27:00 12/04/2026
-Ended Parasitic Extraction: (cpu=0:03:43, real=0:05:49, mem(process/total/peak)=18.52MB/unknown/unknown)
+    0% at 00:37:47 12/05/2026
+    3% at 00:38:05 12/05/2026
+    7% at 00:38:22 12/05/2026
+   10% at 00:38:39 12/05/2026
+   14% at 00:38:56 12/05/2026
+   17% at 00:39:12 12/05/2026
+   21% at 00:39:29 12/05/2026
+   25% at 00:39:46 12/05/2026
+   28% at 00:40:02 12/05/2026
+   32% at 00:40:19 12/05/2026
+   35% at 00:40:36 12/05/2026
+   39% at 00:40:52 12/05/2026
+   42% at 00:41:09 12/05/2026
+   46% at 00:41:20 12/05/2026
+   50% at 00:41:30 12/05/2026
+   53% at 00:41:41 12/05/2026
+   57% at 00:41:57 12/05/2026
+   60% at 00:42:08 12/05/2026
+   64% at 00:42:19 12/05/2026
+   67% at 00:42:29 12/05/2026
+   71% at 00:42:40 12/05/2026
+   75% at 00:42:51 12/05/2026
+   78% at 00:42:56 12/05/2026
+   82% at 00:43:02 12/05/2026
+   85% at 00:43:07 12/05/2026
+   89% at 00:43:13 12/05/2026
+   92% at 00:43:18 12/05/2026
+   96% at 00:43:23 12/05/2026
+  100% at 00:43:29 12/05/2026
+Ended Parasitic Extraction: (cpu=0:03:39, real=0:05:42, mem(process/total/peak)=18.48MB/unknown/unknown)
 
 Begin Merging Power Grid for net VDD
 ** WARN:  (VOLTUS_RAIL-4022): The cell type "io" didn't match any cell in cell libraries.
 Merging cell power views for net VDD 
- VDD:   10%  at 20:27:18 12/04/26
- VDD:   20%  at 20:27:19 12/04/26
- VDD:   30%  at 20:27:19 12/04/26
- VDD:   40%  at 20:27:20 12/04/26
- VDD:   50%  at 20:27:21 12/04/26
- VDD:   60%  at 20:27:22 12/04/26
- VDD:   70%  at 20:27:23 12/04/26
- VDD:   80%  at 20:27:24 12/04/26
- VDD:   90%  at 20:27:26 12/04/26
- VDD:   100%  at 20:27:27 12/04/26
+ VDD:   10%  at 00:43:48 12/05/26
+ VDD:   20%  at 00:43:48 12/05/26
+ VDD:   30%  at 00:43:49 12/05/26
+ VDD:   40%  at 00:43:49 12/05/26
+ VDD:   50%  at 00:43:50 12/05/26
+ VDD:   60%  at 00:43:51 12/05/26
+ VDD:   70%  at 00:43:52 12/05/26
+ VDD:   80%  at 00:43:53 12/05/26
+ VDD:   90%  at 00:43:55 12/05/26
+ VDD:   100%  at 00:43:56 12/05/26
 Merged power views for 2808945 cells 
 Processed 2811585 cell internal tap current sources.
 Processed 0 cell internal resistors.
@@ -925,7 +923,7 @@ EM: 0  IR: 0  Early: 0  Tech: 2808945  Unused: 0
 ** WARN:  (VOLTUS_RAIL-4064): The following 233 cells do not contain a <Early|IR|EM> powergrid library,
 The technology library will be used and area based capacitance will apply.
 A2O1A1Ixp33_ASAP7_75t_L A2O1A1Ixp33_ASAP7_75t_R A2O1A1O1Ixp25_ASAP7_75t_R AND2x2_ASAP7_75t_L AND2x2_ASAP7_75t_R AND2x4_ASAP7_75t_L AND2x6_ASAP7_75t_L AND3x1_ASAP7_75t_L AND3x1_ASAP7_75t_R AND3x2_ASAP7_75t_L AND3x2_ASAP7_75t_R AND4x1_ASAP7_75t_L AND4x1_ASAP7_75t_R AND4x2_ASAP7_75t_L AND5x1_ASAP7_75t_L AND5x1_ASAP7_75t_R AO211x2_ASAP7_75t_R AO21x1_ASAP7_75t_L AO21x1_ASAP7_75t_R AO21x2_ASAP7_75t_L AO221x1_ASAP7_75t_L AO221x1_ASAP7_75t_R AO221x2_ASAP7_75t_L AO221x2_ASAP7_75t_R AO222x2_ASAP7_75t_L AO222x2_ASAP7_75t_R AO22x1_ASAP7_75t_L AO22x1_ASAP7_75t_R AO22x2_ASAP7_75t_L AO22x2_ASAP7_75t_R AO31x2_ASAP7_75t_R AO322x2_ASAP7_75t_R AO32x1_ASAP7_75t_L AO32x1_ASAP7_75t_R AO32x2_ASAP7_75t_L AO32x2_ASAP7_75t_R AO331x1_ASAP7_75t_R AO332x1_ASAP7_75t_L AO332x1_ASAP7_75t_R AO332x2_ASAP7_75t_L AO333x1_ASAP7_75t_R AO33x2_ASAP7_75t_R AOI211xp5_ASAP7_75t_L AOI211xp5_ASAP7_75t_R AOI21x1_ASAP7_75t_L AOI21xp33_ASAP7_75t_L AOI21xp33_ASAP7_75t_R AOI21xp5_ASAP7_75t_L AOI21xp5_ASAP7_75t_R AOI221x1_ASAP7_75t_R AOI221xp5_ASAP7_75t_L AOI221xp5_ASAP7_75t_R AOI222xp33_ASAP7_75t_L AOI222xp33_ASAP7_75t_R AOI22x1_ASAP7_75t_L AOI22x1_ASAP7_75t_R AOI22xp33_ASAP7_75t_L AOI22xp33_ASAP7_75t_R AOI22xp5_ASAP7_75t_L AOI22xp5_ASAP7_75t_R AOI311xp33_ASAP7_75t_L AOI311xp33_ASAP7_75t_R AOI31xp33_ASAP7_75t_R AOI31xp67_ASAP7_75t_R AOI321xp33_ASAP7_75t_L AOI321xp33_ASAP7_75t_R AOI322xp5_ASAP7_75t_R AOI32xp33_ASAP7_75t_R AOI331xp33_ASAP7_75t_L AOI331xp33_ASAP7_75t_R AOI332xp33_ASAP7_75t_R AOI333xp33_ASAP7_75t_R AOI33xp33_ASAP7_75t_R BUFx10_ASAP7_75t_L BUFx10_ASAP7_75t_R BUFx12_ASAP7_75t_R BUFx12f_ASAP7_75t_L BUFx12f_ASAP7_75t_R BUFx16f_ASAP7_75t_R BUFx24_ASAP7_75t_R BUFx2_ASAP7_75t_L BUFx2_ASAP7_75t_R BUFx3_ASAP7_75t_L BUFx3_ASAP7_75t_R BUFx4_ASAP7_75t_L BUFx4_ASAP7_75t_R BUFx4f_ASAP7_75t_L BUFx5_ASAP7_75t_L BUFx5_ASAP7_75t_R BUFx6f_ASAP7_75t_L BUFx8_ASAP7_75t_L BUFx8_ASAP7_75t_R CKINVDCx16_ASAP7_75t_R CKINVDCx8_ASAP7_75t_R DFFASRHQNx1_ASAP7_75t_L DFFASRHQNx1_ASAP7_75t_R DFFHQNx1_ASAP7_75t_L DFFHQNx1_ASAP7_75t_R DFFHQNx2_ASAP7_75t_R DFFHQNx3_ASAP7_75t_R DFFHQx4_ASAP7_75t_R DLLx1_ASAP7_75t_R FAx1_ASAP7_75t_R FILLER_ASAP7_75t_R FILLERxp5_ASAP7_75t_R HAxp5_ASAP7_75t_R HB1xp67_ASAP7_75t_L HB1xp67_ASAP7_75t_R HB2xp67_ASAP7_75t_L HB2xp67_ASAP7_75t_R HB3xp67_ASAP7_75t_L HB3xp67_ASAP7_75t_R HB4xp67_ASAP7_75t_L HB4xp67_ASAP7_75t_R ICGx1_ASAP7_75t_L ICGx1_ASAP7_75t_R ICGx2_ASAP7_75t_L ICGx3_ASAP7_75t_L ICGx4_ASAP7_75t_L ICGx5_ASAP7_75t_L ICGx8DC_ASAP7_75t_L INVx1_ASAP7_75t_L INVx1_ASAP7_75t_R INVx2_ASAP7_75t_L INVx2_ASAP7_75t_R INVx3_ASAP7_75t_L INVx3_ASAP7_75t_R INVx4_ASAP7_75t_L INVx5_ASAP7_75t_L INVx6_ASAP7_75t_L INVx8_ASAP7_75t_L INVxp33_ASAP7_75t_L INVxp33_ASAP7_75t_R INVxp67_ASAP7_75t_L INVxp67_ASAP7_75t_R MAJIxp5_ASAP7_75t_L MAJIxp5_ASAP7_75t_R MAJx2_ASAP7_75t_R NAND2x1_ASAP7_75t_L NAND2x1_ASAP7_75t_R NAND2x1p5_ASAP7_75t_L NAND2x1p5_ASAP7_75t_R NAND2x2_ASAP7_75t_L NAND2xp33_ASAP7_75t_L NAND2xp33_ASAP7_75t_R NAND2xp5_ASAP7_75t_L NAND2xp5_ASAP7_75t_R NAND3xp33_ASAP7_75t_L NAND3xp33_ASAP7_75t_R NAND4xp25_ASAP7_75t_L NAND4xp25_ASAP7_75t_R NAND5xp2_ASAP7_75t_L NAND5xp2_ASAP7_75t_R NOR2x1_ASAP7_75t_L NOR2x1_ASAP7_75t_R NOR2x1p5_ASAP7_75t_L NOR2x1p5_ASAP7_75t_R NOR2xp33_ASAP7_75t_L NOR2xp33_ASAP7_75t_R NOR2xp67_ASAP7_75t_L NOR2xp67_ASAP7_75t_R NOR3x1_ASAP7_75t_R NOR3xp33_ASAP7_75t_L NOR3xp33_ASAP7_75t_R NOR4xp25_ASAP7_75t_R NOR5xp2_ASAP7_75t_L NOR5xp2_ASAP7_75t_R O2A1O1Ixp33_ASAP7_75t_L O2A1O1Ixp33_ASAP7_75t_R OA211x2_ASAP7_75t_L OA211x2_ASAP7_75t_R OA21x2_ASAP7_75t_L OA21x2_ASAP7_75t_R OA222x2_ASAP7_75t_R OA22x2_ASAP7_75t_R OA331x1_ASAP7_75t_R OA332x1_ASAP7_75t_R OA33x2_ASAP7_75t_R OAI211xp5_ASAP7_75t_L OAI211xp5_ASAP7_75t_R OAI21x1_ASAP7_75t_L OAI21xp33_ASAP7_75t_L OAI21xp33_ASAP7_75t_R OAI21xp5_ASAP7_75t_L OAI21xp5_ASAP7_75t_R OAI221xp5_ASAP7_75t_L OAI221xp5_ASAP7_75t_R OAI222xp33_ASAP7_75t_R OAI22xp33_ASAP7_75t_L OAI22xp33_ASAP7_75t_R OAI22xp5_ASAP7_75t_L OAI22xp5_ASAP7_75t_R OAI311xp33_ASAP7_75t_R OAI31xp33_ASAP7_75t_L OAI31xp33_ASAP7_75t_R OAI31xp67_ASAP7_75t_R OAI321xp33_ASAP7_75t_R OAI322xp33_ASAP7_75t_L OAI322xp33_ASAP7_75t_R OAI32xp33_ASAP7_75t_R OAI331xp33_ASAP7_75t_R OAI332xp33_ASAP7_75t_R OAI333xp33_ASAP7_75t_R OAI33xp33_ASAP7_75t_R OR2x2_ASAP7_75t_L OR2x2_ASAP7_75t_R OR2x4_ASAP7_75t_L OR2x4_ASAP7_75t_R OR3x1_ASAP7_75t_L OR3x1_ASAP7_75t_R OR3x2_ASAP7_75t_L OR3x2_ASAP7_75t_R OR4x1_ASAP7_75t_L OR4x1_ASAP7_75t_R OR4x2_ASAP7_75t_L OR5x1_ASAP7_75t_L OR5x1_ASAP7_75t_R OR5x2_ASAP7_75t_L SDFHx1_ASAP7_75t_R SDFHx2_ASAP7_75t_R TAPCELL_ASAP7_75t_R TIEHIx1_ASAP7_75t_R TIELOx1_ASAP7_75t_R XNOR2x2_ASAP7_75t_L XNOR2x2_ASAP7_75t_R XNOR2xp5_ASAP7_75t_L XNOR2xp5_ASAP7_75t_R XOR2x2_ASAP7_75t_L XOR2x2_ASAP7_75t_R XOR2xp5_ASAP7_75t_L XOR2xp5_ASAP7_75t_R sram_x128x20x1 sram_x256x32x1 
-Ended Merging Power Grid for net VDD: (cpu=0:00:23, real=0:00:31, mem(process/total/peak)=1743.06MB/unknown/unknown)
+Ended Merging Power Grid for net VDD: (cpu=0:00:21, real=0:00:31, mem(process/total/peak)=1742.70MB/unknown/unknown)
 
 
 Merge Grid Statistics:
@@ -941,15 +939,15 @@ Begin Preparing Data for Rail Analysis
   Power Database: /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/voltus/reports/static_VDD.ptiavg
   # Current Taps Matched/Total (%): 157759/157759 (100.00%)
   # Instances Matched: 157759
-Ended Preparing Data for Rail Analysis: (cpu=0:00:13, real=0:00:15, mem(process/total/peak)=1192.61MB/unknown/unknown)
+Ended Preparing Data for Rail Analysis: (cpu=0:00:10, real=0:00:11, mem(process/total/peak)=2246.12MB/unknown/unknown)
 
 
 Begin PowerGrid Integrity Analysis
-Ended PowerGrid Integrity Analysis: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=1193.11MB/unknown/unknown)
+Ended PowerGrid Integrity Analysis: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2246.12MB/unknown/unknown)
 
 
 Begin Steady-State Analysis
-Ended Steady-State Analysis: (cpu=0:00:16, real=0:00:12, mem(process/total/peak)=1972.02MB/unknown/unknown)
+Ended Steady-State Analysis: (cpu=0:00:08, real=0:00:06, mem(process/total/peak)=3123.53MB/unknown/unknown)
 
 
 Begin Report Generation
@@ -983,35 +981,35 @@ Layer Name                       Nodes   Resistors    Sources    Sources
 16    M1                       1708114     1703959    1673224          0
                             ----------  ----------  ---------  ---------
 17    Circuit total            2694062     2975837    1675864        196
-Ended Preparing Database for Report Generation: (cpu=0:00:02, real=0:00:02, mem(process/total/peak)=2387.58MB/unknown/unknown)
+Ended Preparing Database for Report Generation: (cpu=0:00:01, real=0:00:02, mem(process/total/peak)=2571.21MB/unknown/unknown)
 
-Initializing Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2387.58MB/unknown/unknown)
+Initializing Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2571.21MB/unknown/unknown)
 
 Begin IR Drop (Linear) Report Generation
   Voltage: 0.7
   Threshold: 0.65
   Minimum, Average, Maximum IR Drop: 0.696V, 0.699V, 0.700V
-    Range 1(    0.696V  -      0.696V ):      1790 (  0.07%)
-    Range 2(    0.696V  -      0.697V ):     30157 (  1.12%)
-    Range 3(    0.697V  -      0.697V ):     87475 (  3.25%)
-    Range 4(    0.697V  -      0.698V ):    140377 (  5.21%)
-    Range 5(    0.698V  -      0.698V ):    305479 ( 11.34%)
-    Range 6(    0.698V  -      0.699V ):    545358 ( 20.24%)
-    Range 7(    0.699V  -      0.699V ):    738492 ( 27.41%)
-    Range 8(    0.699V  -      0.700V ):    844933 ( 31.36%)
+    Range 1(    0.696V  -      0.696V ):      1860 (  0.07%)
+    Range 2(    0.696V  -      0.697V ):     32780 (  1.22%)
+    Range 3(    0.697V  -      0.697V ):     91339 (  3.39%)
+    Range 4(    0.697V  -      0.698V ):    146983 (  5.46%)
+    Range 5(    0.698V  -      0.698V ):    334380 ( 12.41%)
+    Range 6(    0.698V  -      0.699V ):    571545 ( 21.21%)
+    Range 7(    0.699V  -      0.699V ):    714996 ( 26.54%)
+    Range 8(    0.699V  -      0.700V ):    800178 ( 29.70%)
     Layer with maximum IR Drop:  M1
-      M9: 0.0021207 [0.69788 - 0.7]
-      M8: 0.0021259 [0.69787 - 0.7]
-      M7: 0.002165 [0.69783 - 0.7]
-      M6: 0.0024721 [0.69752 - 0.69999]
-      M5: 0.0036926 [0.6963 - 0.69999]
-      M4: 0.0037406 [0.69625 - 0.69999]
-      M3: 0.0037791 [0.6962 - 0.69998]
-      M2: 0.0038281 [0.69615 - 0.69998]
-      M1: 0.0040898 [0.69589 - 0.69998]
+      M9: 0.0021803 [0.69782 - 0.7]
+      M8: 0.0021855 [0.69781 - 0.7]
+      M7: 0.0022235 [0.69777 - 0.7]
+      M6: 0.0025273 [0.69746 - 0.69999]
+      M5: 0.003734 [0.69625 - 0.69998]
+      M4: 0.003782 [0.6962 - 0.69998]
+      M3: 0.0038202 [0.69615 - 0.69997]
+      M2: 0.0038691 [0.6961 - 0.69997]
+      M1: 0.0041308 [0.69584 - 0.69997]
   IR Report: /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/voltus/outputs/rail_VDD/VDD_25C_avg_1/Reports/VDD/VDD.main.rpt
   GIF plot: /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/voltus/outputs/rail_VDD/VDD_25C_avg_1/Reports/VDD/ir_linear.gif
-Ended IR Drop (Linear) Report Generation: (cpu=0:00:01, real=0:00:01, mem(process/total/peak)=2444.48MB/unknown/unknown)
+Ended IR Drop (Linear) Report Generation: (cpu=0:00:01, real=0:00:01, mem(process/total/peak)=2619.23MB/unknown/unknown)
 
 
 Begin IR Drop (Limit) Report Generation
@@ -1027,33 +1025,33 @@ Begin IR Drop (Limit) Report Generation
     Range 7(    0.671V  -      0.675V ):         0 (  0.00%)
     Range 8(    0.675V  -      0.700V ):   2694061 (100.00%)
     Layer with maximum IR Drop:  M1
-      M9: 0.0021207 [0.69788 - 0.7]
-      M8: 0.0021259 [0.69787 - 0.7]
-      M7: 0.002165 [0.69783 - 0.7]
-      M6: 0.0024721 [0.69752 - 0.69999]
-      M5: 0.0036926 [0.6963 - 0.69999]
-      M4: 0.0037406 [0.69625 - 0.69999]
-      M3: 0.0037791 [0.6962 - 0.69998]
-      M2: 0.0038281 [0.69615 - 0.69998]
-      M1: 0.0040898 [0.69589 - 0.69998]
+      M9: 0.0021803 [0.69782 - 0.7]
+      M8: 0.0021855 [0.69781 - 0.7]
+      M7: 0.0022235 [0.69777 - 0.7]
+      M6: 0.0025273 [0.69746 - 0.69999]
+      M5: 0.003734 [0.69625 - 0.69998]
+      M4: 0.003782 [0.6962 - 0.69998]
+      M3: 0.0038202 [0.69615 - 0.69997]
+      M2: 0.0038691 [0.6961 - 0.69997]
+      M1: 0.0041308 [0.69584 - 0.69997]
   IR Report: /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/voltus/outputs/rail_VDD/VDD_25C_avg_1/Reports/VDD/VDD.main.rpt
   GIF plot: /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/voltus/outputs/rail_VDD/VDD_25C_avg_1/Reports/VDD/ir_limit.gif
-Ended IR Drop (Limit) Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2446.86MB/unknown/unknown)
+Ended IR Drop (Limit) Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2621.48MB/unknown/unknown)
 
 
 Begin Tap Current Report Generation
-  Minimum, Average, Maximum Tap Current: 0.000A, 6.439nA, 9.646uA
-  Total Current: 10.790mA
+  Minimum, Average, Maximum Tap Current: 0.000A, 7.783nA, 9.646uA
+  Total Current: 13.043mA
     Range 1(   1.000mA  -     1.000GA ):         0 (  0.00%)
     Range 2( 100.000uA  -     1.000mA ):         0 (  0.00%)
     Range 3(  10.000uA  -   100.000uA ):         0 (  0.00%)
-    Range 4(   1.000uA  -    10.000uA ):      1427 (  0.09%)
-    Range 5( 100.000nA  -     1.000uA ):     18909 (  1.13%)
-    Range 6(  10.000nA  -   100.000nA ):     44505 (  2.66%)
+    Range 4(   1.000uA  -    10.000uA ):      1731 (  0.10%)
+    Range 5( 100.000nA  -     1.000uA ):     20797 (  1.24%)
+    Range 6(  10.000nA  -   100.000nA ):     42313 (  2.52%)
     Range 7(   1.000nA  -    10.000nA ):     44772 (  2.67%)
     Range 8(    0.000A  -     1.000nA ):   1566251 ( 93.46%)
   GIF plot: /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/voltus/outputs/rail_VDD/VDD_25C_avg_1/Reports/VDD/tc.gif
-Ended Tap Current Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2448.11MB/unknown/unknown)
+Ended Tap Current Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2621.75MB/unknown/unknown)
 
 
 Begin Instance Based IR Drop Report Generation
@@ -1067,68 +1065,68 @@ Begin Instance Based IR Drop Report Generation
     Range 7(    0.671V  -      0.675V ):         0 (  0.00%)
     Range 8(    0.675V  -      0.700V ):   1675864 (100.00%)
   GIF plot: /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/voltus/outputs/rail_VDD/VDD_25C_avg_1/Reports/VDD/iv.gif
-Ended Instance Based IR Drop Report Generation: (cpu=0:00:06, real=0:00:06, mem(process/total/peak)=2566.23MB/unknown/unknown)
+Ended Instance Based IR Drop Report Generation: (cpu=0:00:05, real=0:00:05, mem(process/total/peak)=2743.88MB/unknown/unknown)
 
 
 Begin Voltage Source Current Report Generation
-  Minimum, Average, Maximum Voltage Source Current: -0.113mA, -55.045uA, -4.152uA
-  Total Current: -10.789mA
-    Range 1(  -0.113mA  -   -99.665uA ):        23 ( 11.73%)
-    Range 2( -99.665uA  -   -86.020uA ):        16 (  8.16%)
-    Range 3( -86.020uA  -   -72.375uA ):        15 (  7.65%)
-    Range 4( -72.375uA  -   -58.731uA ):        29 ( 14.80%)
-    Range 5( -58.731uA  -   -45.086uA ):        36 ( 18.37%)
-    Range 6( -45.086uA  -   -31.442uA ):        28 ( 14.29%)
-    Range 7( -31.442uA  -   -17.797uA ):        26 ( 13.27%)
-    Range 8( -17.797uA  -    -4.152uA ):        23 ( 11.73%)
+  Minimum, Average, Maximum Voltage Source Current: -0.141mA, -66.542uA, -5.662uA
+  Total Current: -13.042mA
+    Range 1(  -0.141mA  -    -0.124mA ):         8 (  4.08%)
+    Range 2(  -0.124mA  -    -0.107mA ):        22 ( 11.22%)
+    Range 3(  -0.107mA  -   -89.977uA ):        18 (  9.18%)
+    Range 4( -89.977uA  -   -73.114uA ):        28 ( 14.29%)
+    Range 5( -73.114uA  -   -56.251uA ):        42 ( 21.43%)
+    Range 6( -56.251uA  -   -39.388uA ):        37 ( 18.88%)
+    Range 7( -39.388uA  -   -22.525uA ):        22 ( 11.22%)
+    Range 8( -22.525uA  -    -5.662uA ):        19 (  9.69%)
   GIF plot: /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/voltus/outputs/rail_VDD/VDD_25C_avg_1/Reports/VDD/vc.gif
-Ended Voltage Source Current Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2567.86MB/unknown/unknown)
+Ended Voltage Source Current Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2745.14MB/unknown/unknown)
 
 
 Begin Resistor Current Report Generation
-  Minimum, Average, Maximum Resistor Current: 0.000A, 1.127uA, 3.186mA
-    Range 1(   1.000mA  -     1.000GA ):        26 (  0.00%)
-    Range 2( 100.000uA  -     1.000mA ):       498 (  0.02%)
-    Range 3(  10.000uA  -   100.000uA ):    101343 (  3.41%)
-    Range 4(   1.000uA  -    10.000uA ):    332837 ( 11.18%)
-    Range 5(   0.100uA  -     1.000uA ):   1247873 ( 41.93%)
-    Range 6(  10.000nA  -     0.100uA ):    603581 ( 20.28%)
-    Range 7(   1.000nA  -    10.000nA ):     25683 (  0.86%)
-    Range 8(    0.000A  -     1.000nA ):    663996 ( 22.31%)
+  Minimum, Average, Maximum Resistor Current: 0.000A, 1.163uA, 3.186mA
+    Range 1(   1.000mA  -     1.000GA ):        23 (  0.00%)
+    Range 2( 100.000uA  -     1.000mA ):       505 (  0.02%)
+    Range 3(  10.000uA  -   100.000uA ):    107639 (  3.62%)
+    Range 4(   1.000uA  -    10.000uA ):    332787 ( 11.18%)
+    Range 5(   0.100uA  -     1.000uA ):   1253932 ( 42.14%)
+    Range 6(  10.000nA  -     0.100uA ):    591790 ( 19.89%)
+    Range 7(   1.000nA  -    10.000nA ):     23342 (  0.78%)
+    Range 8(    0.000A  -     1.000nA ):    665819 ( 22.37%)
   GIF plot: /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/voltus/outputs/rail_VDD/VDD_25C_avg_1/Reports/VDD/rc.gif
-Ended Resistor Current Report Generation: (cpu=0:00:02, real=0:00:02, mem(process/total/peak)=2633.48MB/unknown/unknown)
+Ended Resistor Current Report Generation: (cpu=0:00:03, real=0:00:02, mem(process/total/peak)=2810.76MB/unknown/unknown)
 
 
 Begin Resistor Voltage Report Generation
-  Minimum, Average, Maximum Resistor Voltage: 0.000V, 1.506uV, 0.527mV
+  Minimum, Average, Maximum Resistor Voltage: 0.000V, 1.614uV, 0.527mV
     Range 1(   0.461mV  -     0.527mV ):         4 (  0.00%)
     Range 2(   0.395mV  -     0.461mV ):         3 (  0.00%)
     Range 3(   0.329mV  -     0.395mV ):         9 (  0.00%)
-    Range 4(   0.263mV  -     0.329mV ):        71 (  0.00%)
-    Range 5(   0.198mV  -     0.263mV ):        93 (  0.00%)
-    Range 6(   0.132mV  -     0.198mV ):       274 (  0.01%)
-    Range 7(  65.856uV  -     0.132mV ):      1779 (  0.06%)
-    Range 8(    0.000V  -    65.856uV ):   2973604 ( 99.92%)
+    Range 4(   0.263mV  -     0.329mV ):        75 (  0.00%)
+    Range 5(   0.198mV  -     0.263mV ):       162 (  0.01%)
+    Range 6(   0.132mV  -     0.198mV ):       483 (  0.02%)
+    Range 7(  65.863uV  -     0.132mV ):      2271 (  0.08%)
+    Range 8(    0.000V  -    65.863uV ):   2972830 ( 99.90%)
   GIF plot: /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/voltus/outputs/rail_VDD/VDD_25C_avg_1/Reports/VDD/rv.gif
-Ended Resistor Voltage Report Generation: (cpu=0:00:01, real=0:00:01, mem(process/total/peak)=2658.48MB/unknown/unknown)
+Ended Resistor Voltage Report Generation: (cpu=0:00:01, real=0:00:01, mem(process/total/peak)=2814.39MB/unknown/unknown)
 
 
 Begin Power Gate I/Idsat Report Generation
   No data found.
-Ended Power Gate I/Idsat Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2682.98MB/unknown/unknown)
+Ended Power Gate I/Idsat Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2837.76MB/unknown/unknown)
 
 
 Begin Power Gate Voltage Report Generation
   No data found.
-Ended Power Gate Voltage Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2682.98MB/unknown/unknown)
+Ended Power Gate Voltage Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2837.76MB/unknown/unknown)
 
 
 Begin Voltage Across Vias and Contacts Report Generation
-Ended Voltage Across Vias and Contacts Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2683.14MB/unknown/unknown)
+Ended Voltage Across Vias and Contacts Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2837.89MB/unknown/unknown)
 
 
 Begin Weak Grid Connectivity Report
-Ended Weak Grid Connectivity Report: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2695.64MB/unknown/unknown)
+Ended Weak Grid Connectivity Report: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2852.52MB/unknown/unknown)
 
 
 Begin Grid Integrity Report Generation
@@ -1138,9 +1136,9 @@ Begin Grid Integrity Report Generation
   # Disconnected Wire Segments: 0
   # Weakly Connected Metal Segments: 0
   # Dropped Voltage Sources: 0
-Ended Grid Integrity Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2695.95MB/unknown/unknown)
+Ended Grid Integrity Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2852.67MB/unknown/unknown)
 
-Ended Report Generation: (cpu=0:00:21, real=0:00:22, mem(process/total/peak)=2696.34MB/unknown/unknown)
+Ended Report Generation: (cpu=0:00:19, real=0:00:20, mem(process/total/peak)=2852.67MB/unknown/unknown)
 
 
 Rail Analysis Statistics:
@@ -1149,10 +1147,10 @@ Error messages:        0
 
 Rail Analysis completed successfully.
 
-Finished Rail Analysis at 20:28:40 12/04/2026 (cpu=0:05:38, real=0:07:57, peak mem=0.00MB)
+Finished Rail Analysis at 00:44:50 12/05/2026 (cpu=0:05:15, real=0:07:30, peak mem=0.00MB)
 Current Voltus resource usage: (total cpu=0:00:00, real=0:00:00, mem=0.00MB)
 <CMD> analyze_rail -type net -output /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/voltus/outputs/rail_VSS VSS
-Started PGV Library Generator at 20:28:44 12/04/2026
+Started PGV Library Generator at 00:44:51 12/05/2026
 
 ** INFO:  (VOLTUS_LGEN-3599): Library generation settings: 
 	Mode: TECH 
@@ -1174,15 +1172,15 @@ Started PGV Library Generator at 20:28:44 12/04/2026
 Power Grid View Generation Statistics:
         # Total number of cells: 429 
         # TECH view created: 429 (100%)
-Finished PGV Library Generator at 20:28:52 12/04/2026 (cpu=0:00:02, real=0:00:08)
+Finished PGV Library Generator at 00:44:58 12/05/2026 (cpu=0:00:01, real=0:00:07)
 
 Begin ERA Data Preparation
 All Virtual Vias and Virtual followpins have been skipped. No incremental def would be generated.
-Ended ERA Data Preparation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=79.36MB/8286.50MB/5101.33MB)
+Ended ERA Data Preparation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=5416.11MB/8314.57MB/5417.62MB)
 
 
 
-Started Rail Analysis at 20:28:52 12/04/2026
+Started Rail Analysis at 00:44:57 12/05/2026
 
 
 Multi-CPU Configuration:
@@ -1202,7 +1200,7 @@ Multi-CPU Configuration:
 *** Warning: turn off distributed RLRP due to non-cellID flow.
 
 Analyze Rail Settings:
-	Temp directory: /tmp/ssv_tmpdir_1017200_a2ce145f-23bf-4475-9a82-630bfeb6b5e8_SRg6Cg
+	Temp directory: /tmp/ssv_tmpdir_2239333_76e83510-44f1-45db-ae28-3223975b028c_ZWVWLo
 	Output directory: /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/voltus/outputs/rail_VSS
 	Run directory: /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/voltus/outputs/rail_VSS/VSS_25C_avg_1
 
@@ -1226,7 +1224,7 @@ R(w,s) Effects   : n/a
 R(sw,st) Effects : n/a
 TC(w) Effects    : n/a
 Some effects indicate n/a because of non-availability of relevant input data (or) requested to be off.
-Ended Preparing Data for Parasitic Extraction: (cpu=0:00:22, real=0:00:22, mem(process/total/peak)=72.94MB/unknown/unknown)
+Ended Preparing Data for Parasitic Extraction: (cpu=0:00:21, real=0:00:22, mem(process/total/peak)=73.63MB/unknown/unknown)
 
 Extraction option setup as:
 setenv gray_data NONE
@@ -1234,50 +1232,50 @@ setenv enable_cluster_overhang_via false
 setenv enable_dfm_mask_conflict_shape false
 Begin Parasitic Extraction
 Extracting Progress:
-    0% at 20:29:19 12/04/2026
-    3% at 20:29:45 12/04/2026
-    7% at 20:30:01 12/04/2026
-   10% at 20:30:18 12/04/2026
-   14% at 20:30:35 12/04/2026
-   17% at 20:30:52 12/04/2026
-   21% at 20:31:08 12/04/2026
-   25% at 20:31:25 12/04/2026
-   28% at 20:31:42 12/04/2026
-   32% at 20:31:58 12/04/2026
-   35% at 20:32:15 12/04/2026
-   39% at 20:32:32 12/04/2026
-   42% at 20:32:48 12/04/2026
-   46% at 20:33:05 12/04/2026
-   50% at 20:33:16 12/04/2026
-   53% at 20:33:26 12/04/2026
-   57% at 20:33:43 12/04/2026
-   60% at 20:33:54 12/04/2026
-   64% at 20:34:04 12/04/2026
-   67% at 20:34:15 12/04/2026
-   71% at 20:34:26 12/04/2026
-   75% at 20:34:36 12/04/2026
-   78% at 20:34:42 12/04/2026
-   82% at 20:34:47 12/04/2026
-   85% at 20:34:53 12/04/2026
-   89% at 20:34:58 12/04/2026
-   92% at 20:35:04 12/04/2026
-   96% at 20:35:09 12/04/2026
-  100% at 20:35:14 12/04/2026
-Ended Parasitic Extraction: (cpu=0:03:44, real=0:05:55, mem(process/total/peak)=18.78MB/unknown/unknown)
+    0% at 00:45:22 12/05/2026
+    3% at 00:45:39 12/05/2026
+    7% at 00:46:03 12/05/2026
+   10% at 00:46:19 12/05/2026
+   14% at 00:46:36 12/05/2026
+   17% at 00:46:53 12/05/2026
+   21% at 00:47:10 12/05/2026
+   25% at 00:47:26 12/05/2026
+   28% at 00:47:43 12/05/2026
+   32% at 00:48:00 12/05/2026
+   35% at 00:48:16 12/05/2026
+   39% at 00:48:27 12/05/2026
+   42% at 00:48:44 12/05/2026
+   46% at 00:49:00 12/05/2026
+   50% at 00:49:11 12/05/2026
+   53% at 00:49:22 12/05/2026
+   57% at 00:49:38 12/05/2026
+   60% at 00:49:49 12/05/2026
+   64% at 00:49:59 12/05/2026
+   67% at 00:50:10 12/05/2026
+   71% at 00:50:21 12/05/2026
+   75% at 00:50:31 12/05/2026
+   78% at 00:50:37 12/05/2026
+   82% at 00:50:42 12/05/2026
+   85% at 00:50:48 12/05/2026
+   89% at 00:50:53 12/05/2026
+   92% at 00:50:59 12/05/2026
+   96% at 00:51:04 12/05/2026
+  100% at 00:51:10 12/05/2026
+Ended Parasitic Extraction: (cpu=0:03:41, real=0:05:47, mem(process/total/peak)=18.70MB/unknown/unknown)
 
 Begin Merging Power Grid for net VSS
 ** WARN:  (VOLTUS_RAIL-4022): The cell type "io" didn't match any cell in cell libraries.
 Merging cell power views for net VSS 
- VSS:   10%  at 20:35:32 12/04/26
- VSS:   20%  at 20:35:32 12/04/26
- VSS:   30%  at 20:35:32 12/04/26
- VSS:   40%  at 20:35:33 12/04/26
- VSS:   50%  at 20:35:34 12/04/26
- VSS:   60%  at 20:35:35 12/04/26
- VSS:   70%  at 20:35:36 12/04/26
- VSS:   80%  at 20:35:37 12/04/26
- VSS:   90%  at 20:35:38 12/04/26
- VSS:   100%  at 20:35:39 12/04/26
+ VSS:   10%  at 00:51:27 12/05/26
+ VSS:   20%  at 00:51:27 12/05/26
+ VSS:   30%  at 00:51:28 12/05/26
+ VSS:   40%  at 00:51:29 12/05/26
+ VSS:   50%  at 00:51:29 12/05/26
+ VSS:   60%  at 00:51:30 12/05/26
+ VSS:   70%  at 00:51:31 12/05/26
+ VSS:   80%  at 00:51:33 12/05/26
+ VSS:   90%  at 00:51:34 12/05/26
+ VSS:   100%  at 00:51:35 12/05/26
 Merged power views for 2808945 cells 
 Processed 2811585 cell internal tap current sources.
 Processed 0 cell internal resistors.
@@ -1286,7 +1284,7 @@ EM: 0  IR: 0  Early: 0  Tech: 2808945  Unused: 0
 ** WARN:  (VOLTUS_RAIL-4064): The following 233 cells do not contain a <Early|IR|EM> powergrid library,
 The technology library will be used and area based capacitance will apply.
 A2O1A1Ixp33_ASAP7_75t_L A2O1A1Ixp33_ASAP7_75t_R A2O1A1O1Ixp25_ASAP7_75t_R AND2x2_ASAP7_75t_L AND2x2_ASAP7_75t_R AND2x4_ASAP7_75t_L AND2x6_ASAP7_75t_L AND3x1_ASAP7_75t_L AND3x1_ASAP7_75t_R AND3x2_ASAP7_75t_L AND3x2_ASAP7_75t_R AND4x1_ASAP7_75t_L AND4x1_ASAP7_75t_R AND4x2_ASAP7_75t_L AND5x1_ASAP7_75t_L AND5x1_ASAP7_75t_R AO211x2_ASAP7_75t_R AO21x1_ASAP7_75t_L AO21x1_ASAP7_75t_R AO21x2_ASAP7_75t_L AO221x1_ASAP7_75t_L AO221x1_ASAP7_75t_R AO221x2_ASAP7_75t_L AO221x2_ASAP7_75t_R AO222x2_ASAP7_75t_L AO222x2_ASAP7_75t_R AO22x1_ASAP7_75t_L AO22x1_ASAP7_75t_R AO22x2_ASAP7_75t_L AO22x2_ASAP7_75t_R AO31x2_ASAP7_75t_R AO322x2_ASAP7_75t_R AO32x1_ASAP7_75t_L AO32x1_ASAP7_75t_R AO32x2_ASAP7_75t_L AO32x2_ASAP7_75t_R AO331x1_ASAP7_75t_R AO332x1_ASAP7_75t_L AO332x1_ASAP7_75t_R AO332x2_ASAP7_75t_L AO333x1_ASAP7_75t_R AO33x2_ASAP7_75t_R AOI211xp5_ASAP7_75t_L AOI211xp5_ASAP7_75t_R AOI21x1_ASAP7_75t_L AOI21xp33_ASAP7_75t_L AOI21xp33_ASAP7_75t_R AOI21xp5_ASAP7_75t_L AOI21xp5_ASAP7_75t_R AOI221x1_ASAP7_75t_R AOI221xp5_ASAP7_75t_L AOI221xp5_ASAP7_75t_R AOI222xp33_ASAP7_75t_L AOI222xp33_ASAP7_75t_R AOI22x1_ASAP7_75t_L AOI22x1_ASAP7_75t_R AOI22xp33_ASAP7_75t_L AOI22xp33_ASAP7_75t_R AOI22xp5_ASAP7_75t_L AOI22xp5_ASAP7_75t_R AOI311xp33_ASAP7_75t_L AOI311xp33_ASAP7_75t_R AOI31xp33_ASAP7_75t_R AOI31xp67_ASAP7_75t_R AOI321xp33_ASAP7_75t_L AOI321xp33_ASAP7_75t_R AOI322xp5_ASAP7_75t_R AOI32xp33_ASAP7_75t_R AOI331xp33_ASAP7_75t_L AOI331xp33_ASAP7_75t_R AOI332xp33_ASAP7_75t_R AOI333xp33_ASAP7_75t_R AOI33xp33_ASAP7_75t_R BUFx10_ASAP7_75t_L BUFx10_ASAP7_75t_R BUFx12_ASAP7_75t_R BUFx12f_ASAP7_75t_L BUFx12f_ASAP7_75t_R BUFx16f_ASAP7_75t_R BUFx24_ASAP7_75t_R BUFx2_ASAP7_75t_L BUFx2_ASAP7_75t_R BUFx3_ASAP7_75t_L BUFx3_ASAP7_75t_R BUFx4_ASAP7_75t_L BUFx4_ASAP7_75t_R BUFx4f_ASAP7_75t_L BUFx5_ASAP7_75t_L BUFx5_ASAP7_75t_R BUFx6f_ASAP7_75t_L BUFx8_ASAP7_75t_L BUFx8_ASAP7_75t_R CKINVDCx16_ASAP7_75t_R CKINVDCx8_ASAP7_75t_R DFFASRHQNx1_ASAP7_75t_L DFFASRHQNx1_ASAP7_75t_R DFFHQNx1_ASAP7_75t_L DFFHQNx1_ASAP7_75t_R DFFHQNx2_ASAP7_75t_R DFFHQNx3_ASAP7_75t_R DFFHQx4_ASAP7_75t_R DLLx1_ASAP7_75t_R FAx1_ASAP7_75t_R FILLER_ASAP7_75t_R FILLERxp5_ASAP7_75t_R HAxp5_ASAP7_75t_R HB1xp67_ASAP7_75t_L HB1xp67_ASAP7_75t_R HB2xp67_ASAP7_75t_L HB2xp67_ASAP7_75t_R HB3xp67_ASAP7_75t_L HB3xp67_ASAP7_75t_R HB4xp67_ASAP7_75t_L HB4xp67_ASAP7_75t_R ICGx1_ASAP7_75t_L ICGx1_ASAP7_75t_R ICGx2_ASAP7_75t_L ICGx3_ASAP7_75t_L ICGx4_ASAP7_75t_L ICGx5_ASAP7_75t_L ICGx8DC_ASAP7_75t_L INVx1_ASAP7_75t_L INVx1_ASAP7_75t_R INVx2_ASAP7_75t_L INVx2_ASAP7_75t_R INVx3_ASAP7_75t_L INVx3_ASAP7_75t_R INVx4_ASAP7_75t_L INVx5_ASAP7_75t_L INVx6_ASAP7_75t_L INVx8_ASAP7_75t_L INVxp33_ASAP7_75t_L INVxp33_ASAP7_75t_R INVxp67_ASAP7_75t_L INVxp67_ASAP7_75t_R MAJIxp5_ASAP7_75t_L MAJIxp5_ASAP7_75t_R MAJx2_ASAP7_75t_R NAND2x1_ASAP7_75t_L NAND2x1_ASAP7_75t_R NAND2x1p5_ASAP7_75t_L NAND2x1p5_ASAP7_75t_R NAND2x2_ASAP7_75t_L NAND2xp33_ASAP7_75t_L NAND2xp33_ASAP7_75t_R NAND2xp5_ASAP7_75t_L NAND2xp5_ASAP7_75t_R NAND3xp33_ASAP7_75t_L NAND3xp33_ASAP7_75t_R NAND4xp25_ASAP7_75t_L NAND4xp25_ASAP7_75t_R NAND5xp2_ASAP7_75t_L NAND5xp2_ASAP7_75t_R NOR2x1_ASAP7_75t_L NOR2x1_ASAP7_75t_R NOR2x1p5_ASAP7_75t_L NOR2x1p5_ASAP7_75t_R NOR2xp33_ASAP7_75t_L NOR2xp33_ASAP7_75t_R NOR2xp67_ASAP7_75t_L NOR2xp67_ASAP7_75t_R NOR3x1_ASAP7_75t_R NOR3xp33_ASAP7_75t_L NOR3xp33_ASAP7_75t_R NOR4xp25_ASAP7_75t_R NOR5xp2_ASAP7_75t_L NOR5xp2_ASAP7_75t_R O2A1O1Ixp33_ASAP7_75t_L O2A1O1Ixp33_ASAP7_75t_R OA211x2_ASAP7_75t_L OA211x2_ASAP7_75t_R OA21x2_ASAP7_75t_L OA21x2_ASAP7_75t_R OA222x2_ASAP7_75t_R OA22x2_ASAP7_75t_R OA331x1_ASAP7_75t_R OA332x1_ASAP7_75t_R OA33x2_ASAP7_75t_R OAI211xp5_ASAP7_75t_L OAI211xp5_ASAP7_75t_R OAI21x1_ASAP7_75t_L OAI21xp33_ASAP7_75t_L OAI21xp33_ASAP7_75t_R OAI21xp5_ASAP7_75t_L OAI21xp5_ASAP7_75t_R OAI221xp5_ASAP7_75t_L OAI221xp5_ASAP7_75t_R OAI222xp33_ASAP7_75t_R OAI22xp33_ASAP7_75t_L OAI22xp33_ASAP7_75t_R OAI22xp5_ASAP7_75t_L OAI22xp5_ASAP7_75t_R OAI311xp33_ASAP7_75t_R OAI31xp33_ASAP7_75t_L OAI31xp33_ASAP7_75t_R OAI31xp67_ASAP7_75t_R OAI321xp33_ASAP7_75t_R OAI322xp33_ASAP7_75t_L OAI322xp33_ASAP7_75t_R OAI32xp33_ASAP7_75t_R OAI331xp33_ASAP7_75t_R OAI332xp33_ASAP7_75t_R OAI333xp33_ASAP7_75t_R OAI33xp33_ASAP7_75t_R OR2x2_ASAP7_75t_L OR2x2_ASAP7_75t_R OR2x4_ASAP7_75t_L OR2x4_ASAP7_75t_R OR3x1_ASAP7_75t_L OR3x1_ASAP7_75t_R OR3x2_ASAP7_75t_L OR3x2_ASAP7_75t_R OR4x1_ASAP7_75t_L OR4x1_ASAP7_75t_R OR4x2_ASAP7_75t_L OR5x1_ASAP7_75t_L OR5x1_ASAP7_75t_R OR5x2_ASAP7_75t_L SDFHx1_ASAP7_75t_R SDFHx2_ASAP7_75t_R TAPCELL_ASAP7_75t_R TIEHIx1_ASAP7_75t_R TIELOx1_ASAP7_75t_R XNOR2x2_ASAP7_75t_L XNOR2x2_ASAP7_75t_R XNOR2xp5_ASAP7_75t_L XNOR2xp5_ASAP7_75t_R XOR2x2_ASAP7_75t_L XOR2x2_ASAP7_75t_R XOR2xp5_ASAP7_75t_L XOR2xp5_ASAP7_75t_R sram_x128x20x1 sram_x256x32x1 
-Ended Merging Power Grid for net VSS: (cpu=0:00:21, real=0:00:31, mem(process/total/peak)=1742.90MB/unknown/unknown)
+Ended Merging Power Grid for net VSS: (cpu=0:00:22, real=0:00:31, mem(process/total/peak)=1743.59MB/unknown/unknown)
 
 
 Merge Grid Statistics:
@@ -1302,15 +1300,15 @@ Begin Preparing Data for Rail Analysis
   Power Database: /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/voltus/reports/static_VSS.ptiavg
   # Current Taps Matched/Total (%): 157759/157759 (100.00%)
   # Instances Matched: 157759
-Ended Preparing Data for Rail Analysis: (cpu=0:00:10, real=0:00:11, mem(process/total/peak)=2247.82MB/unknown/unknown)
+Ended Preparing Data for Rail Analysis: (cpu=0:00:10, real=0:00:11, mem(process/total/peak)=2248.52MB/unknown/unknown)
 
 
 Begin PowerGrid Integrity Analysis
-Ended PowerGrid Integrity Analysis: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2247.82MB/unknown/unknown)
+Ended PowerGrid Integrity Analysis: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2248.52MB/unknown/unknown)
 
 
 Begin Steady-State Analysis
-Ended Steady-State Analysis: (cpu=0:00:09, real=0:00:06, mem(process/total/peak)=3141.05MB/unknown/unknown)
+Ended Steady-State Analysis: (cpu=0:00:09, real=0:00:06, mem(process/total/peak)=3130.62MB/unknown/unknown)
 
 
 Begin Report Generation
@@ -1344,41 +1342,41 @@ Layer Name                       Nodes   Resistors    Sources    Sources
 16    M1                       1706775     1702625    1671945          0
                             ----------  ----------  ---------  ---------
 17    Circuit total            2692189     2973859    1674585        196
-Ended Preparing Database for Report Generation: (cpu=0:00:01, real=0:00:02, mem(process/total/peak)=2567.04MB/unknown/unknown)
+Ended Preparing Database for Report Generation: (cpu=0:00:01, real=0:00:02, mem(process/total/peak)=2566.98MB/unknown/unknown)
 
-Initializing Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2567.04MB/unknown/unknown)
+Initializing Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2566.98MB/unknown/unknown)
 
 Begin IR Drop (Linear) Report Generation
   Voltage: 0
   Threshold: 0.05
-  Minimum, Average, Maximum IR Drop: 0.000V, 1.000mV, 4.055mV
-    Range 1(   3.548mV  -     4.056mV ):      2097 (  0.08%)
-    Range 2(   3.041mV  -     3.548mV ):     33025 (  1.23%)
-    Range 3(   2.534mV  -     3.041mV ):     91084 (  3.38%)
-    Range 4(   2.028mV  -     2.534mV ):    144410 (  5.36%)
-    Range 5(   1.521mV  -     2.028mV ):    316625 ( 11.76%)
-    Range 6(   1.014mV  -     1.521mV ):    549918 ( 20.43%)
-    Range 7(   0.507mV  -     1.014mV ):    725889 ( 26.96%)
-    Range 8(    0.000V  -     0.507mV ):    829140 ( 30.80%)
+  Minimum, Average, Maximum IR Drop: 0.000V, 1.048mV, 4.105mV
+    Range 1(   3.592mV  -     4.106mV ):      2233 (  0.08%)
+    Range 2(   3.079mV  -     3.592mV ):     35642 (  1.32%)
+    Range 3(   2.566mV  -     3.079mV ):     95559 (  3.55%)
+    Range 4(   2.053mV  -     2.566mV ):    151008 (  5.61%)
+    Range 5(   1.539mV  -     2.053mV ):    347609 ( 12.91%)
+    Range 6(   1.026mV  -     1.539mV ):    575640 ( 21.38%)
+    Range 7(   0.513mV  -     1.026mV ):    702469 ( 26.09%)
+    Range 8(    0.000V  -     0.513mV ):    782028 ( 29.05%)
     Layer with maximum IR Drop:  M1
-      M9: 0.0021301 [0 - 0.0021301]
-      M8: 0.0021343 [0 - 0.0021343]
-      M7: 0.0021558 [1.8799e-06 - 0.0021577]
-      M6: 0.0024615 [5.194e-06 - 0.0024667]
-      M5: 0.0036881 [6.7037e-06 - 0.0036948]
-      M4: 0.0037342 [7.1545e-06 - 0.0037413]
-      M3: 0.0037723 [1.7064e-05 - 0.0037893]
-      M2: 0.0038192 [1.71e-05 - 0.0038363]
-      M1: 0.004038 [1.7136e-05 - 0.0040551]
+      M9: 0.0021906 [0 - 0.0021906]
+      M8: 0.0021948 [0 - 0.0021948]
+      M7: 0.0022155 [2.6067e-06 - 0.0022181]
+      M6: 0.0025217 [7.2561e-06 - 0.002529]
+      M5: 0.0037344 [1.0424e-05 - 0.0037448]
+      M4: 0.0037803 [1.0945e-05 - 0.0037913]
+      M3: 0.0038167 [2.2559e-05 - 0.0038393]
+      M2: 0.0038637 [2.2605e-05 - 0.0038863]
+      M1: 0.0040826 [2.2651e-05 - 0.0041053]
   IR Report: /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/voltus/outputs/rail_VSS/VSS_25C_avg_1/Reports/VSS/VSS.main.rpt
   GIF plot: /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/voltus/outputs/rail_VSS/VSS_25C_avg_1/Reports/VSS/ir_linear.gif
-Ended IR Drop (Linear) Report Generation: (cpu=0:00:01, real=0:00:01, mem(process/total/peak)=2618.45MB/unknown/unknown)
+Ended IR Drop (Linear) Report Generation: (cpu=0:00:01, real=0:00:01, mem(process/total/peak)=2618.54MB/unknown/unknown)
 
 
 Begin IR Drop (Limit) Report Generation
   Voltage: 0
   Threshold: 0.05
-  Minimum, Average, Maximum IR Drop: 0.000V, 1.000mV, 4.055mV
+  Minimum, Average, Maximum IR Drop: 0.000V, 1.048mV, 4.105mV
     Range 1(  50.000mV  -    50.005mV ):         0 (  0.00%)
     Range 2(  45.833mV  -    50.000mV ):         0 (  0.00%)
     Range 3(  41.667mV  -    45.833mV ):         0 (  0.00%)
@@ -1388,37 +1386,37 @@ Begin IR Drop (Limit) Report Generation
     Range 7(  25.000mV  -    29.167mV ):         0 (  0.00%)
     Range 8(  -1.000uV  -    25.000mV ):   2692188 (100.00%)
     Layer with maximum IR Drop:  M1
-      M9: 0.0021301 [0 - 0.0021301]
-      M8: 0.0021343 [0 - 0.0021343]
-      M7: 0.0021558 [1.8799e-06 - 0.0021577]
-      M6: 0.0024615 [5.194e-06 - 0.0024667]
-      M5: 0.0036881 [6.7037e-06 - 0.0036948]
-      M4: 0.0037342 [7.1545e-06 - 0.0037413]
-      M3: 0.0037723 [1.7064e-05 - 0.0037893]
-      M2: 0.0038192 [1.71e-05 - 0.0038363]
-      M1: 0.004038 [1.7136e-05 - 0.0040551]
+      M9: 0.0021906 [0 - 0.0021906]
+      M8: 0.0021948 [0 - 0.0021948]
+      M7: 0.0022155 [2.6067e-06 - 0.0022181]
+      M6: 0.0025217 [7.2561e-06 - 0.002529]
+      M5: 0.0037344 [1.0424e-05 - 0.0037448]
+      M4: 0.0037803 [1.0945e-05 - 0.0037913]
+      M3: 0.0038167 [2.2559e-05 - 0.0038393]
+      M2: 0.0038637 [2.2605e-05 - 0.0038863]
+      M1: 0.0040826 [2.2651e-05 - 0.0041053]
   IR Report: /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/voltus/outputs/rail_VSS/VSS_25C_avg_1/Reports/VSS/VSS.main.rpt
   GIF plot: /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/voltus/outputs/rail_VSS/VSS_25C_avg_1/Reports/VSS/ir_limit.gif
-Ended IR Drop (Limit) Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2620.83MB/unknown/unknown)
+Ended IR Drop (Limit) Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2620.79MB/unknown/unknown)
 
 
 Begin Tap Current Report Generation
-  Minimum, Average, Maximum Tap Current: -9.646uA, -6.444nA, 0.000A
-  Total Current: -10.790mA
+  Minimum, Average, Maximum Tap Current: -9.646uA, -7.789nA, 0.000A
+  Total Current: -13.043mA
     Range 1(  -1.000GA  -    -1.000mA ):         0 (  0.00%)
     Range 2(  -1.000mA  -  -100.000uA ):         0 (  0.00%)
     Range 3(-100.000uA  -   -10.000uA ):         0 (  0.00%)
-    Range 4( -10.000uA  -    -1.000uA ):      1413 (  0.08%)
-    Range 5(  -1.000uA  -  -100.000nA ):     18933 (  1.13%)
-    Range 6(-100.000nA  -   -10.000nA ):     44479 (  2.66%)
+    Range 4( -10.000uA  -    -1.000uA ):      1717 (  0.10%)
+    Range 5(  -1.000uA  -  -100.000nA ):     20821 (  1.24%)
+    Range 6(-100.000nA  -   -10.000nA ):     42287 (  2.53%)
     Range 7( -10.000nA  -    -1.000nA ):     44680 (  2.67%)
     Range 8(  -1.000nA  -      0.000A ):   1565080 ( 93.46%)
   GIF plot: /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/voltus/outputs/rail_VSS/VSS_25C_avg_1/Reports/VSS/tc.gif
-Ended Tap Current Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2620.83MB/unknown/unknown)
+Ended Tap Current Report Generation: (cpu=0:00:01, real=0:00:00, mem(process/total/peak)=2620.79MB/unknown/unknown)
 
 
 Begin Instance Based IR Drop Report Generation
-  Minimum, Average, Maximum Instance Based IR Drop: 17.136uV, 1.165mV, 4.055mV
+  Minimum, Average, Maximum Instance Based IR Drop: 22.651uV, 1.213mV, 4.105mV
     Range 1(  50.000mV  -    50.005mV ):         0 (  0.00%)
     Range 2(  45.833mV  -    50.000mV ):         0 (  0.00%)
     Range 3(  41.667mV  -    45.833mV ):         0 (  0.00%)
@@ -1428,68 +1426,68 @@ Begin Instance Based IR Drop Report Generation
     Range 7(  25.000mV  -    29.167mV ):         0 (  0.00%)
     Range 8(  -1.000uV  -    25.000mV ):   1674585 (100.00%)
   GIF plot: /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/voltus/outputs/rail_VSS/VSS_25C_avg_1/Reports/VSS/iv.gif
-Ended Instance Based IR Drop Report Generation: (cpu=0:00:06, real=0:00:05, mem(process/total/peak)=2742.86MB/unknown/unknown)
+Ended Instance Based IR Drop Report Generation: (cpu=0:00:05, real=0:00:06, mem(process/total/peak)=2744.53MB/unknown/unknown)
 
 
 Begin Voltage Source Current Report Generation
-  Minimum, Average, Maximum Voltage Source Current: 3.852uA, 55.052uA, 0.114mA
-  Total Current: 10.790mA
-    Range 1(   0.100mA  -     0.114mA ):        22 ( 11.22%)
-    Range 2(  86.340uA  -     0.100mA ):        18 (  9.18%)
-    Range 3(  72.592uA  -    86.340uA ):        14 (  7.14%)
-    Range 4(  58.844uA  -    72.592uA ):        26 ( 13.27%)
-    Range 5(  45.096uA  -    58.844uA ):        38 ( 19.39%)
-    Range 6(  31.348uA  -    45.096uA ):        28 ( 14.29%)
-    Range 7(  17.600uA  -    31.348uA ):        26 ( 13.27%)
-    Range 8(   3.852uA  -    17.600uA ):        24 ( 12.24%)
+  Minimum, Average, Maximum Voltage Source Current: 5.660uA, 66.548uA, 0.135mA
+  Total Current: 13.043mA
+    Range 1(   0.119mA  -     0.135mA ):        11 (  5.61%)
+    Range 2(   0.103mA  -     0.119mA ):        24 ( 12.24%)
+    Range 3(  86.449uA  -     0.103mA ):        17 (  8.67%)
+    Range 4(  70.291uA  -    86.449uA ):        31 ( 15.82%)
+    Range 5(  54.133uA  -    70.291uA ):        41 ( 20.92%)
+    Range 6(  37.976uA  -    54.133uA ):        33 ( 16.84%)
+    Range 7(  21.818uA  -    37.976uA ):        21 ( 10.71%)
+    Range 8(   5.660uA  -    21.818uA ):        18 (  9.18%)
   GIF plot: /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/voltus/outputs/rail_VSS/VSS_25C_avg_1/Reports/VSS/vc.gif
-Ended Voltage Source Current Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2745.41MB/unknown/unknown)
+Ended Voltage Source Current Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2746.91MB/unknown/unknown)
 
 
 Begin Resistor Current Report Generation
-  Minimum, Average, Maximum Resistor Current: 0.000A, 1.118uA, 74.634uA
+  Minimum, Average, Maximum Resistor Current: 0.000A, 1.164uA, 84.598uA
     Range 1(   1.000mA  -     1.000GA ):         0 (  0.00%)
     Range 2( 100.000uA  -     1.000mA ):         0 (  0.00%)
-    Range 3(  10.000uA  -   100.000uA ):     99677 (  3.35%)
-    Range 4(   1.000uA  -    10.000uA ):    359729 ( 12.10%)
-    Range 5(   0.100uA  -     1.000uA ):   1487956 ( 50.03%)
-    Range 6(  10.000nA  -     0.100uA ):    690534 ( 23.22%)
-    Range 7(   1.000nA  -    10.000nA ):    152690 (  5.13%)
-    Range 8(    0.000A  -     1.000nA ):    183273 (  6.16%)
+    Range 3(  10.000uA  -   100.000uA ):    106298 (  3.57%)
+    Range 4(   1.000uA  -    10.000uA ):    362672 ( 12.20%)
+    Range 5(   0.100uA  -     1.000uA ):   1496537 ( 50.32%)
+    Range 6(  10.000nA  -     0.100uA ):    674230 ( 22.67%)
+    Range 7(   1.000nA  -    10.000nA ):    149307 (  5.02%)
+    Range 8(    0.000A  -     1.000nA ):    184815 (  6.21%)
   GIF plot: /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/voltus/outputs/rail_VSS/VSS_25C_avg_1/Reports/VSS/rc.gif
-Ended Resistor Current Report Generation: (cpu=0:00:02, real=0:00:02, mem(process/total/peak)=2810.54MB/unknown/unknown)
+Ended Resistor Current Report Generation: (cpu=0:00:03, real=0:00:02, mem(process/total/peak)=2810.53MB/unknown/unknown)
 
 
 Begin Resistor Voltage Report Generation
-  Minimum, Average, Maximum Resistor Voltage: 0.000V, 1.507uV, 0.531mV
+  Minimum, Average, Maximum Resistor Voltage: 0.000V, 1.616uV, 0.531mV
     Range 1(   0.464mV  -     0.531mV ):         4 (  0.00%)
     Range 2(   0.398mV  -     0.464mV ):         3 (  0.00%)
     Range 3(   0.332mV  -     0.398mV ):         8 (  0.00%)
     Range 4(   0.265mV  -     0.332mV ):        71 (  0.00%)
-    Range 5(   0.199mV  -     0.265mV ):        97 (  0.00%)
-    Range 6(   0.133mV  -     0.199mV ):       277 (  0.01%)
-    Range 7(  66.321uV  -     0.133mV ):      1770 (  0.06%)
-    Range 8(    0.000V  -    66.321uV ):   2971629 ( 99.93%)
+    Range 5(   0.199mV  -     0.265mV ):       148 (  0.00%)
+    Range 6(   0.133mV  -     0.199mV ):       506 (  0.02%)
+    Range 7(  66.326uV  -     0.133mV ):      2270 (  0.08%)
+    Range 8(    0.000V  -    66.326uV ):   2970849 ( 99.90%)
   GIF plot: /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/voltus/outputs/rail_VSS/VSS_25C_avg_1/Reports/VSS/rv.gif
-Ended Resistor Voltage Report Generation: (cpu=0:00:02, real=0:00:01, mem(process/total/peak)=2813.91MB/unknown/unknown)
+Ended Resistor Voltage Report Generation: (cpu=0:00:01, real=0:00:01, mem(process/total/peak)=2813.91MB/unknown/unknown)
 
 
 Begin Power Gate I/Idsat Report Generation
   No data found.
-Ended Power Gate I/Idsat Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2837.04MB/unknown/unknown)
+Ended Power Gate I/Idsat Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2837.17MB/unknown/unknown)
 
 
 Begin Power Gate Voltage Report Generation
   No data found.
-Ended Power Gate Voltage Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2837.04MB/unknown/unknown)
+Ended Power Gate Voltage Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2837.17MB/unknown/unknown)
 
 
 Begin Voltage Across Vias and Contacts Report Generation
-Ended Voltage Across Vias and Contacts Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2837.16MB/unknown/unknown)
+Ended Voltage Across Vias and Contacts Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2837.17MB/unknown/unknown)
 
 
 Begin Weak Grid Connectivity Report
-Ended Weak Grid Connectivity Report: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2851.54MB/unknown/unknown)
+Ended Weak Grid Connectivity Report: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2851.80MB/unknown/unknown)
 
 
 Begin Grid Integrity Report Generation
@@ -1499,9 +1497,9 @@ Begin Grid Integrity Report Generation
   # Disconnected Wire Segments: 0
   # Weakly Connected Metal Segments: 0
   # Dropped Voltage Sources: 0
-Ended Grid Integrity Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2851.66MB/unknown/unknown)
+Ended Grid Integrity Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2851.94MB/unknown/unknown)
 
-Ended Report Generation: (cpu=0:00:19, real=0:00:19, mem(process/total/peak)=2851.66MB/unknown/unknown)
+Ended Report Generation: (cpu=0:00:19, real=0:00:19, mem(process/total/peak)=2851.94MB/unknown/unknown)
 
 
 Rail Analysis Statistics:
@@ -1510,13 +1508,13 @@ Error messages:        0
 
 Rail Analysis completed successfully.
 
-Finished Rail Analysis at 20:36:33 12/04/2026 (cpu=0:05:22, real=0:07:41, peak mem=0.00MB)
+Finished Rail Analysis at 00:52:29 12/05/2026 (cpu=0:05:16, real=0:07:32, peak mem=0.00MB)
 Current Voltus resource usage: (total cpu=0:00:00, real=0:00:00, mem=0.00MB)
 <CMD> exit 0
 
 --------------------------------------------------------------------------------
-Exiting Voltus IC Power Integrity Solution on Fri Dec  4 20:36:34 2026
-  Total CPU time:     0:13:30
-  Total real time:    0:18:13
-  Peak memory (main): 5101.33MB
+Exiting Voltus IC Power Integrity Solution on Sat Dec  5 00:52:29 2026
+  Total CPU time:     0:13:03
+  Total real time:    0:17:33
+  Peak memory (main): 5417.62MB
 

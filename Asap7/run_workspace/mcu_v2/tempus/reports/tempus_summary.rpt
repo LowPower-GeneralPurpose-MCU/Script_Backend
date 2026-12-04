@@ -1,6 +1,6 @@
 PASS
 Tempus top_soc: SPEF quantus (top_soc_quantus_rc_*.spef), OCV + CPPR, SI bat, 1 CPU
-  update_timing + bao cao 259 s; don vi 1ns / 1pf
+  update_timing + bao cao 180 s; don vi 1ns / 1pf
   logs/top_soc_pnr.tempus.sdc: bo 4 dong source latency tren generated clock (CLK_SDRAM_OUT), doi 0 set_max/min_delay ps -> ns
   derate SRAM: 84 macro, dc_ss late x1.30, dc_ff early x0.75; OCV chung late x1.0 / early x1.0
   derate lib FF dien ap thap: 56 lib cell cua asap7sc7p5t_SIMPLE_RVT_FF_ccs_211120, dc_ff early cell_delay x0.85
@@ -8,13 +8,13 @@ Tempus top_soc: SPEF quantus (top_soc_quantus_rc_*.spef), OCV + CPPR, SI bat, 1 
   setup view_tt  WNS    0.3240 ns   TNS       0.0000 ns        0 endpoint vi pham   setup_view_tt.rpt
   hold  view_ff  WNS    0.0110 ns   TNS       0.0000 ns        0 endpoint vi pham   hold_view_ff.rpt
   hold  view_tt  WNS    0.0320 ns   TNS       0.0000 ns        0 endpoint vi pham   hold_view_tt.rpt
-  ky sinh (cong SPEF khop netlist)  : 160641 / 160641 net that da gan RC, 0 chua gan, 0 net broken; SPEF cu nhat ghi luc 12-04 19:57, netlist 12-04 02:24
+  ky sinh (cong SPEF khop netlist)  : 160641 / 160641 net that da gan RC, 0 chua gan, 0 net broken; SPEF cu nhat ghi luc 12-05 00:29, netlist 12-04 02:24
   max_transition / max_capacitance : reports/all_violators.rpt
   net chua gan ky sinh             : reports/annotated_parasitics.rpt
   duong khong rang buoc            : reports/check_timing.rpt, analysis_coverage.rpt
   glitch                           : reports/glitch.rpt
   WARNING: libset_ff: asap7sc7p5t_SIMPLE_RVT_FF_ccs_211120.lib khai bao 0.7 V, cac lib con lai 0.77 V - bu TAM bang derate dc_ff early cell_delay x0.85 (STD_FF_LOWV_DERATE trong project_config.tcl; he so do bang innovus/scripts/fix_ff_lib.py --derate)
   WARNING: khong co derate OCV chung cho std cell (1.0) trong khi CPPR van duoc tru - giong Innovus; bat: MCU_OCV_DERATE_LATE=1.05 MCU_OCV_DERATE_EARLY=0.95
-  WARNING: mcu_v2: .lib sram_x256x32x1 / sram_x128x20x1 la uoc luong OpenFinRAM (--skip-characterization) - timing qua 84 macro SRAM chi de dinh huong, khong phai signoff
+  WARNING: mcu_v2: .lib sram_x256x32x1 / sram_x128x20x1: clk->Q do bang Spectre (TT 0.7 V 25C, truoc layout, Cload 2 fF, khong phu thuoc tai / slew); setup/hold, slew va goc SS/FF van uoc luong - timing qua macro SRAM chua phai signoff
   WARNING: MCU_POWER_INTENT=1: Tempus khong doc UPF - mien PD_ACC (VDD_ACC) tinh cung dien ap VDD; .lib isolation / header switch la mo hinh viet tay (upf/cells)
   WARNING: ba goc RC dung chung mot qrcTechFile typical (chi khac nhiet do) va .lib SRAM chi co goc TT (bu bang derate x1.30 / x0.75)

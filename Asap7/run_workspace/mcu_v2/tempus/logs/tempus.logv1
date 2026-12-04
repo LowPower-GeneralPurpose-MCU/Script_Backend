@@ -1,0 +1,551 @@
+[12/05 00:30:27      0s] 
+[12/05 00:30:27      0s] Cadence Tempus(TM) Timing Solution.
+[12/05 00:30:27      0s] Copyright 2024 Cadence Design Systems, Inc. All rights reserved worldwide.
+[12/05 00:30:27      0s] 
+[12/05 00:30:27      0s] Version:	v23.15-s108_1, built Tue Jul 22 11:26:13 PDT 2025
+[12/05 00:30:27      0s] Options:	-nowin -init tempus.tcl -log logs/tempus 
+[12/05 00:30:27      0s] Date:		Sat Dec  5 00:30:27 2026
+[12/05 00:30:27      0s] Host:		user1-EliteMini (x86_64 w/Linux 7.0.0-44-generic) (6cores*12cpus*AMD Ryzen 5 7545U 1024KB)
+[12/05 00:30:27      0s] OS:		Ubuntu 26.04.1 LTS
+[12/05 00:30:27      0s] 
+[12/05 00:30:27      0s] License:
+[12/05 00:30:27      0s] 		[00:30:27.206178] Configured Lic search path (23.02-s006): 5280@192.168.32.10:1700@192.168.32.10
+
+[12/05 00:30:28      0s] 		tpsxl	Tempus Timing Signoff Solution XL	23.1	checkout succeeded
+[12/05 00:30:28      0s] 		16 CPU jobs allowed with the current license(s). Use set_multi_cpu_usage to set your required CPU count.
+[12/05 00:30:30      1s] **ERROR: (IMPOAX-124):	OpenAccess (OA) shared library installation is older than the one that was used to build this Tempus Timing Solution version. For using the OA installation built and tested with this Tempus Timing Solution version, unset the shell variable OA_HOME. For using 'p025' or higher version of OA, reset OA_HOME to point to that installation.
+Type 'man IMPOAX-124' for more detail.
+[12/05 00:30:30      1s] **ERROR: (IMPOAX-332):	Failed to initialize OpenAccess (OA) database. OA related commands cannot be run in this session. Confirm that the OA shared library is installed and OA_HOME is set correctly. Typically the OA_HOME environment variable should not be set.
+Type 'man IMPOAX-332' for more detail.
+[12/05 00:30:30      1s] INFO: OA features are disabled in this session.
+[12/05 00:30:41     10s] Memory management switch to non-aggressive memory release mode.
+[12/05 00:30:41     10s] 
+[12/05 00:30:41     10s] OS Mmap count monitoring thread starts. Limit of OS Mmap count is 1048576
+[12/05 00:30:41     10s] 
+[12/05 00:30:42     10s] Reset Parastics called with the command setExtractRCMode -reset@(#)CDS: Tempus Timing Solution v23.15-s108_1 (64bit) 07/22/2025 11:26 (Linux 3.10.0-693.el7.x86_64)
+[12/05 00:30:44     12s] @(#)CDS: NanoRoute 23.15-s108_1 NR250707-2219/23_15-UB (database version 18.20.674) {superthreading v2.20}
+[12/05 00:30:44     12s] @(#)CDS: AAE 23.15-s032 (64bit) 07/22/2025 (Linux 3.10.0-693.el7.x86_64)
+[12/05 00:30:44     12s] @(#)CDS: CTE 23.15-s037_1 () Jul 16 2025 02:46:10 ( )
+[12/05 00:30:44     12s] @(#)CDS: SYNTECH 23.15-s011_1 () Jun 23 2025 00:02:58 ( )
+[12/05 00:30:44     12s] @(#)CDS: CPE v23.15-s090
+[12/05 00:30:44     12s] @(#)CDS: OA 22.61-p025 Mon Mar 17 14:41:06 2025
+[12/05 00:30:44     12s] @(#)CDS: SGN 23.10-d005 (03-Oct-2023) (64 bit executable, TkQt5.15.9)
+[12/05 00:30:44     12s] @(#)CDS: RCDB 11.15.0
+[12/05 00:30:44     12s] @(#)CDS: STYLUS 23.16-s001_1 (07/11/2025 08:51 PDT)
+[12/05 00:30:44     12s] Change the soft stacksize limit to 0.2%RAM (26 mbytes). Set global soft_stack_size_limit to change the value.
+[12/05 00:30:44     12s] **INFO: (TMPDIR-1001): The environment variable TMPDIR is not set.
+Create and set the environment variable TMPDIR to '/tmp/ssv_tmpdir_2216863_92ece3f2-cd88-4518-8705-68b88fd7d63f_bRrgTg'.
+environment variable TMPDIR is '/tmp/ssv_tmpdir_2216863_92ece3f2-cd88-4518-8705-68b88fd7d63f_bRrgTg'.
+[12/05 00:30:45     12s] #@ Processing -files option
+[12/05 00:30:45     12s] Sourcing tcl/tk file 'tempus.tcl' ...
+[12/05 00:30:45     12s] <CMD> set_multi_cpu_usage -localCpu 1
+[12/05 00:30:45     12s] <CMD> read_view_definition /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/tempus/logs/tempus_views.tcl
+[12/05 00:30:45     12s] <CMD> read_verilog /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/outputs/top_soc_pnr.v
+[12/05 00:30:45     12s] <CMD> set_top_module top_soc
+[12/05 00:30:45     12s] **ERROR: (IMPOAX-124):	OpenAccess (OA) shared library installation is older than the one that was used to build this Tempus Timing Solution version. For using the OA installation built and tested with this Tempus Timing Solution version, unset the shell variable OA_HOME. For using 'p025' or higher version of OA, reset OA_HOME to point to that installation.
+**ERROR: (IMPOAX-332):	Failed to initialize OpenAccess (OA) database. OA related commands cannot be run in this session. Confirm that the OA shared library is installed and OA_HOME is set correctly. Typically the OA_HOME environment variable should not be set.
+#% Begin Load MMMC data ... (date=12/05 00:30:45, mem=1606.0M)
+[12/05 00:30:45     13s] Number of views requested 2 are allowed with the current licenses... continuing with set_analysis_view.
+[12/05 00:30:45     13s] #% End Load MMMC data ... (date=12/05 00:30:45, total cpu=0:00:00.0, real=0:00:00.0, peak res=1607.2M, current mem=1607.2M)
+[12/05 00:30:45     13s] Loading view definition file from /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/tempus/logs/tempus_views.tcl
+[12/05 00:30:45     13s] Reading libset_ss timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_SS_ccs_211120.lib' ...
+[12/05 00:30:46     13s] **WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_SS_ccs_211120.lib, Line 46704)
+[12/05 00:30:46     13s] **WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_SS_ccs_211120.lib, Line 75658)
+[12/05 00:30:46     13s] Read 56 cells in library 'asap7sc7p5t_SIMPLE_RVT_SS_ccs_211120' 
+[12/05 00:30:46     13s] Reading libset_ss timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_INVBUF_RVT_SS_ccs_220122.lib' ...
+[12/05 00:30:46     13s] Read 37 cells in library 'asap7sc7p5t_INVBUF_RVT_SS_ccs_211120' 
+[12/05 00:30:46     13s] Reading libset_ss timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_AO_RVT_SS_ccs_211120.lib' ...
+[12/05 00:30:49     16s] Read 42 cells in library 'asap7sc7p5t_AO_RVT_SS_ccs_211120' 
+[12/05 00:30:49     16s] Reading libset_ss timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_OA_RVT_SS_ccs_211120.lib' ...
+[12/05 00:30:51     18s] Read 34 cells in library 'asap7sc7p5t_OA_RVT_SS_ccs_211120' 
+[12/05 00:30:51     18s] Reading libset_ss timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SEQ_RVT_SS_ccs_220123.lib' ...
+[12/05 00:30:51     18s] Read 33 cells in library 'asap7sc7p5t_SEQ_RVT_SS_ccs_220123' 
+[12/05 00:30:51     18s] Reading libset_ss timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_LVT_SS_ccs_211120.lib' ...
+[12/05 00:30:51     18s] **WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_LVT_SS_ccs_211120.lib, Line 46704)
+[12/05 00:30:51     18s] **WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_LVT_SS_ccs_211120.lib, Line 75658)
+[12/05 00:30:51     18s] Read 56 cells in library 'asap7sc7p5t_SIMPLE_LVT_SS_ccs_211120' 
+[12/05 00:30:51     18s] Reading libset_ss timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_INVBUF_LVT_SS_ccs_220122.lib' ...
+[12/05 00:30:51     19s] Read 37 cells in library 'asap7sc7p5t_INVBUF_LVT_SS_ccs_211120' 
+[12/05 00:30:51     19s] Reading libset_ss timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_AO_LVT_SS_ccs_211120.lib' ...
+[12/05 00:30:54     21s] Read 42 cells in library 'asap7sc7p5t_AO_LVT_SS_ccs_211120' 
+[12/05 00:30:54     21s] Reading libset_ss timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_OA_LVT_SS_ccs_211120.lib' ...
+[12/05 00:30:57     24s] Read 34 cells in library 'asap7sc7p5t_OA_LVT_SS_ccs_211120' 
+[12/05 00:30:57     24s] Reading libset_ss timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SEQ_LVT_SS_ccs_220123.lib' ...
+[12/05 00:30:57     24s] Read 33 cells in library 'asap7sc7p5t_SEQ_LVT_SS_ccs_220123' 
+[12/05 00:30:57     24s] Reading libset_ss timing library '/home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x256x32x1/sram_x256x32x1.lib' ...
+[12/05 00:30:57     24s] **ERROR: (TECHLIB-1173):	The 'pulling_resistance_unit' attribute has not been defined for group 'library' on line 1. This may lead to undesirable analysis results. To fix this issue, define the missing attribute in library. (File /home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x256x32x1/sram_x256x32x1.lib)
+**ERROR: (TECHLIB-704):	The voltage_map attribute with name 'VDD' referenced by the pg_pin 'vdd' in the cell 'sram_x256x32x1', is absent in the library. The required voltage_map group needs to be added. This pg_pin is ignored. Related low power constructs referencing this pg_pin may not be read correctly. (File /home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x256x32x1/sram_x256x32x1.lib, Line 89)
+**ERROR: (TECHLIB-704):	The voltage_map attribute with name 'VSS' referenced by the pg_pin 'vss' in the cell 'sram_x256x32x1', is absent in the library. The required voltage_map group needs to be added. This pg_pin is ignored. Related low power constructs referencing this pg_pin may not be read correctly. (File /home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x256x32x1/sram_x256x32x1.lib, Line 94)
+**WARN: (TECHLIB-302):	No function defined for cell 'sram_x256x32x1'. The cell will only be used for analysis. (File /home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x256x32x1/sram_x256x32x1.lib)
+[12/05 00:30:57     24s] Read 1 cells in library 'sram_x256x32x1_estimated' 
+[12/05 00:30:57     24s] Reading libset_ss timing library '/home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x128x20x1/sram_x128x20x1.lib' ...
+[12/05 00:30:57     24s] **ERROR: (TECHLIB-1173):	The 'pulling_resistance_unit' attribute has not been defined for group 'library' on line 1. This may lead to undesirable analysis results. To fix this issue, define the missing attribute in library. (File /home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x128x20x1/sram_x128x20x1.lib)
+**ERROR: (TECHLIB-704):	The voltage_map attribute with name 'VDD' referenced by the pg_pin 'vdd' in the cell 'sram_x128x20x1', is absent in the library. The required voltage_map group needs to be added. This pg_pin is ignored. Related low power constructs referencing this pg_pin may not be read correctly. (File /home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x128x20x1/sram_x128x20x1.lib, Line 89)
+**ERROR: (TECHLIB-704):	The voltage_map attribute with name 'VSS' referenced by the pg_pin 'vss' in the cell 'sram_x128x20x1', is absent in the library. The required voltage_map group needs to be added. This pg_pin is ignored. Related low power constructs referencing this pg_pin may not be read correctly. (File /home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x128x20x1/sram_x128x20x1.lib, Line 94)
+**WARN: (TECHLIB-302):	No function defined for cell 'sram_x128x20x1'. The cell will only be used for analysis. (File /home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x128x20x1/sram_x128x20x1.lib)
+[12/05 00:30:57     24s] Read 1 cells in library 'sram_x128x20x1_estimated' 
+[12/05 00:30:57     24s] Reading libset_ss timing library '/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/upf/cells/asap7_lp_cells_RVT_SS_ccs_hand.lib' ...
+[12/05 00:30:57     24s] Read 3 cells in library 'asap7_lp_cells_RVT_SS_ccs_hand' 
+[12/05 00:30:57     24s] Reading libset_ff timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_FF_ccs_211120.lib' ...
+[12/05 00:30:57     24s] **WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_FF_ccs_211120.lib, Line 46726)
+[12/05 00:30:57     24s] **WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_FF_ccs_211120.lib, Line 75682)
+[12/05 00:30:57     24s] Read 56 cells in library 'asap7sc7p5t_SIMPLE_RVT_FF_ccs_211120' 
+[12/05 00:30:57     24s] Reading libset_ff timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_INVBUF_RVT_FF_ccs_220122.lib' ...
+[12/05 00:30:57     24s] Read 37 cells in library 'asap7sc7p5t_INVBUF_RVT_FF_ccs_211120' 
+[12/05 00:30:57     24s] Reading libset_ff timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_AO_RVT_FF_ccs_211120.lib' ...
+[12/05 00:31:00     27s] Read 42 cells in library 'asap7sc7p5t_AO_RVT_FF_ccs_211120' 
+[12/05 00:31:00     27s] Reading libset_ff timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_OA_RVT_FF_ccs_211120.lib' ...
+[12/05 00:31:03     29s] Read 34 cells in library 'asap7sc7p5t_OA_RVT_FF_ccs_211120' 
+[12/05 00:31:03     29s] Reading libset_ff timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SEQ_RVT_FF_ccs_220123.lib' ...
+[12/05 00:31:03     29s] Read 33 cells in library 'asap7sc7p5t_SEQ_RVT_FF_ccs_220123' 
+[12/05 00:31:03     29s] Reading libset_ff timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_LVT_FF_ccs_211120.lib' ...
+[12/05 00:31:03     30s] **WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_LVT_FF_ccs_211120.lib, Line 46704)
+[12/05 00:31:03     30s] **WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_LVT_FF_ccs_211120.lib, Line 75658)
+[12/05 00:31:03     30s] Read 56 cells in library 'asap7sc7p5t_SIMPLE_LVT_FF_ccs_211120' 
+[12/05 00:31:03     30s] Reading libset_ff timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_INVBUF_LVT_FF_ccs_220122.lib' ...
+[12/05 00:31:03     30s] Read 37 cells in library 'asap7sc7p5t_INVBUF_LVT_FF_ccs_211120' 
+[12/05 00:31:03     30s] Reading libset_ff timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_AO_LVT_FF_ccs_211120.lib' ...
+[12/05 00:31:06     32s] Read 42 cells in library 'asap7sc7p5t_AO_LVT_FF_ccs_211120' 
+[12/05 00:31:06     32s] Reading libset_ff timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_OA_LVT_FF_ccs_211120.lib' ...
+[12/05 00:31:08     35s] Read 34 cells in library 'asap7sc7p5t_OA_LVT_FF_ccs_211120' 
+[12/05 00:31:08     35s] Reading libset_ff timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SEQ_LVT_FF_ccs_220123.lib' ...
+[12/05 00:31:08     35s] Read 33 cells in library 'asap7sc7p5t_SEQ_LVT_FF_ccs_220123' 
+[12/05 00:31:08     35s] Reading libset_ff timing library '/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/upf/cells/asap7_lp_cells_RVT_FF_ccs_hand.lib' ...
+[12/05 00:31:08     35s] Read 3 cells in library 'asap7_lp_cells_RVT_FF_ccs_hand' 
+[12/05 00:31:08     35s] Ending "PreSetAnalysisView" (total cpu=0:00:22.3, real=0:00:23.0, peak res=1937.6M, current mem=1633.5M)
+[12/05 00:31:08     35s] *** End library_loading (cpu=0.37min, real=0.38min, mem=311.0M, fe_cpu=0.59min, fe_real=0.68min, fe_mem=1905.8M) ***
+[12/05 00:31:08     35s] #% Begin Load netlist data ... (date=12/05 00:31:08, mem=1633.5M)
+[12/05 00:31:08     35s] *** Begin netlist parsing (mem=1905.8M) ***
+[12/05 00:31:09     35s] Reading verilog netlist '/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/outputs/top_soc_pnr.v'
+[12/05 00:31:09     36s] 
+[12/05 00:31:09     36s] *** Memory Usage v#1 (Current mem = 2241.785M, initial mem = 836.656M) ***
+[12/05 00:31:09     36s] *** End netlist parsing (cpu=0:00:00.8, real=0:00:01.0, mem=2241.8M) ***
+[12/05 00:31:09     36s] #% End Load netlist data ... (date=12/05 00:31:09, total cpu=0:00:01.0, real=0:00:01.0, peak res=1862.2M, current mem=1862.2M)
+[12/05 00:31:09     36s] Set top cell to top_soc.
+[12/05 00:31:09     36s] Ending "BindLib:" (total cpu=0:00:00.1, real=0:00:00.0, peak res=1921.6M, current mem=1921.6M)
+[12/05 00:31:09     36s] *** Estimate the number of flat objects and h-objects before Flatten ***
+[12/05 00:31:09     36s] 	flat insts : 157759
+[12/05 00:31:09     36s] 	flat terms : 536512
+[12/05 00:31:09     36s] 	HNets : 172625
+[12/05 00:31:09     36s] 	HInsts : 3864
+[12/05 00:31:09     36s] 	HTerms : 23585
+[12/05 00:31:09     36s] Building hierarchical netlist for Cell top_soc ...
+[12/05 00:31:09     36s] ***** UseNewTieNetMode *****.
+[12/05 00:31:10     37s] *** Netlist is unique.
+[12/05 00:31:10     37s] ** info: there are 4681 modules.
+[12/05 00:31:10     37s] ** info: there are 157759 stdCell insts.
+[12/05 00:31:10     37s] ** info: there are 157675 stdCell insts with at least one signal pin.
+[12/05 00:31:10     37s] 
+[12/05 00:31:10     37s] *** Memory Usage v#1 (Current mem = 2622.820M, initial mem = 836.656M) ***
+[12/05 00:31:10     37s] Set Default Input Pin Transition as 0.1 ps.
+[12/05 00:31:10     37s] Extraction setup Started for TopCell top_soc 
+[12/05 00:31:10     37s] Summary of Active RC-Corners : 
+[12/05 00:31:10     37s]  
+[12/05 00:31:10     37s]  Analysis View: view_ss
+[12/05 00:31:10     37s]     RC-Corner Name        : rc_ss
+[12/05 00:31:10     37s]     RC-Corner Index       : 0
+[12/05 00:31:10     37s]     RC-Corner Temperature : 100 Celsius
+[12/05 00:31:10     37s]     RC-Corner Cap Table   : ''
+[12/05 00:31:10     37s]     RC-Corner PostRoute Res Factor        : 1
+[12/05 00:31:10     37s]     RC-Corner PostRoute Cap Factor        : 1
+[12/05 00:31:10     37s]     RC-Corner PostRoute XCap Factor       : 1
+[12/05 00:31:10     37s]  
+[12/05 00:31:10     37s]  Analysis View: view_tt
+[12/05 00:31:10     37s]     RC-Corner Name        : rc_typ
+[12/05 00:31:10     37s]     RC-Corner Index       : 1
+[12/05 00:31:10     37s]     RC-Corner Temperature : 25 Celsius
+[12/05 00:31:10     37s]     RC-Corner Cap Table   : ''
+[12/05 00:31:10     37s]     RC-Corner PostRoute Res Factor        : 1
+[12/05 00:31:10     37s]     RC-Corner PostRoute Cap Factor        : 1
+[12/05 00:31:10     37s]     RC-Corner PostRoute XCap Factor       : 1
+[12/05 00:31:10     37s]  
+[12/05 00:31:10     37s]  Analysis View: view_ff
+[12/05 00:31:10     37s]     RC-Corner Name        : rc_ff
+[12/05 00:31:10     37s]     RC-Corner Index       : 2
+[12/05 00:31:10     37s]     RC-Corner Temperature : 0 Celsius
+[12/05 00:31:10     37s]     RC-Corner Cap Table   : ''
+[12/05 00:31:10     37s]     RC-Corner PostRoute Res Factor        : 1
+[12/05 00:31:10     37s]     RC-Corner PostRoute Cap Factor        : 1
+[12/05 00:31:10     37s]     RC-Corner PostRoute XCap Factor       : 1
+[12/05 00:31:10     37s] Reading libset_tt timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_TT_ccs_211120.lib' ...
+[12/05 00:31:10     37s] **WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_TT_ccs_211120.lib, Line 46726)
+[12/05 00:31:10     37s] **WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_TT_ccs_211120.lib, Line 75682)
+[12/05 00:31:11     37s] Read 56 cells in library 'asap7sc7p5t_SIMPLE_RVT_TT_ccs_211120' 
+[12/05 00:31:11     37s] Reading libset_tt timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_INVBUF_RVT_TT_ccs_220122.lib' ...
+[12/05 00:31:11     37s] Read 37 cells in library 'asap7sc7p5t_INVBUF_RVT_TT_ccs_211120' 
+[12/05 00:31:11     37s] Reading libset_tt timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_AO_RVT_TT_ccs_211120.lib' ...
+[12/05 00:31:13     40s] Read 42 cells in library 'asap7sc7p5t_AO_RVT_TT_ccs_211120' 
+[12/05 00:31:13     40s] Reading libset_tt timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_OA_RVT_TT_ccs_211120.lib' ...
+[12/05 00:31:16     43s] Read 34 cells in library 'asap7sc7p5t_OA_RVT_TT_ccs_211120' 
+[12/05 00:31:16     43s] Reading libset_tt timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SEQ_RVT_TT_ccs_220123.lib' ...
+[12/05 00:31:16     43s] Read 33 cells in library 'asap7sc7p5t_SEQ_RVT_TT_ccs_220123' 
+[12/05 00:31:16     43s] Reading libset_tt timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_LVT_TT_ccs_211120.lib' ...
+[12/05 00:31:16     43s] **WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_LVT_TT_ccs_211120.lib, Line 46726)
+[12/05 00:31:16     43s] **WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_LVT_TT_ccs_211120.lib, Line 75682)
+[12/05 00:31:16     43s] Read 56 cells in library 'asap7sc7p5t_SIMPLE_LVT_TT_ccs_211120' 
+[12/05 00:31:16     43s] Reading libset_tt timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_INVBUF_LVT_TT_ccs_220122.lib' ...
+[12/05 00:31:16     43s] Read 37 cells in library 'asap7sc7p5t_INVBUF_LVT_TT_ccs_211120' 
+[12/05 00:31:16     43s] Reading libset_tt timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_AO_LVT_TT_ccs_211120.lib' ...
+[12/05 00:31:19     46s] Read 42 cells in library 'asap7sc7p5t_AO_LVT_TT_ccs_211120' 
+[12/05 00:31:19     46s] Reading libset_tt timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_OA_LVT_TT_ccs_211120.lib' ...
+[12/05 00:31:21     48s] Read 34 cells in library 'asap7sc7p5t_OA_LVT_TT_ccs_211120' 
+[12/05 00:31:21     48s] Reading libset_tt timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SEQ_LVT_TT_ccs_220123.lib' ...
+[12/05 00:31:21     48s] Read 33 cells in library 'asap7sc7p5t_SEQ_LVT_TT_ccs_220123' 
+[12/05 00:31:21     48s] Reading libset_tt timing library '/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/upf/cells/asap7_lp_cells_RVT_TT_ccs_hand.lib' ...
+[12/05 00:31:21     48s] Read 3 cells in library 'asap7_lp_cells_RVT_TT_ccs_hand' 
+[12/05 00:31:21     48s] Ending "SetAnalysisView" (total cpu=0:00:11.3, real=0:00:11.0, peak res=2585.7M, current mem=2264.9M)
+[12/05 00:31:22     49s] Reading timing constraints file '/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/tempus/logs/top_soc_pnr.tempus.sdc' ...
+[12/05 00:31:22     49s] Current (total cpu=0:00:49.3, real=0:00:55.0, peak res=2694.6M, current mem=2694.6M)
+[12/05 00:31:22     49s] **WARN: (TCLCMD-1531):	'create_generated_clock' has been applied on hierarchical pin 'cg_cpu/clk_out' (File /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/tempus/logs/top_soc_pnr.tempus.sdc, Line 37).
+[12/05 00:31:22     49s] 
+[12/05 00:31:22     49s] **WARN: (TCLCMD-1531):	'create_generated_clock' has been applied on hierarchical pin 'cg_dbg/clk_out' (File /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/tempus/logs/top_soc_pnr.tempus.sdc, Line 38).
+[12/05 00:31:22     49s] 
+[12/05 00:31:22     49s] **WARN: (TCLCMD-1531):	'create_generated_clock' has been applied on hierarchical pin 'cg_pwm/clk_out' (File /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/tempus/logs/top_soc_pnr.tempus.sdc, Line 39).
+[12/05 00:31:22     49s] 
+[12/05 00:31:22     49s] **WARN: (TCLCMD-1531):	'create_generated_clock' has been applied on hierarchical pin 'cg_gpio/clk_out' (File /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/tempus/logs/top_soc_pnr.tempus.sdc, Line 40).
+[12/05 00:31:22     49s] 
+[12/05 00:31:22     49s] **WARN: (TCLCMD-1531):	'create_generated_clock' has been applied on hierarchical pin 'cg_cordic/clk_out' (File /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/tempus/logs/top_soc_pnr.tempus.sdc, Line 41).
+[12/05 00:31:22     49s] 
+[12/05 00:31:22     49s] **WARN: (TCLCMD-1531):	'create_generated_clock' has been applied on hierarchical pin 'cg_ascon/clk_out' (File /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/tempus/logs/top_soc_pnr.tempus.sdc, Line 42).
+[12/05 00:31:22     49s] 
+[12/05 00:31:22     49s] **WARN: (TCLCMD-1531):	'create_generated_clock' has been applied on hierarchical pin 'cg_uart/clk_out' (File /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/tempus/logs/top_soc_pnr.tempus.sdc, Line 43).
+[12/05 00:31:22     49s] 
+[12/05 00:31:22     49s] **WARN: (TCLCMD-1531):	'create_generated_clock' has been applied on hierarchical pin 'cg_spi/clk_out' (File /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/tempus/logs/top_soc_pnr.tempus.sdc, Line 44).
+[12/05 00:31:22     49s] 
+[12/05 00:31:22     49s] **WARN: (TCLCMD-1531):	'create_generated_clock' has been applied on hierarchical pin 'cg_i2c/clk_out' (File /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/tempus/logs/top_soc_pnr.tempus.sdc, Line 45).
+[12/05 00:31:22     49s] 
+[12/05 00:31:22     49s] **WARN: (TCLCMD-1531):	'create_generated_clock' has been applied on hierarchical pin 'cg_uart1/clk_out' (File /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/tempus/logs/top_soc_pnr.tempus.sdc, Line 46).
+[12/05 00:31:22     49s] 
+[12/05 00:31:22     49s] **WARN: (TCLCMD-1531):	'create_generated_clock' has been applied on hierarchical pin 'cg_tim0/clk_out' (File /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/tempus/logs/top_soc_pnr.tempus.sdc, Line 47).
+[12/05 00:31:22     49s] 
+[12/05 00:31:22     49s] **WARN: (TCLCMD-1531):	'create_generated_clock' has been applied on hierarchical pin 'cg_tim1/clk_out' (File /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/tempus/logs/top_soc_pnr.tempus.sdc, Line 48).
+[12/05 00:31:22     49s] 
+[12/05 00:31:22     49s] Number of path exceptions in the constraint file = 10
+[12/05 00:31:22     49s] INFO (CTE): Reading of timing constraints file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/tempus/logs/top_soc_pnr.tempus.sdc completed, with 12 WARNING
+[12/05 00:31:22     49s] Ending "Constraint file reading stats" (total cpu=0:00:00.2, real=0:00:00.0, peak res=2737.7M, current mem=2737.7M)
+[12/05 00:31:22     49s] Current (total cpu=0:00:49.5, real=0:00:55.0, peak res=2737.7M, current mem=2737.7M)
+[12/05 00:31:22     49s] Tech dependent Parameter, Build TLibAnalyzer for: cellAreaConsiderPadding
+[12/05 00:31:22     49s] 
+[12/05 00:31:22     49s] TimeStamp Creating Cell Server ...(0, 1, 1, 1) Begin ...
+[12/05 00:31:22     49s] Summary for sequential cells identification: 
+[12/05 00:31:22     49s]   Identified SBFF number: 34
+[12/05 00:31:22     49s]   Identified MBFF number: 0
+[12/05 00:31:22     49s]   Identified SB Latch number: 12
+[12/05 00:31:22     49s]   Identified MB Latch number: 0
+[12/05 00:31:22     49s]   Not identified SBFF number: 0
+[12/05 00:31:22     49s]   Not identified MBFF number: 0
+[12/05 00:31:22     49s]   Not identified SB Latch number: 0
+[12/05 00:31:22     49s]   Not identified MB Latch number: 0
+[12/05 00:31:22     49s]   Number of sequential cells which are not FFs: 20
+[12/05 00:31:22     49s] Total number of combinational cells: 338
+[12/05 00:31:22     49s] Total number of sequential cells: 66
+[12/05 00:31:22     49s] Total number of tristate cells: 0
+[12/05 00:31:22     49s] Total number of level shifter cells: 0
+[12/05 00:31:22     49s] Total number of power gating cells: 0
+[12/05 00:31:22     49s] Total number of isolation cells: 2
+[12/05 00:31:22     49s] Total number of power switch cells: 1
+[12/05 00:31:22     49s] Total number of pulse generator cells: 0
+[12/05 00:31:22     49s] Total number of always on buffers: 0
+[12/05 00:31:22     49s] Total number of retention cells: 0
+[12/05 00:31:22     49s] Total number of physical cells: 0
+[12/05 00:31:22     49s] List of usable buffers: HB1xp67_ASAP7_75t_R BUFx8_ASAP7_75t_R BUFx6f_ASAP7_75t_R BUFx5_ASAP7_75t_R BUFx4f_ASAP7_75t_R BUFx3_ASAP7_75t_R BUFx2_ASAP7_75t_R BUFx16f_ASAP7_75t_R BUFx12f_ASAP7_75t_R BUFx12_ASAP7_75t_R BUFx10_ASAP7_75t_R HB2xp67_ASAP7_75t_L HB1xp67_ASAP7_75t_L BUFx8_ASAP7_75t_L BUFx6f_ASAP7_75t_L BUFx5_ASAP7_75t_L BUFx4f_ASAP7_75t_L BUFx4_ASAP7_75t_L BUFx3_ASAP7_75t_L BUFx2_ASAP7_75t_L BUFx24_ASAP7_75t_L BUFx16f_ASAP7_75t_L BUFx12f_ASAP7_75t_L BUFx12_ASAP7_75t_L BUFx10_ASAP7_75t_L
+[12/05 00:31:22     49s] Total number of usable buffers: 25
+[12/05 00:31:22     49s] List of unusable buffers:
+[12/05 00:31:22     49s] Total number of unusable buffers: 0
+[12/05 00:31:22     49s] List of usable inverters: INVxp67_ASAP7_75t_R INVxp33_ASAP7_75t_R INVx8_ASAP7_75t_R INVx6_ASAP7_75t_R INVx5_ASAP7_75t_R INVx4_ASAP7_75t_R INVx3_ASAP7_75t_R INVx2_ASAP7_75t_R INVx1_ASAP7_75t_R INVx13_ASAP7_75t_R INVx11_ASAP7_75t_R CKINVDCx9p33_ASAP7_75t_R CKINVDCx8_ASAP7_75t_R CKINVDCx6p67_ASAP7_75t_R CKINVDCx5p33_ASAP7_75t_R CKINVDCx20_ASAP7_75t_R CKINVDCx16_ASAP7_75t_R CKINVDCx14_ASAP7_75t_R CKINVDCx12_ASAP7_75t_R CKINVDCx11_ASAP7_75t_R CKINVDCx10_ASAP7_75t_R INVxp67_ASAP7_75t_L INVxp33_ASAP7_75t_L INVx8_ASAP7_75t_L INVx6_ASAP7_75t_L INVx5_ASAP7_75t_L INVx4_ASAP7_75t_L INVx3_ASAP7_75t_L INVx2_ASAP7_75t_L INVx1_ASAP7_75t_L INVx13_ASAP7_75t_L INVx11_ASAP7_75t_L CKINVDCx9p33_ASAP7_75t_L CKINVDCx8_ASAP7_75t_L CKINVDCx6p67_ASAP7_75t_L CKINVDCx5p33_ASAP7_75t_L CKINVDCx20_ASAP7_75t_L CKINVDCx16_ASAP7_75t_L CKINVDCx14_ASAP7_75t_L CKINVDCx12_ASAP7_75t_L CKINVDCx11_ASAP7_75t_L CKINVDCx10_ASAP7_75t_L
+[12/05 00:31:22     49s] Total number of usable inverters: 42
+[12/05 00:31:22     49s] List of unusable inverters:
+[12/05 00:31:22     49s] Total number of unusable inverters: 0
+[12/05 00:31:22     49s] List of identified usable delay cells: HB4xp67_ASAP7_75t_R HB3xp67_ASAP7_75t_R HB2xp67_ASAP7_75t_R BUFx4_ASAP7_75t_R BUFx24_ASAP7_75t_R HB4xp67_ASAP7_75t_L HB3xp67_ASAP7_75t_L
+[12/05 00:31:22     49s] Total number of identified usable delay cells: 7
+[12/05 00:31:22     49s] List of identified unusable delay cells:
+[12/05 00:31:22     49s] Total number of identified unusable delay cells: 0
+[12/05 00:31:22     49s] 
+[12/05 00:31:22     49s] TimeStamp Creating Cell Server ...(0, 1, 1, 1) End ...
+[12/05 00:31:22     49s] 
+[12/05 00:31:22     49s] TimeStamp Deleting Cell Server Begin ...
+[12/05 00:31:22     49s] 
+[12/05 00:31:22     49s] TimeStamp Deleting Cell Server End ...
+[12/05 00:31:22     49s] Ending "Cell type marking" (total cpu=0:00:00.0, real=0:00:00.0, peak res=2740.3M, current mem=2740.3M)
+[12/05 00:31:22     49s] 
+[12/05 00:31:22     49s] TimeStamp Creating Cell Server ...(0, 0, 0, 0) Begin ...
+[12/05 00:31:22     49s] Summary for sequential cells identification: 
+[12/05 00:31:22     49s]   Identified SBFF number: 34
+[12/05 00:31:22     49s]   Identified MBFF number: 0
+[12/05 00:31:22     49s]   Identified SB Latch number: 12
+[12/05 00:31:22     49s]   Identified MB Latch number: 0
+[12/05 00:31:22     49s]   Not identified SBFF number: 0
+[12/05 00:31:22     49s]   Not identified MBFF number: 0
+[12/05 00:31:22     49s]   Not identified SB Latch number: 0
+[12/05 00:31:22     49s]   Not identified MB Latch number: 0
+[12/05 00:31:22     49s]   Number of sequential cells which are not FFs: 20
+[12/05 00:31:23     49s]  Visiting view : view_ss
+[12/05 00:31:23     49s]    : PowerDomain = none : Weighted F : unweighted  = 6.20 (1.000) with rcCorner = 0
+[12/05 00:31:23     49s]    : PowerDomain = none : Weighted F : unweighted  = 6.20 (1.000) with rcCorner = -1
+[12/05 00:31:23     49s]  Visiting view : view_tt
+[12/05 00:31:23     49s]    : PowerDomain = none : Weighted F : unweighted  = 4.30 (1.000) with rcCorner = 1
+[12/05 00:31:23     49s]    : PowerDomain = none : Weighted F : unweighted  = 4.30 (1.000) with rcCorner = -1
+[12/05 00:31:23     49s]  Visiting view : view_ff
+[12/05 00:31:23     49s]    : PowerDomain = none : Weighted F : unweighted  = 3.50 (1.000) with rcCorner = 2
+[12/05 00:31:23     49s]    : PowerDomain = none : Weighted F : unweighted  = 3.50 (1.000) with rcCorner = -1
+[12/05 00:31:23     49s]  Visiting view : view_tt
+[12/05 00:31:23     49s]    : PowerDomain = none : Weighted F : unweighted  = 4.30 (1.000) with rcCorner = 1
+[12/05 00:31:23     49s]    : PowerDomain = none : Weighted F : unweighted  = 4.30 (1.000) with rcCorner = -1
+[12/05 00:31:23     49s] TLC MultiMap info (StdDelay):
+[12/05 00:31:23     49s]   : dc_ff + libset_ff + 1 + no RcCorner := 3.5ps
+[12/05 00:31:23     49s]   : dc_ff + libset_ff + 1 + rc_ff := 3.5ps
+[12/05 00:31:23     49s]   : dc_tt + libset_tt + 1 + no RcCorner := 4.3ps
+[12/05 00:31:23     49s]   : dc_tt + libset_tt + 1 + rc_typ := 4.3ps
+[12/05 00:31:23     49s]   : dc_ss + libset_ss + 1 + no RcCorner := 6.2ps
+[12/05 00:31:23     49s]   : dc_ss + libset_ss + 1 + rc_ss := 6.2ps
+[12/05 00:31:23     49s]  Setting StdDelay to: 6.2ps
+[12/05 00:31:23     49s] 
+[12/05 00:31:23     49s] TimeStamp Creating Cell Server ...(0, 0, 0, 0) End ...
+[12/05 00:31:23     49s] 
+[12/05 00:31:23     49s] TimeStamp Deleting Cell Server Begin ...
+[12/05 00:31:23     49s] 
+[12/05 00:31:23     49s] TimeStamp Deleting Cell Server End ...
+[12/05 00:31:23     49s] <CMD> set_design_mode -process 7
+[12/05 00:31:23     49s] ##  Process: 7             (User Set)               
+[12/05 00:31:23     49s] ##     Node: (not set)                           
+[12/05 00:31:23     49s] 
+##  Check design process and node:  
+##  Design tech node is not set.
+
+[12/05 00:31:23     49s] <CMD> read_spef -rc_corner rc_ss /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/quantus/outputs/top_soc_quantus_rc_ss.spef
+[12/05 00:31:23     49s] read_spef Option :  /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/quantus/outputs/top_soc_quantus_rc_ss.spef -noStarN -rc_corner rc_ss 
+[12/05 00:31:23     49s] WARNING (IMPEXT-3315): Spef available for 1 corner(s)but not available for 2 corner(s). Spef reading will be triggered only after spef for all active RC Corners are available.
+[12/05 00:31:23     49s] <CMD> read_spef -rc_corner rc_typ /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/quantus/outputs/top_soc_quantus_rc_typ.spef
+[12/05 00:31:23     49s] read_spef Option :  /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/quantus/outputs/top_soc_quantus_rc_typ.spef -noStarN -rc_corner rc_typ 
+[12/05 00:31:23     49s] WARNING (IMPEXT-3315): Spef available for 2 corner(s)but not available for 1 corner(s). Spef reading will be triggered only after spef for all active RC Corners are available.
+[12/05 00:31:23     49s] <CMD> read_spef -rc_corner rc_ff /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/quantus/outputs/top_soc_quantus_rc_ff.spef
+[12/05 00:31:23     49s] read_spef Option :  /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/quantus/outputs/top_soc_quantus_rc_ff.spef -noStarN -rc_corner rc_ff 
+[12/05 00:31:23     49s] 
+[12/05 00:31:23     49s] SPEF files for RC Corner rc_ss:
+[12/05 00:31:23     49s] Top-level spef file '/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/quantus/outputs/top_soc_quantus_rc_ss.spef'.
+[12/05 00:31:23     49s] 
+[12/05 00:31:23     49s] SPEF files for RC Corner rc_typ:
+[12/05 00:31:23     49s] Top-level spef file '/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/quantus/outputs/top_soc_quantus_rc_typ.spef'.
+[12/05 00:31:23     49s] 
+[12/05 00:31:23     49s] SPEF files for RC Corner rc_ff:
+[12/05 00:31:23     49s] Top-level spef file '/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/quantus/outputs/top_soc_quantus_rc_ff.spef'.
+[12/05 00:31:23     49s] Start spef parsing (MEM=3110.18).
+[12/05 00:31:23     49s] Number of corners: 3
+[12/05 00:31:23     49s] Number of parallel threads processing the nets is: 1
+[12/05 00:31:23     49s] Maximum backlog used in parser: 50.
+[12/05 00:31:23     49s] Reading multiple SPEF files in parallel.
+[12/05 00:31:23     50s] RCDB /tmp/ssv_tmpdir_2216863_92ece3f2-cd88-4518-8705-68b88fd7d63f_bRrgTg/top_soc_2216863_92ece3f2-cd88-4518-8705-68b88fd7d63f_DQRYMn.rcdb.d/top_soc.rcdb.d Creation Started (CPU Time= 0:00:00.0  MEM= 3146.2M)
+[12/05 00:31:23     50s] Creating parasitic data file '/tmp/ssv_tmpdir_2216863_92ece3f2-cd88-4518-8705-68b88fd7d63f_bRrgTg/top_soc_2216863_92ece3f2-cd88-4518-8705-68b88fd7d63f_DQRYMn.rcdb.d/top_soc.rcdb.d' for storing RC.
+[12/05 00:31:26     59s] The SPEF file, '/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/quantus/outputs/top_soc_quantus_rc_ss.spef', has encountered the error/warning message(s) during its reading.
+[12/05 00:31:26     59s] **WARN: (SPEF-1152):	Net 'flash_io_i[3] ( having pins flash_io_i[3] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+[12/05 00:31:26     59s] **WARN: (SPEF-1152):	Net 'flash_io_i[2] ( having pins flash_io_i[2] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+[12/05 00:31:26     59s] **WARN: (SPEF-1152):	Net 'flash_io_i[0] ( having pins flash_io_i[0] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+[12/05 00:31:26     59s] SPEF file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/quantus/outputs/top_soc_quantus_rc_ss.spef.
+[12/05 00:31:26     59s] Number of Resistors     : 1817731
+[12/05 00:31:26     59s] Number of Ground Caps   : 1284632
+[12/05 00:31:26     59s] Number of Coupling Caps : 128074
+[12/05 00:31:26     59s] 
+[12/05 00:31:29     67s] The SPEF file, '/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/quantus/outputs/top_soc_quantus_rc_typ.spef', has encountered the error/warning message(s) during its reading.
+[12/05 00:31:29     67s] **WARN: (SPEF-1152):	Net 'flash_io_i[3] ( having pins flash_io_i[3] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+[12/05 00:31:29     67s] **WARN: (SPEF-1152):	Net 'flash_io_i[2] ( having pins flash_io_i[2] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+[12/05 00:31:29     67s] **WARN: (SPEF-1152):	Net 'flash_io_i[0] ( having pins flash_io_i[0] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+[12/05 00:31:29     67s] SPEF file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/quantus/outputs/top_soc_quantus_rc_typ.spef.
+[12/05 00:31:29     67s] Number of Resistors     : 1817731
+[12/05 00:31:29     67s] Number of Ground Caps   : 1284632
+[12/05 00:31:29     67s] Number of Coupling Caps : 128074
+[12/05 00:31:29     67s] 
+[12/05 00:31:32     75s] The SPEF file, '/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/quantus/outputs/top_soc_quantus_rc_ff.spef', has encountered the error/warning message(s) during its reading.
+[12/05 00:31:32     75s] **WARN: (SPEF-1152):	Net 'flash_io_i[3] ( having pins flash_io_i[3] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+[12/05 00:31:32     75s] **WARN: (SPEF-1152):	Net 'flash_io_i[2] ( having pins flash_io_i[2] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+[12/05 00:31:32     75s] **WARN: (SPEF-1152):	Net 'flash_io_i[0] ( having pins flash_io_i[0] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+[12/05 00:31:32     75s] SPEF file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/quantus/outputs/top_soc_quantus_rc_ff.spef.
+[12/05 00:31:32     75s] Number of Resistors     : 1817731
+[12/05 00:31:32     75s] Number of Ground Caps   : 1284632
+[12/05 00:31:32     75s] Number of Coupling Caps : 128074
+[12/05 00:31:32     75s] 
+[12/05 00:31:32     75s] RCDB /tmp/ssv_tmpdir_2216863_92ece3f2-cd88-4518-8705-68b88fd7d63f_bRrgTg/top_soc_2216863_92ece3f2-cd88-4518-8705-68b88fd7d63f_DQRYMn.rcdb.d/top_soc.rcdb.d Creation Completed (CPU Time= 0:00:25.6  MEM= 3270.9M)
+[12/05 00:31:32     75s] End spef parsing (MEM=3262.92 CPU=0:00:25.8 REAL=0:00:09.0).
+[12/05 00:31:32     75s] Spef for RC Corner 'rc_ss' was previously specified. Dropping the previous specification.
+[12/05 00:31:32     75s] Spef for RC Corner 'rc_typ' was previously specified. Dropping the previous specification.
+[12/05 00:31:32     75s] Spef for RC Corner 'rc_ff' was previously specified. Dropping the previous specification.
+[12/05 00:31:32     75s] Lumped Parasitic Loading Started (total cpu=0:00:00.0, real=0:00:00.0, current mem=3262.922M)
+[12/05 00:31:32     75s] Opening parasitic data file '/tmp/ssv_tmpdir_2216863_92ece3f2-cd88-4518-8705-68b88fd7d63f_bRrgTg/top_soc_2216863_92ece3f2-cd88-4518-8705-68b88fd7d63f_DQRYMn.rcdb.d/top_soc.rcdb.d' for reading (mem: 3262.922M)
+[12/05 00:31:32     75s] Lumped Parasitic Loading Completed (total cpu=0:00:00.3, real=0:00:00.0, current mem=3278.922M)
+[12/05 00:31:32     75s] Closing parasitic data file '/tmp/ssv_tmpdir_2216863_92ece3f2-cd88-4518-8705-68b88fd7d63f_bRrgTg/top_soc_2216863_92ece3f2-cd88-4518-8705-68b88fd7d63f_DQRYMn.rcdb.d/top_soc.rcdb.d': 0 access done (mem: 3278.922M)
+[12/05 00:31:32     75s] 558 nets are missing in SPEF file. The names of these nets are saved in ./rc_ss.missing_nets.rpt.gz.
+[12/05 00:31:32     75s] 558 nets are missing in SPEF file. The names of these nets are saved in ./rc_typ.missing_nets.rpt.gz.
+[12/05 00:31:32     75s] 558 nets are missing in SPEF file. The names of these nets are saved in ./rc_ff.missing_nets.rpt.gz.
+[12/05 00:31:32     75s] <CMD> set_analysis_mode -analysisType onChipVariation -cppr both
+[12/05 00:31:32     75s] <CMD> set_delay_cal_mode -siAware true
+[12/05 00:31:32     75s] AAE_INFO: switching setDelayCal -siAware from false to true ...
+[12/05 00:31:32     75s] AAE_INFO: The setting is changed from false to true in setDelayCalMode -SIAware
+[12/05 00:31:32     75s] <CMD> set_si_mode -enable_glitch_report true
+[12/05 00:31:32     76s] <CMD> set_timing_derate -delay_corner dc_ss -late  -cell_delay -cell_check  $SRAM_DERATE_SS $sram_cells
+[12/05 00:31:32     76s] <CMD> set_timing_derate -delay_corner dc_ff -early -cell_delay -cell_check  $SRAM_DERATE_FF $sram_cells
+[12/05 00:31:32     76s] <CMD> set_timing_derate -delay_corner dc_ff -early -cell_delay  $factor $lib_cells
+[12/05 00:31:32     76s] <CMD> update_timing -full
+[12/05 00:31:32     76s] AAE_INFO: opIsDesignInPostRouteState() is 1
+[12/05 00:31:32     76s] AAE_INFO: deleting AAE DB in update_timing -full ...
+[12/05 00:31:33     76s] AAE DB initialization (MEM=2892.429688 CPU=0:00:00.1 REAL=0:00:00.0) 
+[12/05 00:31:33     76s] AAE_INFO: resetNetProps viewIdx 0 
+[12/05 00:31:33     76s] AAE_INFO: resetNetProps viewIdx 1 
+[12/05 00:31:33     76s] AAE_INFO: resetNetProps viewIdx 2 
+[12/05 00:31:33     76s] Starting SI iteration 1 using Infinite Timing Windows
+[12/05 00:31:33     76s] Start slew iteration 
+[12/05 00:31:33     76s] #################################################################################
+[12/05 00:31:33     76s] # Design Name: top_soc
+[12/05 00:31:33     76s] # Design Mode: 7nm
+[12/05 00:31:33     76s] # Analysis Mode: MMMC OCV 
+[12/05 00:31:33     76s] # Parasitics Mode: SPEF/RCDB 
+[12/05 00:31:33     76s] # Signoff Settings: SI On 
+[12/05 00:31:33     76s] #################################################################################
+[12/05 00:31:40     82s] Using master clock 'CLK_SYS' for generated clock 'CLK_CORDIC' in view 'view_ss'
+[12/05 00:31:40     82s] Using master clock 'CLK_SYS' for generated clock 'CLK_DBG' in view 'view_ff'
+[12/05 00:31:40     82s] Using master clock 'CLK_SYS' for generated clock 'CLK_UART' in view 'view_tt'
+[12/05 00:31:40     82s] Using master clock 'CLK_SYS' for generated clock 'CLK_SPI' in view 'view_tt'
+[12/05 00:31:40     82s] Using master clock 'CLK_SYS' for generated clock 'CLK_ASCON' in view 'view_ss'
+[12/05 00:31:40     82s] Using master clock 'CLK_SYS' for generated clock 'CLK_UART1' in view 'view_ff'
+[12/05 00:31:40     82s] Using master clock 'CLK_SYS' for generated clock 'CLK_GPIO' in view 'view_tt'
+[12/05 00:31:40     82s] Using master clock 'CLK_SYS' for generated clock 'CLK_TIM1' in view 'view_ff'
+[12/05 00:31:40     82s] Using master clock 'CLK_SYS' for generated clock 'CLK_SDRAM_OUT' in view 'view_ff'
+[12/05 00:31:40     82s] Using master clock 'CLK_SYS' for generated clock 'CLK_UART1' in view 'view_ss'
+[12/05 00:31:40     82s] Using master clock 'CLK_SYS' for generated clock 'CLK_I2C' in view 'view_tt'
+[12/05 00:31:40     82s] Using master clock 'CLK_SYS' for generated clock 'CLK_TIM0' in view 'view_ff'
+[12/05 00:31:40     82s] Using master clock 'CLK_SYS' for generated clock 'CLK_CPU' in view 'view_ss'
+[12/05 00:31:40     82s] Using master clock 'CLK_SYS' for generated clock 'CLK_I2C' in view 'view_ff'
+[12/05 00:31:40     82s] Using master clock 'CLK_SYS' for generated clock 'CLK_PWM' in view 'view_ss'
+[12/05 00:31:40     82s] Using master clock 'CLK_SYS' for generated clock 'CLK_TIM0' in view 'view_ss'
+[12/05 00:31:40     82s] Using master clock 'CLK_SYS' for generated clock 'CLK_CORDIC' in view 'view_tt'
+[12/05 00:31:40     82s] Using master clock 'CLK_SYS' for generated clock 'CLK_DBG' in view 'view_ss'
+[12/05 00:31:40     82s] Using master clock 'CLK_SYS' for generated clock 'CLK_ASCON' in view 'view_ff'
+[12/05 00:31:40     82s] Using master clock 'CLK_SYS' for generated clock 'CLK_PWM' in view 'view_tt'
+[12/05 00:31:40     82s] Message <TCLCMD-1005> has exceeded the message display limit of '20'. Use 'set_message -no_limit -id list_of_msgIDs' to reset the message limit.
+[12/05 00:31:41     83s] AAE_INFO: 1 threads acquired from CTE.
+[12/05 00:31:41     83s] AAE_INFO: 1 threads acquired from CTE.
+[12/05 00:31:41     83s] Start delay calculation (fullDC) (1 T). (MEM=2824.3)
+[12/05 00:31:41     83s] Opening parasitic data file '/tmp/ssv_tmpdir_2216863_92ece3f2-cd88-4518-8705-68b88fd7d63f_bRrgTg/top_soc_2216863_92ece3f2-cd88-4518-8705-68b88fd7d63f_DQRYMn.rcdb.d/top_soc.rcdb.d' for reading (mem: 3523.633M)
+[12/05 00:31:41     83s] RC Database In Completed (CPU Time= 0:00:00.0  Real Time=0:00:00.0  MEM= 3533.6M)
+[12/05 00:31:41     83s] Start AAE Lib Loading. (MEM=2825.890625)
+[12/05 00:31:41     83s] End AAE Lib Loading. (MEM=2871.265625 CPU=0:00:00.1 Real=0:00:00.0)
+[12/05 00:31:41     83s] End AAE Lib Interpolated Model. (MEM=2871.347656 CPU Time=0:00:00.0, Real Time=0:00:00.0)
+[12/05 00:31:42     84s] **WARN: (IMPMSMV-1810):	Net tms, driver tms (cell top_soc) voltage 0.77 does not match receiver u_jtag_dtm/g4252/B (cell NOR2xp33_ASAP7_75t_R) voltage 0.7 for view view_ff.
+[12/05 00:31:42     84s] **WARN: (IMPMSMV-1810):	Net tms, driver tms (cell top_soc) voltage 0.77 does not match receiver u_jtag_dtm/g4224/A (cell NAND3xp33_ASAP7_75t_R) voltage 0.7 for view view_ff.
+[12/05 00:31:42     84s] **WARN: (IMPMSMV-1810):	Net tdi, driver tdi (cell top_soc) voltage 0.7 does not match receiver u_jtag_dtm/g4153/A1 (cell AOI322xp5_ASAP7_75t_R) voltage 0.77 for view view_ff.
+[12/05 00:31:42     84s] **WARN: (IMPMSMV-1810):	Net sdram_dq_i[5], driver sdram_dq_i[5] (cell top_soc) voltage 0.77 does not match receiver u_axi_sdram_g13448/B (cell NAND2xp33_ASAP7_75t_R) voltage 0.7 for view view_ff.
+[12/05 00:31:42     84s] **WARN: (IMPMSMV-1810):	Net sdram_dq_i[4], driver sdram_dq_i[4] (cell top_soc) voltage 0.77 does not match receiver u_axi_sdram_g13446/B (cell NAND2xp33_ASAP7_75t_R) voltage 0.7 for view view_ff.
+[12/05 00:31:42     84s] **WARN: (IMPMSMV-1810):	Net sdram_dq_i[3], driver sdram_dq_i[3] (cell top_soc) voltage 0.77 does not match receiver u_axi_sdram_g13447/B (cell NAND2xp33_ASAP7_75t_R) voltage 0.7 for view view_ff.
+[12/05 00:31:42     84s] **WARN: (IMPMSMV-1810):	Net sdram_dq_i[2], driver sdram_dq_i[2] (cell top_soc) voltage 0.77 does not match receiver u_axi_sdram_g13442/B (cell NAND2xp33_ASAP7_75t_R) voltage 0.7 for view view_ff.
+[12/05 00:31:42     84s] **WARN: (IMPMSMV-1810):	Net sdram_dq_i[1], driver sdram_dq_i[1] (cell top_soc) voltage 0.77 does not match receiver u_axi_sdram_g13440/B (cell NAND2xp33_ASAP7_75t_R) voltage 0.7 for view view_ff.
+[12/05 00:31:42     84s] **WARN: (IMPMSMV-1810):	Net sdram_dq_i[0], driver sdram_dq_i[0] (cell top_soc) voltage 0.77 does not match receiver u_axi_sdram_g13445/B (cell NAND2xp33_ASAP7_75t_R) voltage 0.7 for view view_ff.
+[12/05 00:31:42     84s] **WARN: (IMPMSMV-1810):	Net FE_PHN38291_u_pd_acc_u_apb_ascon_u_trng_rg_state_84, driver FE_PHC38291_u_pd_acc_u_apb_ascon_u_trng_rg_state_84/Y (cell HB1xp67_ASAP7_75t_L) voltage 0.77 does not match receiver g169713/A (cell NAND2xp33_ASAP7_75t_R) voltage 0.7 for view view_ff.
+[12/05 00:31:42     84s] **WARN: (IMPMSMV-1810):	Net FE_PHN38290_n_23275, driver FE_PHC38290_n_23275/Y (cell HB1xp67_ASAP7_75t_L) voltage 0.77 does not match receiver u_axi_sdram_g17027/A (cell NAND2xp33_ASAP7_75t_R) voltage 0.7 for view view_ff.
+[12/05 00:31:42     84s] **WARN: (IMPMSMV-1810):	Net FE_PHN38220_u_pd_acc_u_apb_ascon_u_trng_rg_state_78, driver FE_PHC38220_u_pd_acc_u_apb_ascon_u_trng_rg_state_78/Y (cell HB1xp67_ASAP7_75t_L) voltage 0.77 does not match receiver g90863/A (cell NAND2xp33_ASAP7_75t_R) voltage 0.7 for view view_ff.
+[12/05 00:31:42     84s] **WARN: (IMPMSMV-1810):	Net FE_PHN38156_u_pd_acc_u_apb_ascon_u_trng_rg_state_8, driver FE_PHC38156_u_pd_acc_u_apb_ascon_u_trng_rg_state_8/Y (cell HB1xp67_ASAP7_75t_L) voltage 0.77 does not match receiver g167617/A (cell NAND2xp33_ASAP7_75t_R) voltage 0.7 for view view_ff.
+[12/05 00:31:42     84s] **WARN: (IMPMSMV-1810):	Net FE_PHN37991_u_pd_acc_u_apb_ascon_u_trng_rg_state_5, driver FE_PHC37991_u_pd_acc_u_apb_ascon_u_trng_rg_state_5/Y (cell HB1xp67_ASAP7_75t_L) voltage 0.77 does not match receiver g168593/A (cell NAND2xp33_ASAP7_75t_R) voltage 0.7 for view view_ff.
+[12/05 00:31:42     84s] **WARN: (IMPMSMV-1810):	Net FE_PHN37944_n_20034, driver FE_PHC37944_n_20034/Y (cell HB1xp67_ASAP7_75t_L) voltage 0.77 does not match receiver g174046/A (cell NAND2xp33_ASAP7_75t_R) voltage 0.7 for view view_ff.
+[12/05 00:31:42     84s] **WARN: (IMPMSMV-1810):	Net FE_PHN37920_u_pd_acc_u_apb_ascon_u_trng_rg_state_48, driver FE_PHC37920_u_pd_acc_u_apb_ascon_u_trng_rg_state_48/Y (cell HB1xp67_ASAP7_75t_L) voltage 0.77 does not match receiver g167028/A (cell NAND2xp33_ASAP7_75t_R) voltage 0.7 for view view_ff.
+[12/05 00:31:42     84s] **WARN: (IMPMSMV-1810):	Net FE_PHN37917_u_pd_acc_u_apb_ascon_u_trng_rg_state_118, driver FE_PHC37917_u_pd_acc_u_apb_ascon_u_trng_rg_state_118/Y (cell HB1xp67_ASAP7_75t_L) voltage 0.77 does not match receiver g168596/A (cell NAND2xp33_ASAP7_75t_R) voltage 0.7 for view view_ff.
+[12/05 00:31:42     84s] **WARN: (IMPMSMV-1810):	Net FE_PHN37906_u_pd_acc_u_apb_ascon_u_trng_rg_state_44, driver FE_PHC37906_u_pd_acc_u_apb_ascon_u_trng_rg_state_44/Y (cell HB1xp67_ASAP7_75t_L) voltage 0.77 does not match receiver g167047/A (cell NAND2xp33_ASAP7_75t_R) voltage 0.7 for view view_ff.
+[12/05 00:31:42     84s] **WARN: (IMPMSMV-1810):	Net FE_PHN37893_u_pd_acc_u_apb_ascon_u_trng_rg_state_7, driver FE_PHC37893_u_pd_acc_u_apb_ascon_u_trng_rg_state_7/Y (cell HB1xp67_ASAP7_75t_L) voltage 0.77 does not match receiver g12/A (cell NAND2xp33_ASAP7_75t_R) voltage 0.7 for view view_ff.
+[12/05 00:31:42     84s] **WARN: (IMPMSMV-1810):	Net FE_PHN37870_m_axi_rdata_91, driver FE_PHC37870_m_axi_rdata_91/Y (cell HB1xp67_ASAP7_75t_L) voltage 0.77 does not match receiver g89683/B (cell NAND2xp33_ASAP7_75t_R) voltage 0.7 for view view_ff.
+[12/05 00:31:42     84s] **WARN: (EMS-62):	Message <IMPMSMV-1810> has exceeded the default message display limit of 20.
+[12/05 00:31:42     84s] To avoid this warning, increase the display limit per unique message by
+[12/05 00:31:42     84s] using the set_message -limit <number> command.
+[12/05 00:31:42     84s] The message limit can be removed by using the set_message -no_limit command.
+[12/05 00:31:42     84s] Note that setting a very large number using the set_message -limit command
+[12/05 00:31:42     84s] or removing the message limit using the set_message -no_limit command can
+[12/05 00:31:42     84s] significantly increase the log file size.
+[12/05 00:31:42     84s] To suppress a message, use the set_message -suppress command.
+[12/05 00:31:50     91s] RC Database In Completed (CPU Time= 0:00:00.0  Real Time=0:00:00.0  MEM= 4006.0M)
+[12/05 00:31:56     97s] RC Database In Completed (CPU Time= 0:00:00.0  Real Time=0:00:00.0  MEM= 4025.1M)
+[12/05 00:32:01    102s] End delay calculation. (MEM=3073.09 CPU=0:00:17.2 REAL=0:00:18.0)
+[12/05 00:32:01    102s] End delay calculation (fullDC). (MEM=3029.56 CPU=0:00:19.0 REAL=0:00:20.0)
+[12/05 00:32:01    102s] update aggressor slew in non distributed run
+[12/05 00:32:01    102s] End Slew iteration 
+[12/05 00:32:01    102s] Setting infinite Tws ...
+[12/05 00:32:01    102s] First Iteration Infinite Tw... 
+[12/05 00:32:02    102s] Start delay calculation (fullDC) (1 T). (MEM=3029.89)
+[12/05 00:32:02    102s] End AAE Lib Interpolated Model. (MEM=3029.949219 CPU Time=0:00:00.0, Real Time=0:00:00.0)
+[12/05 00:32:02    102s] RC Database In Completed (CPU Time= 0:00:00.0  Real Time=0:00:00.0  MEM= 4045.1M)
+[12/05 00:32:40    140s] Total number of fetched objects 162924
+[12/05 00:32:40    140s] AAE_INFO-618: Total number of nets in the design is 177804,  92.6 percent of the nets selected for SI analysis
+[12/05 00:32:40    140s] RC Database In Completed (CPU Time= 0:00:00.0  Real Time=0:00:00.0  MEM= 4165.0M)
+[12/05 00:33:17    177s] Total number of fetched objects 162924
+[12/05 00:33:17    177s] AAE_INFO-618: Total number of nets in the design is 177804,  92.6 percent of the nets selected for SI analysis
+[12/05 00:33:17    177s] RC Database In Completed (CPU Time= 0:00:00.0  Real Time=0:00:00.0  MEM= 4165.0M)
+[12/05 00:33:52    213s] Total number of fetched objects 162924
+[12/05 00:33:52    213s] AAE_INFO-618: Total number of nets in the design is 177804,  92.6 percent of the nets selected for SI analysis
+[12/05 00:33:54    214s] End Timing Check Calculation. (CPU Time=0:00:01.7, Real Time=0:00:02.0)
+[12/05 00:33:55    216s] End Timing Check Calculation. (CPU Time=0:00:01.7, Real Time=0:00:01.0)
+[12/05 00:33:57    218s] End Timing Check Calculation. (CPU Time=0:00:01.4, Real Time=0:00:02.0)
+[12/05 00:33:57    218s] End delay calculation. (MEM=3205.92 CPU=0:01:55 REAL=0:01:55)
+[12/05 00:33:57    218s] End delay calculation (fullDC). (MEM=3205.92 CPU=0:01:55 REAL=0:01:55)
+[12/05 00:33:57    218s] esiiDumpWaveformsThread is successfull 1 
+[12/05 00:33:57    218s] Save waveform /tmp/ssv_tmpdir_2216863_92ece3f2-cd88-4518-8705-68b88fd7d63f_bRrgTg/.AAE_yYXmYy/.AAE_2216863_92ece3f2-cd88-4518-8705-68b88fd7d63f/waveform.data in separate thread...
+[12/05 00:33:57    218s] Finish pthread dumping compressed waveforms.
+[12/05 00:33:57    218s] *** CDM Built up (cpu=0:02:22  real=0:02:24  mem= 4171.1M) ***
+[12/05 00:34:05    225s] Loading CTE timing window with TwFlowType 0...(CPU = 0:00:00.0, REAL = 0:00:00.0, MEM = 3169.7M)
+[12/05 00:34:06    226s] Loading CTE timing window is completed (CPU = 0:00:00.9, REAL = 0:00:01.0, MEM = 3206.2M)
+[12/05 00:34:06    226s] Starting SI iteration 2
+[12/05 00:34:07    227s] Start delay calculation (fullDC) (1 T). (MEM=3185.09)
+[12/05 00:34:07    227s] End AAE Lib Interpolated Model. (MEM=3185.152344 CPU Time=0:00:00.0, Real Time=0:00:00.0)
+[12/05 00:34:07    227s] RC Database In Completed (CPU Time= 0:00:00.0  Real Time=0:00:00.0  MEM= 4243.6M)
+[12/05 00:34:10    231s] Glitch Analysis: View view_ss -- Total Number of Nets Skipped = 0. 
+[12/05 00:34:10    231s] Glitch Analysis: View view_ss -- Total Number of Nets Analyzed = 0. 
+[12/05 00:34:10    231s] Total number of fetched objects 162924
+[12/05 00:34:10    231s] AAE_INFO-618: Total number of nets in the design is 177804,  2.9 percent of the nets selected for SI analysis
+[12/05 00:34:10    231s] RC Database In Completed (CPU Time= 0:00:00.0  Real Time=0:00:00.0  MEM= 4272.7M)
+[12/05 00:34:13    233s] Glitch Analysis: View view_tt -- Total Number of Nets Skipped = 0. 
+[12/05 00:34:13    233s] Glitch Analysis: View view_tt -- Total Number of Nets Analyzed = 0. 
+[12/05 00:34:13    233s] Total number of fetched objects 162924
+[12/05 00:34:13    233s] AAE_INFO-618: Total number of nets in the design is 177804,  2.6 percent of the nets selected for SI analysis
+[12/05 00:34:13    234s] RC Database In Completed (CPU Time= 0:00:00.0  Real Time=0:00:00.0  MEM= 4272.7M)
+[12/05 00:34:16    237s] Glitch Analysis: View view_ff -- Total Number of Nets Skipped = 3182. 
+[12/05 00:34:16    237s] Glitch Analysis: View view_ff -- Total Number of Nets Analyzed = 163524. 
+[12/05 00:34:16    237s] Total number of fetched objects 162924
+[12/05 00:34:16    237s] AAE_INFO-618: Total number of nets in the design is 177804,  2.5 percent of the nets selected for SI analysis
+[12/05 00:34:16    237s] End delay calculation. (MEM=3220.65 CPU=0:00:09.4 REAL=0:00:09.0)
+[12/05 00:34:17    237s] End delay calculation (fullDC). (MEM=3134.89 CPU=0:00:09.6 REAL=0:00:10.0)
+[12/05 00:34:17    237s] Swap out waveforms (MEM=3109.18 CPU=0:00:00.0 REAL=0:00:00.0) 
+[12/05 00:34:17    237s] Save and delete waveform data /tmp/ssv_tmpdir_2216863_92ece3f2-cd88-4518-8705-68b88fd7d63f_bRrgTg/.AAE_yYXmYy/.AAE_2216863_92ece3f2-cd88-4518-8705-68b88fd7d63f/waveform.data ...
+[12/05 00:34:17    237s] Finish pthread dumping timing data and compressed waveforms.
+[12/05 00:34:17    237s] *** CDM Built up (cpu=0:00:09.9  real=0:00:10.0  mem= 4172.7M) ***
+[12/05 00:34:23    243s] <CMD> check_timing -verbose > /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/tempus/reports/check_timing.rpt
+[12/05 00:34:24    243s] <CMD> report_annotated_parasitics > /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/tempus/reports/annotated_parasitics.rpt
+[12/05 00:34:24    243s] <CMD> report_analysis_coverage > /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/tempus/reports/analysis_coverage.rpt
+[12/05 00:34:25    245s] <CMD> report_constraint -all_violators > /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/tempus/reports/all_violators.rpt
+[12/05 00:34:29    248s] <CMD> report_timing_derate > /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/tempus/reports/timing_derate.rpt
+[12/05 00:34:29    248s] <CMD> report_noise -txtfile /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/tempus/reports/glitch.rpt
+[12/05 00:34:29    248s] Output report file name prefix is /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/tempus/reports/glitch.rpt 
+[12/05 00:34:29    248s] Info: Processing report for view view_ss ...
+[12/05 00:34:29    248s] Info: The output report file is /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/tempus/reports/glitch.rpt_view_ss
+[12/05 00:34:30    249s] Info: Processing report for view view_tt ...
+[12/05 00:34:30    249s] Info: The output report file is /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/tempus/reports/glitch.rpt_view_tt
+[12/05 00:34:30    249s] Info: Processing report for view view_ff ...
+[12/05 00:34:30    249s] Info: The output report file is /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/tempus/reports/glitch.rpt_view_ff
+[12/05 00:34:31    250s] <CMD> report_timing -$kind -view $view -max_paths 100 -nworst 1  -path_type full_clock > $rpt
+[12/05 00:34:31    250s] <CMD> report_timing -$kind -view $view -max_paths 1 -collection
+[12/05 00:34:31    250s] <CMD> report_timing -$kind -view $view -max_paths 100 -nworst 1  -path_type full_clock > $rpt
+[12/05 00:34:31    250s] <CMD> report_timing -$kind -view $view -max_paths 1 -collection
+[12/05 00:34:31    251s] <CMD> report_timing -$kind -view $view -max_paths 100 -nworst 1  -path_type full_clock > $rpt
+[12/05 00:34:31    251s] <CMD> report_timing -$kind -view $view -max_paths 1 -collection
+[12/05 00:34:32    251s] <CMD> report_timing -$kind -view $view -max_paths 100 -nworst 1  -path_type full_clock > $rpt
+[12/05 00:34:32    251s] <CMD> report_timing -$kind -view $view -max_paths 1 -collection
+[12/05 00:34:32    251s] <CMD> exit 0
+[12/05 00:34:32    251s] 
+[12/05 00:34:32    251s] *** Summary of all messages that are not suppressed in this session:
+[12/05 00:34:32    251s] Severity  ID               Count  Summary                                  
+[12/05 00:34:32    251s] WARNING   IMPMSMV-1810     121049  Net %s, driver %s (cell %s) voltage %g d...
+[12/05 00:34:32    251s] ERROR     IMPOAX-124           2  OpenAccess (OA) shared library installat...
+[12/05 00:34:32    251s] ERROR     IMPOAX-332           2  Failed to initialize OpenAccess (OA) dat...
+[12/05 00:34:32    251s] WARNING   SPEF-1152            9  Net '%s' is not fully specified as per i...
+[12/05 00:34:32    251s] WARNING   TCLCMD-1531         12  '%s' has been applied on hierarchical pi...
+[12/05 00:34:32    251s] WARNING   TECHLIB-302          2  No function defined for cell '%s'. The c...
+[12/05 00:34:32    251s] ERROR     TECHLIB-704          4  The voltage_map attribute with name '%s'...
+[12/05 00:34:32    251s] ERROR     TECHLIB-1173         2  The '%s' attribute has not been defined ...
+[12/05 00:34:32    251s] WARNING   TECHLIB-1277        12  The %s '%s' has been defined for %s %s '...
+[12/05 00:34:32    251s] *** Message Summary: 121084 warning(s), 10 error(s)
+[12/05 00:34:32    251s] 
+[12/05 00:34:32    251s] 
+[12/05 00:34:32    251s] *** Memory Usage v#1 (Current mem = 4315.930M, initial mem = 836.656M) ***
+[12/05 00:34:32    251s] --- Ending "Tempus Timing Solution" (totcpu=0:04:12, real=0:04:05, mem=4315.9M) ---

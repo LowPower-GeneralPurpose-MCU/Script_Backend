@@ -4,17 +4,17 @@ Copyright 2024 Cadence Design Systems, Inc. All rights reserved worldwide.
 
 Version:	v23.14-s088_1, built Fri Feb 28 12:25:44 PST 2025
 Options:	-no_gui -files ../quantus/quantus.tcl -log ../quantus/logs/quantus 
-Date:		Sat Dec  5 00:22:57 2026
+Date:		Sat Dec  5 00:24:48 2026
 Host:		user1-EliteMini (x86_64 w/Linux 7.0.0-44-generic) (6cores*12cpus*AMD Ryzen 5 7545U 1024KB)
 OS:		Ubuntu 26.04.1 LTS
 
 License:
-		[00:22:58.206218] Configured Lic search path (23.02-s006): 5280@192.168.32.10:1700@192.168.32.10
+		[00:24:49.206234] Configured Lic search path (23.02-s006): 5280@192.168.32.10:1700@192.168.32.10
 
 		invs	Innovus Implementation System	23.1	checkout succeeded
 		8 CPU jobs allowed with the current license(s). Use setMultiCpuUsage to set your required CPU count.
 Change the soft stacksize limit to 0.2%RAM (26 mbytes). Set global soft_stack_size_limit to change the value.
-Info: Process UID = 2182489 / bcbcd7b5-67d1-4fb8-a647-d95e9ccc6d33 / WinF1eqRbF
+Info: Process UID = 2191623 / d5ec0749-9036-4a18-8267-23f3ba7b8fbb / pSHhzSxsaK
 source /Cadence/DDI/INNOVUS231/tools.lnx86/../etc/synth/attr_def/plus_attr_defs.tcl
 Loading attribute definitions from mini dummy db...
 Info: Defined 24215 Synthesis attributes
@@ -32,22 +32,993 @@ source /Cadence/DDI/INNOVUS231/tools.lnx86/../etc/synth/attr_def/plus_msg_defs.t
 **WARN: Tk package not loaded. The PVS fill DRC monitor is disabled.
 Sourcing file "../quantus/quantus.tcl" ...
 source ../quantus/quantus.tcl
+<CMD> set ::restore_db_file_check 0
 <CMD> restoreDesign ./saved/top_soc_final.enc.dat top_soc
-#% Begin load design ... (date=12/05 00:23:13, mem=1779.3M)
+#% Begin load design ... (date=12/05 00:25:04, mem=1776.4M)
 Loading design 'top_soc' saved by 'Innovus' '23.14-s088_1' on 'Fri Dec 4 02:12:12 2026'.
-**ERROR: (IMPIMEX-7024):	The file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/libs/mmmc/sram_x128x20x1.lib inside the saved design directory was modified. It is forbidden to load the modified design when binary constraints enabled. This is dangerous and can cause unexpected problems and crashes when reading the design or inside commands later in the flow. If you are just experimenting and/or debugging and accept the risks, you can set the Tcl global restore_db_file_check to 0 and try again.
-**ERROR: (IMPIMEX-7024):	The file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/libs/mmmc/sram_x256x32x1.lib inside the saved design directory was modified. It is forbidden to load the modified design when binary constraints enabled. This is dangerous and can cause unexpected problems and crashes when reading the design or inside commands later in the flow. If you are just experimenting and/or debugging and accept the risks, you can set the Tcl global restore_db_file_check to 0 and try again.
+**ERROR: (IMPIMEX-4022):	restore_db_file_check is set to 0. It is forbidden to load the modified design when binary constraints enabled and DB file integrity will not be checked. File /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/libs/mmmc/sram_x128x20x1.lib has been manually modified, unexpected problems or even crash is possibly to be seen later in the flow.
+**ERROR: (IMPIMEX-4022):	restore_db_file_check is set to 0. It is forbidden to load the modified design when binary constraints enabled and DB file integrity will not be checked. File /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/libs/mmmc/sram_x256x32x1.lib has been manually modified, unexpected problems or even crash is possibly to be seen later in the flow.
+% Begin Load MMMC data ... (date=12/05 00:25:05, mem=1778.4M)
+% End Load MMMC data ... (date=12/05 00:25:05, total cpu=0:00:00.0, real=0:00:00.0, peak res=1779.9M, current mem=1779.9M)
+rc_typ rc_ff rc_ss
+
+Loading LEF file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/libs/lef/asap7_tech_1x_201209.fixed.lef ...
+
+Loading LEF file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/libs/lef/asap7sc7p5t_28_R_1x_220121a.lef ...
+Set DBUPerIGU to M1 pitch 36.
+[00:25:25.522298] Periodic Lic check successful
+[00:25:25.522313] Feature usage summary:
+[00:25:25.522314] Innovus_Impl_System
+[00:25:25.522314] Innovus_3nm_Opt
+
+(#124) This command "restoreDesign ./saved/top_soc_final.enc.dat top_soc" required an extra checkout of license invs_3nm.
+Additional license(s) checked out: 1 'invs_3nm' (Innovus_3nm_Opt; INVS03; 23.1) license(s)
+
+Loading LEF file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/libs/lef/asap7sc7p5t_28_L_1x_220121a.lef ...
+
+Loading LEF file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/libs/lef/sram_x256x32x1.abs.lef ...
+
+Loading LEF file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/libs/lef/sram_x128x20x1.abs.lef ...
+
+##  Check design process and node:  
+##  Both design process and tech node are not set.
+
+Loading view definition file from /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/viewDefinition.tcl
+Reading libset_ss timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_SS_ccs_211120.lib' ...
+**WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_SS_ccs_211120.lib, Line 46704)
+**WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_SS_ccs_211120.lib, Line 75658)
+Read 56 cells in library 'asap7sc7p5t_SIMPLE_RVT_SS_ccs_211120' 
+Reading libset_ss timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_INVBUF_RVT_SS_ccs_220122.lib' ...
+Read 37 cells in library 'asap7sc7p5t_INVBUF_RVT_SS_ccs_211120' 
+Reading libset_ss timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_AO_RVT_SS_ccs_211120.lib' ...
+Read 42 cells in library 'asap7sc7p5t_AO_RVT_SS_ccs_211120' 
+Reading libset_ss timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_OA_RVT_SS_ccs_211120.lib' ...
+Read 34 cells in library 'asap7sc7p5t_OA_RVT_SS_ccs_211120' 
+Reading libset_ss timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SEQ_RVT_SS_ccs_220123.lib' ...
+Read 33 cells in library 'asap7sc7p5t_SEQ_RVT_SS_ccs_220123' 
+Reading libset_ss timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_LVT_SS_ccs_211120.lib' ...
+**WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_LVT_SS_ccs_211120.lib, Line 46704)
+**WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_LVT_SS_ccs_211120.lib, Line 75658)
+Read 56 cells in library 'asap7sc7p5t_SIMPLE_LVT_SS_ccs_211120' 
+Reading libset_ss timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_INVBUF_LVT_SS_ccs_220122.lib' ...
+Read 37 cells in library 'asap7sc7p5t_INVBUF_LVT_SS_ccs_211120' 
+Reading libset_ss timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_AO_LVT_SS_ccs_211120.lib' ...
+Read 42 cells in library 'asap7sc7p5t_AO_LVT_SS_ccs_211120' 
+Reading libset_ss timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_OA_LVT_SS_ccs_211120.lib' ...
+Read 34 cells in library 'asap7sc7p5t_OA_LVT_SS_ccs_211120' 
+Reading libset_ss timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SEQ_LVT_SS_ccs_220123.lib' ...
+Read 33 cells in library 'asap7sc7p5t_SEQ_LVT_SS_ccs_220123' 
+Reading libset_ss timing library '/home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x256x32x1/sram_x256x32x1.lib' ...
+**ERROR: (TECHLIB-1173):	The 'pulling_resistance_unit' attribute has not been defined for group 'library' on line 1. This may lead to undesirable analysis results. To fix this issue, define the missing attribute in library. (File /home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x256x32x1/sram_x256x32x1.lib)
+**ERROR: (TECHLIB-704):	The voltage_map attribute with name 'VDD' referenced by the pg_pin 'vdd' in the cell 'sram_x256x32x1', is absent in the library. The required voltage_map group needs to be added. This pg_pin is ignored. Related low power constructs referencing this pg_pin may not be read correctly. (File /home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x256x32x1/sram_x256x32x1.lib, Line 89)
+**ERROR: (TECHLIB-704):	The voltage_map attribute with name 'VSS' referenced by the pg_pin 'vss' in the cell 'sram_x256x32x1', is absent in the library. The required voltage_map group needs to be added. This pg_pin is ignored. Related low power constructs referencing this pg_pin may not be read correctly. (File /home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x256x32x1/sram_x256x32x1.lib, Line 94)
+**WARN: (TECHLIB-302):	No function defined for cell 'sram_x256x32x1'. The cell will only be used for analysis. (File /home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x256x32x1/sram_x256x32x1.lib)
+Read 1 cells in library 'sram_x256x32x1_estimated' 
+Reading libset_ss timing library '/home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x128x20x1/sram_x128x20x1.lib' ...
+**ERROR: (TECHLIB-1173):	The 'pulling_resistance_unit' attribute has not been defined for group 'library' on line 1. This may lead to undesirable analysis results. To fix this issue, define the missing attribute in library. (File /home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x128x20x1/sram_x128x20x1.lib)
+**ERROR: (TECHLIB-704):	The voltage_map attribute with name 'VDD' referenced by the pg_pin 'vdd' in the cell 'sram_x128x20x1', is absent in the library. The required voltage_map group needs to be added. This pg_pin is ignored. Related low power constructs referencing this pg_pin may not be read correctly. (File /home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x128x20x1/sram_x128x20x1.lib, Line 89)
+**ERROR: (TECHLIB-704):	The voltage_map attribute with name 'VSS' referenced by the pg_pin 'vss' in the cell 'sram_x128x20x1', is absent in the library. The required voltage_map group needs to be added. This pg_pin is ignored. Related low power constructs referencing this pg_pin may not be read correctly. (File /home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x128x20x1/sram_x128x20x1.lib, Line 94)
+**WARN: (TECHLIB-302):	No function defined for cell 'sram_x128x20x1'. The cell will only be used for analysis. (File /home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x128x20x1/sram_x128x20x1.lib)
+Read 1 cells in library 'sram_x128x20x1_estimated' 
+Reading libset_ff timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_FF_ccs_211120.lib' ...
+**WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_FF_ccs_211120.lib, Line 46726)
+**WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_FF_ccs_211120.lib, Line 75682)
+Read 56 cells in library 'asap7sc7p5t_SIMPLE_RVT_FF_ccs_211120' 
+Reading libset_ff timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_INVBUF_RVT_FF_ccs_220122.lib' ...
+Read 37 cells in library 'asap7sc7p5t_INVBUF_RVT_FF_ccs_211120' 
+Reading libset_ff timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_AO_RVT_FF_ccs_211120.lib' ...
+Read 42 cells in library 'asap7sc7p5t_AO_RVT_FF_ccs_211120' 
+Reading libset_ff timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_OA_RVT_FF_ccs_211120.lib' ...
+Read 34 cells in library 'asap7sc7p5t_OA_RVT_FF_ccs_211120' 
+Reading libset_ff timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SEQ_RVT_FF_ccs_220123.lib' ...
+Read 33 cells in library 'asap7sc7p5t_SEQ_RVT_FF_ccs_220123' 
+Reading libset_ff timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_LVT_FF_ccs_211120.lib' ...
+**WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_LVT_FF_ccs_211120.lib, Line 46704)
+**WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_LVT_FF_ccs_211120.lib, Line 75658)
+Read 56 cells in library 'asap7sc7p5t_SIMPLE_LVT_FF_ccs_211120' 
+Reading libset_ff timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_INVBUF_LVT_FF_ccs_220122.lib' ...
+Read 37 cells in library 'asap7sc7p5t_INVBUF_LVT_FF_ccs_211120' 
+Reading libset_ff timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_AO_LVT_FF_ccs_211120.lib' ...
+Read 42 cells in library 'asap7sc7p5t_AO_LVT_FF_ccs_211120' 
+Reading libset_ff timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_OA_LVT_FF_ccs_211120.lib' ...
+Read 34 cells in library 'asap7sc7p5t_OA_LVT_FF_ccs_211120' 
+Reading libset_ff timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SEQ_LVT_FF_ccs_220123.lib' ...
+Read 33 cells in library 'asap7sc7p5t_SEQ_LVT_FF_ccs_220123' 
+*** End library_loading (cpu=0.44min, real=0.45min, mem=543.1M, fe_cpu=0.70min, fe_real=1.07min, fe_mem=2312.6M) ***
+% Begin Load netlist data ... (date=12/05 00:25:52, mem=1816.0M)
+*** Begin netlist parsing (mem=2312.6M) ***
+**WARN: (IMPVL-159):	Pin 'vdd' of cell 'sram_x256x32x1' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'vss' of cell 'sram_x256x32x1' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'vdd' of cell 'sram_x128x20x1' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'vss' of cell 'sram_x128x20x1' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+Created 406 new cells from 22 timing libraries.
+Reading netlist ...
+Backslashed names will retain backslash and a trailing blank character.
+Reading verilogBinary netlist '/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/vbin/top_soc.v.bin'
+
+*** Memory Usage v#2 (Current mem = 2312.602M, initial mem = 839.699M) ***
+*** End netlist parsing (cpu=0:00:00.2, real=0:00:00.0, mem=2312.6M) ***
+% End Load netlist data ... (date=12/05 00:25:52, total cpu=0:00:00.3, real=0:00:00.0, peak res=1952.1M, current mem=1952.1M)
+Set top cell to top_soc.
+Hooked 810 DB cells to tlib cells.
+Starting recursive module instantiation check.
+No recursion found.
+Building hierarchical netlist for Cell top_soc ...
+***** UseNewTieNetMode *****.
+*** Netlist is unique.
+Set DBUPerIGU to techSite asap7sc7p5t width 54.
+** info: there are 4695 modules.
+** info: there are 157675 stdCell insts.
+** info: there are 157675 stdCell insts with at least one signal pin.
+** info: there are 84 macros.
+
+*** Memory Usage v#2 (Current mem = 2336.613M, initial mem = 839.699M) ***
+*info: set bottom ioPad orient R0
+
+Honor LEF defined pitches for advanced node
+Start create_tracks
+##  Process: 7             (User Set)               
+##     Node: (not set)                           
+
+##  Check design process and node:  
+##  Design tech node is not set.
+
+Applying the recommended capacitance filtering threshold values for 7nm process node: total_c_th=0, relative_c_th=1 and coupling_c_th=0.1.
+	These values will be used by all post-route extraction engines, including TQuantus, IQuantus and Quantus QRC extraction.
+	Capacitance filtering mode(-capFilterMode option of the setExtractRCMode) is 'relAndCoup' for all engines.
+	The accuracy mode for postRoute effortLevel low extraction will be set to 'high'.
+	Default value for EffortLevel(-effortLevel option of the setExtractRCMode) in postRoute extraction mode will be 'medium' if Quantus QRC technology file is specified else 'low'.
+**WARN: (IMPOPT-3602):	The specified path group name reg2reg is not defined.
+Type 'man IMPOPT-3602' for more detail.
+Effort level <high> specified for reg2reg path_group
+Slack adjustment of -0 applied on reg2reg path_group
+**WARN: (IMPOPT-3602):	The specified path group name reg2cgate is not defined.
+Type 'man IMPOPT-3602' for more detail.
+Effort level <high> specified for reg2cgate path_group
+Slack adjustment of -0 applied on reg2cgate path_group
+**WARN: (IMPOPT-3602):	The specified path group name cg_enable_group_CLK_UART1 is not defined.
+Type 'man IMPOPT-3602' for more detail.
+Slack adjustment of -0 applied on cg_enable_group_CLK_UART1 path_group
+**WARN: (IMPOPT-3602):	The specified path group name cg_enable_group_CLK_UART is not defined.
+Type 'man IMPOPT-3602' for more detail.
+Slack adjustment of -0 applied on cg_enable_group_CLK_UART path_group
+**WARN: (IMPOPT-3602):	The specified path group name cg_enable_group_CLK_TIM1 is not defined.
+Type 'man IMPOPT-3602' for more detail.
+Slack adjustment of -0 applied on cg_enable_group_CLK_TIM1 path_group
+**WARN: (IMPOPT-3602):	The specified path group name cg_enable_group_CLK_TIM0 is not defined.
+Type 'man IMPOPT-3602' for more detail.
+Slack adjustment of -0 applied on cg_enable_group_CLK_TIM0 path_group
+**WARN: (IMPOPT-3602):	The specified path group name cg_enable_group_CLK_TCK is not defined.
+Type 'man IMPOPT-3602' for more detail.
+Slack adjustment of -0 applied on cg_enable_group_CLK_TCK path_group
+**WARN: (IMPOPT-3602):	The specified path group name cg_enable_group_CLK_SYS is not defined.
+Type 'man IMPOPT-3602' for more detail.
+Slack adjustment of -0 applied on cg_enable_group_CLK_SYS path_group
+**WARN: (IMPOPT-3602):	The specified path group name cg_enable_group_CLK_SPI is not defined.
+Type 'man IMPOPT-3602' for more detail.
+Slack adjustment of -0 applied on cg_enable_group_CLK_SPI path_group
+**WARN: (IMPOPT-3602):	The specified path group name cg_enable_group_CLK_PWM is not defined.
+Type 'man IMPOPT-3602' for more detail.
+Slack adjustment of -0 applied on cg_enable_group_CLK_PWM path_group
+**WARN: (IMPOPT-3602):	The specified path group name cg_enable_group_CLK_I2C is not defined.
+Type 'man IMPOPT-3602' for more detail.
+Slack adjustment of -0 applied on cg_enable_group_CLK_I2C path_group
+**WARN: (IMPOPT-3602):	The specified path group name cg_enable_group_CLK_GPIO is not defined.
+Type 'man IMPOPT-3602' for more detail.
+Slack adjustment of -0 applied on cg_enable_group_CLK_GPIO path_group
+**WARN: (IMPOPT-3602):	The specified path group name cg_enable_group_CLK_DBG is not defined.
+Type 'man IMPOPT-3602' for more detail.
+Slack adjustment of -0 applied on cg_enable_group_CLK_DBG path_group
+**WARN: (IMPOPT-3602):	The specified path group name cg_enable_group_CLK_CPU is not defined.
+Type 'man IMPOPT-3602' for more detail.
+Slack adjustment of -0 applied on cg_enable_group_CLK_CPU path_group
+**WARN: (IMPOPT-3602):	The specified path group name cg_enable_group_CLK_CORDIC is not defined.
+Type 'man IMPOPT-3602' for more detail.
+Slack adjustment of -0 applied on cg_enable_group_CLK_CORDIC path_group
+**WARN: (IMPOPT-3602):	The specified path group name cg_enable_group_CLK_ASCON is not defined.
+Type 'man IMPOPT-3602' for more detail.
+Slack adjustment of -0 applied on cg_enable_group_CLK_ASCON path_group
+**WARN: (IMPOPT-3602):	The specified path group name I2O is not defined.
+Type 'man IMPOPT-3602' for more detail.
+Slack adjustment of -0 applied on I2O path_group
+**WARN: (IMPOPT-3602):	The specified path group name I2C is not defined.
+Type 'man IMPOPT-3602' for more detail.
+Slack adjustment of -0 applied on I2C path_group
+**WARN: (IMPOPT-3602):	The specified path group name C2O is not defined.
+Type 'man IMPOPT-3602' for more detail.
+Slack adjustment of -0 applied on C2O path_group
+**WARN: (IMPTCM-77):	Option "-drouteStartIteration" for command setNanoRouteMode is obsolete and will be removed in a future release. The obsolete option still works in this release but to avoid this warning and to ensure compatibility with future releases, remove the obsolete option from your script.
+
+viaInitial starts at Sat Dec  5 00:25:53 2026
+viaInitial ends at Sat Dec  5 00:25:53 2026
+Setting -viarule_preference to default order. ViaGen will consider via rule priority based on the order of appearance in the technology file.
+AAE_INFO: switching setDelayCal -siAware from false to true ...
+AAE_INFO: The setting is changed from false to true in setDelayCalMode -SIAware
+addStripe will not allow jog to connect padcore ring and block ring.
+
+Stripes will use preferred direction when jogging to make connections.
+Change floorplan default-technical-site to 'asap7sc7p5t'.
+*Info: initialize multi-corner CTS.
+Reading libset_tt timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_TT_ccs_211120.lib' ...
+**WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_TT_ccs_211120.lib, Line 46726)
+**WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_TT_ccs_211120.lib, Line 75682)
+Read 56 cells in library 'asap7sc7p5t_SIMPLE_RVT_TT_ccs_211120' 
+Reading libset_tt timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_INVBUF_RVT_TT_ccs_220122.lib' ...
+Read 37 cells in library 'asap7sc7p5t_INVBUF_RVT_TT_ccs_211120' 
+Reading libset_tt timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_AO_RVT_TT_ccs_211120.lib' ...
+Read 42 cells in library 'asap7sc7p5t_AO_RVT_TT_ccs_211120' 
+Reading libset_tt timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_OA_RVT_TT_ccs_211120.lib' ...
+Read 34 cells in library 'asap7sc7p5t_OA_RVT_TT_ccs_211120' 
+Reading libset_tt timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SEQ_RVT_TT_ccs_220123.lib' ...
+Read 33 cells in library 'asap7sc7p5t_SEQ_RVT_TT_ccs_220123' 
+Reading libset_tt timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_LVT_TT_ccs_211120.lib' ...
+**WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_LVT_TT_ccs_211120.lib, Line 46726)
+**WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_LVT_TT_ccs_211120.lib, Line 75682)
+Read 56 cells in library 'asap7sc7p5t_SIMPLE_LVT_TT_ccs_211120' 
+Reading libset_tt timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_INVBUF_LVT_TT_ccs_220122.lib' ...
+Read 37 cells in library 'asap7sc7p5t_INVBUF_LVT_TT_ccs_211120' 
+Reading libset_tt timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_AO_LVT_TT_ccs_211120.lib' ...
+Read 42 cells in library 'asap7sc7p5t_AO_LVT_TT_ccs_211120' 
+Reading libset_tt timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_OA_LVT_TT_ccs_211120.lib' ...
+Read 34 cells in library 'asap7sc7p5t_OA_LVT_TT_ccs_211120' 
+Reading libset_tt timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SEQ_LVT_TT_ccs_220123.lib' ...
+Read 33 cells in library 'asap7sc7p5t_SEQ_LVT_TT_ccs_220123' 
+Total number of combinational cells: 338
+Total number of sequential cells: 66
+Total number of tristate cells: 0
+Total number of level shifter cells: 0
+Total number of power gating cells: 0
+Total number of isolation cells: 0
+Total number of power switch cells: 0
+Total number of pulse generator cells: 0
+Total number of always on buffers: 0
+Total number of retention cells: 0
+Total number of physical cells: 0
+List of usable buffers: BUFx10_ASAP7_75t_L BUFx12_ASAP7_75t_L BUFx12f_ASAP7_75t_L BUFx16f_ASAP7_75t_L BUFx24_ASAP7_75t_L BUFx2_ASAP7_75t_L BUFx3_ASAP7_75t_L BUFx4_ASAP7_75t_L BUFx5_ASAP7_75t_L BUFx4f_ASAP7_75t_L BUFx6f_ASAP7_75t_L BUFx8_ASAP7_75t_L HB1xp67_ASAP7_75t_L HB2xp67_ASAP7_75t_L BUFx10_ASAP7_75t_R BUFx12_ASAP7_75t_R BUFx12f_ASAP7_75t_R BUFx16f_ASAP7_75t_R BUFx2_ASAP7_75t_R BUFx3_ASAP7_75t_R BUFx5_ASAP7_75t_R BUFx4f_ASAP7_75t_R BUFx6f_ASAP7_75t_R BUFx8_ASAP7_75t_R HB1xp67_ASAP7_75t_R
+Total number of usable buffers: 25
+List of unusable buffers:
+Total number of unusable buffers: 0
+List of usable inverters: CKINVDCx10_ASAP7_75t_L CKINVDCx12_ASAP7_75t_L CKINVDCx11_ASAP7_75t_L CKINVDCx14_ASAP7_75t_L CKINVDCx16_ASAP7_75t_L CKINVDCx20_ASAP7_75t_L CKINVDCx8_ASAP7_75t_L CKINVDCx5p33_ASAP7_75t_L CKINVDCx6p67_ASAP7_75t_L CKINVDCx9p33_ASAP7_75t_L INVx11_ASAP7_75t_L INVx13_ASAP7_75t_L INVx1_ASAP7_75t_L INVx2_ASAP7_75t_L INVx3_ASAP7_75t_L INVx4_ASAP7_75t_L INVx5_ASAP7_75t_L INVx6_ASAP7_75t_L INVx8_ASAP7_75t_L INVxp67_ASAP7_75t_L INVxp33_ASAP7_75t_L CKINVDCx10_ASAP7_75t_R CKINVDCx12_ASAP7_75t_R CKINVDCx11_ASAP7_75t_R CKINVDCx14_ASAP7_75t_R CKINVDCx16_ASAP7_75t_R CKINVDCx20_ASAP7_75t_R CKINVDCx8_ASAP7_75t_R CKINVDCx5p33_ASAP7_75t_R CKINVDCx6p67_ASAP7_75t_R CKINVDCx9p33_ASAP7_75t_R INVx11_ASAP7_75t_R INVx13_ASAP7_75t_R INVx1_ASAP7_75t_R INVx2_ASAP7_75t_R INVx3_ASAP7_75t_R INVx4_ASAP7_75t_R INVx5_ASAP7_75t_R INVx6_ASAP7_75t_R INVx8_ASAP7_75t_R INVxp67_ASAP7_75t_R INVxp33_ASAP7_75t_R
+Total number of usable inverters: 42
+List of unusable inverters:
+Total number of unusable inverters: 0
+List of identified usable delay cells: HB3xp67_ASAP7_75t_L HB4xp67_ASAP7_75t_L BUFx24_ASAP7_75t_R BUFx4_ASAP7_75t_R HB2xp67_ASAP7_75t_R HB3xp67_ASAP7_75t_R HB4xp67_ASAP7_75t_R
+Total number of identified usable delay cells: 7
+List of identified unusable delay cells:
+Total number of identified unusable delay cells: 0
+Reading floorplan file - /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/top_soc.fp.gz (mem = 2690.7M).
+% Begin Load floorplan data ... (date=12/05 00:26:06, mem=2201.2M)
+*info: reset 177806 existing net BottomPreferredLayer and AvoidDetour
+Deleting old partition specification.
+Set FPlanBox to (0 0 576396 416448)
+ ... processed partition successfully.
+Reading binary special route file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/top_soc.fp.spr.gz (Created by Innovus v23.14-s088_1 on Fri Dec  4 02:12:05 2026, version: 1)
+Convert 0 swires and 0 svias from compressed groups
+3452 swires and 161386 svias were compressed
+3446 swires and 17356 svias were decompressed from small or sparse groups
+Ending "Read special route file" (total cpu=0:00:01.9, real=0:00:02.0, peak res=2626.7M, current mem=2626.7M)
+There are 3775 nets with weight being set
+There are 3831 nets with bottomPreferredRoutingLayer being set
+There are 3775 nets with avoidDetour being set
+Extracting standard cell pins and blockage ...... 
+Pin and blockage extraction finished
+% End Load floorplan data ... (date=12/05 00:26:08, total cpu=0:00:02.1, real=0:00:02.0, peak res=2626.7M, current mem=2623.6M)
+Reading congestion map file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/top_soc.route.congmap.gz ...
+Suppress "**WARN ..." messages.
+Un-suppress "**WARN ..." messages.
+% Begin Load SymbolTable ... (date=12/05 00:26:08, mem=2651.9M)
+% End Load SymbolTable ... (date=12/05 00:26:10, total cpu=0:00:01.1, real=0:00:02.0, peak res=2817.7M, current mem=2817.7M)
+Loading place ...
+% Begin Load placement data ... (date=12/05 00:26:10, mem=2817.7M)
+Reading placement file - /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/top_soc.place.gz.
+** Reading stdCellPlacement_binary (Created by Innovus v23.14-s088_1 on Fri Dec  4 02:12:04 2026, version# 2) ...
+Read Views for adaptive view pruning ...
+Read 1 views from Binary DB for adaptive view pruning
+view_ss
+*** applyConnectGlobalNets disabled.
+*** Completed restorePlace (cpu=0:00:05.1 real=0:00:05.0 mem=3707.6M) ***
+Total net length = 1.181e+06 (5.689e+05 6.117e+05) (ext = 1.615e+04)
+% End Load placement data ... (date=12/05 00:26:15, total cpu=0:00:05.1, real=0:00:05.0, peak res=3428.6M, current mem=3427.5M)
+Reading PG file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/top_soc.pg.gz, version#2, (Created by Innovus v23.14-s088_1 on       Fri Dec  4 02:12:04 2026)
+*** Completed restorePGFile (cpu=0:00:00.4 real=0:00:00.0 mem=3746.6M) ***
+% Begin Load routing data ... (date=12/05 00:26:15, mem=3470.8M)
+Reading routing file - /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/top_soc.route.gz.
+Reading Innovus routing data (Created by Innovus v23.14-s088_1 on Fri Dec  4 02:12:04 2026 Format: 23.1) ...
+*** Total 161205 nets are successfully restored.
+*** Completed restoreRoute (cpu=0:00:01.0 real=0:00:01.0 mem=3920.6M) ***
+% End Load routing data ... (date=12/05 00:26:16, total cpu=0:00:01.1, real=0:00:02.0, peak res=3647.7M, current mem=3647.7M)
+Loading Drc markers ...
+... 1361 markers are loaded ...
+... 0 geometry drc markers are loaded ...
+... 0 antenna drc markers are loaded ...
+TAT_INFO: ::restoreCongMap REAL = 0 : CPU = 0 : MEM = 0.
+Reading property file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/top_soc.prop
+*** Completed restoreProperty (cpu=0:00:00.5 real=0:00:00.0 mem=3930.6M) ***
+Reading dirtyarea snapshot file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/top_soc.db.da.gz (Create by Innovus v23.14-s088_1 on Fri Dec  4 02:12:07 2026, version: 7).
+Loading preRoute extraction data from directory '/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/extraction/' ...
+Extraction setup Started for TopCell top_soc 
+Initializing multi-corner RC extraction with 3 active RC Corners ...
+Generating auto layer map file.
+Importing multi-corner technology file(s) for preRoute extraction...
+/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/libs/mmmc/rc_typ/qrcTechFile_typ03_unscaledV02
+Generating auto layer map file.
+
+Completed (cpu: 0:00:06.8 real: 0:00:29.0)
+Set Shrink Factor to 1.00000
+Summary of Active RC-Corners : 
+ 
+ Analysis View: view_ss
+    RC-Corner Name        : rc_ss
+    RC-Corner Index       : 0
+    RC-Corner Temperature : 100 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PreRoute Res Factor         : 1
+    RC-Corner PreRoute Cap Factor         : 1
+    RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+    RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+    RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+    RC-Corner PreRoute Clock Res Factor   : 1	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 	[Derived from postRoute_cap (effortLevel medium)]
+    RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 	[Derived from postRoute_res (effortLevel medium)]
+    RC-Corner PostRoute Clock coupling capacitance Factor : 1 {1 1 1} 	[Derived from postRoute_xcap (effortLevel medium)]
+    RC-Corner Technology file: '/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/libs/mmmc/rc_typ/qrcTechFile_typ03_unscaledV02'
+ 
+ Analysis View: view_tt
+    RC-Corner Name        : rc_typ
+    RC-Corner Index       : 1
+    RC-Corner Temperature : 25 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PreRoute Res Factor         : 1
+    RC-Corner PreRoute Cap Factor         : 1
+    RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+    RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+    RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+    RC-Corner PreRoute Clock Res Factor   : 1	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 	[Derived from postRoute_cap (effortLevel medium)]
+    RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 	[Derived from postRoute_res (effortLevel medium)]
+    RC-Corner PostRoute Clock coupling capacitance Factor : 1 {1 1 1} 	[Derived from postRoute_xcap (effortLevel medium)]
+    RC-Corner Technology file: '/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/libs/mmmc/rc_typ/qrcTechFile_typ03_unscaledV02'
+ 
+ Analysis View: view_ff
+    RC-Corner Name        : rc_ff
+    RC-Corner Index       : 2
+    RC-Corner Temperature : 0 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PreRoute Res Factor         : 1
+    RC-Corner PreRoute Cap Factor         : 1
+    RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+    RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+    RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+    RC-Corner PreRoute Clock Res Factor   : 1	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 	[Derived from postRoute_cap (effortLevel medium)]
+    RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 	[Derived from postRoute_res (effortLevel medium)]
+    RC-Corner PostRoute Clock coupling capacitance Factor : 1 {1 1 1} 	[Derived from postRoute_xcap (effortLevel medium)]
+    RC-Corner Technology file: '/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/libs/mmmc/rc_typ/qrcTechFile_typ03_unscaledV02'
+Initializing multi-corner resistance tables ...
+Default value for postRoute extraction mode's effortLevel (-effortLevel option of setExtractRCMode) changed to 'medium'.
+% Begin Loading timing constraints ... (date=12/05 00:26:51, mem=274.9M)
+Reading timing constraints file '/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/mmmc/modes/mode_func/mode_func.sdc' ...
+Current (total cpu=0:01:19, real=0:02:06, peak res=3855.9M, current mem=1211.0M)
+top_soc
+**WARN: (TCLCMD-1531):	'create_generated_clock' has been applied on hierarchical pin 'cg_cpu/clk_out' (File /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/mmmc/modes/mode_func/mode_func.sdc, Line 28).
+
+**WARN: (TCLCMD-1531):	'create_generated_clock' has been applied on hierarchical pin 'cg_dbg/clk_out' (File /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/mmmc/modes/mode_func/mode_func.sdc, Line 29).
+
+**WARN: (TCLCMD-1531):	'create_generated_clock' has been applied on hierarchical pin 'cg_pwm/clk_out' (File /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/mmmc/modes/mode_func/mode_func.sdc, Line 30).
+
+**WARN: (TCLCMD-1531):	'create_generated_clock' has been applied on hierarchical pin 'cg_gpio/clk_out' (File /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/mmmc/modes/mode_func/mode_func.sdc, Line 31).
+
+**WARN: (TCLCMD-1531):	'create_generated_clock' has been applied on hierarchical pin 'cg_cordic/clk_out' (File /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/mmmc/modes/mode_func/mode_func.sdc, Line 32).
+
+**WARN: (TCLCMD-1531):	'create_generated_clock' has been applied on hierarchical pin 'cg_ascon/clk_out' (File /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/mmmc/modes/mode_func/mode_func.sdc, Line 33).
+
+**WARN: (TCLCMD-1531):	'create_generated_clock' has been applied on hierarchical pin 'cg_uart/clk_out' (File /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/mmmc/modes/mode_func/mode_func.sdc, Line 34).
+
+**WARN: (TCLCMD-1531):	'create_generated_clock' has been applied on hierarchical pin 'cg_spi/clk_out' (File /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/mmmc/modes/mode_func/mode_func.sdc, Line 35).
+
+**WARN: (TCLCMD-1531):	'create_generated_clock' has been applied on hierarchical pin 'cg_i2c/clk_out' (File /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/mmmc/modes/mode_func/mode_func.sdc, Line 36).
+
+**WARN: (TCLCMD-1531):	'create_generated_clock' has been applied on hierarchical pin 'cg_uart1/clk_out' (File /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/mmmc/modes/mode_func/mode_func.sdc, Line 37).
+
+**WARN: (TCLCMD-1531):	'create_generated_clock' has been applied on hierarchical pin 'cg_tim0/clk_out' (File /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/mmmc/modes/mode_func/mode_func.sdc, Line 38).
+
+**WARN: (TCLCMD-1531):	'create_generated_clock' has been applied on hierarchical pin 'cg_tim1/clk_out' (File /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/mmmc/modes/mode_func/mode_func.sdc, Line 39).
+
+------------------------------------------------------------------------------------
+CONSTRAINT READING SUMMARY                                                          
+------------------------------------------------------------------------------------
+Constraint                                        | Success        | Fail           
+------------------------------------------------------------------------------------
+set_max_delay                                     | 2              | 0              
+set_clock_uncertainty                             | 30             | 0              
+set_input_delay                                   | 110            | 0              
+set_load                                          | 230            | 0              
+set_input_transition                              | 114            | 0              
+current_design                                    | 1              | 0              
+set_output_delay                                  | 228            | 0              
+set_clock_gating_check                            | 26             | 0              
+create_clock                                      | 2              | 0              
+get_clocks                                        | 453            | 0              
+get_ports                                         | 702            | 0              
+get_cells                                         | 257            | 0              
+get_lib_pins                                      | 52             | 0              
+set_false_path                                    | 4              | 0              
+set_max_transition                                | 31             | 0              
+set_clock_transition                              | 8              | 0              
+create_generated_clock                            | 13             | 0              
+set_propagated_clock                              | 30             | 0              
+get_pins                                          | 2681           | 0              
+get_designs                                       | 2              | 0              
+set_max_fanout                                    | 2693           | 0              
+set_disable_timing                                | 257            | 0              
+------------------------------------------------------------------------------------
+Number of path exceptions in the constraint file = 10
+INFO (CTE): Reading of timing constraints file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/mmmc/modes/mode_func/mode_func.sdc completed, with 12 WARNING
+Ending "Constraint file reading stats" (total cpu=0:00:00.3, real=0:00:00.0, peak res=1282.5M, current mem=1282.5M)
+Current (total cpu=0:01:19, real=0:02:06, peak res=3855.9M, current mem=1282.5M)
+Reading latency file '/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/mmmc/views/view_ss/latency.sdc' ...
+Reading latency file '/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/mmmc/views/view_tt/latency.sdc' ...
+Reading latency file '/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/mmmc/views/view_ff/latency.sdc' ...
+% End Loading timing constraints ... (date=12/05 00:26:55, total cpu=0:00:01.7, real=0:00:04.0, peak res=1284.5M, current mem=1284.5M)
+Loading path group file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/mmmc/pathgroup.sdc ...
+Current (total cpu=0:01:19, real=0:02:07, peak res=3855.9M, current mem=1285.5M)
+------------------------------------------------------------------------------------
+CONSTRAINT READING SUMMARY                                                          
+------------------------------------------------------------------------------------
+Constraint                                        | Success        | Fail           
+------------------------------------------------------------------------------------
+group_path                                        | 19             | 0              
+get_ports                                         | 4              | 0              
+get_pins                                          | 2372           | 0              
+------------------------------------------------------------------------------------
+INFO (CTE): Constraints read successfully.
+Ending "Constraint file reading stats" (total cpu=0:00:00.7, real=0:00:01.0, peak res=1338.5M, current mem=1338.5M)
+Current (total cpu=0:01:20, real=0:02:08, peak res=3855.9M, current mem=1338.5M)
+view_ss view_tt view_ff
+dc_ss dc_tt dc_ff
+Loading timing derate file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/mmmc/delayCorner/dc_ss/timingderate.sdc ...
+Current (total cpu=0:01:20, real=0:02:08, peak res=3855.9M, current mem=1339.5M)
+------------------------------------------------------------------------------------
+CONSTRAINT READING SUMMARY                                                          
+------------------------------------------------------------------------------------
+Constraint                                        | Success        | Fail           
+------------------------------------------------------------------------------------
+set_timing_derate                                 | 168            | 0              
+get_cells                                         | 168            | 0              
+------------------------------------------------------------------------------------
+INFO (CTE): Constraints read successfully.
+Ending "Constraint file reading stats" (total cpu=0:00:00.1, real=0:00:00.0, peak res=1342.1M, current mem=1342.1M)
+Current (total cpu=0:01:21, real=0:02:08, peak res=3855.9M, current mem=1342.1M)
+Loading timing derate file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/mmmc/delayCorner/dc_ff/timingderate.sdc ...
+Current (total cpu=0:01:21, real=0:02:08, peak res=3855.9M, current mem=1342.1M)
+------------------------------------------------------------------------------------
+CONSTRAINT READING SUMMARY                                                          
+------------------------------------------------------------------------------------
+Constraint                                        | Success        | Fail           
+------------------------------------------------------------------------------------
+get_lib_cells                                     | 56             | 0              
+set_timing_derate                                 | 224            | 0              
+get_cells                                         | 168            | 0              
+------------------------------------------------------------------------------------
+INFO (CTE): Constraints read successfully.
+Ending "Constraint file reading stats" (total cpu=0:00:00.1, real=0:00:00.0, peak res=1344.6M, current mem=1344.6M)
+Current (total cpu=0:01:21, real=0:02:08, peak res=3855.9M, current mem=1344.6M)
+dc_ss dc_tt dc_ff
+Start generating vias ..
+Extracting standard cell pins and blockage ...... 
+Pin and blockage extraction finished
+Via generation completed successfully.
+Generating auto layer map file.
+Initializing preRoute extraction patterns for new vias...
+Generating auto layer map file.
+
+Completed (cpu: 0:00:00.4 real: 0:00:01.0)
+% Begin Load power constraints ... (date=12/05 00:26:58, mem=1395.8M)
+'set_default_switching_activity' finished successfully.
+% End Load power constraints ... (date=12/05 00:26:58, total cpu=0:00:00.1, real=0:00:00.0, peak res=1401.6M, current mem=1401.6M)
+% Begin load AAE data ... (date=12/05 00:26:58, mem=1402.0M)
+**WARN: (IMPESI-3505):	setDelayCalMode -eng_enablePrePlacedFlow false (default=false) will be obsoleted along with its sgs2set equivalent.  This parameter will continue to be supported in the current release, but will be removed in the next major release of the software.
+AAE DB initialization (MEM=1472.218750 CPU=0:00:00.1 REAL=0:00:00.0) 
+% End load AAE data ... (date=12/05 00:26:58, total cpu=0:00:00.4, real=0:00:01.0, peak res=1473.2M, current mem=1473.2M)
+Restoring CCOpt config...
+  Extracting original clock gating for CLK_TCK...
+    clock_tree CLK_TCK contains 136 sinks and 6 clock gates.
+  Extracting original clock gating for CLK_TCK done.
+  Extracting original clock gating for CLK_SYS...
+    clock_tree CLK_SYS contains 36846 sinks and 1731 clock gates.
+  Extracting original clock gating for CLK_SYS done.
+  Extracting original clock gating for CLK_SYS_generator_for_CLK_CORDIC<1>...
+    clock_tree CLK_SYS_generator_for_CLK_CORDIC<1> contains 362 sinks and 8 clock gates.
+  Extracting original clock gating for CLK_SYS_generator_for_CLK_CORDIC<1> done.
+  Found 1 generator input for clock tree CLK_SYS_generator_for_CLK_CORDIC<1>.
+  Extracting original clock gating for CLK_SYS_generator_for_CLK_UART1<1>...
+    clock_tree CLK_SYS_generator_for_CLK_UART1<1> contains 439 sinks and 48 clock gates.
+  Extracting original clock gating for CLK_SYS_generator_for_CLK_UART1<1> done.
+  Found 1 generator input for clock tree CLK_SYS_generator_for_CLK_UART1<1>.
+  Extracting original clock gating for CLK_SYS_generator_for_CLK_UART<1>...
+    clock_tree CLK_SYS_generator_for_CLK_UART<1> contains 439 sinks and 48 clock gates.
+  Extracting original clock gating for CLK_SYS_generator_for_CLK_UART<1> done.
+  Found 1 generator input for clock tree CLK_SYS_generator_for_CLK_UART<1>.
+  Extracting original clock gating for CLK_SYS_generator_for_CLK_TIM1<1>...
+    clock_tree CLK_SYS_generator_for_CLK_TIM1<1> contains 346 sinks and 12 clock gates.
+  Extracting original clock gating for CLK_SYS_generator_for_CLK_TIM1<1> done.
+  Found 1 generator input for clock tree CLK_SYS_generator_for_CLK_TIM1<1>.
+  Extracting original clock gating for CLK_SYS_generator_for_CLK_TIM0<1>...
+    clock_tree CLK_SYS_generator_for_CLK_TIM0<1> contains 346 sinks and 12 clock gates.
+  Extracting original clock gating for CLK_SYS_generator_for_CLK_TIM0<1> done.
+  Found 1 generator input for clock tree CLK_SYS_generator_for_CLK_TIM0<1>.
+  Extracting original clock gating for CLK_SYS_generator_for_CLK_SPI<1>...
+    clock_tree CLK_SYS_generator_for_CLK_SPI<1> contains 410 sinks and 45 clock gates.
+  Extracting original clock gating for CLK_SYS_generator_for_CLK_SPI<1> done.
+  Found 1 generator input for clock tree CLK_SYS_generator_for_CLK_SPI<1>.
+  Extracting original clock gating for CLK_SYS_generator_for_CLK_PWM<1>...
+    clock_tree CLK_SYS_generator_for_CLK_PWM<1> contains 163 sinks and 4 clock gates.
+  Extracting original clock gating for CLK_SYS_generator_for_CLK_PWM<1> done.
+  Found 1 generator input for clock tree CLK_SYS_generator_for_CLK_PWM<1>.
+  Extracting original clock gating for CLK_SYS_generator_for_CLK_I2C<1>...
+    clock_tree CLK_SYS_generator_for_CLK_I2C<1> contains 375 sinks and 45 clock gates.
+  Extracting original clock gating for CLK_SYS_generator_for_CLK_I2C<1> done.
+  Found 1 generator input for clock tree CLK_SYS_generator_for_CLK_I2C<1>.
+  Extracting original clock gating for CLK_SYS_generator_for_CLK_GPIO<1>...
+    clock_tree CLK_SYS_generator_for_CLK_GPIO<1> contains 354 sinks and 7 clock gates.
+  Extracting original clock gating for CLK_SYS_generator_for_CLK_GPIO<1> done.
+  Found 1 generator input for clock tree CLK_SYS_generator_for_CLK_GPIO<1>.
+  Extracting original clock gating for CLK_SYS_generator_for_CLK_DBG<1>...
+    clock_tree CLK_SYS_generator_for_CLK_DBG<1> contains 453 sinks and 17 clock gates.
+  Extracting original clock gating for CLK_SYS_generator_for_CLK_DBG<1> done.
+  Found 1 generator input for clock tree CLK_SYS_generator_for_CLK_DBG<1>.
+  Extracting original clock gating for CLK_SYS_generator_for_CLK_CPU<1>...
+    clock_tree CLK_SYS_generator_for_CLK_CPU<1> contains 8755 sinks and 149 clock gates.
+  Extracting original clock gating for CLK_SYS_generator_for_CLK_CPU<1> done.
+  Found 1 generator input for clock tree CLK_SYS_generator_for_CLK_CPU<1>.
+  Extracting original clock gating for CLK_SYS_generator_for_CLK_ASCON<1>...
+    clock_tree CLK_SYS_generator_for_CLK_ASCON<1> contains 1779 sinks and 32 clock gates.
+  Extracting original clock gating for CLK_SYS_generator_for_CLK_ASCON<1> done.
+  Found 1 generator input for clock tree CLK_SYS_generator_for_CLK_ASCON<1>.
+  The skew group CLK_ASCON/mode_func was created. It contains 1779 sinks and 1 sources.
+  The skew group CLK_CORDIC/mode_func was created. It contains 362 sinks and 1 sources.
+  The skew group CLK_CPU/mode_func was created. It contains 8755 sinks and 1 sources.
+  The skew group CLK_DBG/mode_func was created. It contains 453 sinks and 1 sources.
+  The skew group CLK_GPIO/mode_func was created. It contains 354 sinks and 1 sources.
+  The skew group CLK_I2C/mode_func was created. It contains 375 sinks and 1 sources.
+  The skew group CLK_PWM/mode_func was created. It contains 163 sinks and 1 sources.
+  The skew group CLK_SPI/mode_func was created. It contains 410 sinks and 1 sources.
+  The skew group CLK_SYS/mode_func was created. It contains 36834 sinks and 1 sources.
+  The skew group CLK_TCK/mode_func was created. It contains 136 sinks and 1 sources.
+  The skew group CLK_TIM0/mode_func was created. It contains 346 sinks and 1 sources.
+  The skew group CLK_TIM1/mode_func was created. It contains 346 sinks and 1 sources.
+  The skew group CLK_UART/mode_func was created. It contains 439 sinks and 1 sources.
+  The skew group CLK_UART1/mode_func was created. It contains 439 sinks and 1 sources.
+  The skew group _clock_gen_CLK_SYS_en_latch_reg_01/mode_func was created. It contains 27 sinks and 1 sources.
+  The skew group _clock_gen_CLK_SYS_en_latch_reg_02/mode_func was created. It contains 27 sinks and 1 sources.
+  The skew group _clock_gen_CLK_SYS_en_latch_reg_03/mode_func was created. It contains 2 sinks and 1 sources.
+  The skew group _clock_gen_CLK_SYS_en_latch_reg_04/mode_func was created. It contains 6 sinks and 1 sources.
+  The skew group _clock_gen_CLK_SYS_en_latch_reg_05/mode_func was created. It contains 25 sinks and 1 sources.
+  The skew group _clock_gen_CLK_SYS_en_latch_reg_06/mode_func was created. It contains 25 sinks and 1 sources.
+  The skew group _clock_gen_CLK_SYS_en_latch_reg_07/mode_func was created. It contains 25 sinks and 1 sources.
+  The skew group _clock_gen_CLK_SYS_en_latch_reg_08/mode_func was created. It contains 25 sinks and 1 sources.
+  The skew group _clock_gen_CLK_SYS_en_latch_reg_09/mode_func was created. It contains 25 sinks and 1 sources.
+  The skew group _clock_gen_CLK_SYS_en_latch_reg_10/mode_func was created. It contains 25 sinks and 1 sources.
+  The skew group _clock_gen_CLK_SYS_en_latch_reg_11/mode_func was created. It contains 25 sinks and 1 sources.
+  The skew group _clock_gen_CLK_SYS_en_latch_reg_12/mode_func was created. It contains 25 sinks and 1 sources.
+  The skew group CLK_SYS/mode_func was created. It contains 36834 sinks and 1 sources.
+  The skew group CLK_TCK/mode_func was created. It contains 136 sinks and 1 sources.
+  The skew group _clock_gen_CLK_SYS_en_latch_reg_01/mode_func was created. It contains 27 sinks and 1 sources.
+  The skew group _clock_gen_CLK_SYS_en_latch_reg_02/mode_func was created. It contains 27 sinks and 1 sources.
+  The skew group _clock_gen_CLK_SYS_en_latch_reg_03/mode_func was created. It contains 2 sinks and 1 sources.
+  The skew group _clock_gen_CLK_SYS_en_latch_reg_04/mode_func was created. It contains 6 sinks and 1 sources.
+  The skew group _clock_gen_CLK_SYS_en_latch_reg_05/mode_func was created. It contains 25 sinks and 1 sources.
+  The skew group _clock_gen_CLK_SYS_en_latch_reg_06/mode_func was created. It contains 25 sinks and 1 sources.
+  The skew group _clock_gen_CLK_SYS_en_latch_reg_07/mode_func was created. It contains 25 sinks and 1 sources.
+  The skew group _clock_gen_CLK_SYS_en_latch_reg_08/mode_func was created. It contains 25 sinks and 1 sources.
+  The skew group _clock_gen_CLK_SYS_en_latch_reg_09/mode_func was created. It contains 25 sinks and 1 sources.
+  The skew group _clock_gen_CLK_SYS_en_latch_reg_10/mode_func was created. It contains 25 sinks and 1 sources.
+  The skew group _clock_gen_CLK_SYS_en_latch_reg_11/mode_func was created. It contains 25 sinks and 1 sources.
+  The skew group _clock_gen_CLK_SYS_en_latch_reg_12/mode_func was created. It contains 25 sinks and 1 sources.
+Restoring CCOpt config done.
+Total number of combinational cells: 338
+Total number of sequential cells: 66
+Total number of tristate cells: 0
+Total number of level shifter cells: 0
+Total number of power gating cells: 0
+Total number of isolation cells: 0
+Total number of power switch cells: 0
+Total number of pulse generator cells: 0
+Total number of always on buffers: 0
+Total number of retention cells: 0
+Total number of physical cells: 0
+List of usable buffers: BUFx10_ASAP7_75t_L BUFx12_ASAP7_75t_L BUFx12f_ASAP7_75t_L BUFx16f_ASAP7_75t_L BUFx24_ASAP7_75t_L BUFx2_ASAP7_75t_L BUFx3_ASAP7_75t_L BUFx4_ASAP7_75t_L BUFx5_ASAP7_75t_L BUFx4f_ASAP7_75t_L BUFx6f_ASAP7_75t_L BUFx8_ASAP7_75t_L HB1xp67_ASAP7_75t_L HB2xp67_ASAP7_75t_L BUFx10_ASAP7_75t_R BUFx12_ASAP7_75t_R BUFx12f_ASAP7_75t_R BUFx16f_ASAP7_75t_R BUFx2_ASAP7_75t_R BUFx3_ASAP7_75t_R BUFx5_ASAP7_75t_R BUFx4f_ASAP7_75t_R BUFx6f_ASAP7_75t_R BUFx8_ASAP7_75t_R HB1xp67_ASAP7_75t_R
+Total number of usable buffers: 25
+List of unusable buffers:
+Total number of unusable buffers: 0
+List of usable inverters: CKINVDCx10_ASAP7_75t_L CKINVDCx12_ASAP7_75t_L CKINVDCx11_ASAP7_75t_L CKINVDCx14_ASAP7_75t_L CKINVDCx16_ASAP7_75t_L CKINVDCx20_ASAP7_75t_L CKINVDCx8_ASAP7_75t_L CKINVDCx5p33_ASAP7_75t_L CKINVDCx6p67_ASAP7_75t_L CKINVDCx9p33_ASAP7_75t_L INVx11_ASAP7_75t_L INVx13_ASAP7_75t_L INVx1_ASAP7_75t_L INVx2_ASAP7_75t_L INVx3_ASAP7_75t_L INVx4_ASAP7_75t_L INVx5_ASAP7_75t_L INVx6_ASAP7_75t_L INVx8_ASAP7_75t_L INVxp67_ASAP7_75t_L INVxp33_ASAP7_75t_L CKINVDCx10_ASAP7_75t_R CKINVDCx12_ASAP7_75t_R CKINVDCx11_ASAP7_75t_R CKINVDCx14_ASAP7_75t_R CKINVDCx16_ASAP7_75t_R CKINVDCx20_ASAP7_75t_R CKINVDCx8_ASAP7_75t_R CKINVDCx5p33_ASAP7_75t_R CKINVDCx6p67_ASAP7_75t_R CKINVDCx9p33_ASAP7_75t_R INVx11_ASAP7_75t_R INVx13_ASAP7_75t_R INVx1_ASAP7_75t_R INVx2_ASAP7_75t_R INVx3_ASAP7_75t_R INVx4_ASAP7_75t_R INVx5_ASAP7_75t_R INVx6_ASAP7_75t_R INVx8_ASAP7_75t_R INVxp67_ASAP7_75t_R INVxp33_ASAP7_75t_R
+Total number of usable inverters: 42
+List of unusable inverters:
+Total number of unusable inverters: 0
+List of identified usable delay cells: HB3xp67_ASAP7_75t_L HB4xp67_ASAP7_75t_L BUFx24_ASAP7_75t_R BUFx4_ASAP7_75t_R HB2xp67_ASAP7_75t_R HB3xp67_ASAP7_75t_R HB4xp67_ASAP7_75t_R
+Total number of identified usable delay cells: 7
+List of identified unusable delay cells:
+Total number of identified unusable delay cells: 0
+#% End load design ... (date=12/05 00:27:01, total cpu=0:01:09, real=0:01:57, peak res=3855.9M, current mem=1593.6M)
+
+*** Summary of all messages that are not suppressed in this session:
+Severity  ID               Count  Summary                                  
+WARNING   IMPVL-159            4  Pin '%s' of cell '%s' is defined in LEF ...
+WARNING   IMPESI-3505          1  setDelayCalMode -eng_%s (default=%s) wil...
+WARNING   IMPOPT-3602         19  The specified path group name %s is not ...
+WARNING   IMPTCM-77            1  Option "%s" for command %s is obsolete a...
+ERROR     IMPIMEX-4022         2  restore_db_file_check is set to 0. It is...
+WARNING   TCLCMD-1531         12  '%s' has been applied on hierarchical pi...
+WARNING   TECHLIB-302          2  No function defined for cell '%s'. The c...
+ERROR     TECHLIB-704          4  The voltage_map attribute with name '%s'...
+ERROR     TECHLIB-1173         2  The '%s' attribute has not been defined ...
+WARNING   TECHLIB-1277        12  The %s '%s' has been defined for %s %s '...
+*** Message Summary: 51 warning(s), 8 error(s)
+
+<CMD> setMultiCpuUsage -acquireLicense 1 -localCpu 1
+<CMD> setDistributeHost -local
+The timeout for a remote job to respond is 3600 seconds.
+Submit command for task runs will be: local
+**WARN: (IMPMF-5047):	deleteMetalFill command is obsolete and should not be used any more. It still works in this release but will be removed in future release. Recommend to use "dbDeleteObj [dbGet top.nets.sWires.shape fillwire -p]" and "dbDeleteObj [dbGet top.nets.sWires.shape fillwireopc -p]" to delete metal fill.
+**WARN: (IMPMF-5047):	deleteMetalFill command is obsolete and should not be used any more. It still works in this release but will be removed in future release. Recommend to use "dbDeleteObj [dbGet top.nets.sWires.shape fillwire -p]" and "dbDeleteObj [dbGet top.nets.sWires.shape fillwireopc -p]" to delete metal fill.
+<CMD> setExtractRCMode -engine postRoute -effortLevel high -coupled true
+<CMD> setExtractRCMode -lefTechFileMap /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/tcl/asap7_lef_to_qrc_layers.map
+<CMD> extractRC
+Extraction called for design 'top_soc' of instances=2808945 and nets=177807 using extraction engine 'postRoute' at effort level 'high' .
+Integrated QRC (IQuantus) Extraction in Multi-Corner mode called for design 'top_soc'. Number of corners is 3.
+No IQuantus parasitic data in Innovus. Going for full-chip extraction.
+ Min pitch recieved = 144 
+IQuantus Extraction invoked in single CPU mode. Commands setDistributeHost/setMultiCpuUsage can be used to activate multiCPU extraction.
+
+IQuantus Extraction engine initialization using 3 tech files:
+	/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/libs/mmmc/rc_typ/qrcTechFile_typ03_unscaledV02 at temperature 100C , 
+	/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/libs/mmmc/rc_typ/qrcTechFile_typ03_unscaledV02 at temperature 25C & 
+	/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/libs/mmmc/rc_typ/qrcTechFile_typ03_unscaledV02 at temperature 0C . 
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+INFO (EXTIQUANTUS-101) : 
+  Integrated Quantus - 64-bit Parasitic Extractor - Version 23.1.1-s336
+-------------------------------------------------------------------------
+               Copyright 2025 Cadence Design Systems, Inc.
 
 
-ERROR: 
+INFO (EXTIQUANTUS-103) : Starting at 2026-Dec-05 00:27:19 (2026-Dec-04 15:27:19 GMT).
 
+INFO (EXTIQUANTUS-104) : Starting extraction session...
 
-    while executing
-"error $catchMsg"
-    (procedure "restoreDesign" line 36)
+INFO (EXTIQUANTUS-159) : Loading technology data from file:
+ 
+/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/innovus_temp_2191623_d5ec0749-9036-4a18-8267-23f3ba7b8fbb_user1-EliteMini_user1_O3GFOQ/iqrc_tmp_2191623_GSuqNr/.qrctemp/CceRCGEN0tch2191623
 
+INFO (EXTIQUANTUS-159) : Loading technology data from file:
+ 
+/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/libs/mmmc/rc_typ/qrcTechFile_typ03_unscaledV02
 
-*** Memory Usage v#2 (Current mem = 1764.551M, initial mem = 847.699M) ***
-*** Message Summary: 0 warning(s), 2 error(s)
+INFO (EXTIQUANTUS-289) : Loading RCgen extraction models from file:
+ 
+/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/innovus_temp_2191623_d5ec0749-9036-4a18-8267-23f3ba7b8fbb_user1-EliteMini_user1_O3GFOQ/iqrc_tmp_2191623_GSuqNr/.qrctemp/CceRCGEN0tch2191623
 
---- Ending "Innovus" (totcpu=0:00:15.3, real=0:00:17.0, mem=1764.6M) ---
+INFO (EXTIQUANTUS-345) : Checking Command/Tech/License Files. 
+
+INFO (EXTIQUANTUS-383) : Summary of license(s) checkout :
+	1 count of QTS300
+	1 count of QTS310
+	1 count of QTS320
+	1 count of QTS530
+
+INFO (EXTIQUANTUS-105) : Starting design extraction....
+Reading layer map file '/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/tcl/asap7_lef_to_qrc_layers.map'.
+**WARN: (IMPEXT-1241):	No poly layer found in the layermap file, '/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/tcl/asap7_lef_to_qrc_layers.map'.
+Type 'man IMPEXT-1241' for more detail.
+**WARN: (IMPEXT-1242):	No cut layer found between poly layer and first metal layer in layermap file '/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/tcl/asap7_lef_to_qrc_layers.map'.
+ Prefered direction 1 set on layer no 1 
+ Prefered direction 0 set on layer no 2 
+ Prefered direction 1 set on layer no 3 
+ Prefered direction 0 set on layer no 4 
+ Prefered direction 1 set on layer no 5 
+ Prefered direction 0 set on layer no 6 
+ Prefered direction 1 set on layer no 7 
+ Prefered direction 0 set on layer no 8 
+ Prefered direction 1 set on layer no 9 
+ Prefered direction 0 set on layer no 10 
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+IQuantus Extraction engine initialized successfully.
+
+Dumping IQuantus extraction options in file 'extLogDir/IQuantus_05-Dec-2026_00:27:15_2191623_m35iwB/extr.top_soc.extraction_options.log'.
+Initialization for IQuantus Fullchip Extraction DONE (CPU Time: 0:00:07.5  Real Time: 0:00:15.0  MEM: 4682.531M)
+
+Geometry processing of Gray and Metal fill STARTED.................... DONE (CPU Time: 0:00:06.8  Real Time: 0:00:11.0  MEM: 4842.531M)
+Geometry processing of nets STARTED.................... DONE (NETS: 160641  Geometries: 3214121  CPU Time: 0:00:05.3  Real Time: 0:00:08.0  MEM: 5028.055M)
+
+Extraction of Geometries STARTED.
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+INFO (EXTIQUANTUS-282) : Checking Command/Tech Files. 
+
+INFO (EXTIQUANTUS-277) : Manufacturing Data Information :- 
+  DEF/GDS file 
+    does     contain MetalFill data. 
+  Techfile  
+    does NOT contain WEE data.     
+    does NOT contain Erosion data t=f( density ) 
+    does     contain R(w) data.    
+    does NOT contain R(w, s) data.  
+    does NOT contain TC(w) data.    
+    does     contain T/B enlargement data. 
+    does     contain Floating Metal Fill models. 
+
+INFO (EXTIQUANTUS-287) : Capacitance Models Information :- 
+ ICECAPS models are not available. 
+ RCgen   models are     available. 
+ This IQuantus session uses RCgen models.
+
+INFO (EXTIQUANTUS-286) : RCs effects computed for this session include :- 
+ MetalFill        : floating 
+ WEE Effects      : n/a 
+ Erosion Effects  : n/a t=f( density ) 
+ T/B Enlargements : ON 
+ R(w) Effects     : ON 
+ R(w,s) Effects   : n/a 
+ TC(w) Effects     : n/a 
+Some effects indicate n/a because of non-availability of relevantinput data
+(or) requested to be off (and/or) usage of older Icecaps models.
+
+INFO (EXTHPY-103) : Extracting capacitance values.
+
+INFO (EXTHPY-267) :  
+ DESIGN                       : 
+ DEF/OA DIEAREA BBOX          : 2147483647 2147483647 -2147483648
+-2147483648
+ DEF/OA UNITS                 : 10000
+ FINAL SCALE FACTOR           : 1
+ 
+ ESTIMATED COMPRESSED DEF SIZE: 0
+ TILE SIZE                    : 50x50 squm
+ TILE COUNT                   : 108
+ CLUSTER SIZE                 : 257
+ CAPDB PARTITIONS             : 16
+
+INFO (EXTHPY-104) :    0%
+
+INFO (EXTHPY-104) :    1%
+
+INFO (EXTHPY-104) :    2%
+
+INFO (EXTHPY-104) :    3%
+
+INFO (EXTHPY-104) :    4%
+
+INFO (EXTHPY-104) :    5%
+
+INFO (EXTHPY-104) :    6%
+
+INFO (EXTHPY-104) :    7%
+
+INFO (EXTHPY-104) :    8%
+
+INFO (EXTHPY-104) :    9%
+
+INFO (EXTHPY-104) :    10%
+
+INFO (EXTHPY-104) :    11%
+
+INFO (EXTHPY-104) :    12%
+
+INFO (EXTHPY-104) :    13%
+
+INFO (EXTHPY-104) :    14%
+
+INFO (EXTHPY-104) :    15%
+
+INFO (EXTHPY-104) :    16%
+
+INFO (EXTHPY-104) :    17%
+
+INFO (EXTHPY-104) :    18%
+
+INFO (EXTHPY-104) :    19%
+
+INFO (EXTHPY-104) :    20%
+
+INFO (EXTHPY-104) :    21%
+
+INFO (EXTHPY-104) :    22%
+
+INFO (EXTHPY-104) :    23%
+
+INFO (EXTHPY-104) :    24%
+
+INFO (EXTHPY-104) :    25%
+
+INFO (EXTHPY-104) :    26%
+
+INFO (EXTHPY-104) :    27%
+
+INFO (EXTHPY-104) :    28%
+
+INFO (EXTHPY-104) :    29%
+
+INFO (EXTHPY-104) :    30%
+
+INFO (EXTHPY-104) :    31%
+
+INFO (EXTHPY-104) :    32%
+
+INFO (EXTHPY-104) :    33%
+
+INFO (EXTHPY-104) :    34%
+
+INFO (EXTHPY-104) :    35%
+
+INFO (EXTHPY-104) :    36%
+
+INFO (EXTHPY-104) :    37%
+
+INFO (EXTHPY-104) :    38%
+
+INFO (EXTHPY-104) :    39%
+
+INFO (EXTHPY-104) :    40%
+
+INFO (EXTHPY-104) :    41%
+
+INFO (EXTHPY-104) :    42%
+
+INFO (EXTHPY-104) :    43%
+
+INFO (EXTHPY-104) :    44%
+
+INFO (EXTHPY-104) :    45%
+
+INFO (EXTHPY-104) :    46%
+
+INFO (EXTHPY-104) :    47%
+
+INFO (EXTHPY-104) :    48%
+
+INFO (EXTHPY-104) :    49%
+
+INFO (EXTHPY-104) :    50%
+
+INFO (EXTHPY-104) :    51%
+
+INFO (EXTHPY-104) :    52%
+
+INFO (EXTHPY-104) :    53%
+
+INFO (EXTHPY-104) :    54%
+
+INFO (EXTHPY-104) :    55%
+
+INFO (EXTHPY-104) :    56%
+
+INFO (EXTHPY-104) :    57%
+
+INFO (EXTHPY-104) :    58%
+
+INFO (EXTHPY-104) :    59%
+
+INFO (EXTHPY-104) :    60%
+
+INFO (EXTHPY-104) :    61%
+
+INFO (EXTHPY-104) :    62%
+
+INFO (EXTHPY-104) :    63%
+
+INFO (EXTHPY-104) :    64%
+
+INFO (EXTHPY-104) :    65%
+
+INFO (EXTHPY-104) :    66%
+
+INFO (EXTHPY-104) :    67%
+
+INFO (EXTHPY-104) :    68%
+
+INFO (EXTHPY-104) :    69%
+
+INFO (EXTHPY-104) :    70%
+
+INFO (EXTHPY-104) :    71%
+
+INFO (EXTHPY-104) :    72%
+
+INFO (EXTHPY-104) :    73%
+
+INFO (EXTHPY-104) :    74%
+
+INFO (EXTHPY-104) :    75%
+
+INFO (EXTHPY-104) :    76%
+
+INFO (EXTHPY-104) :    77%
+
+INFO (EXTHPY-104) :    78%
+
+INFO (EXTHPY-104) :    79%
+
+INFO (EXTHPY-104) :    80%
+
+INFO (EXTHPY-104) :    81%
+
+INFO (EXTHPY-104) :    82%
+
+INFO (EXTHPY-104) :    83%
+
+INFO (EXTHPY-104) :    84%
+
+INFO (EXTHPY-104) :    85%
+
+INFO (EXTHPY-104) :    86%
+
+INFO (EXTHPY-104) :    87%
+
+INFO (EXTHPY-104) :    88%
+
+INFO (EXTHPY-104) :    89%
+
+INFO (EXTHPY-104) :    90%
+
+INFO (EXTHPY-104) :    91%
+
+INFO (EXTHPY-104) :    92%
+
+INFO (EXTHPY-104) :    93%
+
+INFO (EXTHPY-104) :    94%
+
+INFO (EXTHPY-104) :    95%
+
+INFO (EXTHPY-104) :    96%
+
+INFO (EXTHPY-104) :    97%
+
+INFO (EXTHPY-104) :    98%
+
+INFO (EXTHPY-104) :    99%
+
+INFO (EXTHPY-104) :    100%
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Extraction of Geometries DONE (NETS: 160641  CPU Time: 0:01:34  Real Time: 0:01:36  MEM: 5449.977M)
+
+Parasitic Network Creation STARTED
+....................
+Number of Extracted Resistors     : 1817731
+Number of Extracted Ground Caps   : 1988116
+Number of Extracted Coupling Caps : 128074
+Parasitic Network Creation DONE (Nets: 160641  CPU Time: 0:00:04.5  Real Time: 0:00:04.0  MEM: 5449.977M)
+
+IQuantus Extraction engine is being closed... 
+IQuantus Fullchip Extraction DONE (CPU Time: 0:02:01  Real Time: 0:02:15  MEM: 5449.977M)
+<CMD> rcOut -spef /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/quantus/outputs/top_soc_quantus_rc_typ.spef -rc_corner rc_typ
+RC Out has the following PVT Info:
+   RC:rc_typ
+Dumping Spef file.....
+Printing D_NET...
+RC Out from RCDB Completed (CPU Time= 0:00:04.7  MEM= 5450.0M)
+<CMD> rcOut -spef /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/quantus/outputs/top_soc_quantus_rc_ss.spef -rc_corner rc_ss
+RC Out has the following PVT Info:
+   RC:rc_ss
+Dumping Spef file.....
+Printing D_NET...
+RC Out from RCDB Completed (CPU Time= 0:00:04.6  MEM= 5450.0M)
+<CMD> rcOut -spef /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/quantus/outputs/top_soc_quantus_rc_ff.spef -rc_corner rc_ff
+RC Out has the following PVT Info:
+   RC:rc_ff
+Dumping Spef file.....
+Printing D_NET...
+RC Out from RCDB Completed (CPU Time= 0:00:04.7  MEM= 5450.0M)
+
+*** Memory Usage v#2 (Current mem = 5449.977M, initial mem = 839.699M) ***
+*** Message Summary: 55 warning(s), 8 error(s)
+
+--- Ending "Innovus" (totcpu=0:04:04, real=0:05:08, mem=5450.0M) ---
