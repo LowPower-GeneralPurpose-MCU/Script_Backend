@@ -243,6 +243,10 @@ if {[catch {
     }
 
     set quantus_t0 [clock seconds]
+    # .lib SRAM trong <checkpoint>/libs/mmmc tro toi Script/sram_gen/macros/<m>.lib,
+    # da duoc annotate_lib.py ghi so Spectre sau khi luu checkpoint -> IMPIMEX-7024.
+    # Quantus chi trich RC (khong dung timing/power trong .lib) nen bo kiem tra.
+    set ::restore_db_file_check 0
     restoreDesign $QUANTUS_CHECKPOINT $TOP
 
     # MAC DINH 1 TIEN TRINH.  Run 2026-10-09 23:33 (effortLevel high, 8 CPU):
