@@ -1,0 +1,27 @@
+LAYOUT PATH "/home/user1/Desktop/OpenFinRAM/build/results/sram_x128x20x1_20261203_193204/sram_x128x20x1.gds"
+LAYOUT SYSTEM GDSII
+LAYOUT PRIMARY "sram_x128x20x1"
+
+SOURCE PATH "/home/user1/Desktop/OpenFinRAM/build/results/sram_x128x20x1_20261203_193204/sram_x128x20x1.sp"
+SOURCE SYSTEM SPICE
+SOURCE PRIMARY "sram_x128x20x1"
+
+MASK SVDB DIRECTORY "svdb" QUERY
+
+LVS REPORT "sram_x128x20x1.lvs.report"
+
+LVS POWER NAME "vdd!" "VDD!" "vdd" "VDD"
+LVS GROUND NAME "VSS" "VSS!" "GND" "GND!"
+
+LVS REPORT MAXIMUM ALL
+
+LVS EXECUTE ERC YES
+
+ERC RESULTS DATABASE "sram_x128x20x1.erc.results"
+ERC CELL NAME YES CELL SPACE XFORM
+
+ERC SUMMARY REPORT "sram_x128x20x1.erc.summary" HIER
+
+DRC ICSTATION YES
+
+INCLUDE /home/user1/Desktop/OpenFinRAM/build/tech/calibre/ruledirs/lvs/lvsRules_calibre_asap7.rul
