@@ -1,0 +1,1144 @@
+[12/04 19:26:42      0s] 
+[12/04 19:26:42      0s] Cadence Innovus(TM) Implementation System.
+[12/04 19:26:42      0s] Copyright 2024 Cadence Design Systems, Inc. All rights reserved worldwide.
+[12/04 19:26:42      0s] 
+[12/04 19:26:42      0s] Version:	v23.14-s088_1, built Fri Feb 28 12:25:44 PST 2025
+[12/04 19:26:42      0s] Options:	-no_gui -files ../quantus/quantus.tcl -log ../quantus/logs/quantus 
+[12/04 19:26:42      0s] Date:		Fri Dec  4 19:26:42 2026
+[12/04 19:26:42      0s] Host:		user1-EliteMini (x86_64 w/Linux 7.0.0-44-generic) (6cores*12cpus*AMD Ryzen 5 7545U 1024KB)
+[12/04 19:26:42      0s] OS:		Ubuntu 26.04.1 LTS
+[12/04 19:26:42      0s] 
+[12/04 19:26:42      0s] License:
+[12/04 19:26:42      0s] 		[19:26:42.206274] Configured Lic search path (23.02-s006): 5280@192.168.32.10:1700@192.168.32.10
+
+[12/04 19:26:43      0s] 		invs	Innovus Implementation System	23.1	checkout succeeded
+[12/04 19:26:43      0s] 		8 CPU jobs allowed with the current license(s). Use setMultiCpuUsage to set your required CPU count.
+[12/04 19:26:53      9s] Memory management switch to non-aggressive memory release mode.
+[12/04 19:26:53      9s] 
+[12/04 19:26:53      9s] OS Mmap count monitoring thread starts. Limit of OS Mmap count is 1048576
+[12/04 19:26:53      9s] 
+[12/04 19:26:55     11s] Reset Parastics called with the command setExtractRCMode -reset@(#)CDS: Innovus v23.14-s088_1 (64bit) 02/28/2025 12:25 (Linux 3.10.0-693.el7.x86_64)
+[12/04 19:26:57     12s] @(#)CDS: NanoRoute 23.14-s088_1 NR250219-0822/23_14-UB (database version 18.20.661) {superthreading v2.20}
+[12/04 19:26:57     12s] @(#)CDS: AAE 23.14-s018 (64bit) 02/28/2025 (Linux 3.10.0-693.el7.x86_64)
+[12/04 19:26:57     12s] @(#)CDS: CTE 23.14-s036_1 () Feb 22 2025 01:17:26 ( )
+[12/04 19:26:57     12s] @(#)CDS: SYNTECH 23.14-s010_1 () Feb 19 2025 23:56:49 ( )
+[12/04 19:26:57     12s] @(#)CDS: CPE v23.14-s082
+[12/04 19:26:57     12s] @(#)CDS: IQuantus/TQuantus 23.1.1-s336 (64bit) Mon Jan 20 22:11:00 PST 2025 (Linux 3.10.0-693.el7.x86_64)
+[12/04 19:26:57     12s] @(#)CDS: OA 22.61-p020 Fri Nov  1 12:14:48 2024
+[12/04 19:26:57     12s] @(#)CDS: SGN 23.10-d005 (03-Oct-2023) (64 bit executable, TkQt5.15.9)
+[12/04 19:26:57     12s] @(#)CDS: RCDB 11.15.0
+[12/04 19:26:57     12s] @(#)CDS: STYLUS 23.16-e002_1 (01/09/2025 16:47 PST)
+[12/04 19:26:57     12s] @(#)CDS: IntegrityPlanner-23.14-17034 (23.14) (2025-02-20 15:50:05+0800)
+[12/04 19:26:57     12s] @(#)CDS: SYNTHESIS_ENGINE 23.14-s090
+[12/04 19:26:57     12s] Create and set the environment variable TMPDIR to /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/innovus_temp_759934_6ed1c743-f6e3-40ea-80c3-7ae92e113783_user1-EliteMini_user1_v0Ola2.
+
+[12/04 19:26:57     12s] Change the soft stacksize limit to 0.2%RAM (26 mbytes). Set global soft_stack_size_limit to change the value.
+[12/04 19:26:58     13s] Info: Process UID = 759934 / 6ed1c743-f6e3-40ea-80c3-7ae92e113783 / w6Ufk7J4gu
+[12/04 19:26:58     13s] source /Cadence/DDI/INNOVUS231/tools.lnx86/../etc/synth/attr_def/plus_attr_defs.tcl
+[12/04 19:26:58     13s] Loading attribute definitions from mini dummy db...
+[12/04 19:26:58     13s] Info: Defined 24215 Synthesis attributes
+[12/04 19:26:58     13s] Info: Skipped defining 360 Synthesis attributes already defined in Innovus
+[12/04 19:26:58     14s] source /Cadence/DDI/INNOVUS231/tools.lnx86/../etc/synth/attr_def/plus_msg_defs.tcl
+[12/04 19:26:59     14s] 
+[12/04 19:26:59     14s] **INFO:  MMMC transition support version v31-84 
+[12/04 19:26:59     14s] 
+[12/04 19:26:59     14s] <CMD> set_global _enable_mmmc_by_default_flow      $CTE::mmmc_default
+[12/04 19:26:59     14s] <CMD> suppressMessage ENCEXT-2799
+[12/04 19:26:59     14s] <CMD> getVersion
+[12/04 19:26:59     14s] <CMD> getVersion
+[12/04 19:27:00     14s] <CMD> getVersion
+[12/04 19:27:00     15s] [INFO] Loading PVS 21.12 fill procedures
+[12/04 19:27:00     15s] **WARN: Tk package not loaded. The PVS fill DRC monitor is disabled.
+[12/04 19:27:00     15s] Sourcing file "../quantus/quantus.tcl" ...
+[12/04 19:27:00     15s] source ../quantus/quantus.tcl
+[12/04 19:27:00     15s] <CMD> restoreDesign ./saved/top_soc_final.enc.dat top_soc
+[12/04 19:27:00     15s] #% Begin load design ... (date=12/04 19:27:00, mem=1767.3M)
+[12/04 19:27:01     15s] #USet: HiLayer Color Conflict For Pin-Track Alignment = 1.
+[12/04 19:27:01     16s] Loading design 'top_soc' saved by 'Innovus' '23.14-s088_1' on 'Fri Dec 4 02:12:12 2026'.
+[12/04 19:27:02     16s] % Begin Load MMMC data ... (date=12/04 19:27:02, mem=1769.3M)
+[12/04 19:27:02     16s] % End Load MMMC data ... (date=12/04 19:27:02, total cpu=0:00:00.0, real=0:00:00.0, peak res=1770.8M, current mem=1770.8M)
+[12/04 19:27:02     16s] 
+[12/04 19:27:02     16s] Loading LEF file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/libs/lef/asap7_tech_1x_201209.fixed.lef ...
+[12/04 19:27:02     16s] 
+[12/04 19:27:02     16s] Loading LEF file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/libs/lef/asap7sc7p5t_28_R_1x_220121a.lef ...
+[12/04 19:27:02     16s] Set DBUPerIGU to M1 pitch 36.
+[12/04 19:27:20     16s] [19:27:20.203594] Periodic Lic check successful
+[19:27:20.727898] Feature usage summary:
+[19:27:20.727899] Innovus_Impl_System
+[19:27:20.727899] Innovus_3nm_Opt
+
+[12/04 19:27:20     16s] (#124) This command "restoreDesign ./saved/top_soc_final.enc.dat top_soc" required an extra checkout of license invs_3nm.
+[12/04 19:27:20     16s] Additional license(s) checked out: 1 'invs_3nm' (Innovus_3nm_Opt; INVS03; 23.1) license(s)
+[12/04 19:27:20     16s] 
+[12/04 19:27:20     16s] Loading LEF file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/libs/lef/asap7sc7p5t_28_L_1x_220121a.lef ...
+[12/04 19:27:20     16s] 
+[12/04 19:27:20     16s] Loading LEF file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/libs/lef/sram_x256x32x1.abs.lef ...
+[12/04 19:27:20     16s] 
+[12/04 19:27:20     16s] Loading LEF file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/libs/lef/sram_x128x20x1.abs.lef ...
+[12/04 19:27:20     16s] 
+##  Check design process and node:  
+##  Both design process and tech node are not set.
+
+[12/04 19:27:20     16s] Loading view definition file from /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/viewDefinition.tcl
+[12/04 19:27:20     16s] Reading libset_ss timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_SS_ccs_211120.lib' ...
+[12/04 19:27:20     16s] **WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_SS_ccs_211120.lib, Line 46704)
+[12/04 19:27:21     16s] **WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_SS_ccs_211120.lib, Line 75658)
+[12/04 19:27:21     16s] Read 56 cells in library 'asap7sc7p5t_SIMPLE_RVT_SS_ccs_211120' 
+[12/04 19:27:21     16s] Reading libset_ss timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_INVBUF_RVT_SS_ccs_220122.lib' ...
+[12/04 19:27:21     16s] Read 37 cells in library 'asap7sc7p5t_INVBUF_RVT_SS_ccs_211120' 
+[12/04 19:27:21     16s] Reading libset_ss timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_AO_RVT_SS_ccs_211120.lib' ...
+[12/04 19:27:24     20s] Read 42 cells in library 'asap7sc7p5t_AO_RVT_SS_ccs_211120' 
+[12/04 19:27:24     20s] Reading libset_ss timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_OA_RVT_SS_ccs_211120.lib' ...
+[12/04 19:27:27     23s] Read 34 cells in library 'asap7sc7p5t_OA_RVT_SS_ccs_211120' 
+[12/04 19:27:27     23s] Reading libset_ss timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SEQ_RVT_SS_ccs_220123.lib' ...
+[12/04 19:27:27     23s] Read 33 cells in library 'asap7sc7p5t_SEQ_RVT_SS_ccs_220123' 
+[12/04 19:27:27     23s] Reading libset_ss timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_LVT_SS_ccs_211120.lib' ...
+[12/04 19:27:27     23s] **WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_LVT_SS_ccs_211120.lib, Line 46704)
+[12/04 19:27:27     23s] **WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_LVT_SS_ccs_211120.lib, Line 75658)
+[12/04 19:27:27     23s] Read 56 cells in library 'asap7sc7p5t_SIMPLE_LVT_SS_ccs_211120' 
+[12/04 19:27:27     23s] Reading libset_ss timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_INVBUF_LVT_SS_ccs_220122.lib' ...
+[12/04 19:27:28     23s] Read 37 cells in library 'asap7sc7p5t_INVBUF_LVT_SS_ccs_211120' 
+[12/04 19:27:28     23s] Reading libset_ss timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_AO_LVT_SS_ccs_211120.lib' ...
+[12/04 19:27:31     26s] Read 42 cells in library 'asap7sc7p5t_AO_LVT_SS_ccs_211120' 
+[12/04 19:27:31     26s] Reading libset_ss timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_OA_LVT_SS_ccs_211120.lib' ...
+[12/04 19:27:34     29s] Read 34 cells in library 'asap7sc7p5t_OA_LVT_SS_ccs_211120' 
+[12/04 19:27:34     29s] Reading libset_ss timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SEQ_LVT_SS_ccs_220123.lib' ...
+[12/04 19:27:34     29s] Read 33 cells in library 'asap7sc7p5t_SEQ_LVT_SS_ccs_220123' 
+[12/04 19:27:34     29s] Reading libset_ss timing library '/home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x256x32x1/sram_x256x32x1.lib' ...
+[12/04 19:27:34     29s] **ERROR: (TECHLIB-1173):	The 'pulling_resistance_unit' attribute has not been defined for group 'library' on line 1. This may lead to undesirable analysis results. To fix this issue, define the missing attribute in library. (File /home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x256x32x1/sram_x256x32x1.lib)
+**ERROR: (TECHLIB-704):	The voltage_map attribute with name 'VDD' referenced by the pg_pin 'vdd' in the cell 'sram_x256x32x1', is absent in the library. The required voltage_map group needs to be added. This pg_pin is ignored. Related low power constructs referencing this pg_pin may not be read correctly. (File /home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x256x32x1/sram_x256x32x1.lib, Line 89)
+**ERROR: (TECHLIB-704):	The voltage_map attribute with name 'VSS' referenced by the pg_pin 'vss' in the cell 'sram_x256x32x1', is absent in the library. The required voltage_map group needs to be added. This pg_pin is ignored. Related low power constructs referencing this pg_pin may not be read correctly. (File /home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x256x32x1/sram_x256x32x1.lib, Line 94)
+**WARN: (TECHLIB-302):	No function defined for cell 'sram_x256x32x1'. The cell will only be used for analysis. (File /home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x256x32x1/sram_x256x32x1.lib)
+[12/04 19:27:34     29s] Read 1 cells in library 'sram_x256x32x1_estimated' 
+[12/04 19:27:34     29s] Reading libset_ss timing library '/home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x128x20x1/sram_x128x20x1.lib' ...
+[12/04 19:27:34     29s] **ERROR: (TECHLIB-1173):	The 'pulling_resistance_unit' attribute has not been defined for group 'library' on line 1. This may lead to undesirable analysis results. To fix this issue, define the missing attribute in library. (File /home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x128x20x1/sram_x128x20x1.lib)
+**ERROR: (TECHLIB-704):	The voltage_map attribute with name 'VDD' referenced by the pg_pin 'vdd' in the cell 'sram_x128x20x1', is absent in the library. The required voltage_map group needs to be added. This pg_pin is ignored. Related low power constructs referencing this pg_pin may not be read correctly. (File /home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x128x20x1/sram_x128x20x1.lib, Line 89)
+**ERROR: (TECHLIB-704):	The voltage_map attribute with name 'VSS' referenced by the pg_pin 'vss' in the cell 'sram_x128x20x1', is absent in the library. The required voltage_map group needs to be added. This pg_pin is ignored. Related low power constructs referencing this pg_pin may not be read correctly. (File /home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x128x20x1/sram_x128x20x1.lib, Line 94)
+**WARN: (TECHLIB-302):	No function defined for cell 'sram_x128x20x1'. The cell will only be used for analysis. (File /home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x128x20x1/sram_x128x20x1.lib)
+[12/04 19:27:34     29s] Read 1 cells in library 'sram_x128x20x1_estimated' 
+[12/04 19:27:34     29s] Reading libset_ff timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_FF_ccs_211120.lib' ...
+[12/04 19:27:34     30s] **WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_FF_ccs_211120.lib, Line 46726)
+[12/04 19:27:34     30s] **WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_FF_ccs_211120.lib, Line 75682)
+[12/04 19:27:34     30s] Read 56 cells in library 'asap7sc7p5t_SIMPLE_RVT_FF_ccs_211120' 
+[12/04 19:27:34     30s] Reading libset_ff timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_INVBUF_RVT_FF_ccs_220122.lib' ...
+[12/04 19:27:35     30s] Read 37 cells in library 'asap7sc7p5t_INVBUF_RVT_FF_ccs_211120' 
+[12/04 19:27:35     30s] Reading libset_ff timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_AO_RVT_FF_ccs_211120.lib' ...
+[12/04 19:27:38     33s] Read 42 cells in library 'asap7sc7p5t_AO_RVT_FF_ccs_211120' 
+[12/04 19:27:38     33s] Reading libset_ff timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_OA_RVT_FF_ccs_211120.lib' ...
+[12/04 19:27:41     36s] Read 34 cells in library 'asap7sc7p5t_OA_RVT_FF_ccs_211120' 
+[12/04 19:27:41     36s] Reading libset_ff timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SEQ_RVT_FF_ccs_220123.lib' ...
+[12/04 19:27:41     36s] Read 33 cells in library 'asap7sc7p5t_SEQ_RVT_FF_ccs_220123' 
+[12/04 19:27:41     36s] Reading libset_ff timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_LVT_FF_ccs_211120.lib' ...
+[12/04 19:27:41     36s] **WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_LVT_FF_ccs_211120.lib, Line 46704)
+[12/04 19:27:41     36s] **WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_LVT_FF_ccs_211120.lib, Line 75658)
+[12/04 19:27:41     36s] Read 56 cells in library 'asap7sc7p5t_SIMPLE_LVT_FF_ccs_211120' 
+[12/04 19:27:41     36s] Reading libset_ff timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_INVBUF_LVT_FF_ccs_220122.lib' ...
+[12/04 19:27:41     36s] Read 37 cells in library 'asap7sc7p5t_INVBUF_LVT_FF_ccs_211120' 
+[12/04 19:27:41     36s] Reading libset_ff timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_AO_LVT_FF_ccs_211120.lib' ...
+[12/04 19:27:44     40s] Read 42 cells in library 'asap7sc7p5t_AO_LVT_FF_ccs_211120' 
+[12/04 19:27:44     40s] Reading libset_ff timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_OA_LVT_FF_ccs_211120.lib' ...
+[12/04 19:27:47     42s] Read 34 cells in library 'asap7sc7p5t_OA_LVT_FF_ccs_211120' 
+[12/04 19:27:47     42s] Reading libset_ff timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SEQ_LVT_FF_ccs_220123.lib' ...
+[12/04 19:27:47     43s] Read 33 cells in library 'asap7sc7p5t_SEQ_LVT_FF_ccs_220123' 
+[12/04 19:27:48     43s] Ending "PreSetAnalysisView" (total cpu=0:00:26.9, real=0:00:28.0, peak res=2346.2M, current mem=1806.7M)
+[12/04 19:27:48     43s] *** End library_loading (cpu=0.45min, real=0.47min, mem=542.1M, fe_cpu=0.72min, fe_real=1.10min, fe_mem=2310.1M) ***
+[12/04 19:27:48     43s] % Begin Load netlist data ... (date=12/04 19:27:48, mem=1806.7M)
+[12/04 19:27:48     43s] *** Begin netlist parsing (mem=2310.1M) ***
+[12/04 19:27:48     43s] **WARN: (IMPVL-159):	Pin 'vdd' of cell 'sram_x256x32x1' is defined in LEF but not in the timing library.
+[12/04 19:27:48     43s] Type 'man IMPVL-159' for more detail.
+[12/04 19:27:48     43s] **WARN: (IMPVL-159):	Pin 'vss' of cell 'sram_x256x32x1' is defined in LEF but not in the timing library.
+[12/04 19:27:48     43s] Type 'man IMPVL-159' for more detail.
+[12/04 19:27:48     43s] **WARN: (IMPVL-159):	Pin 'vdd' of cell 'sram_x128x20x1' is defined in LEF but not in the timing library.
+[12/04 19:27:48     43s] Type 'man IMPVL-159' for more detail.
+[12/04 19:27:48     43s] **WARN: (IMPVL-159):	Pin 'vss' of cell 'sram_x128x20x1' is defined in LEF but not in the timing library.
+[12/04 19:27:48     43s] Type 'man IMPVL-159' for more detail.
+[12/04 19:27:48     43s] Created 406 new cells from 22 timing libraries.
+[12/04 19:27:48     43s] Reading netlist ...
+[12/04 19:27:48     43s] Backslashed names will retain backslash and a trailing blank character.
+[12/04 19:27:48     43s] Reading verilogBinary netlist '/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/vbin/top_soc.v.bin'
+[12/04 19:27:48     43s] 
+[12/04 19:27:48     43s] *** Memory Usage v#2 (Current mem = 2310.109M, initial mem = 839.699M) ***
+[12/04 19:27:48     43s] *** End netlist parsing (cpu=0:00:00.2, real=0:00:00.0, mem=2310.1M) ***
+[12/04 19:27:48     43s] % End Load netlist data ... (date=12/04 19:27:48, total cpu=0:00:00.3, real=0:00:00.0, peak res=1942.5M, current mem=1942.5M)
+[12/04 19:27:48     43s] Set top cell to top_soc.
+[12/04 19:27:48     43s] Hooked 810 DB cells to tlib cells.
+[12/04 19:27:48     43s] Ending "BindLib:" (total cpu=0:00:00.2, real=0:00:00.0, peak res=2007.0M, current mem=2007.0M)
+[12/04 19:27:48     44s] Starting recursive module instantiation check.
+[12/04 19:27:48     44s] No recursion found.
+[12/04 19:27:48     44s] Building hierarchical netlist for Cell top_soc ...
+[12/04 19:27:48     44s] ***** UseNewTieNetMode *****.
+[12/04 19:27:48     44s] *** Netlist is unique.
+[12/04 19:27:48     44s] Set DBUPerIGU to techSite asap7sc7p5t width 54.
+[12/04 19:27:48     44s] Setting Std. cell height to 270 DBU (smallest netlist inst).
+[12/04 19:27:48     44s] ** info: there are 4695 modules.
+[12/04 19:27:48     44s] ** info: there are 157675 stdCell insts.
+[12/04 19:27:48     44s] ** info: there are 157675 stdCell insts with at least one signal pin.
+[12/04 19:27:48     44s] ** info: there are 84 macros.
+[12/04 19:27:48     44s] 
+[12/04 19:27:48     44s] *** Memory Usage v#2 (Current mem = 2334.121M, initial mem = 839.699M) ***
+[12/04 19:27:48     44s] *info: set bottom ioPad orient R0
+[12/04 19:27:48     44s] 
+[12/04 19:27:48     44s] Honor LEF defined pitches for advanced node
+[12/04 19:27:48     44s] Start create_tracks
+[12/04 19:27:49     44s] ##  Process: 7             (User Set)               
+[12/04 19:27:49     44s] ##     Node: (not set)                           
+[12/04 19:27:49     44s] 
+##  Check design process and node:  
+##  Design tech node is not set.
+
+[12/04 19:27:49     44s] Applying the recommended capacitance filtering threshold values for 7nm process node: total_c_th=0, relative_c_th=1 and coupling_c_th=0.1.
+[12/04 19:27:49     44s] 	These values will be used by all post-route extraction engines, including TQuantus, IQuantus and Quantus QRC extraction.
+[12/04 19:27:49     44s] 	Capacitance filtering mode(-capFilterMode option of the setExtractRCMode) is 'relAndCoup' for all engines.
+[12/04 19:27:49     44s] 	The accuracy mode for postRoute effortLevel low extraction will be set to 'high'.
+[12/04 19:27:49     44s] 	Default value for EffortLevel(-effortLevel option of the setExtractRCMode) in postRoute extraction mode will be 'medium' if Quantus QRC technology file is specified else 'low'.
+[12/04 19:27:49     44s] **WARN: (IMPOPT-3602):	The specified path group name reg2reg is not defined.
+[12/04 19:27:49     44s] Type 'man IMPOPT-3602' for more detail.
+[12/04 19:27:49     44s] Effort level <high> specified for reg2reg path_group
+[12/04 19:27:49     44s] Slack adjustment of -0 applied on reg2reg path_group
+[12/04 19:27:49     44s] **WARN: (IMPOPT-3602):	The specified path group name reg2cgate is not defined.
+[12/04 19:27:49     44s] Type 'man IMPOPT-3602' for more detail.
+[12/04 19:27:49     44s] Effort level <high> specified for reg2cgate path_group
+[12/04 19:27:49     44s] Slack adjustment of -0 applied on reg2cgate path_group
+[12/04 19:27:49     44s] **WARN: (IMPOPT-3602):	The specified path group name cg_enable_group_CLK_UART1 is not defined.
+[12/04 19:27:49     44s] Type 'man IMPOPT-3602' for more detail.
+[12/04 19:27:49     44s] Slack adjustment of -0 applied on cg_enable_group_CLK_UART1 path_group
+[12/04 19:27:49     44s] **WARN: (IMPOPT-3602):	The specified path group name cg_enable_group_CLK_UART is not defined.
+[12/04 19:27:49     44s] Type 'man IMPOPT-3602' for more detail.
+[12/04 19:27:49     44s] Slack adjustment of -0 applied on cg_enable_group_CLK_UART path_group
+[12/04 19:27:49     44s] **WARN: (IMPOPT-3602):	The specified path group name cg_enable_group_CLK_TIM1 is not defined.
+[12/04 19:27:49     44s] Type 'man IMPOPT-3602' for more detail.
+[12/04 19:27:49     44s] Slack adjustment of -0 applied on cg_enable_group_CLK_TIM1 path_group
+[12/04 19:27:49     44s] **WARN: (IMPOPT-3602):	The specified path group name cg_enable_group_CLK_TIM0 is not defined.
+[12/04 19:27:49     44s] Type 'man IMPOPT-3602' for more detail.
+[12/04 19:27:49     44s] Slack adjustment of -0 applied on cg_enable_group_CLK_TIM0 path_group
+[12/04 19:27:49     44s] **WARN: (IMPOPT-3602):	The specified path group name cg_enable_group_CLK_TCK is not defined.
+[12/04 19:27:49     44s] Type 'man IMPOPT-3602' for more detail.
+[12/04 19:27:49     44s] Slack adjustment of -0 applied on cg_enable_group_CLK_TCK path_group
+[12/04 19:27:49     44s] **WARN: (IMPOPT-3602):	The specified path group name cg_enable_group_CLK_SYS is not defined.
+[12/04 19:27:49     44s] Type 'man IMPOPT-3602' for more detail.
+[12/04 19:27:49     44s] Slack adjustment of -0 applied on cg_enable_group_CLK_SYS path_group
+[12/04 19:27:49     44s] **WARN: (IMPOPT-3602):	The specified path group name cg_enable_group_CLK_SPI is not defined.
+[12/04 19:27:49     44s] Type 'man IMPOPT-3602' for more detail.
+[12/04 19:27:49     44s] Slack adjustment of -0 applied on cg_enable_group_CLK_SPI path_group
+[12/04 19:27:49     44s] **WARN: (IMPOPT-3602):	The specified path group name cg_enable_group_CLK_PWM is not defined.
+[12/04 19:27:49     44s] Type 'man IMPOPT-3602' for more detail.
+[12/04 19:27:49     44s] Slack adjustment of -0 applied on cg_enable_group_CLK_PWM path_group
+[12/04 19:27:49     44s] **WARN: (IMPOPT-3602):	The specified path group name cg_enable_group_CLK_I2C is not defined.
+[12/04 19:27:49     44s] Type 'man IMPOPT-3602' for more detail.
+[12/04 19:27:49     44s] Slack adjustment of -0 applied on cg_enable_group_CLK_I2C path_group
+[12/04 19:27:49     44s] **WARN: (IMPOPT-3602):	The specified path group name cg_enable_group_CLK_GPIO is not defined.
+[12/04 19:27:49     44s] Type 'man IMPOPT-3602' for more detail.
+[12/04 19:27:49     44s] Slack adjustment of -0 applied on cg_enable_group_CLK_GPIO path_group
+[12/04 19:27:49     44s] **WARN: (IMPOPT-3602):	The specified path group name cg_enable_group_CLK_DBG is not defined.
+[12/04 19:27:49     44s] Type 'man IMPOPT-3602' for more detail.
+[12/04 19:27:49     44s] Slack adjustment of -0 applied on cg_enable_group_CLK_DBG path_group
+[12/04 19:27:49     44s] **WARN: (IMPOPT-3602):	The specified path group name cg_enable_group_CLK_CPU is not defined.
+[12/04 19:27:49     44s] Type 'man IMPOPT-3602' for more detail.
+[12/04 19:27:49     44s] Slack adjustment of -0 applied on cg_enable_group_CLK_CPU path_group
+[12/04 19:27:49     44s] **WARN: (IMPOPT-3602):	The specified path group name cg_enable_group_CLK_CORDIC is not defined.
+[12/04 19:27:49     44s] Type 'man IMPOPT-3602' for more detail.
+[12/04 19:27:49     44s] Slack adjustment of -0 applied on cg_enable_group_CLK_CORDIC path_group
+[12/04 19:27:49     44s] **WARN: (IMPOPT-3602):	The specified path group name cg_enable_group_CLK_ASCON is not defined.
+[12/04 19:27:49     44s] Type 'man IMPOPT-3602' for more detail.
+[12/04 19:27:49     44s] Slack adjustment of -0 applied on cg_enable_group_CLK_ASCON path_group
+[12/04 19:27:49     44s] **WARN: (IMPOPT-3602):	The specified path group name I2O is not defined.
+[12/04 19:27:49     44s] Type 'man IMPOPT-3602' for more detail.
+[12/04 19:27:49     44s] Slack adjustment of -0 applied on I2O path_group
+[12/04 19:27:49     44s] **WARN: (IMPOPT-3602):	The specified path group name I2C is not defined.
+[12/04 19:27:49     44s] Type 'man IMPOPT-3602' for more detail.
+[12/04 19:27:49     44s] Slack adjustment of -0 applied on I2C path_group
+[12/04 19:27:49     44s] **WARN: (IMPOPT-3602):	The specified path group name C2O is not defined.
+[12/04 19:27:49     44s] Type 'man IMPOPT-3602' for more detail.
+[12/04 19:27:49     44s] Slack adjustment of -0 applied on C2O path_group
+[12/04 19:27:49     44s] **WARN: (IMPTCM-77):	Option "-drouteStartIteration" for command setNanoRouteMode is obsolete and will be removed in a future release. The obsolete option still works in this release but to avoid this warning and to ensure compatibility with future releases, remove the obsolete option from your script.
+[12/04 19:27:49     44s] 
+[12/04 19:27:49     44s] viaInitial starts at Fri Dec  4 19:27:49 2026
+viaInitial ends at Fri Dec  4 19:27:49 2026
+Setting -viarule_preference to default order. ViaGen will consider via rule priority based on the order of appearance in the technology file.
+[12/04 19:27:49     44s] AAE_INFO: switching setDelayCal -siAware from false to true ...
+[12/04 19:27:49     44s] AAE_INFO: The setting is changed from false to true in setDelayCalMode -SIAware
+[12/04 19:27:49     44s] addStripe will not allow jog to connect padcore ring and block ring.
+[12/04 19:27:49     44s] 
+[12/04 19:27:49     44s] Stripes will use preferred direction when jogging to make connections.
+[12/04 19:27:49     44s] Change floorplan default-technical-site to 'asap7sc7p5t'.
+[12/04 19:27:49     45s] Extraction setup Delayed 
+[12/04 19:27:49     45s] *Info: initialize multi-corner CTS.
+[12/04 19:27:49     45s] Reading libset_tt timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_TT_ccs_211120.lib' ...
+[12/04 19:27:49     45s] **WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_TT_ccs_211120.lib, Line 46726)
+[12/04 19:27:49     45s] **WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_TT_ccs_211120.lib, Line 75682)
+[12/04 19:27:49     45s] Read 56 cells in library 'asap7sc7p5t_SIMPLE_RVT_TT_ccs_211120' 
+[12/04 19:27:49     45s] Reading libset_tt timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_INVBUF_RVT_TT_ccs_220122.lib' ...
+[12/04 19:27:50     45s] Read 37 cells in library 'asap7sc7p5t_INVBUF_RVT_TT_ccs_211120' 
+[12/04 19:27:50     45s] Reading libset_tt timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_AO_RVT_TT_ccs_211120.lib' ...
+[12/04 19:27:53     48s] Read 42 cells in library 'asap7sc7p5t_AO_RVT_TT_ccs_211120' 
+[12/04 19:27:53     48s] Reading libset_tt timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_OA_RVT_TT_ccs_211120.lib' ...
+[12/04 19:27:56     52s] Read 34 cells in library 'asap7sc7p5t_OA_RVT_TT_ccs_211120' 
+[12/04 19:27:56     52s] Reading libset_tt timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SEQ_RVT_TT_ccs_220123.lib' ...
+[12/04 19:27:56     52s] Read 33 cells in library 'asap7sc7p5t_SEQ_RVT_TT_ccs_220123' 
+[12/04 19:27:56     52s] Reading libset_tt timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_LVT_TT_ccs_211120.lib' ...
+[12/04 19:27:56     52s] **WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_LVT_TT_ccs_211120.lib, Line 46726)
+[12/04 19:27:56     52s] **WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_LVT_TT_ccs_211120.lib, Line 75682)
+[12/04 19:27:57     52s] Read 56 cells in library 'asap7sc7p5t_SIMPLE_LVT_TT_ccs_211120' 
+[12/04 19:27:57     52s] Reading libset_tt timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_INVBUF_LVT_TT_ccs_220122.lib' ...
+[12/04 19:27:57     52s] Read 37 cells in library 'asap7sc7p5t_INVBUF_LVT_TT_ccs_211120' 
+[12/04 19:27:57     52s] Reading libset_tt timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_AO_LVT_TT_ccs_211120.lib' ...
+[12/04 19:28:00     56s] Read 42 cells in library 'asap7sc7p5t_AO_LVT_TT_ccs_211120' 
+[12/04 19:28:00     56s] Reading libset_tt timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_OA_LVT_TT_ccs_211120.lib' ...
+[12/04 19:28:03     59s] Read 34 cells in library 'asap7sc7p5t_OA_LVT_TT_ccs_211120' 
+[12/04 19:28:03     59s] Reading libset_tt timing library '/home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SEQ_LVT_TT_ccs_220123.lib' ...
+[12/04 19:28:03     59s] Read 33 cells in library 'asap7sc7p5t_SEQ_LVT_TT_ccs_220123' 
+[12/04 19:28:04     60s] Ending "SetAnalysisView" (total cpu=0:00:14.8, real=0:00:15.0, peak res=2495.0M, current mem=1512.8M)
+[12/04 19:28:04     60s] Tech dependent Parameter, Build TLibAnalyzer for: cellAreaConsiderPadding
+[12/04 19:28:04     60s] 
+[12/04 19:28:04     60s] TimeStamp Creating Cell Server ...(0, 1, 1, 1) in restoreDesign Begin ...
+[12/04 19:28:04     60s] Summary for sequential cells identification: 
+[12/04 19:28:04     60s]   Identified SBFF number: 34
+[12/04 19:28:04     60s]   Identified MBFF number: 0
+[12/04 19:28:04     60s]   Identified SB Latch number: 12
+[12/04 19:28:04     60s]   Identified MB Latch number: 0
+[12/04 19:28:04     60s]   Not identified SBFF number: 0
+[12/04 19:28:04     60s]   Not identified MBFF number: 0
+[12/04 19:28:04     60s]   Not identified SB Latch number: 0
+[12/04 19:28:04     60s]   Not identified MB Latch number: 0
+[12/04 19:28:04     60s]   Number of sequential cells which are not FFs: 20
+[12/04 19:28:04     60s] Total number of combinational cells: 338
+[12/04 19:28:04     60s] Total number of sequential cells: 66
+[12/04 19:28:04     60s] Total number of tristate cells: 0
+[12/04 19:28:04     60s] Total number of level shifter cells: 0
+[12/04 19:28:04     60s] Total number of power gating cells: 0
+[12/04 19:28:04     60s] Total number of isolation cells: 0
+[12/04 19:28:04     60s] Total number of power switch cells: 0
+[12/04 19:28:04     60s] Total number of pulse generator cells: 0
+[12/04 19:28:04     60s] Total number of always on buffers: 0
+[12/04 19:28:04     60s] Total number of retention cells: 0
+[12/04 19:28:04     60s] Total number of physical cells: 0
+[12/04 19:28:04     60s] List of usable buffers: BUFx10_ASAP7_75t_L BUFx12_ASAP7_75t_L BUFx12f_ASAP7_75t_L BUFx16f_ASAP7_75t_L BUFx24_ASAP7_75t_L BUFx2_ASAP7_75t_L BUFx3_ASAP7_75t_L BUFx4_ASAP7_75t_L BUFx5_ASAP7_75t_L BUFx4f_ASAP7_75t_L BUFx6f_ASAP7_75t_L BUFx8_ASAP7_75t_L HB1xp67_ASAP7_75t_L HB2xp67_ASAP7_75t_L BUFx10_ASAP7_75t_R BUFx12_ASAP7_75t_R BUFx12f_ASAP7_75t_R BUFx16f_ASAP7_75t_R BUFx2_ASAP7_75t_R BUFx3_ASAP7_75t_R BUFx5_ASAP7_75t_R BUFx4f_ASAP7_75t_R BUFx6f_ASAP7_75t_R BUFx8_ASAP7_75t_R HB1xp67_ASAP7_75t_R
+[12/04 19:28:04     60s] Total number of usable buffers: 25
+[12/04 19:28:04     60s] List of unusable buffers:
+[12/04 19:28:04     60s] Total number of unusable buffers: 0
+[12/04 19:28:04     60s] List of usable inverters: CKINVDCx10_ASAP7_75t_L CKINVDCx12_ASAP7_75t_L CKINVDCx11_ASAP7_75t_L CKINVDCx14_ASAP7_75t_L CKINVDCx16_ASAP7_75t_L CKINVDCx20_ASAP7_75t_L CKINVDCx8_ASAP7_75t_L CKINVDCx5p33_ASAP7_75t_L CKINVDCx6p67_ASAP7_75t_L CKINVDCx9p33_ASAP7_75t_L INVx11_ASAP7_75t_L INVx13_ASAP7_75t_L INVx1_ASAP7_75t_L INVx2_ASAP7_75t_L INVx3_ASAP7_75t_L INVx4_ASAP7_75t_L INVx5_ASAP7_75t_L INVx6_ASAP7_75t_L INVx8_ASAP7_75t_L INVxp67_ASAP7_75t_L INVxp33_ASAP7_75t_L CKINVDCx10_ASAP7_75t_R CKINVDCx12_ASAP7_75t_R CKINVDCx11_ASAP7_75t_R CKINVDCx14_ASAP7_75t_R CKINVDCx16_ASAP7_75t_R CKINVDCx20_ASAP7_75t_R CKINVDCx8_ASAP7_75t_R CKINVDCx5p33_ASAP7_75t_R CKINVDCx6p67_ASAP7_75t_R CKINVDCx9p33_ASAP7_75t_R INVx11_ASAP7_75t_R INVx13_ASAP7_75t_R INVx1_ASAP7_75t_R INVx2_ASAP7_75t_R INVx3_ASAP7_75t_R INVx4_ASAP7_75t_R INVx5_ASAP7_75t_R INVx6_ASAP7_75t_R INVx8_ASAP7_75t_R INVxp67_ASAP7_75t_R INVxp33_ASAP7_75t_R
+[12/04 19:28:04     60s] Total number of usable inverters: 42
+[12/04 19:28:04     60s] List of unusable inverters:
+[12/04 19:28:04     60s] Total number of unusable inverters: 0
+[12/04 19:28:04     60s] List of identified usable delay cells: HB3xp67_ASAP7_75t_L HB4xp67_ASAP7_75t_L BUFx24_ASAP7_75t_R BUFx4_ASAP7_75t_R HB2xp67_ASAP7_75t_R HB3xp67_ASAP7_75t_R HB4xp67_ASAP7_75t_R
+[12/04 19:28:04     60s] Total number of identified usable delay cells: 7
+[12/04 19:28:04     60s] List of identified unusable delay cells:
+[12/04 19:28:04     60s] Total number of identified unusable delay cells: 0
+[12/04 19:28:04     60s] 
+[12/04 19:28:04     60s] TimeStamp Creating Cell Server ...(0, 1, 1, 1) in restoreDesign End ...
+[12/04 19:28:04     60s] 
+[12/04 19:28:04     60s] TimeStamp Deleting Cell Server Begin ...
+[12/04 19:28:04     60s] 
+[12/04 19:28:04     60s] TimeStamp Deleting Cell Server End ...
+[12/04 19:28:04     60s] Ending "Cell type marking" (total cpu=0:00:00.1, real=0:00:00.0, peak res=1882.9M, current mem=1882.9M)
+[12/04 19:28:04     60s] 
+[12/04 19:28:04     60s] TimeStamp Creating Cell Server ...(0, 0, 0, 0) in restoreDesign Begin ...
+[12/04 19:28:04     60s] Summary for sequential cells identification: 
+[12/04 19:28:04     60s]   Identified SBFF number: 34
+[12/04 19:28:04     60s]   Identified MBFF number: 0
+[12/04 19:28:04     60s]   Identified SB Latch number: 12
+[12/04 19:28:04     60s]   Identified MB Latch number: 0
+[12/04 19:28:04     60s]   Not identified SBFF number: 0
+[12/04 19:28:04     60s]   Not identified MBFF number: 0
+[12/04 19:28:04     60s]   Not identified SB Latch number: 0
+[12/04 19:28:04     60s]   Not identified MB Latch number: 0
+[12/04 19:28:04     60s]   Number of sequential cells which are not FFs: 20
+[12/04 19:28:04     60s]  Visiting view : view_ss
+[12/04 19:28:04     60s]    : PowerDomain = none : Weighted F : unweighted  = 9.20 (1.000) with rcCorner = 0
+[12/04 19:28:04     60s]    : PowerDomain = none : Weighted F : unweighted  = 6.20 (1.000) with rcCorner = -1
+[12/04 19:28:04     60s]  Visiting view : view_tt
+[12/04 19:28:04     60s]    : PowerDomain = none : Weighted F : unweighted  = 6.60 (1.000) with rcCorner = 1
+[12/04 19:28:04     60s]    : PowerDomain = none : Weighted F : unweighted  = 4.30 (1.000) with rcCorner = -1
+[12/04 19:28:04     60s]  Visiting view : view_ff
+[12/04 19:28:04     60s]    : PowerDomain = none : Weighted F : unweighted  = 5.20 (1.000) with rcCorner = 2
+[12/04 19:28:04     60s]    : PowerDomain = none : Weighted F : unweighted  = 3.50 (1.000) with rcCorner = -1
+[12/04 19:28:04     60s]  Visiting view : view_tt
+[12/04 19:28:04     60s]    : PowerDomain = none : Weighted F : unweighted  = 6.60 (1.000) with rcCorner = 1
+[12/04 19:28:04     60s]    : PowerDomain = none : Weighted F : unweighted  = 4.30 (1.000) with rcCorner = -1
+[12/04 19:28:04     60s] 
+[12/04 19:28:04     60s] TimeStamp Creating Cell Server ...(0, 0, 0, 0) in restoreDesign End ...
+[12/04 19:28:04     60s] 
+[12/04 19:28:04     60s] TimeStamp Deleting Cell Server Begin ...
+[12/04 19:28:04     60s] 
+[12/04 19:28:04     60s] TimeStamp Deleting Cell Server End ...
+[12/04 19:28:04     60s] Reading floorplan file - /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/top_soc.fp.gz (mem = 2755.3M).
+[12/04 19:28:04     60s] % Begin Load floorplan data ... (date=12/04 19:28:04, mem=1887.6M)
+[12/04 19:28:04     60s] *info: reset 177806 existing net BottomPreferredLayer and AvoidDetour
+[12/04 19:28:04     60s] Deleting old partition specification.
+[12/04 19:28:04     60s] Set FPlanBox to (0 0 576396 416448)
+[12/04 19:28:04     60s]  ... processed partition successfully.
+[12/04 19:28:04     60s] Reading binary special route file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/top_soc.fp.spr.gz (Created by Innovus v23.14-s088_1 on Fri Dec  4 02:12:05 2026, version: 1)
+[12/04 19:28:06     61s] Convert 0 swires and 0 svias from compressed groups
+[12/04 19:28:06     62s] 3452 swires and 161386 svias were compressed
+[12/04 19:28:06     62s] 3446 swires and 17356 svias were decompressed from small or sparse groups
+[12/04 19:28:06     62s] Ending "Read special route file" (total cpu=0:00:01.9, real=0:00:02.0, peak res=2316.3M, current mem=2316.3M)
+[12/04 19:28:06     62s] There are 3775 nets with weight being set
+[12/04 19:28:06     62s] There are 3831 nets with bottomPreferredRoutingLayer being set
+[12/04 19:28:06     62s] There are 3775 nets with avoidDetour being set
+[12/04 19:28:06     62s] Extracting standard cell pins and blockage ...... 
+[12/04 19:28:06     62s] Pin and blockage extraction finished
+[12/04 19:28:06     62s] % End Load floorplan data ... (date=12/04 19:28:06, total cpu=0:00:02.0, real=0:00:02.0, peak res=2316.3M, current mem=2314.0M)
+[12/04 19:28:06     62s] Reading congestion map file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/top_soc.route.congmap.gz ...
+[12/04 19:28:06     62s] Suppress "**WARN ..." messages.
+[12/04 19:28:06     62s] Changing maximum routing layer from 10 to 7.
+[12/04 19:28:06     62s] routingBox: (0 0) (576396 416448)
+[12/04 19:28:06     62s] coreBox:    (2484 2484) (573912 413964)
+[12/04 19:28:06     62s] Un-suppress "**WARN ..." messages.
+[12/04 19:28:06     62s] % Begin Load SymbolTable ... (date=12/04 19:28:06, mem=2328.6M)
+[12/04 19:28:07     63s] % End Load SymbolTable ... (date=12/04 19:28:07, total cpu=0:00:01.1, real=0:00:01.0, peak res=2469.3M, current mem=2469.3M)
+[12/04 19:28:07     63s] Loading place ...
+[12/04 19:28:08     63s] % Begin Load placement data ... (date=12/04 19:28:07, mem=2469.3M)
+[12/04 19:28:08     63s] Reading placement file - /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/top_soc.place.gz.
+[12/04 19:28:08     63s] ** Reading stdCellPlacement_binary (Created by Innovus v23.14-s088_1 on Fri Dec  4 02:12:04 2026, version# 2) ...
+[12/04 19:28:12     68s] Read Views for adaptive view pruning ...
+[12/04 19:28:12     68s] Read 1 views from Binary DB for adaptive view pruning
+[12/04 19:28:12     68s] view_ss
+[12/04 19:28:12     68s] *** applyConnectGlobalNets disabled.
+[12/04 19:28:12     68s] *** Completed restorePlace (cpu=0:00:04.8 real=0:00:04.0 mem=3957.2M) ***
+[12/04 19:28:12     68s] Total net length = 1.181e+06 (5.689e+05 6.117e+05) (ext = 1.615e+04)
+[12/04 19:28:12     68s] % End Load placement data ... (date=12/04 19:28:12, total cpu=0:00:04.9, real=0:00:04.0, peak res=3000.9M, current mem=2999.2M)
+[12/04 19:28:12     68s] Reading PG file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/top_soc.pg.gz, version#2, (Created by Innovus v23.14-s088_1 on       Fri Dec  4 02:12:04 2026)
+[12/04 19:28:13     68s] *** Completed restorePGFile (cpu=0:00:00.3 real=0:00:01.0 mem=3997.2M) ***
+[12/04 19:28:13     69s] % Begin Load routing data ... (date=12/04 19:28:13, mem=3042.9M)
+[12/04 19:28:13     69s] Reading routing file - /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/top_soc.route.gz.
+[12/04 19:28:13     69s] Reading Innovus routing data (Created by Innovus v23.14-s088_1 on Fri Dec  4 02:12:04 2026 Format: 23.1) ...
+[12/04 19:28:14     70s] *** Total 161205 nets are successfully restored.
+[12/04 19:28:14     70s] *** Completed restoreRoute (cpu=0:00:01.0 real=0:00:01.0 mem=4170.2M) ***
+[12/04 19:28:14     70s] % End Load routing data ... (date=12/04 19:28:14, total cpu=0:00:01.1, real=0:00:01.0, peak res=3219.6M, current mem=3219.6M)
+[12/04 19:28:14     70s] Loading Drc markers ...
+[12/04 19:28:14     70s] ... 1361 markers are loaded ...
+[12/04 19:28:14     70s] ... 0 geometry drc markers are loaded ...
+[12/04 19:28:14     70s] ... 0 antenna drc markers are loaded ...
+[12/04 19:28:14     70s] TAT_INFO: ::restoreCongMap REAL = 0 : CPU = 0 : MEM = 0.
+[12/04 19:28:14     70s] Reading property file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/top_soc.prop
+[12/04 19:28:15     70s] *** Completed restoreProperty (cpu=0:00:00.5 real=0:00:01.0 mem=4180.2M) ***
+[12/04 19:28:15     70s] Reading dirtyarea snapshot file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/top_soc.db.da.gz (Create by Innovus v23.14-s088_1 on Fri Dec  4 02:12:07 2026, version: 7).
+[12/04 19:28:16     72s] #USet: HiLayer Color Conflict For Pin-Track Alignment = 1.
+[12/04 19:28:17     72s] Loading preRoute extraction data from directory '/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/extraction/' ...
+[12/04 19:28:17     72s] eee: Design meta data check started
+[12/04 19:28:17     72s] eee: Design meta data check completed
+[12/04 19:28:17     72s] Extraction setup Started for TopCell top_soc 
+[12/04 19:28:17     72s] Initializing multi-corner RC extraction with 3 active RC Corners ...
+[12/04 19:28:17     72s] eee: __QRC_SADV_USE_LE__ is set 1
+[12/04 19:28:17     72s] Generating auto layer map file.
+[12/04 19:28:17     72s] eee:  LayerId	    Name	QrcTechId	QrcTechName	Type
+[12/04 19:28:17     72s] eee:        1	      M1	        2	       lisd	Metal          
+[12/04 19:28:17     72s] eee:       34	      V1	        3	         v0	Via            
+[12/04 19:28:17     72s] eee:        2	      M2	        4	         m1	Metal          
+[12/04 19:28:17     72s] eee:       35	      V2	        5	         v1	Via            
+[12/04 19:28:17     72s] eee:        3	      M3	        6	         m2	Metal          
+[12/04 19:28:17     72s] eee:       36	      V3	        7	         v2	Via            
+[12/04 19:28:17     72s] eee:        4	      M4	        8	         m3	Metal          
+[12/04 19:28:17     72s] eee:       37	      V4	        9	         v3	Via            
+[12/04 19:28:17     72s] eee:        5	      M5	       10	         m4	Metal          
+[12/04 19:28:17     72s] eee:       38	      V5	       11	         v4	Via            
+[12/04 19:28:17     72s] eee:        6	      M6	       12	         m5	Metal          
+[12/04 19:28:17     72s] eee:       39	      V6	       13	         v5	Via            
+[12/04 19:28:17     72s] eee:        7	      M7	       14	         m6	Metal          
+[12/04 19:28:17     72s] eee:       40	      V7	       15	         v6	Via            
+[12/04 19:28:17     72s] eee:        8	      M8	       16	         m7	Metal          
+[12/04 19:28:17     72s] eee:       41	      V8	       17	         v7	Via            
+[12/04 19:28:17     72s] eee:        9	      M9	       18	         m8	Metal          
+[12/04 19:28:17     72s] eee:       42	      V9	       19	         v8	Via            
+[12/04 19:28:17     72s] eee:       10	     Pad	       20	         m9	Metal          
+[12/04 19:28:17     72s] eee: TechFile: /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/libs/mmmc/rc_typ/qrcTechFile_typ03_unscaledV02
+[12/04 19:28:17     72s] eee: HoWee  : 0 0 0 0 0 0 0 0 0 0 
+[12/04 19:28:17     72s] eee: Erosn  : 0 0 0 0 0 0 0 0 0 0 
+[12/04 19:28:17     72s] eee: nrColor: 0 0 0 0 0 0 0 0 0 0 
+[12/04 19:28:17     72s] eee: Save / Restore of RC patterns enabled 
+[12/04 19:28:17     72s] eee: Pattern meta data check started
+[12/04 19:28:17     72s] eee:     Mismatch in Via count
+[12/04 19:28:17     72s] eee: Pattern meta data check failed
+[12/04 19:28:17     72s] eee: Pattern data restore failed for 1 tech files
+[12/04 19:28:17     72s] eee: Pattern extraction started for 1 tech files
+[12/04 19:28:17     72s] Importing multi-corner technology file(s) for preRoute extraction...
+[12/04 19:28:17      0s] /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/libs/mmmc/rc_typ/qrcTechFile_typ03_unscaledV02
+[12/04 19:28:18      0s] Generating auto layer map file.
+[12/04 19:28:18      0s] eee:  LayerId	    Name	QrcTechId	QrcTechName	Type
+[12/04 19:28:18      0s] eee:        1	      M1	        2	       lisd	Metal          
+[12/04 19:28:18      0s] eee:       34	      V1	        3	         v0	Via            
+[12/04 19:28:18      0s] eee:        2	      M2	        4	         m1	Metal          
+[12/04 19:28:18      0s] eee:       35	      V2	        5	         v1	Via            
+[12/04 19:28:18      0s] eee:        3	      M3	        6	         m2	Metal          
+[12/04 19:28:18      0s] eee:       36	      V3	        7	         v2	Via            
+[12/04 19:28:18      0s] eee:        4	      M4	        8	         m3	Metal          
+[12/04 19:28:18      0s] eee:       37	      V4	        9	         v3	Via            
+[12/04 19:28:18      0s] eee:        5	      M5	       10	         m4	Metal          
+[12/04 19:28:18      0s] eee:       38	      V5	       11	         v4	Via            
+[12/04 19:28:18      0s] eee:        6	      M6	       12	         m5	Metal          
+[12/04 19:28:18      0s] eee:       39	      V6	       13	         v5	Via            
+[12/04 19:28:18      0s] eee:        7	      M7	       14	         m6	Metal          
+[12/04 19:28:18      0s] eee:       40	      V7	       15	         v6	Via            
+[12/04 19:28:18      0s] eee:        8	      M8	       16	         m7	Metal          
+[12/04 19:28:18      0s] eee:       41	      V8	       17	         v7	Via            
+[12/04 19:28:18      0s] eee:        9	      M9	       18	         m8	Metal          
+[12/04 19:28:18      0s] eee:       42	      V9	       19	         v8	Via            
+[12/04 19:28:18      0s] eee:       10	     Pad	       20	         m9	Metal          
+[12/04 19:28:18      0s] eee: Total Patterns: 2647 xTiles: 52 yTiles: 53 25micronYTiles: 0(0x2)
+[12/04 19:28:18      0s] eee: MaxTileSize:50 design urx:2600 ury:2650
+[12/04 19:28:18      0s] eee: ViaCellPattern Id: 2646 ts: 500000 yTile:50 
+
+[12/04 19:28:48     79s] eee: Pattern extraction completed
+[12/04 19:28:48     79s] Completed (cpu: 0:00:07.2 real: 0:00:31.0)
+[12/04 19:28:48     79s] Set Shrink Factor to 1.00000
+[12/04 19:28:48     79s] Summary of Active RC-Corners : 
+[12/04 19:28:48     79s]  
+[12/04 19:28:48     79s]  Analysis View: view_ss
+[12/04 19:28:48     79s]     RC-Corner Name        : rc_ss
+[12/04 19:28:48     79s]     RC-Corner Index       : 0
+[12/04 19:28:48     79s]     RC-Corner Temperature : 100 Celsius
+[12/04 19:28:48     79s]     RC-Corner Cap Table   : ''
+[12/04 19:28:48     79s]     RC-Corner PreRoute Res Factor         : 1
+[12/04 19:28:48     79s]     RC-Corner PreRoute Cap Factor         : 1
+[12/04 19:28:48     79s]     RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+[12/04 19:28:48     79s]     RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+[12/04 19:28:48     79s]     RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+[12/04 19:28:48     79s]     RC-Corner PreRoute Clock Res Factor   : 1	[Derived from postRoute_res (effortLevel low)]
+[12/04 19:28:48     79s]     RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from postRoute_cap (effortLevel low)]
+[12/04 19:28:48     79s]     RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 	[Derived from postRoute_cap (effortLevel medium)]
+[12/04 19:28:48     79s]     RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 	[Derived from postRoute_res (effortLevel medium)]
+[12/04 19:28:48     79s]     RC-Corner PostRoute Clock coupling capacitance Factor : 1 {1 1 1} 	[Derived from postRoute_xcap (effortLevel medium)]
+[12/04 19:28:48     79s]     RC-Corner Technology file: '/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/libs/mmmc/rc_typ/qrcTechFile_typ03_unscaledV02'
+[12/04 19:28:48     79s]  
+[12/04 19:28:48     79s]  Analysis View: view_tt
+[12/04 19:28:48     79s]     RC-Corner Name        : rc_typ
+[12/04 19:28:48     79s]     RC-Corner Index       : 1
+[12/04 19:28:48     79s]     RC-Corner Temperature : 25 Celsius
+[12/04 19:28:48     79s]     RC-Corner Cap Table   : ''
+[12/04 19:28:48     79s]     RC-Corner PreRoute Res Factor         : 1
+[12/04 19:28:48     79s]     RC-Corner PreRoute Cap Factor         : 1
+[12/04 19:28:48     79s]     RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+[12/04 19:28:48     79s]     RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+[12/04 19:28:48     79s]     RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+[12/04 19:28:48     79s]     RC-Corner PreRoute Clock Res Factor   : 1	[Derived from postRoute_res (effortLevel low)]
+[12/04 19:28:48     79s]     RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from postRoute_cap (effortLevel low)]
+[12/04 19:28:48     79s]     RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 	[Derived from postRoute_cap (effortLevel medium)]
+[12/04 19:28:48     79s]     RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 	[Derived from postRoute_res (effortLevel medium)]
+[12/04 19:28:48     79s]     RC-Corner PostRoute Clock coupling capacitance Factor : 1 {1 1 1} 	[Derived from postRoute_xcap (effortLevel medium)]
+[12/04 19:28:48     79s]     RC-Corner Technology file: '/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/libs/mmmc/rc_typ/qrcTechFile_typ03_unscaledV02'
+[12/04 19:28:48     79s]  
+[12/04 19:28:48     79s]  Analysis View: view_ff
+[12/04 19:28:48     79s]     RC-Corner Name        : rc_ff
+[12/04 19:28:48     79s]     RC-Corner Index       : 2
+[12/04 19:28:48     79s]     RC-Corner Temperature : 0 Celsius
+[12/04 19:28:48     79s]     RC-Corner Cap Table   : ''
+[12/04 19:28:48     79s]     RC-Corner PreRoute Res Factor         : 1
+[12/04 19:28:48     79s]     RC-Corner PreRoute Cap Factor         : 1
+[12/04 19:28:48     79s]     RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+[12/04 19:28:48     79s]     RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+[12/04 19:28:48     79s]     RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+[12/04 19:28:48     79s]     RC-Corner PreRoute Clock Res Factor   : 1	[Derived from postRoute_res (effortLevel low)]
+[12/04 19:28:48     79s]     RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from postRoute_cap (effortLevel low)]
+[12/04 19:28:48     79s]     RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 	[Derived from postRoute_cap (effortLevel medium)]
+[12/04 19:28:48     79s]     RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 	[Derived from postRoute_res (effortLevel medium)]
+[12/04 19:28:48     79s]     RC-Corner PostRoute Clock coupling capacitance Factor : 1 {1 1 1} 	[Derived from postRoute_xcap (effortLevel medium)]
+[12/04 19:28:48     79s]     RC-Corner Technology file: '/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/libs/mmmc/rc_typ/qrcTechFile_typ03_unscaledV02'
+[12/04 19:28:48     79s] Technology file '/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/libs/mmmc/rc_typ/qrcTechFile_typ03_unscaledV02' associated with first view 'view_ss' will be used as the primary corner for the multi-corner extraction.
+[12/04 19:28:48     79s] eee: RC Grid memory allocated = 4024800 (215 X 156 X 10 X 12b)
+[12/04 19:28:49     80s] eee: Grid density data restore started
+[12/04 19:28:49     80s] eee: Grid density data restore completed
+[12/04 19:28:49     80s] eee: pegSigSF=1.000000
+[12/04 19:28:49     80s] Initializing multi-corner resistance tables ...
+[12/04 19:28:49     80s] eee: Blockage data restore started... completed.
+[12/04 19:28:50     80s] eee: Grid unit RC data restore started
+[12/04 19:28:50     80s] eee:     Restore started for corner rc_ss
+[12/04 19:28:50     80s] eee:         Current session: rc_ss Tech: /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/libs/mmmc/rc_typ/qrcTechFile_typ03_unscaledV02 100.000000 1.000000 1.000000 
+[12/04 19:28:50     80s] eee:         Saved   session: rc_ss Tech: /home/user1/Desktop/asap7/asap7sc7p5t_28/qrc/qrcTechFile_typ03_unscaledV02 100.000000 1.000000 1.000000 
+[12/04 19:28:50     80s] eee:     Restore completed for corner rc_ss
+[12/04 19:28:50     80s] eee:     Restore started for corner rc_typ
+[12/04 19:28:50     80s] eee:         Current session: rc_typ Tech: /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/libs/mmmc/rc_typ/qrcTechFile_typ03_unscaledV02 25.000000 1.000000 1.000000 
+[12/04 19:28:50     80s] eee:         Saved   session: rc_typ Tech: /home/user1/Desktop/asap7/asap7sc7p5t_28/qrc/qrcTechFile_typ03_unscaledV02 25.000000 1.000000 1.000000 
+[12/04 19:28:50     80s] eee:     Restore completed for corner rc_typ
+[12/04 19:28:50     80s] eee:     Restore started for corner rc_ff
+[12/04 19:28:50     80s] eee:         Current session: rc_ff Tech: /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/libs/mmmc/rc_typ/qrcTechFile_typ03_unscaledV02 0.000000 1.000000 1.000000 
+[12/04 19:28:50     80s] eee:         Saved   session: rc_ff Tech: /home/user1/Desktop/asap7/asap7sc7p5t_28/qrc/qrcTechFile_typ03_unscaledV02 0.000000 1.000000 1.000000 
+[12/04 19:28:50     80s] eee:     Restore completed for corner rc_ff
+[12/04 19:28:50     80s] eee: Grid unit RC data restore completed
+[12/04 19:28:50     80s] eee: l=1 avDens=0.000000 usedTrk=0.000000 availTrk=0.000000 sigTrk=0.000000
+[12/04 19:28:50     80s] eee: l=2 avDens=0.151187 usedTrk=68910.607057 availTrk=455798.350261 sigTrk=52784.973308
+[12/04 19:28:50     80s] eee: l=3 avDens=0.141507 usedTrk=139347.405983 availTrk=984739.195928 sigTrk=139120.406315
+[12/04 19:28:50     80s] eee: l=4 avDens=0.130279 usedTrk=163708.918147 availTrk=1256605.310440 sigTrk=161474.988147
+[12/04 19:28:50     80s] eee: l=5 avDens=0.148622 usedTrk=108459.718888 availTrk=729769.664004 sigTrk=94599.511828
+[12/04 19:28:50     80s] eee: l=6 avDens=0.131877 usedTrk=33181.137415 availTrk=251606.250000 sigTrk=22557.989985
+[12/04 19:28:50     80s] eee: l=7 avDens=0.115372 usedTrk=18023.513711 availTrk=156220.312500 sigTrk=11335.479635
+[12/04 19:28:50     80s] eee: l=8 avDens=0.000000 usedTrk=0.000000 availTrk=0.000000 sigTrk=0.000000
+[12/04 19:28:50     80s] eee: l=9 avDens=0.000000 usedTrk=0.000000 availTrk=0.000000 sigTrk=0.000000
+[12/04 19:28:50     80s] eee: l=10 avDens=0.000000 usedTrk=0.000000 availTrk=0.000000 sigTrk=0.000000
+[12/04 19:28:50     80s] eee: LAM-FP: thresh=1 ; dimX=16011.000000 ; dimY=11568.000000 ; multX=1.000000 ; multY=1.000000 ; minP=36 ; fpMult=1.000000 ;
+[12/04 19:28:50     80s] eee: LAM: n=7 LLS=2-3 HLS=3-5 rDens=0.306240 uaWl=0.996929 uaWlH=0.594000 aWlH=0.003000 lMod=18 pMax=0.918800 pMod=78 pModAss=50 wcR=0.567600 crit=0.005285 siPrev=0 newSi=0.001600 wHLS=1.426900 viaL=0.000000 shortMod=0.026427 fModUnas=0.001321 fModAs=0.001321 pDens=0.500000 
+[12/04 19:28:50     80s] eee: uR 0.026298 of RC Grid (12 9 2) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026299 of RC Grid (12 27 2) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.025947 of RC Grid (146 12 2) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.025698 of RC Grid (199 123 2) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.025750 of RC Grid (6 52 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.025741 of RC Grid (6 53 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.025750 of RC Grid (6 54 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.025750 of RC Grid (6 56 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.025751 of RC Grid (6 61 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.025901 of RC Grid (6 64 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026361 of RC Grid (6 106 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026360 of RC Grid (6 145 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026332 of RC Grid (12 4 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026332 of RC Grid (12 5 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026333 of RC Grid (12 6 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026331 of RC Grid (12 13 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026332 of RC Grid (12 14 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026333 of RC Grid (12 15 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026332 of RC Grid (12 16 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026332 of RC Grid (12 17 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026333 of RC Grid (12 18 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026339 of RC Grid (12 20 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026332 of RC Grid (12 21 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026332 of RC Grid (12 22 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026332 of RC Grid (12 23 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026333 of RC Grid (12 24 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026333 of RC Grid (12 25 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026345 of RC Grid (12 32 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026332 of RC Grid (12 33 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026333 of RC Grid (12 34 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026333 of RC Grid (12 35 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026332 of RC Grid (12 36 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026332 of RC Grid (12 37 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026359 of RC Grid (12 39 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026333 of RC Grid (12 40 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026332 of RC Grid (12 41 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026332 of RC Grid (12 42 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026333 of RC Grid (12 43 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026332 of RC Grid (12 44 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026378 of RC Grid (12 45 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026360 of RC Grid (12 51 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026332 of RC Grid (12 52 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026332 of RC Grid (12 53 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026333 of RC Grid (12 54 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026333 of RC Grid (12 73 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026332 of RC Grid (12 74 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026332 of RC Grid (12 75 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026361 of RC Grid (12 76 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026333 of RC Grid (12 78 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026333 of RC Grid (12 79 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026333 of RC Grid (12 80 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026333 of RC Grid (12 81 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026333 of RC Grid (12 82 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026347 of RC Grid (12 83 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026333 of RC Grid (12 90 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026332 of RC Grid (12 91 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026333 of RC Grid (12 92 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026333 of RC Grid (12 93 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026332 of RC Grid (12 102 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026333 of RC Grid (12 109 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026333 of RC Grid (12 110 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026333 of RC Grid (12 120 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026324 of RC Grid (12 121 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.025932 of RC Grid (14 74 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.025800 of RC Grid (19 1 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.025795 of RC Grid (19 54 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.025796 of RC Grid (19 61 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.025786 of RC Grid (19 62 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.025795 of RC Grid (19 63 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.025790 of RC Grid (19 148 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.025790 of RC Grid (19 149 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.025791 of RC Grid (19 150 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.025790 of RC Grid (19 151 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.025790 of RC Grid (19 152 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.025876 of RC Grid (20 100 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.025876 of RC Grid (20 101 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.025899 of RC Grid (20 102 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026272 of RC Grid (20 127 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026206 of RC Grid (25 34 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026205 of RC Grid (25 35 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026205 of RC Grid (25 36 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026205 of RC Grid (25 37 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026319 of RC Grid (25 38 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026251 of RC Grid (25 39 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026205 of RC Grid (25 40 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026205 of RC Grid (25 41 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026205 of RC Grid (25 42 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026205 of RC Grid (25 43 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026205 of RC Grid (25 44 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026314 of RC Grid (25 45 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026279 of RC Grid (25 51 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026205 of RC Grid (25 52 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026205 of RC Grid (25 53 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026370 of RC Grid (25 108 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026205 of RC Grid (25 109 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026206 of RC Grid (25 110 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026205 of RC Grid (25 111 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026206 of RC Grid (25 140 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026206 of RC Grid (25 147 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.026206 of RC Grid (25 148 3) is < min uR 0.026378 of layer.
+[12/04 19:28:50     80s] eee: uR 0.022904 of RC Grid (6 19 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.022453 of RC Grid (6 38 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.022355 of RC Grid (6 77 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.022819 of RC Grid (6 96 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.022987 of RC Grid (6 115 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.022987 of RC Grid (6 134 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.022903 of RC Grid (7 19 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.022453 of RC Grid (7 38 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.022355 of RC Grid (7 77 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.022819 of RC Grid (7 96 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.022987 of RC Grid (7 115 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.022987 of RC Grid (7 134 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.022903 of RC Grid (8 19 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.022453 of RC Grid (8 38 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.022355 of RC Grid (8 77 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.022819 of RC Grid (8 96 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.022987 of RC Grid (8 115 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.022987 of RC Grid (8 134 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.022903 of RC Grid (9 19 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.022453 of RC Grid (9 38 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.022355 of RC Grid (9 77 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.022819 of RC Grid (9 96 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.022987 of RC Grid (9 115 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.022987 of RC Grid (9 134 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.022903 of RC Grid (10 19 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.022453 of RC Grid (10 38 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.022355 of RC Grid (10 77 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.022819 of RC Grid (10 96 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.022987 of RC Grid (10 115 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.022987 of RC Grid (10 134 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.022903 of RC Grid (11 19 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.022453 of RC Grid (11 38 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.022355 of RC Grid (11 77 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.022819 of RC Grid (11 96 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.022987 of RC Grid (11 115 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.022987 of RC Grid (11 134 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023647 of RC Grid (12 1 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023648 of RC Grid (12 2 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023648 of RC Grid (12 3 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023647 of RC Grid (12 4 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023647 of RC Grid (12 5 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023647 of RC Grid (12 6 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023648 of RC Grid (12 7 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023648 of RC Grid (12 8 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023643 of RC Grid (12 10 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023648 of RC Grid (12 13 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023648 of RC Grid (12 14 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023647 of RC Grid (12 15 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023647 of RC Grid (12 16 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023647 of RC Grid (12 17 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023647 of RC Grid (12 18 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.024124 of RC Grid (12 19 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023671 of RC Grid (12 20 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023647 of RC Grid (12 21 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023647 of RC Grid (12 22 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023648 of RC Grid (12 23 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023648 of RC Grid (12 24 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023647 of RC Grid (12 25 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023648 of RC Grid (12 26 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023581 of RC Grid (12 28 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023646 of RC Grid (12 29 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023647 of RC Grid (12 30 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023648 of RC Grid (12 31 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023647 of RC Grid (12 32 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023647 of RC Grid (12 33 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023648 of RC Grid (12 34 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023647 of RC Grid (12 35 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023317 of RC Grid (12 36 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023648 of RC Grid (12 37 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.024022 of RC Grid (12 38 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023786 of RC Grid (12 39 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023647 of RC Grid (12 40 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023138 of RC Grid (12 41 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.022848 of RC Grid (12 42 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023648 of RC Grid (12 43 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023647 of RC Grid (12 44 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023648 of RC Grid (12 45 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023648 of RC Grid (12 46 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023090 of RC Grid (12 47 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.022985 of RC Grid (12 48 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023648 of RC Grid (12 51 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023648 of RC Grid (12 52 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023647 of RC Grid (12 53 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023648 of RC Grid (12 54 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023648 of RC Grid (12 55 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023648 of RC Grid (12 56 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023917 of RC Grid (12 57 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023896 of RC Grid (12 58 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023647 of RC Grid (12 59 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023647 of RC Grid (12 60 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023647 of RC Grid (12 61 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023647 of RC Grid (12 62 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023647 of RC Grid (12 63 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023648 of RC Grid (12 64 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023090 of RC Grid (12 66 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023643 of RC Grid (12 67 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023647 of RC Grid (12 69 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023648 of RC Grid (12 70 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023647 of RC Grid (12 71 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: uR 0.023648 of RC Grid (12 72 4) is > max uR 0.022331 of layer.
+[12/04 19:28:50     80s] eee: dbu = 1000, Design = [ll(0.000000, 0.000000) ur(576.396000, 416.448000)], Layers = [f(10) b(0)], Grid size = 2.700000 um, Grid Dim = (214 X 155)
+[12/04 19:28:50     80s] eee: Metal Layers Info:
+[12/04 19:28:50     80s] eee: +----------+-----+---------+---------+---------+--------+--------+---+---+----+
+[12/04 19:28:50     80s] eee: |   Layer  |  Id |    W    |    S    |    P    |   uC   |   uR   | D | T | wS |
+[12/04 19:28:50     80s] eee: +----------+-----+---------+---------+---------+--------+--------+---+---+----+
+[12/04 19:28:50     80s] eee: |       M1 |   1 |   0.018 |   0.018 |   0.036 |  0.200 | 138.89 | V | 0 |  1 |
+[12/04 19:28:50     80s] eee: |       M2 |   2 |   0.018 |   0.018 |   0.036 |  0.236 |  29.31 | H | 0 |  1 |
+[12/04 19:28:50     80s] eee: |       M3 |   3 |   0.018 |   0.018 |   0.036 |  0.226 |  29.31 | V | 0 |  1 |
+[12/04 19:28:50     80s] eee: |       M4 |   4 |   0.024 |   0.024 |   0.048 |  0.199 |  20.30 | H | 0 |  1 |
+[12/04 19:28:50     80s] eee: |       M5 |   5 |   0.024 |   0.024 |   0.048 |  0.232 |  17.78 | V | 0 |  1 |
+[12/04 19:28:50     80s] eee: |       M6 |   6 |   0.032 |   0.032 |   0.064 |  0.202 |  12.57 | H | 0 |  1 |
+[12/04 19:28:50     80s] eee: |       M7 |   7 |   0.032 |   0.032 |   0.064 |  0.232 |  11.72 | V | 0 |  1 |
+[12/04 19:28:50     80s] eee: |       M8 |   8 |   0.040 |   0.040 |   0.080 |  0.209 |   9.00 | H | 0 |  1 |
+[12/04 19:28:50     80s] eee: |       M9 |   9 |   0.040 |   0.040 |   0.080 |  0.229 |   8.33 | V | 0 |  1 |
+[12/04 19:28:50     80s] eee: |      Pad |  10 |   0.040 |   2.000 |   2.240 |  0.088 |   8.33 | H | 0 |  1 |
+[12/04 19:28:50     80s] eee: +----------+-----+---------+---------+---------+--------+--------+---+---+----+
+[12/04 19:28:50     80s] eee: uC/uR for corner rc_ss, min-width/min-spacing, 30 perc over/under densities.
+[12/04 19:28:50     80s] eee: +-----------------------NDR Info-----------------------+
+[12/04 19:28:50     80s] eee: NDR Count = 0, Fake NDR = 0
+[12/04 19:28:50     80s] Default value for postRoute extraction mode's effortLevel (-effortLevel option of setExtractRCMode) changed to 'medium'.
+[12/04 19:28:50     80s] Restore PreRoute all RC Grid data successful.Start generating vias ..
+[12/04 19:28:51     80s] ### import design signature (1): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1 inst_orient=1 via=1715779016 routing_via=1 timing=1 sns=1 ppa_info=1
+[12/04 19:28:51     80s] Extracting standard cell pins and blockage ...... 
+[12/04 19:28:52     81s] Pin and blockage extraction finished
+[12/04 19:28:52     81s] Via generation completed successfully.
+[12/04 19:28:52     81s] eee: __QRC_SADV_USE_LE__ is set 1
+[12/04 19:28:53     81s] Generating auto layer map file.
+[12/04 19:28:53     81s] eee:  LayerId	    Name	QrcTechId	QrcTechName	Type
+[12/04 19:28:53     81s] eee:        1	      M1	        2	       lisd	Metal          
+[12/04 19:28:53     81s] eee:       34	      V1	        3	         v0	Via            
+[12/04 19:28:53     81s] eee:        2	      M2	        4	         m1	Metal          
+[12/04 19:28:53     81s] eee:       35	      V2	        5	         v1	Via            
+[12/04 19:28:53     81s] eee:        3	      M3	        6	         m2	Metal          
+[12/04 19:28:53     81s] eee:       36	      V3	        7	         v2	Via            
+[12/04 19:28:53     81s] eee:        4	      M4	        8	         m3	Metal          
+[12/04 19:28:53     81s] eee:       37	      V4	        9	         v3	Via            
+[12/04 19:28:53     81s] eee:        5	      M5	       10	         m4	Metal          
+[12/04 19:28:53     81s] eee:       38	      V5	       11	         v4	Via            
+[12/04 19:28:53     81s] eee:        6	      M6	       12	         m5	Metal          
+[12/04 19:28:53     81s] eee:       39	      V6	       13	         v5	Via            
+[12/04 19:28:53     81s] eee:        7	      M7	       14	         m6	Metal          
+[12/04 19:28:53     81s] eee:       40	      V7	       15	         v6	Via            
+[12/04 19:28:53     81s] eee:        8	      M8	       16	         m7	Metal          
+[12/04 19:28:53     81s] eee:       41	      V8	       17	         v7	Via            
+[12/04 19:28:53     81s] eee:        9	      M9	       18	         m8	Metal          
+[12/04 19:28:53     81s] eee:       42	      V9	       19	         v8	Via            
+[12/04 19:28:53     81s] eee:       10	     Pad	       20	         m9	Metal          
+[12/04 19:28:53     81s] eee: Save / Restore of RC patterns enabled 
+[12/04 19:28:53     81s] eee: Pattern meta data file doesn't exist
+[12/04 19:28:53     81s] eee: Pattern extraction for vias started
+[12/04 19:28:53     81s] Initializing preRoute extraction patterns for new vias...
+[12/04 19:28:53      0s] Generating auto layer map file.
+[12/04 19:28:53      0s] eee:  LayerId	    Name	QrcTechId	QrcTechName	Type
+[12/04 19:28:53      0s] eee:        1	      M1	        2	       lisd	Metal          
+[12/04 19:28:53      0s] eee:       34	      V1	        3	         v0	Via            
+[12/04 19:28:53      0s] eee:        2	      M2	        4	         m1	Metal          
+[12/04 19:28:53      0s] eee:       35	      V2	        5	         v1	Via            
+[12/04 19:28:53      0s] eee:        3	      M3	        6	         m2	Metal          
+[12/04 19:28:53      0s] eee:       36	      V3	        7	         v2	Via            
+[12/04 19:28:53      0s] eee:        4	      M4	        8	         m3	Metal          
+[12/04 19:28:53      0s] eee:       37	      V4	        9	         v3	Via            
+[12/04 19:28:53      0s] eee:        5	      M5	       10	         m4	Metal          
+[12/04 19:28:53      0s] eee:       38	      V5	       11	         v4	Via            
+[12/04 19:28:53      0s] eee:        6	      M6	       12	         m5	Metal          
+[12/04 19:28:53      0s] eee:       39	      V6	       13	         v5	Via            
+[12/04 19:28:53      0s] eee:        7	      M7	       14	         m6	Metal          
+[12/04 19:28:53      0s] eee:       40	      V7	       15	         v6	Via            
+[12/04 19:28:53      0s] eee:        8	      M8	       16	         m7	Metal          
+[12/04 19:28:53      0s] eee:       41	      V8	       17	         v7	Via            
+[12/04 19:28:53      0s] eee:        9	      M9	       18	         m8	Metal          
+[12/04 19:28:53      0s] eee:       42	      V9	       19	         v8	Via            
+[12/04 19:28:53      0s] eee:       10	     Pad	       20	         m9	Metal          
+[12/04 19:28:53      0s] eee: Total Patterns: 1 xTiles: 1 yTiles: 1 25micronYTiles: 0(0x2)
+[12/04 19:28:53      0s] eee: MaxTileSize:50 design urx:50 ury:50
+[12/04 19:28:53      0s] eee: ViaCellPattern Id: 0 ts: 500000 yTile:0 
+
+[12/04 19:28:54     81s] eee: Pattern extraction for vias completed
+[12/04 19:28:54     81s] Completed (cpu: 0:00:00.4 real: 0:00:02.0)
+[12/04 19:28:54     81s] % Begin Load power constraints ... (date=12/04 19:28:54, mem=577.0M)
+[12/04 19:28:54     82s] % End Load power constraints ... (date=12/04 19:28:54, total cpu=0:00:00.1, real=0:00:00.0, peak res=591.0M, current mem=591.0M)
+[12/04 19:28:55     82s] % Begin load AAE data ... (date=12/04 19:28:55, mem=717.8M)
+[12/04 19:28:55     82s] **WARN: (IMPESI-3505):	setDelayCalMode -eng_enablePrePlacedFlow false (default=false) will be obsoleted along with its sgs2set equivalent.  This parameter will continue to be supported in the current release, but will be removed in the next major release of the software.
+[12/04 19:28:55     83s] AAE DB initialization (MEM=789.421875 CPU=0:00:00.1 REAL=0:00:00.0) 
+[12/04 19:28:55     83s] % End load AAE data ... (date=12/04 19:28:55, total cpu=0:00:00.4, real=0:00:00.0, peak res=790.6M, current mem=790.6M)
+[12/04 19:28:55     83s] Restoring CCOpt config...
+[12/04 19:28:56     83s] 
+[12/04 19:28:56     83s] TimeStamp Creating Cell Server ...(0, 0, 0, 0) in restoreDesign Begin ...
+[12/04 19:28:56     83s] Summary for sequential cells identification: 
+[12/04 19:28:56     83s]   Identified SBFF number: 34
+[12/04 19:28:56     83s]   Identified MBFF number: 0
+[12/04 19:28:56     83s]   Identified SB Latch number: 12
+[12/04 19:28:56     83s]   Identified MB Latch number: 0
+[12/04 19:28:56     83s]   Not identified SBFF number: 0
+[12/04 19:28:56     83s]   Not identified MBFF number: 0
+[12/04 19:28:56     83s]   Not identified SB Latch number: 0
+[12/04 19:28:56     83s]   Not identified MB Latch number: 0
+[12/04 19:28:56     83s]   Number of sequential cells which are not FFs: 20
+[12/04 19:28:56     83s]  Visiting view : view_ss
+[12/04 19:28:56     83s]    : PowerDomain = none : Weighted F : unweighted  = 7.10 (1.000) with rcCorner = 0
+[12/04 19:28:56     83s]    : PowerDomain = none : Weighted F : unweighted  = 6.20 (1.000) with rcCorner = -1
+[12/04 19:28:56     83s]  Visiting view : view_tt
+[12/04 19:28:56     83s]    : PowerDomain = none : Weighted F : unweighted  = 5.00 (1.000) with rcCorner = 1
+[12/04 19:28:56     83s]    : PowerDomain = none : Weighted F : unweighted  = 4.30 (1.000) with rcCorner = -1
+[12/04 19:28:56     83s]  Visiting view : view_ff
+[12/04 19:28:56     83s]    : PowerDomain = none : Weighted F : unweighted  = 3.90 (1.000) with rcCorner = 2
+[12/04 19:28:56     83s]    : PowerDomain = none : Weighted F : unweighted  = 3.50 (1.000) with rcCorner = -1
+[12/04 19:28:56     83s]  Visiting view : view_tt
+[12/04 19:28:56     83s]    : PowerDomain = none : Weighted F : unweighted  = 5.00 (1.000) with rcCorner = 1
+[12/04 19:28:56     83s]    : PowerDomain = none : Weighted F : unweighted  = 4.30 (1.000) with rcCorner = -1
+[12/04 19:28:56     83s] 
+[12/04 19:28:56     83s] TimeStamp Creating Cell Server ...(0, 0, 0, 0) in restoreDesign End ...
+[12/04 19:28:56     83s]   Extracting original clock gating for CLK_TCK...
+[12/04 19:28:56     83s]     clock_tree CLK_TCK contains 136 sinks and 6 clock gates.
+[12/04 19:28:56     83s]   Extracting original clock gating for CLK_TCK done.
+[12/04 19:28:56     83s]   Extracting original clock gating for CLK_SYS...
+[12/04 19:28:57     83s]     clock_tree CLK_SYS contains 36846 sinks and 1731 clock gates.
+[12/04 19:28:57     83s]   Extracting original clock gating for CLK_SYS done.
+[12/04 19:28:57     83s]   Extracting original clock gating for CLK_SYS_generator_for_CLK_CORDIC<1>...
+[12/04 19:28:57     83s]     clock_tree CLK_SYS_generator_for_CLK_CORDIC<1> contains 362 sinks and 8 clock gates.
+[12/04 19:28:57     83s]   Extracting original clock gating for CLK_SYS_generator_for_CLK_CORDIC<1> done.
+[12/04 19:28:57     83s]   Found 1 generator input for clock tree CLK_SYS_generator_for_CLK_CORDIC<1>.
+[12/04 19:28:57     83s]   Extracting original clock gating for CLK_SYS_generator_for_CLK_UART1<1>...
+[12/04 19:28:57     83s]     clock_tree CLK_SYS_generator_for_CLK_UART1<1> contains 439 sinks and 48 clock gates.
+[12/04 19:28:57     83s]   Extracting original clock gating for CLK_SYS_generator_for_CLK_UART1<1> done.
+[12/04 19:28:57     83s]   Found 1 generator input for clock tree CLK_SYS_generator_for_CLK_UART1<1>.
+[12/04 19:28:57     83s]   Extracting original clock gating for CLK_SYS_generator_for_CLK_UART<1>...
+[12/04 19:28:57     83s]     clock_tree CLK_SYS_generator_for_CLK_UART<1> contains 439 sinks and 48 clock gates.
+[12/04 19:28:57     83s]   Extracting original clock gating for CLK_SYS_generator_for_CLK_UART<1> done.
+[12/04 19:28:57     84s]   Found 1 generator input for clock tree CLK_SYS_generator_for_CLK_UART<1>.
+[12/04 19:28:57     84s]   Extracting original clock gating for CLK_SYS_generator_for_CLK_TIM1<1>...
+[12/04 19:28:57     84s]     clock_tree CLK_SYS_generator_for_CLK_TIM1<1> contains 346 sinks and 12 clock gates.
+[12/04 19:28:57     84s]   Extracting original clock gating for CLK_SYS_generator_for_CLK_TIM1<1> done.
+[12/04 19:28:57     84s]   Found 1 generator input for clock tree CLK_SYS_generator_for_CLK_TIM1<1>.
+[12/04 19:28:57     84s]   Extracting original clock gating for CLK_SYS_generator_for_CLK_TIM0<1>...
+[12/04 19:28:57     84s]     clock_tree CLK_SYS_generator_for_CLK_TIM0<1> contains 346 sinks and 12 clock gates.
+[12/04 19:28:57     84s]   Extracting original clock gating for CLK_SYS_generator_for_CLK_TIM0<1> done.
+[12/04 19:28:57     84s]   Found 1 generator input for clock tree CLK_SYS_generator_for_CLK_TIM0<1>.
+[12/04 19:28:57     84s]   Extracting original clock gating for CLK_SYS_generator_for_CLK_SPI<1>...
+[12/04 19:28:57     84s]     clock_tree CLK_SYS_generator_for_CLK_SPI<1> contains 410 sinks and 45 clock gates.
+[12/04 19:28:57     84s]   Extracting original clock gating for CLK_SYS_generator_for_CLK_SPI<1> done.
+[12/04 19:28:57     84s]   Found 1 generator input for clock tree CLK_SYS_generator_for_CLK_SPI<1>.
+[12/04 19:28:57     84s]   Extracting original clock gating for CLK_SYS_generator_for_CLK_PWM<1>...
+[12/04 19:28:57     84s]     clock_tree CLK_SYS_generator_for_CLK_PWM<1> contains 163 sinks and 4 clock gates.
+[12/04 19:28:57     84s]   Extracting original clock gating for CLK_SYS_generator_for_CLK_PWM<1> done.
+[12/04 19:28:57     84s]   Found 1 generator input for clock tree CLK_SYS_generator_for_CLK_PWM<1>.
+[12/04 19:28:57     84s]   Extracting original clock gating for CLK_SYS_generator_for_CLK_I2C<1>...
+[12/04 19:28:57     84s]     clock_tree CLK_SYS_generator_for_CLK_I2C<1> contains 375 sinks and 45 clock gates.
+[12/04 19:28:57     84s]   Extracting original clock gating for CLK_SYS_generator_for_CLK_I2C<1> done.
+[12/04 19:28:57     84s]   Found 1 generator input for clock tree CLK_SYS_generator_for_CLK_I2C<1>.
+[12/04 19:28:57     84s]   Extracting original clock gating for CLK_SYS_generator_for_CLK_GPIO<1>...
+[12/04 19:28:57     84s]     clock_tree CLK_SYS_generator_for_CLK_GPIO<1> contains 354 sinks and 7 clock gates.
+[12/04 19:28:57     84s]   Extracting original clock gating for CLK_SYS_generator_for_CLK_GPIO<1> done.
+[12/04 19:28:57     84s]   Found 1 generator input for clock tree CLK_SYS_generator_for_CLK_GPIO<1>.
+[12/04 19:28:57     84s]   Extracting original clock gating for CLK_SYS_generator_for_CLK_DBG<1>...
+[12/04 19:28:57     84s]     clock_tree CLK_SYS_generator_for_CLK_DBG<1> contains 453 sinks and 17 clock gates.
+[12/04 19:28:57     84s]   Extracting original clock gating for CLK_SYS_generator_for_CLK_DBG<1> done.
+[12/04 19:28:57     84s]   Found 1 generator input for clock tree CLK_SYS_generator_for_CLK_DBG<1>.
+[12/04 19:28:57     84s]   Extracting original clock gating for CLK_SYS_generator_for_CLK_CPU<1>...
+[12/04 19:28:57     84s]     clock_tree CLK_SYS_generator_for_CLK_CPU<1> contains 8755 sinks and 149 clock gates.
+[12/04 19:28:57     84s]   Extracting original clock gating for CLK_SYS_generator_for_CLK_CPU<1> done.
+[12/04 19:28:57     84s]   Found 1 generator input for clock tree CLK_SYS_generator_for_CLK_CPU<1>.
+[12/04 19:28:57     84s]   Extracting original clock gating for CLK_SYS_generator_for_CLK_ASCON<1>...
+[12/04 19:28:57     84s]     clock_tree CLK_SYS_generator_for_CLK_ASCON<1> contains 1779 sinks and 32 clock gates.
+[12/04 19:28:57     84s]   Extracting original clock gating for CLK_SYS_generator_for_CLK_ASCON<1> done.
+[12/04 19:28:57     84s]   Found 1 generator input for clock tree CLK_SYS_generator_for_CLK_ASCON<1>.
+[12/04 19:28:57     84s]   The skew group CLK_ASCON/mode_func was created. It contains 1779 sinks and 1 sources.
+[12/04 19:28:57     84s]   The skew group CLK_CORDIC/mode_func was created. It contains 362 sinks and 1 sources.
+[12/04 19:28:57     84s]   The skew group CLK_CPU/mode_func was created. It contains 8755 sinks and 1 sources.
+[12/04 19:28:57     84s]   The skew group CLK_DBG/mode_func was created. It contains 453 sinks and 1 sources.
+[12/04 19:28:57     84s]   The skew group CLK_GPIO/mode_func was created. It contains 354 sinks and 1 sources.
+[12/04 19:28:57     84s]   The skew group CLK_I2C/mode_func was created. It contains 375 sinks and 1 sources.
+[12/04 19:28:57     84s]   The skew group CLK_PWM/mode_func was created. It contains 163 sinks and 1 sources.
+[12/04 19:28:57     84s]   The skew group CLK_SPI/mode_func was created. It contains 410 sinks and 1 sources.
+[12/04 19:28:57     84s]   The skew group CLK_SYS/mode_func was created. It contains 36834 sinks and 1 sources.
+[12/04 19:28:57     84s]   The skew group CLK_TCK/mode_func was created. It contains 136 sinks and 1 sources.
+[12/04 19:28:57     84s]   The skew group CLK_TIM0/mode_func was created. It contains 346 sinks and 1 sources.
+[12/04 19:28:57     84s]   The skew group CLK_TIM1/mode_func was created. It contains 346 sinks and 1 sources.
+[12/04 19:28:57     84s]   The skew group CLK_UART/mode_func was created. It contains 439 sinks and 1 sources.
+[12/04 19:28:57     84s]   The skew group CLK_UART1/mode_func was created. It contains 439 sinks and 1 sources.
+[12/04 19:28:57     84s]   The skew group _clock_gen_CLK_SYS_en_latch_reg_01/mode_func was created. It contains 27 sinks and 1 sources.
+[12/04 19:28:57     84s]   The skew group _clock_gen_CLK_SYS_en_latch_reg_02/mode_func was created. It contains 27 sinks and 1 sources.
+[12/04 19:28:57     84s]   The skew group _clock_gen_CLK_SYS_en_latch_reg_03/mode_func was created. It contains 2 sinks and 1 sources.
+[12/04 19:28:57     84s]   The skew group _clock_gen_CLK_SYS_en_latch_reg_04/mode_func was created. It contains 6 sinks and 1 sources.
+[12/04 19:28:57     84s]   The skew group _clock_gen_CLK_SYS_en_latch_reg_05/mode_func was created. It contains 25 sinks and 1 sources.
+[12/04 19:28:57     84s]   The skew group _clock_gen_CLK_SYS_en_latch_reg_06/mode_func was created. It contains 25 sinks and 1 sources.
+[12/04 19:28:57     84s]   The skew group _clock_gen_CLK_SYS_en_latch_reg_07/mode_func was created. It contains 25 sinks and 1 sources.
+[12/04 19:28:57     84s]   The skew group _clock_gen_CLK_SYS_en_latch_reg_08/mode_func was created. It contains 25 sinks and 1 sources.
+[12/04 19:28:57     84s]   The skew group _clock_gen_CLK_SYS_en_latch_reg_09/mode_func was created. It contains 25 sinks and 1 sources.
+[12/04 19:28:57     84s]   The skew group _clock_gen_CLK_SYS_en_latch_reg_10/mode_func was created. It contains 25 sinks and 1 sources.
+[12/04 19:28:57     84s]   The skew group _clock_gen_CLK_SYS_en_latch_reg_11/mode_func was created. It contains 25 sinks and 1 sources.
+[12/04 19:28:57     84s]   The skew group _clock_gen_CLK_SYS_en_latch_reg_12/mode_func was created. It contains 25 sinks and 1 sources.
+[12/04 19:28:58     84s]   The skew group CLK_SYS/mode_func was created. It contains 36834 sinks and 1 sources.
+[12/04 19:28:58     84s]   The skew group CLK_TCK/mode_func was created. It contains 136 sinks and 1 sources.
+[12/04 19:28:58     84s]   The skew group _clock_gen_CLK_SYS_en_latch_reg_01/mode_func was created. It contains 27 sinks and 1 sources.
+[12/04 19:28:58     84s]   The skew group _clock_gen_CLK_SYS_en_latch_reg_02/mode_func was created. It contains 27 sinks and 1 sources.
+[12/04 19:28:58     84s]   The skew group _clock_gen_CLK_SYS_en_latch_reg_03/mode_func was created. It contains 2 sinks and 1 sources.
+[12/04 19:28:58     84s]   The skew group _clock_gen_CLK_SYS_en_latch_reg_04/mode_func was created. It contains 6 sinks and 1 sources.
+[12/04 19:28:58     84s]   The skew group _clock_gen_CLK_SYS_en_latch_reg_05/mode_func was created. It contains 25 sinks and 1 sources.
+[12/04 19:28:58     84s]   The skew group _clock_gen_CLK_SYS_en_latch_reg_06/mode_func was created. It contains 25 sinks and 1 sources.
+[12/04 19:28:58     84s]   The skew group _clock_gen_CLK_SYS_en_latch_reg_07/mode_func was created. It contains 25 sinks and 1 sources.
+[12/04 19:28:58     84s]   The skew group _clock_gen_CLK_SYS_en_latch_reg_08/mode_func was created. It contains 25 sinks and 1 sources.
+[12/04 19:28:58     84s]   The skew group _clock_gen_CLK_SYS_en_latch_reg_09/mode_func was created. It contains 25 sinks and 1 sources.
+[12/04 19:28:58     84s]   The skew group _clock_gen_CLK_SYS_en_latch_reg_10/mode_func was created. It contains 25 sinks and 1 sources.
+[12/04 19:28:58     84s]   The skew group _clock_gen_CLK_SYS_en_latch_reg_11/mode_func was created. It contains 25 sinks and 1 sources.
+[12/04 19:28:58     84s]   The skew group _clock_gen_CLK_SYS_en_latch_reg_12/mode_func was created. It contains 25 sinks and 1 sources.
+[12/04 19:28:58     84s] Restoring CCOpt config done.
+[12/04 19:28:58     84s] 
+[12/04 19:28:58     84s] TimeStamp Deleting Cell Server Begin ...
+[12/04 19:28:58     84s] 
+[12/04 19:28:58     84s] TimeStamp Deleting Cell Server End ...
+[12/04 19:28:58     84s] 
+[12/04 19:28:58     84s] TimeStamp Creating Cell Server ...(0, 1, 1, 1) in restoreDesign Begin ...
+[12/04 19:28:58     84s] Summary for sequential cells identification: 
+[12/04 19:28:58     84s]   Identified SBFF number: 34
+[12/04 19:28:58     84s]   Identified MBFF number: 0
+[12/04 19:28:58     84s]   Identified SB Latch number: 12
+[12/04 19:28:58     84s]   Identified MB Latch number: 0
+[12/04 19:28:58     84s]   Not identified SBFF number: 0
+[12/04 19:28:58     84s]   Not identified MBFF number: 0
+[12/04 19:28:58     84s]   Not identified SB Latch number: 0
+[12/04 19:28:58     84s]   Not identified MB Latch number: 0
+[12/04 19:28:58     84s]   Number of sequential cells which are not FFs: 20
+[12/04 19:28:58     84s] Total number of combinational cells: 338
+[12/04 19:28:58     84s] Total number of sequential cells: 66
+[12/04 19:28:58     84s] Total number of tristate cells: 0
+[12/04 19:28:58     84s] Total number of level shifter cells: 0
+[12/04 19:28:58     84s] Total number of power gating cells: 0
+[12/04 19:28:58     84s] Total number of isolation cells: 0
+[12/04 19:28:58     84s] Total number of power switch cells: 0
+[12/04 19:28:58     84s] Total number of pulse generator cells: 0
+[12/04 19:28:58     84s] Total number of always on buffers: 0
+[12/04 19:28:58     84s] Total number of retention cells: 0
+[12/04 19:28:58     84s] Total number of physical cells: 0
+[12/04 19:28:58     84s] List of usable buffers: BUFx10_ASAP7_75t_L BUFx12_ASAP7_75t_L BUFx12f_ASAP7_75t_L BUFx16f_ASAP7_75t_L BUFx24_ASAP7_75t_L BUFx2_ASAP7_75t_L BUFx3_ASAP7_75t_L BUFx4_ASAP7_75t_L BUFx5_ASAP7_75t_L BUFx4f_ASAP7_75t_L BUFx6f_ASAP7_75t_L BUFx8_ASAP7_75t_L HB1xp67_ASAP7_75t_L HB2xp67_ASAP7_75t_L BUFx10_ASAP7_75t_R BUFx12_ASAP7_75t_R BUFx12f_ASAP7_75t_R BUFx16f_ASAP7_75t_R BUFx2_ASAP7_75t_R BUFx3_ASAP7_75t_R BUFx5_ASAP7_75t_R BUFx4f_ASAP7_75t_R BUFx6f_ASAP7_75t_R BUFx8_ASAP7_75t_R HB1xp67_ASAP7_75t_R
+[12/04 19:28:58     84s] Total number of usable buffers: 25
+[12/04 19:28:58     84s] List of unusable buffers:
+[12/04 19:28:58     84s] Total number of unusable buffers: 0
+[12/04 19:28:58     84s] List of usable inverters: CKINVDCx10_ASAP7_75t_L CKINVDCx12_ASAP7_75t_L CKINVDCx11_ASAP7_75t_L CKINVDCx14_ASAP7_75t_L CKINVDCx16_ASAP7_75t_L CKINVDCx20_ASAP7_75t_L CKINVDCx8_ASAP7_75t_L CKINVDCx5p33_ASAP7_75t_L CKINVDCx6p67_ASAP7_75t_L CKINVDCx9p33_ASAP7_75t_L INVx11_ASAP7_75t_L INVx13_ASAP7_75t_L INVx1_ASAP7_75t_L INVx2_ASAP7_75t_L INVx3_ASAP7_75t_L INVx4_ASAP7_75t_L INVx5_ASAP7_75t_L INVx6_ASAP7_75t_L INVx8_ASAP7_75t_L INVxp67_ASAP7_75t_L INVxp33_ASAP7_75t_L CKINVDCx10_ASAP7_75t_R CKINVDCx12_ASAP7_75t_R CKINVDCx11_ASAP7_75t_R CKINVDCx14_ASAP7_75t_R CKINVDCx16_ASAP7_75t_R CKINVDCx20_ASAP7_75t_R CKINVDCx8_ASAP7_75t_R CKINVDCx5p33_ASAP7_75t_R CKINVDCx6p67_ASAP7_75t_R CKINVDCx9p33_ASAP7_75t_R INVx11_ASAP7_75t_R INVx13_ASAP7_75t_R INVx1_ASAP7_75t_R INVx2_ASAP7_75t_R INVx3_ASAP7_75t_R INVx4_ASAP7_75t_R INVx5_ASAP7_75t_R INVx6_ASAP7_75t_R INVx8_ASAP7_75t_R INVxp67_ASAP7_75t_R INVxp33_ASAP7_75t_R
+[12/04 19:28:58     84s] Total number of usable inverters: 42
+[12/04 19:28:58     84s] List of unusable inverters:
+[12/04 19:28:58     84s] Total number of unusable inverters: 0
+[12/04 19:28:58     84s] List of identified usable delay cells: HB3xp67_ASAP7_75t_L HB4xp67_ASAP7_75t_L BUFx24_ASAP7_75t_R BUFx4_ASAP7_75t_R HB2xp67_ASAP7_75t_R HB3xp67_ASAP7_75t_R HB4xp67_ASAP7_75t_R
+[12/04 19:28:58     84s] Total number of identified usable delay cells: 7
+[12/04 19:28:58     84s] List of identified unusable delay cells:
+[12/04 19:28:58     84s] Total number of identified unusable delay cells: 0
+[12/04 19:28:58     84s] 
+[12/04 19:28:58     84s] TimeStamp Creating Cell Server ...(0, 1, 1, 1) in restoreDesign End ...
+[12/04 19:28:58     84s] 
+[12/04 19:28:58     84s] TimeStamp Deleting Cell Server Begin ...
+[12/04 19:28:58     84s] 
+[12/04 19:28:58     84s] TimeStamp Deleting Cell Server End ...
+[12/04 19:28:58     84s] #% End load design ... (date=12/04 19:28:58, total cpu=0:01:10, real=0:01:58, peak res=13618.0M, current mem=981.7M)
+[12/04 19:28:58     84s] 
+[12/04 19:28:58     84s] *** Summary of all messages that are not suppressed in this session:
+[12/04 19:28:58     84s] Severity  ID               Count  Summary                                  
+[12/04 19:28:58     84s] WARNING   IMPVL-159            4  Pin '%s' of cell '%s' is defined in LEF ...
+[12/04 19:28:58     84s] WARNING   IMPESI-3505          1  setDelayCalMode -eng_%s (default=%s) wil...
+[12/04 19:28:58     84s] WARNING   IMPOPT-3602         19  The specified path group name %s is not ...
+[12/04 19:28:58     84s] WARNING   IMPTCM-77            1  Option "%s" for command %s is obsolete a...
+[12/04 19:28:58     84s] WARNING   TECHLIB-302          2  No function defined for cell '%s'. The c...
+[12/04 19:28:58     84s] ERROR     TECHLIB-704          4  The voltage_map attribute with name '%s'...
+[12/04 19:28:58     84s] ERROR     TECHLIB-1173         2  The '%s' attribute has not been defined ...
+[12/04 19:28:58     84s] WARNING   TECHLIB-1277        12  The %s '%s' has been defined for %s %s '...
+[12/04 19:28:58     84s] *** Message Summary: 39 warning(s), 6 error(s)
+[12/04 19:28:58     84s] 
+[12/04 19:29:05     88s] <CMD> setMultiCpuUsage -acquireLicense 1 -localCpu 1
+[12/04 19:29:05     88s] <CMD> setDistributeHost -local
+[12/04 19:29:05     88s] The timeout for a remote job to respond is 3600 seconds.
+[12/04 19:29:05     88s] Submit command for task runs will be: local
+[12/04 19:29:05     88s] **WARN: (IMPMF-5047):	deleteMetalFill command is obsolete and should not be used any more. It still works in this release but will be removed in future release. Recommend to use "dbDeleteObj [dbGet top.nets.sWires.shape fillwire -p]" and "dbDeleteObj [dbGet top.nets.sWires.shape fillwireopc -p]" to delete metal fill.
+[12/04 19:29:05     88s] **WARN: (IMPMF-5047):	deleteMetalFill command is obsolete and should not be used any more. It still works in this release but will be removed in future release. Recommend to use "dbDeleteObj [dbGet top.nets.sWires.shape fillwire -p]" and "dbDeleteObj [dbGet top.nets.sWires.shape fillwireopc -p]" to delete metal fill.
+[12/04 19:29:12     91s] <CMD> setExtractRCMode -engine postRoute -effortLevel signoff -coupled true
+[12/04 19:29:12     91s] <CMD> setExtractRCMode -qrcCmdType auto
+[12/04 19:29:12     91s] <CMD> setExtractRCMode -extract_rc_quantus_executable /Cadence/DDI/INNOVUS231/bin/qrc
+[12/04 19:29:13     91s] <CMD> setExtractRCMode -lefTechFileMap /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/tcl/asap7_lef_to_qrc_layers.map
+[12/04 19:29:13     91s] <CMD> extractRC
+[12/04 19:29:13     91s] Extraction called for design 'top_soc' of instances=2808945 and nets=177807 using extraction engine 'postRoute' at effort level 'signoff' .
+[12/04 19:29:16     93s] **WARN: (IMPDB-2125):	lef/def Name 'u_dcache/DATA_RAM_G_DATA_WAY[0].u_sram/G_SRAM_BANK[0].u_sram' is not a legal verilog name because there are characters after bus bits. The lef/def name 'u_dcache/DATA_RAM_G_DATA_WAY[0].u_sram/G_SRAM_BANK[0].u_sram' after mapping to verilog name becomes 'u_dcache/\DATA_RAM_G_DATA_WAY[0].u_sram /\G_SRAM_BANK[0].u_sram '. Check if 'u_dcache/\DATA_RAM_G_DATA_WAY[0].u_sram /\G_SRAM_BANK[0].u_sram ' is what you expected.
+[12/04 19:29:16     93s] **WARN: (IMPDB-2125):	lef/def Name 'u_dcache/DATA_RAM_G_DATA_WAY[0].u_sram/G_SRAM_BANK[0].u_sram' is not a legal verilog name because there are characters after bus bits. The lef/def name 'u_dcache/DATA_RAM_G_DATA_WAY[0].u_sram/G_SRAM_BANK[0].u_sram' after mapping to verilog name becomes 'u_dcache/\DATA_RAM_G_DATA_WAY[0].u_sram /\G_SRAM_BANK[0].u_sram '. Check if 'u_dcache/\DATA_RAM_G_DATA_WAY[0].u_sram /\G_SRAM_BANK[0].u_sram ' is what you expected.
+[12/04 19:29:16     93s] **WARN: (IMPDB-2125):	lef/def Name 'u_dcache/DATA_RAM_G_DATA_WAY[0].u_sram/G_SRAM_BANK[0].u_sram' is not a legal verilog name because there are characters after bus bits. The lef/def name 'u_dcache/DATA_RAM_G_DATA_WAY[0].u_sram/G_SRAM_BANK[0].u_sram' after mapping to verilog name becomes 'u_dcache/\DATA_RAM_G_DATA_WAY[0].u_sram /\G_SRAM_BANK[0].u_sram '. Check if 'u_dcache/\DATA_RAM_G_DATA_WAY[0].u_sram /\G_SRAM_BANK[0].u_sram ' is what you expected.
+[12/04 19:29:16     93s] **WARN: (IMPDB-2125):	lef/def Name 'u_dcache/DATA_RAM_G_DATA_WAY[0].u_sram/G_SRAM_BANK[0].u_sram' is not a legal verilog name because there are characters after bus bits. The lef/def name 'u_dcache/DATA_RAM_G_DATA_WAY[0].u_sram/G_SRAM_BANK[0].u_sram' after mapping to verilog name becomes 'u_dcache/\DATA_RAM_G_DATA_WAY[0].u_sram /\G_SRAM_BANK[0].u_sram '. Check if 'u_dcache/\DATA_RAM_G_DATA_WAY[0].u_sram /\G_SRAM_BANK[0].u_sram ' is what you expected.
+[12/04 19:29:16     93s] **WARN: (IMPDB-2125):	lef/def Name 'u_dcache/DATA_RAM_G_DATA_WAY[0].u_sram/G_SRAM_BANK[1].u_sram' is not a legal verilog name because there are characters after bus bits. The lef/def name 'u_dcache/DATA_RAM_G_DATA_WAY[0].u_sram/G_SRAM_BANK[1].u_sram' after mapping to verilog name becomes 'u_dcache/\DATA_RAM_G_DATA_WAY[0].u_sram /\G_SRAM_BANK[1].u_sram '. Check if 'u_dcache/\DATA_RAM_G_DATA_WAY[0].u_sram /\G_SRAM_BANK[1].u_sram ' is what you expected.
+[12/04 19:29:16     93s] **WARN: (IMPDB-2125):	lef/def Name 'u_dcache/DATA_RAM_G_DATA_WAY[0].u_sram/G_SRAM_BANK[1].u_sram' is not a legal verilog name because there are characters after bus bits. The lef/def name 'u_dcache/DATA_RAM_G_DATA_WAY[0].u_sram/G_SRAM_BANK[1].u_sram' after mapping to verilog name becomes 'u_dcache/\DATA_RAM_G_DATA_WAY[0].u_sram /\G_SRAM_BANK[1].u_sram '. Check if 'u_dcache/\DATA_RAM_G_DATA_WAY[0].u_sram /\G_SRAM_BANK[1].u_sram ' is what you expected.
+[12/04 19:29:16     93s] **WARN: (IMPDB-2125):	lef/def Name 'u_dcache/DATA_RAM_G_DATA_WAY[0].u_sram/G_SRAM_BANK[1].u_sram' is not a legal verilog name because there are characters after bus bits. The lef/def name 'u_dcache/DATA_RAM_G_DATA_WAY[0].u_sram/G_SRAM_BANK[1].u_sram' after mapping to verilog name becomes 'u_dcache/\DATA_RAM_G_DATA_WAY[0].u_sram /\G_SRAM_BANK[1].u_sram '. Check if 'u_dcache/\DATA_RAM_G_DATA_WAY[0].u_sram /\G_SRAM_BANK[1].u_sram ' is what you expected.
+[12/04 19:29:16     93s] **WARN: (IMPDB-2125):	lef/def Name 'u_dcache/DATA_RAM_G_DATA_WAY[0].u_sram/G_SRAM_BANK[1].u_sram' is not a legal verilog name because there are characters after bus bits. The lef/def name 'u_dcache/DATA_RAM_G_DATA_WAY[0].u_sram/G_SRAM_BANK[1].u_sram' after mapping to verilog name becomes 'u_dcache/\DATA_RAM_G_DATA_WAY[0].u_sram /\G_SRAM_BANK[1].u_sram '. Check if 'u_dcache/\DATA_RAM_G_DATA_WAY[0].u_sram /\G_SRAM_BANK[1].u_sram ' is what you expected.
+[12/04 19:29:16     93s] **WARN: (IMPDB-2125):	lef/def Name 'u_dcache/DATA_RAM_G_DATA_WAY[1].u_sram/G_SRAM_BANK[0].u_sram' is not a legal verilog name because there are characters after bus bits. The lef/def name 'u_dcache/DATA_RAM_G_DATA_WAY[1].u_sram/G_SRAM_BANK[0].u_sram' after mapping to verilog name becomes 'u_dcache/\DATA_RAM_G_DATA_WAY[1].u_sram /\G_SRAM_BANK[0].u_sram '. Check if 'u_dcache/\DATA_RAM_G_DATA_WAY[1].u_sram /\G_SRAM_BANK[0].u_sram ' is what you expected.
+[12/04 19:29:16     93s] **WARN: (IMPDB-2125):	lef/def Name 'u_dcache/DATA_RAM_G_DATA_WAY[1].u_sram/G_SRAM_BANK[0].u_sram' is not a legal verilog name because there are characters after bus bits. The lef/def name 'u_dcache/DATA_RAM_G_DATA_WAY[1].u_sram/G_SRAM_BANK[0].u_sram' after mapping to verilog name becomes 'u_dcache/\DATA_RAM_G_DATA_WAY[1].u_sram /\G_SRAM_BANK[0].u_sram '. Check if 'u_dcache/\DATA_RAM_G_DATA_WAY[1].u_sram /\G_SRAM_BANK[0].u_sram ' is what you expected.
+[12/04 19:29:16     93s] **WARN: (IMPDB-2125):	lef/def Name 'u_dcache/DATA_RAM_G_DATA_WAY[1].u_sram/G_SRAM_BANK[0].u_sram' is not a legal verilog name because there are characters after bus bits. The lef/def name 'u_dcache/DATA_RAM_G_DATA_WAY[1].u_sram/G_SRAM_BANK[0].u_sram' after mapping to verilog name becomes 'u_dcache/\DATA_RAM_G_DATA_WAY[1].u_sram /\G_SRAM_BANK[0].u_sram '. Check if 'u_dcache/\DATA_RAM_G_DATA_WAY[1].u_sram /\G_SRAM_BANK[0].u_sram ' is what you expected.
+[12/04 19:29:16     93s] **WARN: (IMPDB-2125):	lef/def Name 'u_dcache/DATA_RAM_G_DATA_WAY[1].u_sram/G_SRAM_BANK[0].u_sram' is not a legal verilog name because there are characters after bus bits. The lef/def name 'u_dcache/DATA_RAM_G_DATA_WAY[1].u_sram/G_SRAM_BANK[0].u_sram' after mapping to verilog name becomes 'u_dcache/\DATA_RAM_G_DATA_WAY[1].u_sram /\G_SRAM_BANK[0].u_sram '. Check if 'u_dcache/\DATA_RAM_G_DATA_WAY[1].u_sram /\G_SRAM_BANK[0].u_sram ' is what you expected.
+[12/04 19:29:16     93s] **WARN: (IMPDB-2125):	lef/def Name 'u_dcache/DATA_RAM_G_DATA_WAY[1].u_sram/G_SRAM_BANK[1].u_sram' is not a legal verilog name because there are characters after bus bits. The lef/def name 'u_dcache/DATA_RAM_G_DATA_WAY[1].u_sram/G_SRAM_BANK[1].u_sram' after mapping to verilog name becomes 'u_dcache/\DATA_RAM_G_DATA_WAY[1].u_sram /\G_SRAM_BANK[1].u_sram '. Check if 'u_dcache/\DATA_RAM_G_DATA_WAY[1].u_sram /\G_SRAM_BANK[1].u_sram ' is what you expected.
+[12/04 19:29:16     93s] **WARN: (IMPDB-2125):	lef/def Name 'u_dcache/DATA_RAM_G_DATA_WAY[1].u_sram/G_SRAM_BANK[1].u_sram' is not a legal verilog name because there are characters after bus bits. The lef/def name 'u_dcache/DATA_RAM_G_DATA_WAY[1].u_sram/G_SRAM_BANK[1].u_sram' after mapping to verilog name becomes 'u_dcache/\DATA_RAM_G_DATA_WAY[1].u_sram /\G_SRAM_BANK[1].u_sram '. Check if 'u_dcache/\DATA_RAM_G_DATA_WAY[1].u_sram /\G_SRAM_BANK[1].u_sram ' is what you expected.
+[12/04 19:29:16     93s] **WARN: (IMPDB-2125):	lef/def Name 'u_dcache/DATA_RAM_G_DATA_WAY[1].u_sram/G_SRAM_BANK[1].u_sram' is not a legal verilog name because there are characters after bus bits. The lef/def name 'u_dcache/DATA_RAM_G_DATA_WAY[1].u_sram/G_SRAM_BANK[1].u_sram' after mapping to verilog name becomes 'u_dcache/\DATA_RAM_G_DATA_WAY[1].u_sram /\G_SRAM_BANK[1].u_sram '. Check if 'u_dcache/\DATA_RAM_G_DATA_WAY[1].u_sram /\G_SRAM_BANK[1].u_sram ' is what you expected.
+[12/04 19:29:16     93s] **WARN: (IMPDB-2125):	lef/def Name 'u_dcache/DATA_RAM_G_DATA_WAY[1].u_sram/G_SRAM_BANK[1].u_sram' is not a legal verilog name because there are characters after bus bits. The lef/def name 'u_dcache/DATA_RAM_G_DATA_WAY[1].u_sram/G_SRAM_BANK[1].u_sram' after mapping to verilog name becomes 'u_dcache/\DATA_RAM_G_DATA_WAY[1].u_sram /\G_SRAM_BANK[1].u_sram '. Check if 'u_dcache/\DATA_RAM_G_DATA_WAY[1].u_sram /\G_SRAM_BANK[1].u_sram ' is what you expected.
+[12/04 19:29:16     93s] **WARN: (IMPDB-2125):	lef/def Name 'u_dcache/TAG_RAM_G_TAG_WAY[0].G_TAG_MACRO.u_sram/u_sram' is not a legal verilog name because there are characters after bus bits. The lef/def name 'u_dcache/TAG_RAM_G_TAG_WAY[0].G_TAG_MACRO.u_sram/u_sram' after mapping to verilog name becomes 'u_dcache/\TAG_RAM_G_TAG_WAY[0].G_TAG_MACRO.u_sram /u_sram'. Check if 'u_dcache/\TAG_RAM_G_TAG_WAY[0].G_TAG_MACRO.u_sram /u_sram' is what you expected.
+[12/04 19:29:16     93s] **WARN: (IMPDB-2125):	lef/def Name 'u_dcache/TAG_RAM_G_TAG_WAY[0].G_TAG_MACRO.u_sram/u_sram' is not a legal verilog name because there are characters after bus bits. The lef/def name 'u_dcache/TAG_RAM_G_TAG_WAY[0].G_TAG_MACRO.u_sram/u_sram' after mapping to verilog name becomes 'u_dcache/\TAG_RAM_G_TAG_WAY[0].G_TAG_MACRO.u_sram /u_sram'. Check if 'u_dcache/\TAG_RAM_G_TAG_WAY[0].G_TAG_MACRO.u_sram /u_sram' is what you expected.
+[12/04 19:29:16     93s] **WARN: (IMPDB-2125):	lef/def Name 'u_dcache/TAG_RAM_G_TAG_WAY[0].G_TAG_MACRO.u_sram/u_sram' is not a legal verilog name because there are characters after bus bits. The lef/def name 'u_dcache/TAG_RAM_G_TAG_WAY[0].G_TAG_MACRO.u_sram/u_sram' after mapping to verilog name becomes 'u_dcache/\TAG_RAM_G_TAG_WAY[0].G_TAG_MACRO.u_sram /u_sram'. Check if 'u_dcache/\TAG_RAM_G_TAG_WAY[0].G_TAG_MACRO.u_sram /u_sram' is what you expected.
+[12/04 19:29:16     93s] **WARN: (IMPDB-2125):	lef/def Name 'u_dcache/TAG_RAM_G_TAG_WAY[0].G_TAG_MACRO.u_sram/u_sram' is not a legal verilog name because there are characters after bus bits. The lef/def name 'u_dcache/TAG_RAM_G_TAG_WAY[0].G_TAG_MACRO.u_sram/u_sram' after mapping to verilog name becomes 'u_dcache/\TAG_RAM_G_TAG_WAY[0].G_TAG_MACRO.u_sram /u_sram'. Check if 'u_dcache/\TAG_RAM_G_TAG_WAY[0].G_TAG_MACRO.u_sram /u_sram' is what you expected.
+[12/04 19:29:16     93s] **WARN: (EMS-27):	Message (IMPDB-2125) has exceeded the current message display limit of 20.
+[12/04 19:29:16     93s] To increase the message display limit, refer to the product command reference manual.
+[12/04 19:29:24     96s] 
+[12/04 19:29:24     96s] 
+[12/04 19:29:24     96s]   Cadence Quantus Extraction - 64-bit Parasitic Extractor - Version
+[12/04 19:29:24     96s] 23.1.1-s336 Mon Jan 20 22:24:34 PST 2025
+[12/04 19:29:24     96s] ---------------------------------------------------------------------------------------------------------------
+[12/04 19:29:24     96s]                                   Copyright 2025 Cadence Design Systems,
+[12/04 19:29:24     96s] Inc.
+[12/04 19:29:24     96s] 
+[12/04 19:29:24     96s] 
+[12/04 19:29:24     96s] 
+[12/04 19:29:24     96s] INFO (EXTQRCXLOG-128) : Quantus command line:
+[12/04 19:29:24     96s]  Started at: 2026-Dec-04 19:29:24 (2026-Dec-04 10:29:24 GMT)
+[12/04 19:29:24     96s]  Executable: /Cadence/DDI/INNOVUS231/tools.lnx86/extraction/bin/64bit/qrc
+[12/04 19:29:24     96s]  Options:     -cmd
+[12/04 19:29:24     96s] /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/innovus_temp_759934_6ed1c743-f6e3-40ea-80c3-7ae92e113783_user1-EliteMini_user1_v0Ola2/tmp_qrc_8rsfog/qrc.cmd
+[12/04 19:29:24     96s] /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/innovus_temp_759934_6ed1c743-f6e3-40ea-80c3-7ae92e113783_user1-EliteMini_user1_v0Ola2/tmp_qrc_8rsfog/qrc.def.gz
+[12/04 19:29:24     96s]  Current working directory:
+[12/04 19:29:24     96s] /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus
+[12/04 19:29:24     96s] 
+[12/04 19:29:24     96s] 
+[12/04 19:29:24     96s] INFO (EXTQRCXLOG-103) : The Command File Options for the current Quantus run are as follows:
+[12/04 19:29:24     96s] 
+[12/04 19:29:24     96s] extract \
+[12/04 19:29:24     96s] 	 -selection "all" \
+[12/04 19:29:24     96s] 	 -type "rc_coupled"
+[12/04 19:29:24     96s] extraction_setup \
+[12/04 19:29:24     96s] 	 -promote_pin_pad "LOGICAL" \
+[12/04 19:29:24     96s] 	 -technology_layer_map \
+[12/04 19:29:24     96s] 		"M1  M1  " \
+[12/04 19:29:24     96s] 		"M2  M2  " \
+[12/04 19:29:24     96s] 		"M3  M3  " \
+[12/04 19:29:24     96s] 		"M4  M4  " \
+[12/04 19:29:24     96s] 		"M5  M5  " \
+[12/04 19:29:24     96s] 		"M6  M6  " \
+[12/04 19:29:24     96s] 		"M7  M7  " \
+[12/04 19:29:24     96s] 		"M8  M8  " \
+[12/04 19:29:24     96s] 		"M9  M9  " \
+[12/04 19:29:24     96s] 		"Pad  LISD  " \
+[12/04 19:29:24     96s] 		"V1  V1  " \
+[12/04 19:29:24     96s] 		"V2  V2  " \
+[12/04 19:29:24     96s] 		"V3  V3  " \
+[12/04 19:29:24     96s] 		"V4  V4  " \
+[12/04 19:29:24     96s] 		"V5  V5  " \
+[12/04 19:29:24     96s] 		"V6  V6  " \
+[12/04 19:29:24     96s] 		"V7  V7  " \
+[12/04 19:29:24     96s] 		"V8  V8  " \
+[12/04 19:29:24     96s] 		"V9  V0  "
+[12/04 19:29:24     96s] filter_coupling_cap \
+[12/04 19:29:24     96s] 	 -cap_filtering_mode "absolute_and_relative" \
+[12/04 19:29:24     96s] 	 -coupling_cap_threshold_absolute 0.1 \
+[12/04 19:29:24     96s] 	 -coupling_cap_threshold_relative 1.0 \
+[12/04 19:29:24     96s] 	 -total_cap_threshold 0.0
+[12/04 19:29:24     96s] input_db -type def \
+[12/04 19:29:24     96s] 	 -lef_file_list_file "/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/innovus_temp_759934_6ed1c743-f6e3-40ea-80c3-7ae92e113783_user1-EliteMini_user1_v0Ola2/tmp_qrc_8rsfog/qrc.leflist"
+[12/04 19:29:24     96s] log_file \
+[12/04 19:29:24     96s] 	 -dump_options true \
+[12/04 19:29:24     96s] 	 -file_name "qrc_759934_20261204_19:29:13_150.log"
+[12/04 19:29:24     96s] output_db -type spef \
+[12/04 19:29:24     96s] 	 -short_incomplete_net_pins true \
+[12/04 19:29:24     96s] 	 -subtype "STARN"
+[12/04 19:29:24     96s] output_setup \
+[12/04 19:29:24     96s] 	 -compressed true \
+[12/04 19:29:24     96s] 	 -directory_name "/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/innovus_temp_759934_6ed1c743-f6e3-40ea-80c3-7ae92e113783_user1-EliteMini_user1_v0Ola2/tmp_qrc_8rsfog" \
+[12/04 19:29:24     96s] 	 -file_name "top_soc" \
+[12/04 19:29:24     96s] 	 -temporary_directory_name "/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/innovus_temp_759934_6ed1c743-f6e3-40ea-80c3-7ae92e113783_user1-EliteMini_user1_v0Ola2/tmp_qrc_8rsfog"
+[12/04 19:29:24     96s] process_technology \
+[12/04 19:29:24     96s] 	 -technology_corner \
+[12/04 19:29:24     96s] 		"rc_typ" \
+[12/04 19:29:24     96s] 		"rc_typ" \
+[12/04 19:29:24     96s] 		"rc_typ" \
+[12/04 19:29:24     96s] 	 -technology_library_file "/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/innovus_temp_759934_6ed1c743-f6e3-40ea-80c3-7ae92e113783_user1-EliteMini_user1_v0Ola2/tmp_qrc_8rsfog/_qrc_techlib.defs" \
+[12/04 19:29:24     96s] 	 -technology_name "_qrc_tech_" \
+[12/04 19:29:24     96s] 	 -temperature \
+[12/04 19:29:24     96s] 		"25" \
+[12/04 19:29:24     96s] 		"0" \
+[12/04 19:29:24     96s] 		"100"
+[12/04 19:29:24     96s] 
