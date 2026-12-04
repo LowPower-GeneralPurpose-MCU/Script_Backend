@@ -1,0 +1,196 @@
+Cadence Genus(TM) Synthesis Solution.
+Copyright 2025 Cadence Design Systems, Inc. All rights reserved worldwide.
+Cadence and the Cadence logo are registered trademarks and Genus is a trademark
+of Cadence Design Systems, Inc. in the United States and other countries.
+
+[20:39:56.206282] Configured Lic search path (23.02-s006): 5280@192.168.32.10:1700@192.168.32.10
+
+Version: 23.14-s090_1, built Wed Feb 26 17:49:50 PST 2025
+Options: -no_gui -files /home/user1/Desktop/OpenFinRAM/build/tmp/syn_20261204_203953/genus_shim.tcl -log /home/user1/Desktop/OpenFinRAM/build/tmp/syn_20261204_203953/genus_shim 
+Date:    Fri Dec 04 20:39:56 2026
+Host:    user1-EliteMini (x86_64 w/Linux 7.0.0-44-generic) (6cores*12cpus*1physical cpu*AMD Ryzen 5 7545U 1024KB) (13556620KB)
+PID:     1123982
+OS:      Ubuntu 26.04.1 LTS
+
+Checking out license: Genus_Synthesis
+[20:39:57.002586] Periodic Lic check successful
+[20:39:57.526883] Feature usage summary:
+[20:39:57.526888] Genus_Synthesis
+
+
+
+***********************************************************************************************************
+***********************************************************************************************************
+
+
+
+Finished executable startup (2 seconds elapsed).
+
+Loading tool scripts...
+Finished loading tool scripts (28 seconds elapsed).
+
+#@ Processing -files option
+@genus:root: 1> source /home/user1/Desktop/OpenFinRAM/build/tmp/syn_20261204_203953/genus_shim.tcl
+#@ Begin verbose source /home/user1/Desktop/OpenFinRAM/build/tmp/syn_20261204_203953/genus_shim.tcl
+@file(genus_shim.tcl) 1: set_db init_hdl_search_path {/home/user1/Desktop/OpenFinRAM/build/tech/verilog_sp}
+  Setting attribute of root '/': 'init_hdl_search_path' = /home/user1/Desktop/OpenFinRAM/build/tech/verilog_sp
+@file(genus_shim.tcl) 2: read_libs {/home/user1/Desktop/OpenFinRAM/build/tech/lib/asap7sc7p5t_AO_RVT_TT.lib /home/user1/Desktop/OpenFinRAM/build/tech/lib/asap7sc7p5t_INVBUF_RVT_TT.lib /home/user1/Desktop/OpenFinRAM/build/tech/lib/asap7sc7p5t_OA_RVT_TT.lib /home/user1/Desktop/OpenFinRAM/build/tech/lib/asap7sc7p5t_SEQ_RVT_TT.lib /home/user1/Desktop/OpenFinRAM/build/tech/lib/asap7sc7p5t_SIMPLE_RVT_TT.lib }
+
+  Message Summary for Library all 5 libraries:
+  ********************************************
+  Missing a function attribute in the output pin definition. [LBR-518]: 10
+  ********************************************
+ 
+Info    : Created nominal operating condition. [LBR-412]
+        : Operating condition '_nominal_' was created for the PVT values (1.000000, 0.700000, 25.000000) in library 'asap7sc7p5t_AO_RVT_TT.lib'.
+        : The nominal operating condition is represented, either by the nominal PVT values specified in the library source (via nom_process,nom_voltage and nom_temperature respectively), or by the default PVT values (1.0,1.0,1.0).
+Info    : Created nominal operating condition. [LBR-412]
+        : Operating condition '_nominal_' was created for the PVT values (1.000000, 0.700000, 25.000000) in library 'asap7sc7p5t_INVBUF_RVT_TT.lib'.
+Info    : Created nominal operating condition. [LBR-412]
+        : Operating condition '_nominal_' was created for the PVT values (1.000000, 0.700000, 25.000000) in library 'asap7sc7p5t_OA_RVT_TT.lib'.
+Info    : Created nominal operating condition. [LBR-412]
+        : Operating condition '_nominal_' was created for the PVT values (1.000000, 0.700000, 25.000000) in library 'asap7sc7p5t_SEQ_RVT_TT.lib'.
+Info    : Created nominal operating condition. [LBR-412]
+        : Operating condition '_nominal_' was created for the PVT values (1.000000, 0.700000, 25.000000) in library 'asap7sc7p5t_SIMPLE_RVT_TT.lib'.
+@file(genus_shim.tcl) 3: read_hdl -sv {sram_control.v delay_cell.v}
+                    (* keep, dont_touch *)
+                       |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'keep' in file '/home/user1/Desktop/OpenFinRAM/build/tech/verilog_sp/sram_control.v' on line 195, column 24.
+                    (* keep, dont_touch *)
+                             |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'dont_touch' in file '/home/user1/Desktop/OpenFinRAM/build/tech/verilog_sp/sram_control.v' on line 195, column 30.
+                    (* keep, dont_touch *)
+                       |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'keep' in file '/home/user1/Desktop/OpenFinRAM/build/tech/verilog_sp/sram_control.v' on line 200, column 24.
+                    (* keep, dont_touch *)
+                             |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'dont_touch' in file '/home/user1/Desktop/OpenFinRAM/build/tech/verilog_sp/sram_control.v' on line 200, column 30.
+    (* keep *) wire [2*BUF_COUNT-2:0] chain_wires;
+       |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'keep' in file '/home/user1/Desktop/OpenFinRAM/build/tech/verilog_sp/delay_cell.v' on line 14, column 8.
+    (* keep, dont_touch, delay_input *)
+       |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'keep' in file '/home/user1/Desktop/OpenFinRAM/build/tech/verilog_sp/delay_cell.v' on line 16, column 8.
+    (* keep, dont_touch, delay_input *)
+             |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'dont_touch' in file '/home/user1/Desktop/OpenFinRAM/build/tech/verilog_sp/delay_cell.v' on line 16, column 14.
+    (* keep, dont_touch, delay_input *)
+                         |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'delay_input' in file '/home/user1/Desktop/OpenFinRAM/build/tech/verilog_sp/delay_cell.v' on line 16, column 26.
+            (* keep, dont_touch *)
+               |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'keep' in file '/home/user1/Desktop/OpenFinRAM/build/tech/verilog_sp/delay_cell.v' on line 25, column 16.
+            (* keep, dont_touch *)
+                     |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'dont_touch' in file '/home/user1/Desktop/OpenFinRAM/build/tech/verilog_sp/delay_cell.v' on line 25, column 22.
+    (* keep, dont_touch *)
+       |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'keep' in file '/home/user1/Desktop/OpenFinRAM/build/tech/verilog_sp/delay_cell.v' on line 33, column 8.
+    (* keep, dont_touch *)
+             |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'dont_touch' in file '/home/user1/Desktop/OpenFinRAM/build/tech/verilog_sp/delay_cell.v' on line 33, column 14.
+@file(genus_shim.tcl) 4: elaborate ctrl_decode -parameters { {ADDR_WIDTH 10} {NUM_WL 128} {NUM_BANK 1} {COLUMN_MUX 4}}
+  Libraries have 167 usable logic and 23 usable sequential lib-cells.
+Info    : Elaborating Design. [ELAB-1]
+        : Elaborating top-level block 'ctrl_decode_ADDR_WIDTH10_NUM_WL128_NUM_BANK1_COLUMN_MUX4' from file '/home/user1/Desktop/OpenFinRAM/build/tech/verilog_sp/sram_control.v'.
+Info    : Done Elaborating Design. [ELAB-3]
+        : Done elaborating 'ctrl_decode_ADDR_WIDTH10_NUM_WL128_NUM_BANK1_COLUMN_MUX4'.
+Checking for source RTL...
+Check completed for source RTL.
+Running Unified Mux Engine Tricks...
+Completed Unified Mux Engine Tricks
+
+Stage: post_elab
+-------------------------------------------------------
+| Trick             | Accepts | Rejects | Runtime (s) | 
+-------------------------------------------------------
+| ume_constant_bmux |       0 |       0 |        0.00 | 
+| ume_merge         |       0 |       0 |        0.00 | 
+| ume_ssm           |       0 |       0 |        0.00 | 
+| ume_cse           |       1 |       0 |        0.00 | 
+| ume_shrink        |       0 |       0 |        0.00 | 
+| ume_sweep         |       0 |       0 |        0.00 | 
+| ume_constant_bmux |       0 |       0 |        0.00 | 
+| ume_merge         |       0 |       0 |        0.00 | 
+| ume_ssm           |       0 |       0 |        0.00 | 
+| ume_cse           |       0 |       0 |        0.00 | 
+| ume_shrink        |       0 |       0 |        0.00 | 
+| ume_sweep         |       0 |       0 |        0.00 | 
+-------------------------------------------------------
+Starting optimize datapath shifters [v1.0] (stage: post_elab, startdef: ctrl_decode_ADDR_WIDTH10_NUM_WL128_NUM_BANK1_COLUMN_MUX4, recur: true)
+Completed optimize datapath shifters (accepts: 0, rejects: 0, runtime: 0.000s)
+Starting clip mux common data inputs [v1.0] (stage: post_elab, startdef: ctrl_decode_ADDR_WIDTH10_NUM_WL128_NUM_BANK1_COLUMN_MUX4, recur: true)
+Completed clip mux common data inputs (accepts: 0, rejects: 0, runtime: 0.000s)
+Starting clip the non-user hierarchies [v2.0] (stage: post_elab, startdef: ctrl_decode_ADDR_WIDTH10_NUM_WL128_NUM_BANK1_COLUMN_MUX4, recur: true)
+Completed clip the non-user hierarchies (accepts: 0, rejects: 0, runtime: 0.000s)
+Starting basic netlist cleanup [v1.0] (stage: post_elab, startdef: ctrl_decode_ADDR_WIDTH10_NUM_WL128_NUM_BANK1_COLUMN_MUX4, recur: true)
+Completed basic netlist cleanup (accepts: 0, rejects: 0, runtime: 0.000s)
+
+Stage: post_elab
+--------------------------------------------------------------------
+| Transform                      | Accepts | Rejects | Runtime (s) | 
+--------------------------------------------------------------------
+| hlo_optimize_datapath_shifters |       0 |       0 |        0.00 | 
+| hlo_clip_mux_input             |       0 |       0 |        0.00 | 
+| hlo_clip                       |       0 |       0 |        0.00 | 
+| hlo_cleanup                    |       0 |       0 |        0.00 | 
+--------------------------------------------------------------------
+UM:   flow.cputime  flow.realtime  timing.setup.tns  timing.setup.wns  snapshot
+UM:*                                                                   elaborate
+@file(genus_shim.tcl) 5: catch { rename_obj [get_db designs] ctrl_decode }
+@file(genus_shim.tcl) 6: create_clock -name clk -period 0.2 [get_ports clk]
+@file(genus_shim.tcl) 7: set_clock_uncertainty 0.02 [get_clocks clk]
+@file(genus_shim.tcl) 8: set_input_transition 0.01 [all_inputs]
+@file(genus_shim.tcl) 9: foreach c {AOI211xp5_ASAP7_75t_R OAI221xp5_ASAP7_75t_R OAI31xp33_ASAP7_75t_R OAI32xp33_ASAP7_75t_R } { catch { set_db [get_db lib_cells */$c] .dont_use true } }
+  Setting attribute of lib_cell 'AOI211xp5_ASAP7_75t_R': 'dont_use' = true
+  Setting attribute of lib_cell 'OAI221xp5_ASAP7_75t_R': 'dont_use' = true
+  Setting attribute of lib_cell 'OAI31xp33_ASAP7_75t_R': 'dont_use' = true
+  Setting attribute of lib_cell 'OAI32xp33_ASAP7_75t_R': 'dont_use' = true
+@file(genus_shim.tcl) 14: set ofr_ph {}
+@file(genus_shim.tcl) 15: catch { set ofr_ph [get_db hinsts -if {.base_name == *u_phase_*}] }
+@file(genus_shim.tcl) 16: set ofr_leaf {}
+@file(genus_shim.tcl) 17: foreach h $ofr_ph { catch { set ofr_leaf [concat $ofr_leaf [get_db insts [get_db $h .name]/*]] } }
+@file(genus_shim.tcl) 18: puts "dc_shell-shim: preserve [llength $ofr_ph] hinst u_phase_*, [llength $ofr_leaf] inst ben trong"
+dc_shell-shim: preserve 4 hinst u_phase_*, 112 inst ben trong
+@file(genus_shim.tcl) 19: if {[llength $ofr_ph]} { set_db $ofr_ph .preserve true }
+Error   : Cannot preserve partially mapped hierarchical instance. [TUI-214] [set_db]
+        : Cannot preserve the instance 'hinst:ctrl_decode/u_phase_blprech' to 'true' because it is not a fully mapped hierarchical instance.
+        : You can only change the value of the 'preserve' attribute of fully mapped, hierarchical instances to one of the following values: true, false, size_ok, delete_ok, or size_delete_ok. You may try applying a 'preserve' of map_size_ok to unmapped or partially mapped instances.
+Error   : The data value for this attribute is invalid. [TUI-24] [set_db]
+        : The value 'true' cannot be set for attribute 'preserve'.
+        : To see the usage/description for this attribute, type '::legacy::set_attribute -h <attr_name> *' (in legacy UI mode) or 'help * <attr_name> -detail' (in CUI mode).
+Error   : Cannot preserve partially mapped hierarchical instance. [TUI-214] [set_db]
+        : Cannot preserve the instance 'hinst:ctrl_decode/u_phase_wl' to 'true' because it is not a fully mapped hierarchical instance.
+Error   : The data value for this attribute is invalid. [TUI-24] [set_db]
+        : The value 'true' cannot be set for attribute 'preserve'.
+Error   : Cannot preserve partially mapped hierarchical instance. [TUI-214] [set_db]
+        : Cannot preserve the instance 'hinst:ctrl_decode/u_phase_sae' to 'true' because it is not a fully mapped hierarchical instance.
+Error   : The data value for this attribute is invalid. [TUI-24] [set_db]
+        : The value 'true' cannot be set for attribute 'preserve'.
+Error   : Cannot preserve partially mapped hierarchical instance. [TUI-214] [set_db]
+        : Cannot preserve the instance 'hinst:ctrl_decode/u_phase_saprech' to 'true' because it is not a fully mapped hierarchical instance.
+Error   : The data value for this attribute is invalid. [TUI-24] [set_db]
+        : The value 'true' cannot be set for attribute 'preserve'.
+#@ End verbose source /home/user1/Desktop/OpenFinRAM/build/tmp/syn_20261204_203953/genus_shim.tcl
+1
+Encountered problems processing file: /home/user1/Desktop/OpenFinRAM/build/tmp/syn_20261204_203953/genus_shim.tcl
+WARNING: This version of the tool is 645 days old.
+
+Another Ctrl-C within 1 second will terminate the tool.
+CURRENT RESOURCES: RT {elapsed: 1361s, ST: 32s, FG: 32s, CPU: 0.3%}, MEM {curr: 1.1G, peak: 1.5G, phys curr: 0.5G, phys peak: 0.7G}, SYS {load: 1.0, cpu: 12, total: 12.9G, free: 4.0G}
+
+Another Ctrl-C within 1 second will terminate the tool.
+CURRENT RESOURCES: RT {elapsed: 1362s, ST: 32s, FG: 32s, CPU: 0.3%}, MEM {curr: 1.1G, peak: 1.5G, phys curr: 0.5G, phys peak: 0.7G}, SYS {load: 1.0, cpu: 12, total: 12.9G, free: 4.0G}
+Abnormal exit.
