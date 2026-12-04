@@ -46,9 +46,22 @@ create_clock -name clk -period $PERIOD [get_ports clk]
 set_clock_uncertainty 0.02 [get_clocks clk]
 set_input_transition 0.01 [all_inputs]
 foreach c {$DONT_USE} { catch { set_db [get_db lib_cells */\$c] .dont_use true } }
+# DC goc: set_dont_touch [get_cells {*u_phase_*/*u_*}].  Thieu dong nay Genus
+# xoa het chuoi delay WL/SAE (buffer "thua") va mux chon tap theo sdel[3:0]:
+# run 2026-12-04 19:49 netlist khong con u_phase_*, sdel lo lung, Spectre doc
+# sai 3/6 va leakage 261 uW / macro.  Giu hinst + moi inst ben trong.
+set ofr_ph {}
+catch { set ofr_ph [get_db hinsts -if {.base_name == *u_phase_*}] }
+set ofr_leaf {}
+foreach h \$ofr_ph { catch { set ofr_leaf [concat \$ofr_leaf [get_db insts [get_db \$h .name]/*]] } }
+puts "dc_shell-shim: preserve [llength \$ofr_ph] hinst u_phase_*, [llength \$ofr_leaf] inst ben trong"
+if {[llength \$ofr_ph]} { set_db \$ofr_ph .preserve true }
+if {[llength \$ofr_leaf]} { set_db \$ofr_leaf .preserve true }
 syn_generic
 syn_map
 syn_opt
+# Mo khoa hinst de ungroup duoc; inst ben trong van preserve.
+if {[llength \$ofr_ph]} { catch { set_db \$ofr_ph .preserve false } }
 catch { ungroup -all -flatten }
 catch { update_names -verilog }
 report_area > $SYN/genus_area.rpt
@@ -59,6 +72,7 @@ EOF
 
 genus -no_gui -files "$SYN/genus_shim.tcl" -log "$SYN/genus_shim" > "$SYN/$LOG" 2>&1
 [ -s "$SYN/netlist.v" ] || { echo "dc_shell-shim: Genus produced no netlist, see $SYN/$LOG" >&2; exit 1; }
+grep -qE "\.[A-Za-z0-9]+ *\( *sdel\[" "$SYN/netlist.v" || echo "dc_shell-shim: WARNING sdel[3:0] khong noi vao cell nao - chuoi delay bi xoa, SRAM se doc sai" | tee -a "$SYN/$LOG" >&2
 
 # Genus keeps the bank index of unpacked-array ports in the name
 # (output [127:0] \wlt[0] ;) while DC (and OpenFinRAM's run.tcl) use a plain
