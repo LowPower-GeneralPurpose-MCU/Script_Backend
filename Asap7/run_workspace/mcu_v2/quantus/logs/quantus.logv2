@@ -1,0 +1,77 @@
+[12/05 00:21:35      0s] 
+[12/05 00:21:35      0s] Cadence Innovus(TM) Implementation System.
+[12/05 00:21:35      0s] Copyright 2024 Cadence Design Systems, Inc. All rights reserved worldwide.
+[12/05 00:21:35      0s] 
+[12/05 00:21:35      0s] Version:	v23.14-s088_1, built Fri Feb 28 12:25:44 PST 2025
+[12/05 00:21:35      0s] Options:	-no_gui -files ../quantus/quantus.tcl -log ../quantus/logs/quantus 
+[12/05 00:21:35      0s] Date:		Sat Dec  5 00:21:35 2026
+[12/05 00:21:35      0s] Host:		user1-EliteMini (x86_64 w/Linux 7.0.0-44-generic) (6cores*12cpus*AMD Ryzen 5 7545U 1024KB)
+[12/05 00:21:35      0s] OS:		Ubuntu 26.04.1 LTS
+[12/05 00:21:35      0s] 
+[12/05 00:21:35      0s] License:
+[12/05 00:21:35      0s] 		[00:21:35.206170] Configured Lic search path (23.02-s006): 5280@192.168.32.10:1700@192.168.32.10
+
+[12/05 00:21:37      0s] 		invs	Innovus Implementation System	23.1	checkout succeeded
+[12/05 00:21:37      0s] 		8 CPU jobs allowed with the current license(s). Use setMultiCpuUsage to set your required CPU count.
+[12/05 00:21:47      9s] Memory management switch to non-aggressive memory release mode.
+[12/05 00:21:47      9s] 
+[12/05 00:21:47      9s] OS Mmap count monitoring thread starts. Limit of OS Mmap count is 1048576
+[12/05 00:21:47      9s] 
+[12/05 00:21:48     10s] Reset Parastics called with the command setExtractRCMode -reset@(#)CDS: Innovus v23.14-s088_1 (64bit) 02/28/2025 12:25 (Linux 3.10.0-693.el7.x86_64)
+[12/05 00:21:51     12s] @(#)CDS: NanoRoute 23.14-s088_1 NR250219-0822/23_14-UB (database version 18.20.661) {superthreading v2.20}
+[12/05 00:21:51     12s] @(#)CDS: AAE 23.14-s018 (64bit) 02/28/2025 (Linux 3.10.0-693.el7.x86_64)
+[12/05 00:21:51     12s] @(#)CDS: CTE 23.14-s036_1 () Feb 22 2025 01:17:26 ( )
+[12/05 00:21:51     12s] @(#)CDS: SYNTECH 23.14-s010_1 () Feb 19 2025 23:56:49 ( )
+[12/05 00:21:51     12s] @(#)CDS: CPE v23.14-s082
+[12/05 00:21:51     12s] @(#)CDS: IQuantus/TQuantus 23.1.1-s336 (64bit) Mon Jan 20 22:11:00 PST 2025 (Linux 3.10.0-693.el7.x86_64)
+[12/05 00:21:51     12s] @(#)CDS: OA 22.61-p020 Fri Nov  1 12:14:48 2024
+[12/05 00:21:51     12s] @(#)CDS: SGN 23.10-d005 (03-Oct-2023) (64 bit executable, TkQt5.15.9)
+[12/05 00:21:51     12s] @(#)CDS: RCDB 11.15.0
+[12/05 00:21:51     12s] @(#)CDS: STYLUS 23.16-e002_1 (01/09/2025 16:47 PST)
+[12/05 00:21:51     12s] @(#)CDS: IntegrityPlanner-23.14-17034 (23.14) (2025-02-20 15:50:05+0800)
+[12/05 00:21:51     12s] @(#)CDS: SYNTHESIS_ENGINE 23.14-s090
+[12/05 00:21:51     12s] Create and set the environment variable TMPDIR to /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/innovus_temp_2175554_797dd964-ff8e-4ef7-aa6a-c879807772fa_user1-EliteMini_user1_23U56L.
+
+[12/05 00:21:51     12s] Change the soft stacksize limit to 0.2%RAM (26 mbytes). Set global soft_stack_size_limit to change the value.
+[12/05 00:21:52     13s] Info: Process UID = 2175554 / 797dd964-ff8e-4ef7-aa6a-c879807772fa / 6TcWwZR7fb
+[12/05 00:21:52     13s] source /Cadence/DDI/INNOVUS231/tools.lnx86/../etc/synth/attr_def/plus_attr_defs.tcl
+[12/05 00:21:52     13s] Loading attribute definitions from mini dummy db...
+[12/05 00:21:52     13s] Info: Defined 24215 Synthesis attributes
+[12/05 00:21:52     13s] Info: Skipped defining 360 Synthesis attributes already defined in Innovus
+[12/05 00:21:52     13s] source /Cadence/DDI/INNOVUS231/tools.lnx86/../etc/synth/attr_def/plus_msg_defs.tcl
+[12/05 00:21:53     14s] 
+[12/05 00:21:53     14s] **INFO:  MMMC transition support version v31-84 
+[12/05 00:21:53     14s] 
+[12/05 00:21:53     14s] <CMD> set_global _enable_mmmc_by_default_flow      $CTE::mmmc_default
+[12/05 00:21:53     14s] <CMD> suppressMessage ENCEXT-2799
+[12/05 00:21:53     14s] <CMD> getVersion
+[12/05 00:21:53     14s] <CMD> getVersion
+[12/05 00:21:53     14s] <CMD> getVersion
+[12/05 00:21:54     15s] [INFO] Loading PVS 21.12 fill procedures
+[12/05 00:21:54     15s] **WARN: Tk package not loaded. The PVS fill DRC monitor is disabled.
+[12/05 00:21:54     15s] Sourcing file "../quantus/quantus.tcl" ...
+[12/05 00:21:54     15s] source ../quantus/quantus.tcl
+[12/05 00:21:54     15s] <CMD> restoreDesign ./saved/top_soc_final.enc.dat top_soc
+[12/05 00:21:54     15s] #% Begin load design ... (date=12/05 00:21:54, mem=1778.9M)
+[12/05 00:21:55     15s] #USet: HiLayer Color Conflict For Pin-Track Alignment = 1.
+[12/05 00:21:55     16s] Loading design 'top_soc' saved by 'Innovus' '23.14-s088_1' on 'Fri Dec 4 02:12:12 2026'.
+[12/05 00:21:55     16s] **ERROR: (IMPIMEX-7024):	The file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/libs/mmmc/sram_x128x20x1.lib inside the saved design directory was modified. It is forbidden to load the modified design when binary constraints enabled. This is dangerous and can cause unexpected problems and crashes when reading the design or inside commands later in the flow. If you are just experimenting and/or debugging and accept the risks, you can set the Tcl global restore_db_file_check to 0 and try again.
+**ERROR: (IMPIMEX-7024):	The file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/saved/top_soc_final.enc.dat/libs/mmmc/sram_x256x32x1.lib inside the saved design directory was modified. It is forbidden to load the modified design when binary constraints enabled. This is dangerous and can cause unexpected problems and crashes when reading the design or inside commands later in the flow. If you are just experimenting and/or debugging and accept the risks, you can set the Tcl global restore_db_file_check to 0 and try again.
+
+[12/05 00:21:55     16s] 
+[12/05 00:21:55     16s] ERROR: 
+[12/05 00:21:55     16s] 
+[12/05 00:21:55     16s] 
+[12/05 00:21:55     16s]     while executing
+[12/05 00:21:55     16s] "error $catchMsg"
+[12/05 00:21:55     16s]     (procedure "restoreDesign" line 36)
+[12/05 00:21:55     16s] 
+[12/05 00:21:55     16s] 
+[12/05 00:21:55     16s] *** Memory Usage v#2 (Current mem = 1763.324M, initial mem = 847.699M) ***
+[12/05 00:21:55     16s] 
+[12/05 00:21:55     16s] *** Summary of all messages that are not suppressed in this session:
+[12/05 00:21:55     16s] Severity  ID               Count  Summary                                  
+[12/05 00:21:55     16s] ERROR     IMPIMEX-7024         2  The file %s inside the saved design dire...
+[12/05 00:21:55     16s] *** Message Summary: 0 warning(s), 2 error(s)
+[12/05 00:21:55     16s] 
+[12/05 00:21:55     16s] --- Ending "Innovus" (totcpu=0:00:16.3, real=0:00:20.0, mem=1763.3M) ---
