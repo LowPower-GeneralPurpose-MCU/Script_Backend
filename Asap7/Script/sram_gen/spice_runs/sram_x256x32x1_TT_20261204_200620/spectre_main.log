@@ -1,0 +1,362 @@
+
+Spectre (R) Circuit Simulator
+Version 21.1.0.854.isr22 64bit -- 15 Sep 2023
+Copyright (C) 1989-2023 Cadence Design Systems, Inc. All rights reserved worldwide. Cadence and Spectre are registered trademarks of Cadence Design Systems, Inc. All others are the property of their respective holders.
+
+Includes RSA BSAFE(R) Cryptographic or Security Protocol Software from RSA Security, Inc.
+
+User: user1   Host: user1-EliteMini   HostID: 7F0101   PID: 961845
+Memory  available: 11.3165 GB  physical: 13.8819 GB
+Linux   : Ubuntu 26.04.1 LTS release 26.04
+CPU Type: AMD Ryzen 5 7545U
+        Socket: Processors [Frequency] (Hyperthreaded Processor)
+        0:       0 [2925.0] (),  1 [3165.9] (),  2 [3161.4] (),  3 [3165.3] (),  4 [3163.0] ()
+                 5 [3162.1] (),  6 [3134.0] (),  7 [3056.6] (),  8 [3120.7] (),  9 [3158.6] ()
+                10 [4788.2] (), 11 [3294.0] ()
+        
+System load averages (1min, 5min, 15min) : 4.0 %, 6.3 %, 8.0 %
+Hyperthreading is enabled
+HPC is enabled
+
+
+Simulating `tb_sram.scs' on user1-EliteMini at 8:06:25 PM, Fri Dec 4, 2026 (process id: 961845).
+Current working directory: /home/user1/Desktop/OpenFinRAM/build/spice/sram_x256x32x1_TT_20261204_200620
+Command line:
+    /Cadence/LIBERATE/tools.lnx86/bin/spectre -64 +aps +mt=4 -format  \
+        psfascii -raw raw_main +log spectre_main.log tb_sram.scs
+
+Licensing Information:
+[20:06:25.207738] Configured Lic search path (21.01-s002): 5280@192.168.32.10:1700@192.168.32.10
+
+Licensing Information:
+[20:06:30.226539] Periodic Lic check successful
+
+Loading /Cadence/LIBERATE/tools.lnx86/cmi/lib/64bit/5.0/libinfineon_sh.so ...
+Loading /Cadence/LIBERATE/tools.lnx86/cmi/lib/64bit/5.0/libphilips_o_sh.so ...
+Loading /Cadence/LIBERATE/tools.lnx86/cmi/lib/64bit/5.0/libphilips_sh.so ...
+Loading /Cadence/LIBERATE/tools.lnx86/cmi/lib/64bit/5.0/libsparam_sh.so ...
+Loading /Cadence/LIBERATE/tools.lnx86/cmi/lib/64bit/5.0/libstmodels_sh.so ...
+Reading file:  /home/user1/Desktop/OpenFinRAM/build/spice/sram_x256x32x1_TT_20261204_200620/tb_sram.scs
+Reading file:  /Cadence/LIBERATE/tools.lnx86/spectre/etc/configs/spectre.cfg
+Reading file:  /home/user1/Desktop/OpenFinRAM/build/spice/sram_x256x32x1_TT_20261204_200620/models.sp
+Reading file:  /home/user1/Desktop/OpenFinRAM/build/spice/sram_x256x32x1_TT_20261204_200620/netlist.sp
+Reading file:  /home/user1/Desktop/OpenFinRAM/build/spice/sram_x256x32x1_TT_20261204_200620/stim.scs
+Time for NDB Parsing: CPU = 137.58 ms, elapsed = 6.84715 s.
+Time accumulated: CPU = 186.195 ms, elapsed = 6.84715 s.
+Peak resident memory used = 135 Mbytes.
+
+
+Warning from spectre during circuit read-in.
+    WARNING (SFE-2649): Terminals of top-level instance `m2', in file`netlist.sp', at line 4787, are connected. Remove the instance and rerun the simulation.
+    WARNING (SFE-2649): Terminals of top-level instance `m2', in file`netlist.sp', at line 4782, are connected. Remove the instance and rerun the simulation.
+
+Time for Elaboration: CPU = 688.238 ms, elapsed = 879.548 ms.
+Time accumulated: CPU = 874.674 ms, elapsed = 7.72693 s.
+Peak resident memory used = 341 Mbytes.
+
+
+
+Warning from spectre during hierarchy flattening.
+    WARNING (SPECTRE-8527): There are some nodes and instances removed from the netlist topology check. Check the circuit and correct the topology. Or use preserve_inst to keep them if necessary.
+
+***********************************************
+  Total removed instances 4 ( dangling 4, terminals connected together 0)  
+
+Warning from spectre during hierarchy flattening.
+    WARNING (SPECTRE-8529): Dangling instance. vsdel0 is removed.
+    WARNING (SPECTRE-8529): Dangling instance. vsdel1 is removed.
+    WARNING (SPECTRE-8529): Dangling instance. vsdel2 is removed.
+    WARNING (SPECTRE-8529): Dangling instance. vsdel3 is removed.
+
+
+  Total removed nodes 4 ( dangling nodes 4, floating nodes 0 )
+
+Warning from spectre during hierarchy flattening.
+    WARNING (SPECTRE-8530): Dangling node. sdel_0_ is removed.
+    WARNING (SPECTRE-8530): Dangling node. sdel_1_ is removed.
+    WARNING (SPECTRE-8530): Dangling node. sdel_2_ is removed.
+    WARNING (SPECTRE-8530): Dangling node. sdel_3_ is removed.
+
+***********************************************
+Time for EDB Visiting: CPU = 2.88182 s, elapsed = 2.9779 s.
+Time accumulated: CPU = 3.75672 s, elapsed = 10.7051 s.
+Peak resident memory used = 734 Mbytes.
+
+
+Notice from spectre during topology check.
+    Only one connection to the following 512 nodes:
+        xsram.xdata_top.x0_0.x0.x0.6
+        xsram.xdata_top.x0_0.x0.x1.6
+        xsram.xdata_top.x0_0.x0.x2.6
+        xsram.xdata_top.x0_0.x0.x3.6
+        xsram.xdata_top.x0_0.x0.x4.x128.qb
+        Further occurrences of this notice will be suppressed.
+    No DC path from node `xsram.wlt_9_' to ground, Gmin installed to provide path.
+    No DC path from node `xsram.wlt_8_' to ground, Gmin installed to provide path.
+    No DC path from node `xsram.wlb_9_' to ground, Gmin installed to provide path.
+    No DC path from node `xsram.wlb_8_' to ground, Gmin installed to provide path.
+
+
+Global user options:
+               temp = 25
+            vabstol = 1e-06
+            iabstol = 1e-12
+               gmin = 1e-12
+           homotopy = 5
+             rawfmt = psfascii
+               save = selected
+               tnom = 25
+             reltol = 0.001
+
+Scoped user options:
+
+Circuit inventory:
+              nodes 71125
+            bsimcmg 205760
+          capacitor 32    
+           resistor 32    
+            vsource 52    
+
+Analysis and control statement inventory:
+               tran 1     
+
+Output statements:
+             .probe 0     
+           .measure 0     
+               save 1     
+
+
+Notice from spectre during initial setup.
+    1 vsources are shorted because their absolute value is less than or equal to 'vabsshort'.
+    APS enabled.
+    1 notice suppressed.
+
+Licensing Information:
+[20:06:42.436907] Periodic Lic check successful
+
+
+Notice from spectre.
+    Multithreading enabled: 4 threads in the system with 12 available processors.
+
+Time for parsing: CPU = 6.63232 s, elapsed = 7.20214 s.
+Time accumulated: CPU = 10.3892 s, elapsed = 17.9073 s.
+Peak resident memory used = 910 Mbytes.
+
+~~~~~~~~~~~~~~~~~~~~~~
+Pre-Simulation Summary
+~~~~~~~~~~~~~~~~~~~~~~
+   -   (APS) Multi-threading. The recommended number of threads is 16, consider adding +mt=16 on command line.
+~~~~~~~~~~~~~~~~~~~~~~
+
+************************************************
+Transient Analysis `tr': time = (0 s -> 73.2 ns)
+************************************************
+Finding DC approximate solution failed with try_fast_op=yes, continue running with try_fast_op=no.
+
+Notice from spectre during IC analysis, during transient analysis `tr'.
+    GminDC = 1 pS is large enough to noticeably affect the DC solution.
+        dV(xsram.wlb_8_) = -111.256 mV
+        Use the `gmin_check' option to eliminate or expand this report.
+    Bad pivoting is found during DC analysis. Option dc_pivot_check=yes is recommended for possible improvement of convergence.
+
+DC simulation time: CPU = 33.2401 s, elapsed = 12.2686 s.
+
+Opening the PSFASCII file raw_main/tr.tran.tran ...
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 73.2 ns
+    step = 73.2 ps
+    maxstep = 1.464 ns
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 25 C
+    tnom = 25 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+    rabsshort = 1 mOhm
+
+
+Output and IC/nodeset summary:
+                 save   1       (current)
+                 save   48      (voltage)
+
+    tr: time = 1.019 ns    (1.39 %), step = 521.6 fs     (713 u%)
+    tr: time = 1.068 ns    (1.46 %), step = 2.473 ps    (3.38 m%)
+    tr: time = 1.2 ns      (1.64 %), step = 1.544 ps    (2.11 m%)
+    tr: time = 1.21 ns     (1.65 %), step = 933.6 fs    (1.28 m%)
+    tr: time = 1.216 ns    (1.66 %), step = 837.3 fs    (1.14 m%)
+    tr: time = 1.223 ns    (1.67 %), step = 829.6 fs    (1.13 m%)
+    tr: time = 1.233 ns    (1.68 %), step = 842.6 fs    (1.15 m%)
+    tr: time = 1.255 ns    (1.71 %), step = 869.6 fs    (1.19 m%)
+    tr: time = 2.061 ns    (2.82 %), step = 286.8 ps     (392 m%)
+    tr: time = 5.789 ns    (7.91 %), step = 369.3 ps     (504 m%)
+    tr: time = 7.039 ns    (9.62 %), step = 2.456 ps    (3.35 m%)
+    tr: time = 9.062 ns    (12.4 %), step = 795.9 fs    (1.09 m%)
+    tr: time = 9.089 ns    (12.4 %), step = 1.116 ps    (1.52 m%)
+    tr: time = 9.156 ns    (12.5 %), step = 14.15 ps    (19.3 m%)
+    tr: time = 9.212 ns    (12.6 %), step = 3.154 ps    (4.31 m%)
+    tr: time = 9.523 ns      (13 %), step = 2.454 ps    (3.35 m%)
+
+Notice from spectre at time = 10.99 ns during transient analysis `tr'.
+    Found trapezoidal ringing on node xsram.xdata_top.x0_14.x1.x4.x0.q.
+
+    tr: time = 11.03 ns    (15.1 %), step = 304.1 fs     (415 u%)
+    tr: time = 11.07 ns    (15.1 %), step = 2.59 ps     (3.54 m%)
+    tr: time = 11.22 ns    (15.3 %), step = 13.91 ps      (19 m%)
+    tr: time = 12.99 ns    (17.7 %), step = 297.7 ps     (407 m%)
+    tr: time = 13.03 ns    (17.8 %), step = 396.3 fs     (541 u%)
+    tr: time = 13.04 ns    (17.8 %), step = 386.9 fs     (528 u%)
+    tr: time = 13.07 ns    (17.9 %), step = 984.3 fs    (1.34 m%)
+    tr: time = 13.18 ns      (18 %), step = 2.168 ps    (2.96 m%)
+    tr: time = 13.52 ns    (18.5 %), step = 31.9 ps     (43.6 m%)
+    tr: time = 14.99 ns    (20.5 %), step = 333.8 fs     (456 u%)
+    tr: time = 15.02 ns    (20.5 %), step = 204.3 fs     (279 u%)
+    tr: time = 15.1 ns     (20.6 %), step = 2.139 ps    (2.92 m%)
+    tr: time = 15.24 ns    (20.8 %), step = 1.897 ps    (2.59 m%)
+    tr: time = 16.89 ns    (23.1 %), step = 488.4 ps     (667 m%)
+    tr: time = 17.03 ns    (23.3 %), step = 251.8 fs     (344 u%)
+    tr: time = 17.05 ns    (23.3 %), step = 421.6 fs     (576 u%)
+    tr: time = 17.06 ns    (23.3 %), step = 725.2 fs     (991 u%)
+    tr: time = 19.01 ns      (26 %), step = 391.7 fs     (535 u%)
+    tr: time = 20.41 ns    (27.9 %), step = 393.5 ps     (538 m%)
+    tr: time = 21.05 ns    (28.8 %), step = 561.1 fs     (767 u%)
+    tr: time = 23.83 ns    (32.6 %), step = 227.3 ps     (311 m%)
+    tr: time = 25.06 ns    (34.2 %), step = 572.2 fs     (782 u%)
+    tr: time = 25.16 ns    (34.4 %), step = 6.241 ps    (8.53 m%)
+    tr: time = 25.29 ns    (34.6 %), step = 4.746 ps    (6.48 m%)
+    tr: time = 25.38 ns    (34.7 %), step = 2.959 ps    (4.04 m%)
+    tr: time = 25.48 ns    (34.8 %), step = 1.283 ps    (1.75 m%)
+    tr: time = 27.01 ns    (36.9 %), step = 1.077 ps    (1.47 m%)
+    tr: time = 27.03 ns    (36.9 %), step = 195.3 fs     (267 u%)
+    tr: time = 27.09 ns      (37 %), step = 1.431 ps    (1.96 m%)
+    tr: time = 27.16 ns    (37.1 %), step = 3.074 ps     (4.2 m%)
+    tr: time = 27.48 ns    (37.5 %), step = 61.41 ps    (83.9 m%)
+    tr: time = 29.03 ns    (39.7 %), step = 347.1 fs     (474 u%)
+    tr: time = 29.05 ns    (39.7 %), step = 560.5 fs     (766 u%)
+    tr: time = 29.11 ns    (39.8 %), step = 3.685 ps    (5.03 m%)
+    tr: time = 31.01 ns    (42.4 %), step = 378.8 fs     (517 u%)
+    tr: time = 31.13 ns    (42.5 %), step = 28.16 ps    (38.5 m%)
+    tr: time = 33.05 ns    (45.2 %), step = 733 fs         (1 m%)
+    tr: time = 33.08 ns    (45.2 %), step = 844.5 fs    (1.15 m%)
+    tr: time = 33.2 ns     (45.4 %), step = 1.21 ps     (1.65 m%)
+    tr: time = 33.43 ns    (45.7 %), step = 1.991 ps    (2.72 m%)
+    tr: time = 33.55 ns    (45.8 %), step = 676.8 fs     (925 u%)
+    tr: time = 33.59 ns    (45.9 %), step = 743.8 fs    (1.02 m%)
+    tr: time = 34.92 ns    (47.7 %), step = 152.9 ps     (209 m%)
+    tr: time = 35.06 ns    (47.9 %), step = 3.973 ps    (5.43 m%)
+    tr: time = 35.11 ns      (48 %), step = 817.8 fs    (1.12 m%)
+    tr: time = 35.24 ns    (48.1 %), step = 3.439 ps     (4.7 m%)
+    tr: time = 37.03 ns    (50.6 %), step = 230.4 fs     (315 u%)
+    tr: time = 37.05 ns    (50.6 %), step = 640.3 fs     (875 u%)
+    tr: time = 37.07 ns    (50.6 %), step = 717.7 fs     (981 u%)
+    tr: time = 37.17 ns    (50.8 %), step = 1.87 ps     (2.55 m%)
+    tr: time = 37.23 ns    (50.9 %), step = 421.4 fs     (576 u%)
+    tr: time = 37.53 ns    (51.3 %), step = 21.69 ps    (29.6 m%)
+    tr: time = 38.45 ns    (52.5 %), step = 199.7 ps     (273 m%)
+    tr: time = 39.02 ns    (53.3 %), step = 254.3 fs     (347 u%)
+    tr: time = 39.1 ns     (53.4 %), step = 2.243 ps    (3.06 m%)
+    tr: time = 39.21 ns    (53.6 %), step = 14.83 ps    (20.3 m%)
+    tr: time = 41.02 ns      (56 %), step = 364 fs       (497 u%)
+    tr: time = 41.04 ns    (56.1 %), step = 661.6 fs     (904 u%)
+    tr: time = 41.06 ns    (56.1 %), step = 497.2 fs     (679 u%)
+    tr: time = 41.11 ns    (56.2 %), step = 4.61 ps      (6.3 m%)
+    tr: time = 41.18 ns    (56.3 %), step = 625.2 fs     (854 u%)
+    tr: time = 41.38 ns    (56.5 %), step = 28.73 ps    (39.2 m%)
+    tr: time = 41.56 ns    (56.8 %), step = 16.36 ps    (22.3 m%)
+    tr: time = 42.13 ns    (57.6 %), step = 83.11 ps     (114 m%)
+    tr: time = 43.03 ns    (58.8 %), step = 568.1 fs     (776 u%)
+    tr: time = 43.1 ns     (58.9 %), step = 2.197 ps       (3 m%)
+    tr: time = 43.43 ns    (59.3 %), step = 42.61 ps    (58.2 m%)
+    tr: time = 45.03 ns    (61.5 %), step = 405.6 fs     (554 u%)
+    tr: time = 45.06 ns    (61.6 %), step = 709.9 fs     (970 u%)
+    tr: time = 45.16 ns    (61.7 %), step = 806.5 fs     (1.1 m%)
+    tr: time = 45.4 ns       (62 %), step = 3.003 ps     (4.1 m%)
+    tr: time = 45.53 ns    (62.2 %), step = 509.5 fs     (696 u%)
+    tr: time = 45.77 ns    (62.5 %), step = 21.79 ps    (29.8 m%)
+    tr: time = 47.03 ns    (64.2 %), step = 628.2 fs     (858 u%)
+    tr: time = 47.1 ns     (64.3 %), step = 1.843 ps    (2.52 m%)
+    tr: time = 47.16 ns    (64.4 %), step = 2.786 ps    (3.81 m%)
+    tr: time = 49.01 ns      (67 %), step = 209.7 fs     (286 u%)
+    tr: time = 49.04 ns      (67 %), step = 270.3 fs     (369 u%)
+    tr: time = 49.06 ns      (67 %), step = 466.9 fs     (638 u%)
+    tr: time = 49.11 ns    (67.1 %), step = 2.447 ps    (3.34 m%)
+    tr: time = 49.19 ns    (67.2 %), step = 664.3 fs     (907 u%)
+    tr: time = 49.24 ns    (67.3 %), step = 2.449 ps    (3.35 m%)
+    tr: time = 49.42 ns    (67.5 %), step = 29.48 ps    (40.3 m%)
+    tr: time = 49.85 ns    (68.1 %), step = 59.37 ps    (81.1 m%)
+    tr: time = 51.03 ns    (69.7 %), step = 558.4 fs     (763 u%)
+    tr: time = 51.12 ns    (69.8 %), step = 1.698 ps    (2.32 m%)
+
+Notice from spectre at time = 52.6765 ns during transient analysis `tr'.
+    Found trapezoidal ringing on node xsram.xdata_bottom.x0_6.x0.x6.x127.qb.
+
+    tr: time = 53.02 ns    (72.4 %), step = 684.6 fs     (935 u%)
+    tr: time = 53.05 ns    (72.5 %), step = 1.339 ps    (1.83 m%)
+    tr: time = 53.07 ns    (72.5 %), step = 3.838 ps    (5.24 m%)
+    tr: time = 53.25 ns    (72.8 %), step = 3.852 ps    (5.26 m%)
+    tr: time = 53.59 ns    (73.2 %), step = 703.3 fs     (961 u%)
+    tr: time = 55.03 ns    (75.2 %), step = 355.5 fs     (486 u%)
+    tr: time = 55.11 ns    (75.3 %), step = 1.227 ps    (1.68 m%)
+    tr: time = 55.24 ns    (75.5 %), step = 3.42 ps     (4.67 m%)
+    tr: time = 56.76 ns    (77.5 %), step = 420 ps       (574 m%)
+    tr: time = 57.05 ns    (77.9 %), step = 970.5 fs    (1.33 m%)
+    tr: time = 57.11 ns      (78 %), step = 2.662 ps    (3.64 m%)
+    tr: time = 59.02 ns    (80.6 %), step = 658.8 fs     (900 u%)
+    tr: time = 60.42 ns    (82.5 %), step = 403.1 ps     (551 m%)
+    tr: time = 64.27 ns    (87.8 %), step = 370.7 ps     (506 m%)
+    tr: time = 67.99 ns    (92.9 %), step = 1.443 ns     (1.97 %)
+    tr: time = 72.06 ns    (98.4 %), step = 1.14 ns      (1.56 %)
+Number of accepted tran steps =             5611
+
+Notice from spectre during transient analysis `tr'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+
+Maximum value achieved for any signal of each quantity: 
+V: V(xsram.oe_out_0_) = 1.068 V
+I: I(vvdd:p) = 199.9 mA
+If your circuit contains signals of the same quantity that are vastly different in size (such as high voltage circuitry combined with low voltage control circuitry), you should consider specifying global option `bin_relref=yes'.
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Post-Transient Simulation Summary
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   -   To further speed up simulation, consider
+          add ++aps on command line
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+During simulation, the CPU load for active processors is :
+         0 (30.7 %)      1 (36.9 %)      2 (42.4 %)      3 (37.3 %)
+         4 (13.7 %)      5 (48.1 %)      6 (71.7 %)      7 (45.2 %)
+         8 (37.4 %)      9 (52.1 %)     10 (87.5 %)     11 (28.2 %)
+        Total: 531.2%
+Initial condition solution time: CPU = 33.2403 s, elapsed = 12.2687 s.
+Intrinsic tran analysis time:    CPU = 1.11013 ks, elapsed = 286.94 s.
+Total time required for tran analysis `tr': CPU = 1.14437 ks (19m  4.4s), elapsed = 299.839 s (4m  59.8s), util. = 382%.
+Time accumulated: CPU = 1.15495 ks (19m  15.0s), elapsed = 318.045 s (5m  18.0s).
+Peak resident memory used = 1.66 Gbytes.
+
+Licensing Information:
+Lic Summary:
+[20:11:43.069122] Cdslmd servers:5280@192.168.32.10:1700@192.168.32.10
+[20:11:43.069128] Feature usage summary:
+[20:11:43.069129] Virtuoso_Multi_mode_Simulation
+
+
+Aggregate audit (8:11:43 PM, Fri Dec 4, 2026):
+Time used: CPU = 1.16 ks (19m  15.3s), elapsed = 319 s (5m  18.6s), util. = 363%.
+Time spent in licensing: elapsed = 5.34 s.
+Peak memory used = 1.66 Gbytes.
+Simulation started at: 8:06:25 PM, Fri Dec 4, 2026, ended at: 8:11:43 PM, Fri Dec 4, 2026, with elapsed time (wall clock): 319 s (5m  18.6s).
+spectre completes with 0 errors, 11 warnings, and 14 notices.

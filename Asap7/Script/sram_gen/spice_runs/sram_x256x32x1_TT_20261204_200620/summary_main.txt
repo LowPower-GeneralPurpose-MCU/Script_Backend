@@ -1,0 +1,29 @@
+file tr.tran.tran: 5612 points, 49 signals, t_end=73.2 ns (tstop 73.2)
+== Function: Q sampled 5% of T before the next clk rise ('1' > 0.56 V, '0' < 0.14 V)
+  cyc  6 R a=0x0 exp=0xaaaaaaaa got=0xaaaaaaaa OK   clk->Q(max)=-
+  cyc  7 R a=0x3ff exp=0x55555555 got=0xaaaaaaaa FAIL clk->Q(max)=-
+  cyc  8 R a=0x155 exp=0xffffffff got=0x00420004 FAIL clk->Q(max)=-
+  cyc  9 R a=0x2aa exp=0x00000000 got=0xe577de65 FAIL clk->Q(max)=-
+  cyc 11 R a=0x0 exp=0x55555555 got=0x55555555 OK   clk->Q(max)=803.6ps
+  cyc 13 R a=0x3ff exp=0xaaaaaaaa got=0xaaaaaaaa OK   clk->Q(max)=342.4ps
+== Internal nets (ps after clk 50% rise; first write / first read cycle)
+  xsram.sae_0_         W rise - fall - | R rise 352 fall 2098
+  xsram.saprechn_0_    W rise - fall - | R rise 587 fall 2186
+  xsram.wrena_0_       W rise 60 fall 2037 | R rise - fall -
+  xsram.blprechtn_0_   W rise - fall - | R rise - fall -
+  xsram.blprechbn_0_   W rise 169 fall 2076 | R rise 168 fall 2076
+  xsram.oe_out_0_      W rise - fall - | R rise 252 fall -
+  xsram.wlb_0_         W rise 234 fall 2285 | R rise 220 fall 2288
+  xsram.wlb_85_        W rise - fall - | R rise - fall -
+  xsram.wlt_42_        W rise - fall - | R rise - fall -
+  xsram.wlt_127_       W rise - fall - | R rise - fall -
+== Energy per cycle: E = -VDD * integral(I(vvdd:p)) from clk rise to next rise
+  write  avg   1589.52 fJ  (min 1060.98, max 2307.59, n=6)
+  read   avg   1954.39 fJ  (min 1379.98, max 2228.38, n=6)
+  idle   avg   1225.18 fJ  (min 1056.46, max 1562.46, n=3)
+  leakage (clk stopped, ce_n=1): 260.9468 uW
+== clk->Q (clk 50% -> Q 50%), Cload=2 fF, toggling bits only
+  Q rise: max 803.6 ps, avg 803.3 ps (n=3)
+  Q fall: max 342.4 ps, avg 342.4 ps (n=16)
+reads correct: 3/6
+RESULT: FAIL
