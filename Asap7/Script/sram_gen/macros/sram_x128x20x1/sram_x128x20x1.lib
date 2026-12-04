@@ -1,8 +1,8 @@
 library (sram_x128x20x1_estimated) {
   technology (cmos);
   delay_model : table_lookup;
-  revision : "OpenFinRAM estimated-1";
-  comment : "ESTIMATED EARLY-PPA MODEL; NOT SPICE/SILICONSMART CHARACTERIZED. Timing uses a coarse FakeRAM-style ASAP7 baseline; power is not modeled.";
+  revision : "OpenFinRAM estimated-1 + SPECTRE-ANNOTATED sram_x128x20x1_TT_20261204_233540";
+  comment : "SPECTRE-ANNOTATED from Spectre run sram_x128x20x1_TT_20261204_233540 (pre-layout, TT corner, Cload 2 fF): leakage, internal_power on clk (read/write/idle energy per cycle), Q clk->Q scaled to measured max. Setup/hold and slews still ESTIMATED.";
   time_unit : "1ns";
   voltage_unit : "1V";
   current_unit : "1uA";
@@ -77,7 +77,7 @@ library (sram_x128x20x1_estimated) {
   cell (sram_x128x20x1) {
     area : 665.291;
     interface_timing : true;
-    cell_leakage_power : 0;
+    cell_leakage_power : 0.51693;
     memory () {
       type : ram;
       address_width : 9;
@@ -98,6 +98,24 @@ library (sram_x128x20x1_estimated) {
       capacitance : 0.025;
       clock : true;
       min_period : 0.157;
+      internal_power () {  /* read: 1107.5 fJ per cycle */
+        when : "!ce_n & we_n";
+        related_pg_pin : vdd;
+        rise_power (scalar) { values ("1.10748"); }
+        fall_power (scalar) { values ("0"); }
+      }
+      internal_power () {  /* write: 456.6 fJ per cycle */
+        when : "!ce_n & !we_n";
+        related_pg_pin : vdd;
+        rise_power (scalar) { values ("0.45662"); }
+        fall_power (scalar) { values ("0"); }
+      }
+      internal_power () {  /* idle: 41.0 fJ per cycle */
+        when : "ce_n";
+        related_pg_pin : vdd;
+        rise_power (scalar) { values ("0.041041"); }
+        fall_power (scalar) { values ("0"); }
+      }
     }
     pin (ce_n) {
       direction : input;
@@ -312,12 +330,12 @@ library (sram_x128x20x1_estimated) {
         cell_rise (sram_x128x20x1_estimated_delay) {
           index_1 ("0.009, 0.227");
           index_2 ("0.005, 0.5");
-          values ("0.218, 0.218", "0.218, 0.218");
+          values ("0.7671, 0.7671", "0.7671, 0.7671");
         }
         cell_fall (sram_x128x20x1_estimated_delay) {
           index_1 ("0.009, 0.227");
           index_2 ("0.005, 0.5");
-          values ("0.218, 0.218", "0.218, 0.218");
+          values ("0.5573, 0.5573", "0.5573, 0.5573");
         }
         rise_transition (sram_x128x20x1_estimated_slew) {
           index_1 ("0.005, 0.5");

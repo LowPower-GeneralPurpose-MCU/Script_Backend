@@ -1,0 +1,23 @@
+// tb_sram.scs - Spectre testbench for an OpenFinRAM single-port SRAM macro
+// (pre-layout, transistor level, ASAP7 BSIM-CMG models).
+//
+// run_spice.sh copies this file into the run directory next to:
+//   models.sp  ASAP7 tech/models/hspice/7nm_<corner>.pm, cleaned (spice lang)
+//   netlist.sp OpenFinRAM tmp/sram_flat_<ts>.sp (std-cell CDL + ctrl_decode
+//              + datapath + top), cleaned: lowercase, a[0] -> a_0_, no W=
+//   stim.scs   from spice_tb.py gen: parameters vddv/tstop/tempc/cload,
+//              PWL clk/ce_n/we_n/oe_n/A/D, sdel ties, xsram, Q loads, saves
+// Pattern: 2 idle, 4 writes, 4 reads, write/read x2, 2 idle, 2 clock-stopped.
+simulator lang=spectre
+global 0
+
+include "models.sp"
+include "netlist.sp"
+include "stim.scs"
+
+vvdd (vdd 0) vsource dc=vddv
+vvss (vss 0) vsource dc=0
+
+simOpts options temp=tempc tnom=25 reltol=1e-3 vabstol=1e-6 iabstol=1e-12 \
+    gmin=1e-12 homotopy=all rawfmt=psfascii save=selected
+tr tran stop=tstop errpreset=moderate annotate=status
