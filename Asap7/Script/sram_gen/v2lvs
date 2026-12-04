@@ -1,0 +1,21 @@
+#!/bin/bash
+# Shim v2lvs cho OpenFinRAM: chay script v2lvs that cua Calibre bang BASH.
+#
+# Script /Mentor/Calibre/.../bin/v2lvs mo dau bang /bin/sh nhung dung cu phap
+# bash; tren Ubuntu /bin/sh la dash nen no chet ngay (v2lvs.log 2026-12-04
+# 19:44: "test: unexpected operator", "set_shared_library_path: Syntax error:
+# redirection unexpected", exit 2) -> khong co netlist_for_lvs.sp -> OpenFinRAM
+# khong ghep duoc sram_flat_*.sp -> spice/run_spice.sh khong chay duoc.
+# run_openfinram.sh dat thu muc nay dau PATH nen OpenFinRAM goi shim nay.
+
+SELF_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REAL=""
+IFS=: read -ra dirs <<< "$PATH"
+for d in "${dirs[@]}"; do
+  [ -n "$d" ] || continue
+  [ "$(cd "$d" 2>/dev/null && pwd)" = "$SELF_DIR" ] && continue
+  if [ -x "$d/v2lvs" ]; then REAL="$d/v2lvs"; break; fi
+done
+[ -n "$REAL" ] || { echo "v2lvs-shim: khong tim thay v2lvs that trong PATH" >&2; exit 1; }
+echo "v2lvs-shim: bash $REAL $*" >&2
+exec bash "$REAL" "$@"
