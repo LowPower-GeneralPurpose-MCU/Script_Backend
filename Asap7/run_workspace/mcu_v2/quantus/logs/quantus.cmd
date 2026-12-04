@@ -1,7 +1,7 @@
 #######################################################
 #                                                     
 #  Innovus Command Logging File                     
-#  Created on Fri Dec  4 19:26:57 2026                
+#  Created on Sat Dec  5 00:23:11 2026                
 #                                                     
 #######################################################
 
@@ -19,10 +19,3 @@ getVersion
 getVersion
 getVersion
 restoreDesign ./saved/top_soc_final.enc.dat top_soc
-setMultiCpuUsage -acquireLicense 1 -localCpu 1
-setDistributeHost -local
-setExtractRCMode -engine postRoute -effortLevel signoff -coupled true
-setExtractRCMode -qrcCmdType auto
-setExtractRCMode -extract_rc_quantus_executable /Cadence/DDI/INNOVUS231/bin/qrc
-setExtractRCMode -lefTechFileMap /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/tcl/asap7_lef_to_qrc_layers.map
-extractRC
