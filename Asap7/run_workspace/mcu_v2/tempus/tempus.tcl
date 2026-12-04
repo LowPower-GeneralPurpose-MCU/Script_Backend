@@ -570,10 +570,24 @@ if {[catch {
     }
     # Lib FF dien ap thap (SIMPLE_RVT_FF 0.7 V): cung proc voi Innovus va ECO.
     set ff_lowv_note [mcu_apply_ff_lowv_derate $ocv_early]
-    # mcu_v2: .lib cua macro OpenFinRAM la uoc luong (--skip-characterization,
-    # clk->Q 0.218 ns hang so) - slack qua SRAM chi de dinh huong.
-    tempus_warn "mcu_v2: .lib $SRAM_MASTER / $SRAM_TAG_MASTER la uoc luong OpenFinRAM\
- (--skip-characterization) - timing qua 84 macro SRAM chi de dinh huong, khong phai signoff"
+    # mcu_v2: .lib OpenFinRAM.  sram_gen/spice/annotate_lib.py ghi clk->Q do bang
+    # Spectre (TT, truoc layout) vao .lib (chuoi SPECTRE-ANNOTATED); setup/hold va
+    # slew van la uoc luong.  Lib chua annotate: clk->Q 0.218 ns hang so.
+    set sram_spc {}; set sram_est {}
+    foreach {m l} [list $SRAM_MASTER $SRAM_LIB $SRAM_TAG_MASTER $SRAM_TAG_LIB] {
+        set t ""
+        catch {set fp [open $l r]; set t [read $fp]; close $fp}
+        if {[string match "*SPECTRE-ANNOTATED*" $t]} { lappend sram_spc $m } else { lappend sram_est $m }
+    }
+    if {[llength $sram_spc]} {
+        tempus_warn "mcu_v2: .lib [join $sram_spc { / }]: clk->Q do bang Spectre (TT 0.7 V 25C,\
+ truoc layout, Cload 2 fF, khong phu thuoc tai / slew); setup/hold, slew va goc SS/FF van uoc\
+ luong - timing qua macro SRAM chua phai signoff"
+    }
+    if {[llength $sram_est]} {
+        tempus_warn "mcu_v2: .lib [join $sram_est { / }] la uoc luong OpenFinRAM\
+ (--skip-characterization, clk->Q 0.218 ns) - chay sram_gen/spice/run_spice.sh de ghi so Spectre"
+    }
     # MCU_POWER_INTENT=1: STA khong doc UPF.  VDD_ACC = VDD qua header switch
     # (cung 0.7 V danh dinh) nen delay khong doi; cell isolation / switch duoc
     # tinh nhu cell thuong theo .lib viet tay trong upf/cells.

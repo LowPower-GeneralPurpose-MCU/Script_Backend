@@ -116,9 +116,19 @@ echo; echo "== Ket qua: $OUT"
 tail -40 "$OUT"/summary_main.txt 2>/dev/null
 [ -f sweep.txt ] && cat sweep.txt
 
+# ---- 5. annotate the macro .lib with this run (TT, no sweep, PASS only) ----
+# macros/<cell>/<cell>.lib  <- leakage, internal_power (read/write/idle), clk->Q
+# (original OpenFinRAM lib kept as <cell>.lib.est; see annotate_lib.py)
+LIB="$GEN/macros/$CELL/$CELL.lib"
+if [ "$CORNER" = TT ] && [ -z "$SWEEP" ] && [ -f "$LIB" ] \
+   && grep -q '"result": "PASS"' "$OUT/results_main.json" 2>/dev/null; then
+  "$PY" "$HERE/annotate_lib.py" "$LIB" --run "$OUT" || echo "annotate_lib.py loi - .lib chua doi"
+fi
+
 [ -n "$NO_PUSH" ] && exit $RC
 cd "$GEN" || exit 1
 git add -f "spice_runs/$TAG"
+[ -f "macros/$CELL/$CELL.lib.est" ] && git add -f "macros/$CELL/$CELL.lib" "macros/$CELL/$CELL.lib.est"
 git commit -q -m "sram_gen spice $TAG" && git pull --rebase -q && git push -q \
   && echo "Da push: spice_runs/$TAG" || echo "Commit/push loi, kiem tra git status"
 exit $RC

@@ -12,7 +12,8 @@
 #   macros/<m>.raw.lef  LEF goc OpenFinRAM (1x)
 #   macros/<m>.lef      LEF da snap luoi 0.001 + SYMMETRY (prep_ofr_lef.py)
 #   macros/<m>.4x.lef   ban x4 (chi dung khi MCU_SCALE=4)
-#   macros/<m>.lib      Liberty UOC LUONG (TT, chua characterize)
+#   macros/<m>.lib      Liberty TT: OpenFinRAM uoc luong + so do Spectre (spice/annotate_lib.py)
+#   macros/<m>.lib.est  Liberty goc OpenFinRAM (uoc luong, --skip-characterization)
 #   macros/<m>.gds      layout that (bitcell array + ctrl_decode)
 #   macros/<m>.report.txt  bao cao LEF (chan/layer, x-range M5, OBS) + GDS cell list
 
@@ -34,6 +35,11 @@ for m in $MASTERS; do
   echo "== $m <- $d"
   cp "$d/$m.lef" "$DEST/$m.raw.lef"
   cp "$d/$m.lib" "$DEST/$m.lib"
+  # .lib OpenFinRAM moi -> bo .est cu, ghi so do Spectre (run TT PASS moi nhat
+  # trong spice_runs/) vao leakage / internal_power / clk->Q
+  rm -f "$DEST/$m.lib.est"
+  python3 "$HERE/spice/annotate_lib.py" "$DEST/$m.lib" \
+    || echo "CANH BAO: $m.lib van la uoc luong (chua co run Spectre PASS: bash spice/run_spice.sh $m)"
   cp "$d/$m.gds" "$DEST/$m.gds"
   {
     echo "source: $d"; ls -la "$d"
@@ -81,7 +87,7 @@ done
 [ -n "$NO_PUSH" ] && exit 0
 cd "$REPO" || exit 1
 git add -f Asap7/run_workspace/mcu_v2/macros/*.lef Asap7/run_workspace/mcu_v2/macros/*.lib \
-          Asap7/run_workspace/mcu_v2/macros/*.report.txt 2>/dev/null
+          Asap7/run_workspace/mcu_v2/macros/*.lib.est Asap7/run_workspace/mcu_v2/macros/*.report.txt 2>/dev/null
 [ -n "$PUSH_GDS" ] && git add -f Asap7/run_workspace/mcu_v2/macros/*.gds
 git commit -q -m "mcu_v2: OpenFinRAM macros ($MASTERS)" && git pull --rebase -q && git push -q \
   && echo "Da push macros" || echo "Commit/push loi (hoac khong co gi moi), kiem tra git status"

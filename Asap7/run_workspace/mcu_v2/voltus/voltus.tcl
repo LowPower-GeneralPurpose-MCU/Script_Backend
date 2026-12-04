@@ -532,11 +532,25 @@ if {[catch {
     # Cung bo LEF Innovus da doc (tech .fixed, RVT, LVT, hai SRAM .fixed).
     set VOLTUS_LEFS [concat [list $TECH_LEF] $CELL_LEFS [list $SRAM_LEF $SRAM_TAG_LEF]]
 
-    # mcu_v2: .lib OpenFinRAM (--skip-characterization) co cell_leakage_power 0
-    # va khong co internal_power nao -> 84 macro khong ve dong nao.
-    voltus_warn "mcu_v2: .lib $SRAM_MASTER / $SRAM_TAG_MASTER (OpenFinRAM\
- --skip-characterization) khong co internal_power, leakage = 0 - cong suat va dong cua 84\
- macro SRAM bi tinh bang 0, nen tong cong suat va sut ap VDD / VSS LAC QUAN"
+    # mcu_v2: .lib OpenFinRAM.  sram_gen/spice/annotate_lib.py ghi nang luong
+    # read / write / idle moi chu ky (internal_power tren clk) va leakage do bang
+    # Spectre (chuoi SPECTRE-ANNOTATED).  Lib chua annotate: 0 cong suat.
+    set sram_spc {}; set sram_est {}
+    foreach {m l} [list $SRAM_MASTER $SRAM_LIB $SRAM_TAG_MASTER $SRAM_TAG_LIB] {
+        set t ""
+        catch {set fp [open $l r]; set t [read $fp]; close $fp}
+        if {[string match "*SPECTRE-ANNOTATED*" $t]} { lappend sram_spc $m } else { lappend sram_est $m }
+    }
+    if {[llength $sram_spc]} {
+        voltus_warn "mcu_v2: .lib [join $sram_spc { / }]: internal_power / leakage do bang Spectre\
+ (TT 0.7 V 25C, truoc layout, mot gia tri / chu ky, khong phu thuoc slew / tai); leakage do\
+ duoc ~0 (duoi nhieu mo phong) nen cong suat nghi cua SRAM van lac quan"
+    }
+    if {[llength $sram_est]} {
+        voltus_warn "mcu_v2: .lib [join $sram_est { / }] (OpenFinRAM --skip-characterization) khong co\
+ internal_power, leakage = 0 - cong suat va dong cua cac macro nay bi tinh bang 0, tong cong suat\
+ va sut ap VDD / VSS LAC QUAN - chay sram_gen/spice/run_spice.sh de ghi so Spectre"
+    }
     if {[info exists MCU_POWER_INTENT] && $MCU_POWER_INTENT} {
         voltus_warn "MCU_POWER_INTENT=1: analyze_rail chi chay VDD / VSS; net switched\
  $LP_VDD_ACC (mien $LP_PD_ACC sau header switch) KHONG duoc phan tich sut ap, Voltus\
