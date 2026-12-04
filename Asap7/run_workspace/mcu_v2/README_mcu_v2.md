@@ -1,7 +1,7 @@
 # mcu_v2: MCU `top_soc` với SRAM thật sinh bằng OpenFinRAM
 
 `mcu_v2` là bản sao **chỉ gồm script/config/RTL** của `run_workspace/mcu`
-(Genus và Innovus; không có Tempus/Voltus/Calibre/ECO). Khác biệt duy nhất là
+(Genus, Innovus, Quantus/Tempus/Voltus; không có Calibre/ECO). Khác biệt duy nhất là
 84 macro SRAM:
 
 | | `mcu` (cũ) | `mcu_v2` |
@@ -91,6 +91,25 @@ git add -f Asap7/run_workspace/mcu_v2/genus/reports Asap7/run_workspace/mcu_v2/i
            Asap7/run_workspace/mcu_v2/innovus/verify_rpt Asap7/run_workspace/mcu_v2/innovus/logs
 git commit -m "mcu_v2 run" && git push
 ```
+
+### 5. Quantus → Tempus → Voltus (thêm 2026-12-04)
+
+Script chép từ `mcu/{quantus,tempus,voltus}`, dùng chung `genus/rtl/flow/project_config.tcl`
+của mcu_v2 (tên macro OpenFinRAM, lib cell UPF đã nằm trong `ALL_TIMING_LIBS`).
+
+```bash
+cd Asap7/run_workspace/mcu_v2/quantus && make all     # SPEF rc_ss/typ/ff từ saved/top_soc_final.enc.dat
+cd ../tempus  && make all                              # -> reports/tempus_summary.rpt (PASS/FAIL)
+cd ../voltus  && make all                              # -> reports/voltus_summary.rpt (DONE/FAIL)
+```
+
+Muốn check nhanh, bỏ Quantus: `make all TEMPUS_SPEF=pnr` / `make all VOLTUS_SPEF=pnr`
+(SPEF tQuantus của KHỐI 16). Push về: `git add -f Asap7/run_workspace/mcu_v2/{quantus,tempus,voltus}/reports`.
+
+Giới hạn riêng mcu_v2 (đều được ghi WARNING trong file tóm tắt):
+- `.lib` OpenFinRAM: `cell_leakage_power 0`, không có `internal_power` → Voltus tính 84 macro **0 W**,
+  tổng công suất và sụt áp lạc quan. Timing qua SRAM chỉ định hướng (clk→Q hằng số).
+- Tempus/Voltus không đọc UPF; rail chỉ VDD/VSS, net `VDD_ACC` không phân tích sụt áp.
 
 ## LEF abstract chi tiết (2026-12-03)
 
