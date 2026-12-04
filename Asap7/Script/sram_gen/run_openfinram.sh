@@ -14,8 +14,8 @@
 SHIM_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 OFR_DIR=${OFR_DIR:-$HOME/Desktop/OpenFinRAM}
 
-chmod +x "$SHIM_DIR/dc_shell"
-sed -i 's/\r$//' "$SHIM_DIR/dc_shell"
+chmod +x "$SHIM_DIR/dc_shell" "$SHIM_DIR/v2lvs"
+sed -i 's/\r$//' "$SHIM_DIR/dc_shell" "$SHIM_DIR/v2lvs"
 
 echo "== Kiem tra tool"
 MISSING=""
