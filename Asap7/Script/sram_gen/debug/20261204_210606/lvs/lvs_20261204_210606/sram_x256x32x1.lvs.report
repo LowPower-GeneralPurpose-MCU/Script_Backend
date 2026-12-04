@@ -1,0 +1,1803 @@
+
+
+
+                  ##################################################
+                  ##                                              ##
+                  ##         C A L I B R E    S Y S T E M         ##
+                  ##                                              ##
+                  ##             L V S   R E P O R T              ##
+                  ##                                              ##
+                  ##################################################
+
+
+
+REPORT FILE NAME:         sram_x256x32x1.lvs.report
+LAYOUT NAME:              svdb/sram_x256x32x1.sp ('sram_x256x32x1')
+SOURCE NAME:              /home/user1/Desktop/OpenFinRAM/build/results/sram_x256x32x1_20261204_210606/sram_x256x32x1.sp ('sram_x256x32x1')
+RULE FILE:                ./_run_control.svrf
+RULE FILE TITLE:          LVS Rule File for ASAP7 PDK
+CREATION TIME:            Fri Dec  4 21:10:38 2026
+CURRENT DIRECTORY:        /home/user1/Desktop/OpenFinRAM/build/tmp/lvs_20261204_210606
+USER NAME:                user1
+CALIBRE VERSION:          v2025.2_38.18    Mon Jun 2 16:41:43 PDT 2025
+
+
+
+                               OVERALL COMPARISON RESULTS
+
+
+
+                  #   #         #####################  
+                   # #          #                   #  
+                    #           #     INCORRECT     #  
+                   # #          #                   #  
+                  #   #         #####################  
+
+
+  Error:    Different numbers of ports.
+  Error:    Different numbers of nets.
+  Error:    Different numbers of instances.
+  Error:    Connectivity errors.
+  Error:    Property errors.
+  Warning:  Ambiguity points were found and resolved arbitrarily.
+  Warning:  LVS property resolution maximum exceeded.
+
+
+**************************************************************************************************************
+                                      CELL  SUMMARY
+**************************************************************************************************************
+
+  Result         Layout                        Source
+  -----------    -----------                   --------------
+  INCORRECT      sram_x256x32x1                sram_x256x32x1
+
+
+
+**************************************************************************************************************
+                                      LVS PARAMETERS
+**************************************************************************************************************
+
+
+o LVS Setup:
+
+   LVS COMPONENT TYPE PROPERTY            element
+   LVS COMPONENT SUBTYPE PROPERTY         model
+   // LVS PIN NAME PROPERTY
+   LVS POWER NAME                         "vdd!" "VDD!" "vdd" "VDD"
+   LVS GROUND NAME                        "VSS" "VSS!" "GND" "GND!"
+   LVS CELL SUPPLY                        NO
+   LVS RECOGNIZE GATES                    NONE
+   // LVS HCELL REPORT
+   LVS IGNORE PORTS                       NO
+   LVS CHECK PORT NAMES                   YES
+   LVS IGNORE TRIVIAL NAMED PORTS         NO
+   LVS BUILTIN DEVICE PIN SWAP            YES
+   LVS ALL CAPACITOR PINS SWAPPABLE       NO
+   LVS DISCARD PINS BY DEVICE             NO
+   LVS SOFT SUBSTRATE PINS                NO
+   LVS INJECT LOGIC                       YES
+   LVS EXPAND UNBALANCED CELLS            YES
+   LVS FLATTEN INSIDE CELL                NO
+   LVS EXPAND SEED PROMOTIONS             NO
+   LVS PRESERVE PARAMETERIZED CELLS       NO
+   LVS GLOBALS ARE PORTS                  YES
+   LVS RELAX INITIAL CPOINTS              NONE
+   LVS REVERSE WL                         NO
+   // LVS NETLIST FILTER DEVICES          NO
+   // LVS PRESERVE BOX PORTS              NO
+   LVS SPICE PREFER PINS                  NO
+   LVS SPICE SLASH IS SPACE               YES
+   LVS SPICE ALLOW FLOATING PINS          YES
+   // LVS SPICE ALLOW INLINE PARAMETERS     
+   LVS SPICE ALLOW UNQUOTED STRINGS       NO
+   LVS SPICE CONDITIONAL LDD              NO
+   LVS SPICE CULL PRIMITIVE SUBCIRCUITS   NO
+   // LVS SPICE EXCLUDE CELL SOURCE
+   // LVS SPICE EXCLUDE CELL LAYOUT
+   // LVS SPICE IGNORE PARAMETER
+   LVS SPICE IMPLIED MOS AREA             NO
+   // LVS SPICE MULTIPLIER NAME
+   LVS SPICE OVERRIDE GLOBALS             NO
+   LVS SPICE REDEFINE PARAM               NO
+   LVS SPICE REPLICATE DEVICES            NO
+   LVS SPICE SCALE X PARAMETERS           NO
+   LVS SPICE STRICT WL                    NO
+   // LVS SPICE OPTION
+   LVS STRICT SUBTYPES                    NO
+   LVS EXACT SUBTYPES                     NO
+   LAYOUT CASE                            NO
+   SOURCE CASE                            NO
+   LVS COMPARE CASE                       NO
+   LVS COMPARE CASE STRICT                NO
+   LVS DOWNCASE DEVICE                    NO
+   LVS REPORT MAXIMUM                     ALL
+   LVS PROPERTY RESOLUTION MAXIMUM        32
+   // LVS SIGNATURE MAXIMUM
+   // LVS FILTER UNUSED OPTION
+   LVS REPORT OPTION                      N
+   LVS REPORT UNITS                       YES
+   LVS SWAPPABLE HCELL PINS               GENERAL
+   // LVS NON USER NAME PORT
+   // LVS NON USER NAME NET
+   // LVS NON USER NAME INSTANCE
+   // LVS IGNORE DEVICE PIN
+   // LVS PREFER NETS FILTER SOURCE
+   // LVS PREFER NETS FILTER LAYOUT
+   LVS PREFER PORT NETS                   NO
+   LVS EXPAND ON ERROR                    NO
+   LVS EXPAND AMBIGUOUSLY HIGH SHORTED HCELLS NO
+   LVS AUGMENT HCELLS                     NONE
+
+   // Reduction
+
+   LVS REDUCE SERIES MOS                  NO
+   LVS REDUCE PARALLEL MOS                YES
+   LVS REDUCE SEMI SERIES MOS             NO
+   LVS REDUCE SPLIT GATES                 YES SEMI ALSO
+   LVS REDUCE PARALLEL BIPOLAR            YES
+   LVS REDUCE SERIES CAPACITORS           YES
+   LVS REDUCE PARALLEL CAPACITORS         YES
+   LVS REDUCE SERIES RESISTORS            YES
+   LVS REDUCE PARALLEL RESISTORS          YES
+   LVS REDUCE PARALLEL DIODES             YES
+   LVS REDUCTION PRIORITY                 PARALLEL
+   
+   LVS SHORT EQUIVALENT NODES             NO
+
+   // Trace Property
+
+   TRACE PROPERTY  mn(nmos_rvt)  l l 0 ABSOLUTE
+   TRACE PROPERTY  mn(nmos_rvt)  w w 0 ABSOLUTE
+   TRACE PROPERTY  mn(nmos_rvt)  nfin nfin 0 ABSOLUTE
+   TRACE PROPERTY  mp(pmos_rvt)  l l 0 ABSOLUTE
+   TRACE PROPERTY  mp(pmos_rvt)  w w 0 ABSOLUTE
+   TRACE PROPERTY  mp(pmos_rvt)  nfin nfin 0 ABSOLUTE
+   TRACE PROPERTY  mn(nmos_sram)  l l 0 ABSOLUTE
+   TRACE PROPERTY  mn(nmos_sram)  w w 0 ABSOLUTE
+   TRACE PROPERTY  mn(nmos_sram)  nfin nfin 0 ABSOLUTE
+   TRACE PROPERTY  mp(pmos_sram)  l l 0 ABSOLUTE
+   TRACE PROPERTY  mp(pmos_sram)  w w 0 ABSOLUTE
+   TRACE PROPERTY  mp(pmos_sram)  nfin nfin 0 ABSOLUTE
+   TRACE PROPERTY  mn(nmos_lvt)  l l 0 ABSOLUTE
+   TRACE PROPERTY  mn(nmos_lvt)  w w 0 ABSOLUTE
+   TRACE PROPERTY  mn(nmos_lvt)  nfin nfin 0 ABSOLUTE
+   TRACE PROPERTY  mp(pmos_lvt)  l l 0 ABSOLUTE
+   TRACE PROPERTY  mp(pmos_lvt)  w w 0 ABSOLUTE
+   TRACE PROPERTY  mp(pmos_lvt)  nfin nfin 0 ABSOLUTE
+   TRACE PROPERTY  mn(nmos_slvt)  l l 0 ABSOLUTE
+   TRACE PROPERTY  mn(nmos_slvt)  w w 0 ABSOLUTE
+   TRACE PROPERTY  mn(nmos_slvt)  nfin nfin 0 ABSOLUTE
+   TRACE PROPERTY  mp(pmos_slvt)  l l 0 ABSOLUTE
+   TRACE PROPERTY  mp(pmos_slvt)  w w 0 ABSOLUTE
+   TRACE PROPERTY  mp(pmos_slvt)  nfin nfin 0 ABSOLUTE
+
+
+
+                   CELL COMPARISON RESULTS ( TOP LEVEL )
+
+
+
+                  #   #         #####################  
+                   # #          #                   #  
+                    #           #     INCORRECT     #  
+                   # #          #                   #  
+                  #   #         #####################  
+
+
+  Error:    Different numbers of ports (see below).
+  Error:    Different numbers of nets (see below).
+  Error:    Different numbers of instances (see below).
+  Error:    Connectivity errors.
+  Error:    Property errors.
+  Warning:  Ambiguity points were found and resolved arbitrarily.
+  Warning:  LVS property resolution maximum exceeded.
+
+LAYOUT CELL NAME:         sram_x256x32x1
+SOURCE CELL NAME:         sram_x256x32x1
+
+--------------------------------------------------------------------------------------------------------------
+
+INITIAL NUMBERS OF OBJECTS
+--------------------------
+
+                Layout    Source         Component Type
+                ------    ------         --------------
+ Ports:             81        84    *
+
+ Nets:           72266     72146    *
+
+ Instances:     154636    136325    *    MN (4 pins)
+                 89877     70597    *    MP (4 pins)
+                ------    ------
+ Total Inst:    244513    206922
+
+
+NUMBERS OF OBJECTS AFTER TRANSFORMATION
+---------------------------------------
+
+                Layout    Source         Component Type
+                ------    ------         --------------
+ Ports:             81        84    *
+
+ Nets:           71479      5819    *
+
+ Instances:      68842      3005    *    MN (4 pins)
+                  2990      2851    *    MP (4 pins)
+                     0        32    *    _bitcorev (4 pins)
+                     0       256    *    _bitrow128v (132 pins)
+                     2        34    *    _invb (6 pins)
+                 65097       479    *    _invv (4 pins)
+                     3         3         _invx24v (4 pins)
+                     2         2         _invx2v (4 pins)
+                     1         1         _invx5v (4 pins)
+                     4         4         _invx8v (4 pins)
+                     7         3    *    _nand2b (7 pins)
+                   130       130         _nand2v (5 pins)
+                    28       286    *    _nor2v (5 pins)
+                     0         1    *    _nor3v (6 pins)
+                     1         0    *    _pmn2b (5 pins)
+                    84         0    *    _pup2v (4 pins)
+                     0        64    *    _pup3v (5 pins)
+                    55        87    *    _sdw2v (4 pins)
+                    90        64    *    _smn2b (5 pins)
+                    32        32         _smp2b (5 pins)
+                   340        84    *    _sup2v (4 pins)
+                     1         0    *    _sup3v (5 pins)
+                ------    ------
+ Total Inst:    137709      7418
+
+
+       * = Number of objects in layout different from number in source.
+
+
+
+**************************************************************************************************************
+                                 INCORRECT OBJECTS
+**************************************************************************************************************
+
+
+LEGEND:
+-------
+
+  ne  = Naming Error (same layout name found in source
+        circuit, but object was matched otherwise).
+
+
+**************************************************************************************************************
+                                   INCORRECT NETS
+
+DISC#  LAYOUT NAME                                               SOURCE NAME
+**************************************************************************************************************
+
+  1    Net VDD                                                   VDD
+       --- 276808 Connections On This Net ---                    --- 6807 Connections On This Net ---
+       --------------------------                                --------------------------
+       
+       (_invx8v):sup2                                            ** missing connection **
+         M14141(17.9450,26.4060):b
+         M14141(17.9450,26.4060):s
+         M14290(18.3770,26.4060):b
+         M14290(18.3770,26.4060):s
+         M14289(18.3770,26.0010):b
+         M14289(18.3770,26.0010):s
+         M14255(18.2690,25.8660):b
+         M14255(18.2690,25.8660):s
+         M14162(17.9990,25.8660):b
+         M14162(17.9990,25.8660):s
+         M13909(17.6210,25.8660):b
+         M13909(17.6210,25.8660):s
+         M13811(17.5130,26.0010):b
+         M13811(17.5130,26.0010):s
+         M13310(16.7570,26.0010):b
+         M13310(16.7570,26.0010):s
+       
+       
+       (_invx24v):sup2                                           ** missing connection **
+         M14389(18.5930,26.5410):b
+         M14389(18.5930,26.5410):s
+         M14390(18.5930,26.9460):b
+         M14390(18.5930,26.9460):s
+         M14766(19.0790,26.9460):b
+
+... [cut 2032240 lines total] ...
+
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_nor2v)
+
+                                                                 Devices: 
+                                                                   Xctrl/Xg6878__2346/MM3  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6878__2346/MM4  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6878__2346/MM2  MN(NMOS_RVT)
+                                                                   Xctrl/Xg6878__2346/MM1  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_nor2v)
+
+                                                                 Devices: 
+                                                                   Xctrl/Xg6898__1881/MM3  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6898__1881/MM4  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6898__1881/MM2  MN(NMOS_RVT)
+                                                                   Xctrl/Xg6898__1881/MM1  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_nor2v)
+
+                                                                 Devices: 
+                                                                   Xctrl/Xg6860__5526/MM3  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6860__5526/MM4  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6860__5526/MM2  MN(NMOS_RVT)
+                                                                   Xctrl/Xg6860__5526/MM1  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_nor2v)
+
+                                                                 Devices: 
+                                                                   Xctrl/Xg6875__9315/MM3  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6875__9315/MM4  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6875__9315/MM2  MN(NMOS_RVT)
+                                                                   Xctrl/Xg6875__9315/MM1  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_nor2v)
+
+                                                                 Devices: 
+                                                                   Xctrl/Xg6867__8246/MM3  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6867__8246/MM4  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6867__8246/MM2  MN(NMOS_RVT)
+                                                                   Xctrl/Xg6867__8246/MM1  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_nor2v)
+
+                                                                 Devices: 
+                                                                   Xctrl/Xg6775__8428/MM3  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6775__8428/MM4  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6775__8428/MM2  MN(NMOS_RVT)
+                                                                   Xctrl/Xg6775__8428/MM1  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_nor2v)
+
+                                                                 Devices: 
+                                                                   Xctrl/Xg6891__1617/MM3  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6891__1617/MM4  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6891__1617/MM2  MN(NMOS_RVT)
+                                                                   Xctrl/Xg6891__1617/MM1  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_nor2v)
+
+                                                                 Devices: 
+                                                                   Xctrl/Xg6773__6260/MM3  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6773__6260/MM4  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6773__6260/MM2  MN(NMOS_RVT)
+                                                                   Xctrl/Xg6773__6260/MM1  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_nor2v)
+
+                                                                 Devices: 
+                                                                   Xctrl/Xg6890__3680/MM3  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6890__3680/MM4  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6890__3680/MM2  MN(NMOS_RVT)
+                                                                   Xctrl/Xg6890__3680/MM1  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_nor2v)
+
+                                                                 Devices: 
+                                                                   Xctrl/Xg6772__5107/MM3  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6772__5107/MM4  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6772__5107/MM2  MN(NMOS_RVT)
+                                                                   Xctrl/Xg6772__5107/MM1  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_nor2v)
+
+                                                                 Devices: 
+                                                                   Xctrl/Xg6889__6783/MM3  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6889__6783/MM4  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6889__6783/MM2  MN(NMOS_RVT)
+                                                                   Xctrl/Xg6889__6783/MM1  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_nor2v)
+
+                                                                 Devices: 
+                                                                   Xctrl/Xg7004__2802/MM3  MP(PMOS_RVT)
+                                                                   Xctrl/Xg7004__2802/MM4  MP(PMOS_RVT)
+                                                                   Xctrl/Xg7004__2802/MM2  MN(NMOS_RVT)
+                                                                   Xctrl/Xg7004__2802/MM1  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_nor2v)
+
+                                                                 Devices: 
+                                                                   Xctrl/Xg6899__5115/MM3  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6899__5115/MM4  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6899__5115/MM2  MN(NMOS_RVT)
+                                                                   Xctrl/Xg6899__5115/MM1  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_nor2v)
+
+                                                                 Devices: 
+                                                                   Xctrl/Xg6952__7098/MM3  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6952__7098/MM4  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6952__7098/MM2  MN(NMOS_RVT)
+                                                                   Xctrl/Xg6952__7098/MM1  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_nor2v)
+
+                                                                 Devices: 
+                                                                   Xctrl/Xg6804__5526/MM3  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6804__5526/MM4  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6804__5526/MM2  MN(NMOS_RVT)
+                                                                   Xctrl/Xg6804__5526/MM1  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_nor2v)
+
+                                                                 Devices: 
+                                                                   Xctrl/Xg6771__2398/MM3  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6771__2398/MM4  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6771__2398/MM2  MN(NMOS_RVT)
+                                                                   Xctrl/Xg6771__2398/MM1  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_nor2v)
+
+                                                                 Devices: 
+                                                                   Xctrl/Xg6940__5107/MM3  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6940__5107/MM4  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6940__5107/MM2  MN(NMOS_RVT)
+                                                                   Xctrl/Xg6940__5107/MM1  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_nor2v)
+
+                                                                 Devices: 
+                                                                   Xctrl/Xg6931__9315/MM3  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6931__9315/MM4  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6931__9315/MM2  MN(NMOS_RVT)
+                                                                   Xctrl/Xg6931__9315/MM1  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_nor2v)
+
+                                                                 Devices: 
+                                                                   Xctrl/Xg6909__6417/MM3  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6909__6417/MM4  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6909__6417/MM2  MN(NMOS_RVT)
+                                                                   Xctrl/Xg6909__6417/MM1  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_nor2v)
+
+                                                                 Devices: 
+                                                                   Xctrl/Xg6883__2398/MM3  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6883__2398/MM4  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6883__2398/MM2  MN(NMOS_RVT)
+                                                                   Xctrl/Xg6883__2398/MM1  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_nor2v)
+
+                                                                 Devices: 
+                                                                   Xctrl/Xg6882__5477/MM3  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6882__5477/MM4  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6882__5477/MM2  MN(NMOS_RVT)
+                                                                   Xctrl/Xg6882__5477/MM1  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_nor2v)
+
+                                                                 Devices: 
+                                                                   Xctrl/Xg6873__4733/MM3  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6873__4733/MM4  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6873__4733/MM2  MN(NMOS_RVT)
+                                                                   Xctrl/Xg6873__4733/MM1  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_nor2v)
+
+                                                                 Devices: 
+                                                                   Xctrl/Xg6908__7410/MM3  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6908__7410/MM4  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6908__7410/MM2  MN(NMOS_RVT)
+                                                                   Xctrl/Xg6908__7410/MM1  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_nor2v)
+
+                                                                 Devices: 
+                                                                   Xctrl/Xg6874__6161/MM3  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6874__6161/MM4  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6874__6161/MM2  MN(NMOS_RVT)
+                                                                   Xctrl/Xg6874__6161/MM1  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_nor2v)
+
+                                                                 Devices: 
+                                                                   Xctrl/Xg7020__7410/MM3  MP(PMOS_RVT)
+                                                                   Xctrl/Xg7020__7410/MM4  MP(PMOS_RVT)
+                                                                   Xctrl/Xg7020__7410/MM2  MN(NMOS_RVT)
+                                                                   Xctrl/Xg7020__7410/MM1  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_nor2v)
+
+                                                                 Devices: 
+                                                                   Xctrl/Xg6776__5526/MM3  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6776__5526/MM4  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6776__5526/MM2  MN(NMOS_RVT)
+                                                                   Xctrl/Xg6776__5526/MM1  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_nor2v)
+
+                                                                 Devices: 
+                                                                   Xctrl/Xg6934__2346/MM3  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6934__2346/MM4  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6934__2346/MM2  MN(NMOS_RVT)
+                                                                   Xctrl/Xg6934__2346/MM1  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_nor2v)
+
+                                                                 Devices: 
+                                                                   Xctrl/Xg6938__5477/MM3  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6938__5477/MM4  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6938__5477/MM2  MN(NMOS_RVT)
+                                                                   Xctrl/Xg6938__5477/MM1  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_nor2v)
+
+                                                                 Devices: 
+                                                                   Xctrl/Xg6818__6161/MM3  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6818__6161/MM4  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6818__6161/MM2  MN(NMOS_RVT)
+                                                                   Xctrl/Xg6818__6161/MM1  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_nor2v)
+
+                                                                 Devices: 
+                                                                   Xctrl/Xg7014__6161/MM3  MP(PMOS_RVT)
+                                                                   Xctrl/Xg7014__6161/MM4  MP(PMOS_RVT)
+                                                                   Xctrl/Xg7014__6161/MM2  MN(NMOS_RVT)
+                                                                   Xctrl/Xg7014__6161/MM1  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_nor2v)
+
+                                                                 Devices: 
+                                                                   Xctrl/Xg6863__1617/MM3  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6863__1617/MM4  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6863__1617/MM2  MN(NMOS_RVT)
+                                                                   Xctrl/Xg6863__1617/MM1  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_nor2v)
+
+                                                                 Devices: 
+                                                                   Xctrl/Xg6956__7482/MM3  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6956__7482/MM4  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6956__7482/MM2  MN(NMOS_RVT)
+                                                                   Xctrl/Xg6956__7482/MM1  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_nor2v)
+
+                                                                 Devices: 
+                                                                   Xctrl/Xg7019__1666/MM3  MP(PMOS_RVT)
+                                                                   Xctrl/Xg7019__1666/MM4  MP(PMOS_RVT)
+                                                                   Xctrl/Xg7019__1666/MM2  MN(NMOS_RVT)
+                                                                   Xctrl/Xg7019__1666/MM1  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_nor2v)
+
+                                                                 Devices: 
+                                                                   Xctrl/Xg6864__2802/MM3  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6864__2802/MM4  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6864__2802/MM2  MN(NMOS_RVT)
+                                                                   Xctrl/Xg6864__2802/MM1  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_nor2v)
+
+                                                                 Devices: 
+                                                                   Xctrl/Xg6954__1881/MM3  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6954__1881/MM4  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6954__1881/MM2  MN(NMOS_RVT)
+                                                                   Xctrl/Xg6954__1881/MM1  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_nor2v)
+
+                                                                 Devices: 
+                                                                   Xctrl/Xg6955__5115/MM3  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6955__5115/MM4  MP(PMOS_RVT)
+                                                                   Xctrl/Xg6955__5115/MM2  MN(NMOS_RVT)
+                                                                   Xctrl/Xg6955__5115/MM1  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_nor2v)
+
+                                                                 Devices: 
+                                                                   Xctrl/Xg7024__6417/MM3  MP(PMOS_RVT)
+                                                                   Xctrl/Xg7024__6417/MM4  MP(PMOS_RVT)
+                                                                   Xctrl/Xg7024__6417/MM2  MN(NMOS_RVT)
+                                                                   Xctrl/Xg7024__6417/MM1  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_nor2v)
+
+                                                                 Devices: 
+                                                                   Xctrl/Xg7026__2398/MM3  MP(PMOS_RVT)
+                                                                   Xctrl/Xg7026__2398/MM4  MP(PMOS_RVT)
+                                                                   Xctrl/Xg7026__2398/MM2  MN(NMOS_RVT)
+                                                                   Xctrl/Xg7026__2398/MM1  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_nor2v)
+
+                                                                 Devices: 
+                                                                   Xctrl/Xg7041__1617/MM3  MP(PMOS_RVT)
+                                                                   Xctrl/Xg7041__1617/MM4  MP(PMOS_RVT)
+                                                                   Xctrl/Xg7041__1617/MM2  MN(NMOS_RVT)
+                                                                   Xctrl/Xg7041__1617/MM1  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_nor2v)
+
+                                                                 Devices: 
+                                                                   Xctrl/Xg7040__3680/MM3  MP(PMOS_RVT)
+                                                                   Xctrl/Xg7040__3680/MM4  MP(PMOS_RVT)
+                                                                   Xctrl/Xg7040__3680/MM2  MN(NMOS_RVT)
+                                                                   Xctrl/Xg7040__3680/MM1  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_nor2v)
+
+                                                                 Devices: 
+                                                                   Xctrl/Xg7028__6260/MM3  MP(PMOS_RVT)
+                                                                   Xctrl/Xg7028__6260/MM4  MP(PMOS_RVT)
+                                                                   Xctrl/Xg7028__6260/MM2  MN(NMOS_RVT)
+                                                                   Xctrl/Xg7028__6260/MM1  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_nand2v)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_0/X2/X45/M0  MN(NMOS_RVT)
+                                                                   Xdata_bottom/X0_0/X2/X45/M2  MN(NMOS_RVT)
+                                                                   Xdata_bottom/X0_0/X2/X45/M4  MP(PMOS_RVT)
+                                                                   Xdata_bottom/X0_0/X2/X45/M5  MP(PMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_nand2v)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_0/X2/X45/M0  MN(NMOS_RVT)
+                                                                   Xdata_top/X0_0/X2/X45/M2  MN(NMOS_RVT)
+                                                                   Xdata_top/X0_0/X2/X45/M4  MP(PMOS_RVT)
+                                                                   Xdata_top/X0_0/X2/X45/M5  MP(PMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_nand2v)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_0/X2/X44/M0  MN(NMOS_RVT)
+                                                                   Xdata_top/X0_0/X2/X44/M2  MN(NMOS_RVT)
+                                                                   Xdata_top/X0_0/X2/X44/M4  MP(PMOS_RVT)
+                                                                   Xdata_top/X0_0/X2/X44/M5  MP(PMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_nand2v)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_0/X2/X44/M0  MN(NMOS_RVT)
+                                                                   Xdata_bottom/X0_0/X2/X44/M2  MN(NMOS_RVT)
+                                                                   Xdata_bottom/X0_0/X2/X44/M4  MP(PMOS_RVT)
+                                                                   Xdata_bottom/X0_0/X2/X44/M5  MP(PMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_nand2v)
+
+                                                                 Devices: 
+                                                                   Xctrl/Xg3068__4319/MM3  MN(NMOS_RVT)
+                                                                   Xctrl/Xg3068__4319/MM2  MN(NMOS_RVT)
+                                                                   Xctrl/Xg3068__4319/MM0  MP(PMOS_RVT)
+                                                                   Xctrl/Xg3068__4319/MM1  MP(PMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_invb)
+
+                                                                 Devices: 
+                                                                   Xctrl/Xg3066__5107/MM6  MP(PMOS_RVT)
+                                                                   Xctrl/Xg3066__5107/MM3  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_invb)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_2/X2/XWD/M10  MP(PMOS_RVT)
+                                                                   Xdata_top/X0_2/X2/XWD/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_invb)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_6/X2/XWD/M10  MP(PMOS_RVT)
+                                                                   Xdata_top/X0_6/X2/XWD/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_invb)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_4/X2/XWD/M10  MP(PMOS_RVT)
+                                                                   Xdata_bottom/X0_4/X2/XWD/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_invb)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_1/X2/XWD/M10  MP(PMOS_RVT)
+                                                                   Xdata_bottom/X0_1/X2/XWD/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_invb)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_0/X2/XWD/M10  MP(PMOS_RVT)
+                                                                   Xdata_top/X0_0/X2/XWD/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_invb)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_8/X2/XWD/M10  MP(PMOS_RVT)
+                                                                   Xdata_bottom/X0_8/X2/XWD/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_invb)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_10/X2/XWD/M10  MP(PMOS_RVT)
+                                                                   Xdata_top/X0_10/X2/XWD/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_invb)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_13/X2/XWD/M10  MP(PMOS_RVT)
+                                                                   Xdata_top/X0_13/X2/XWD/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_invb)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_3/X2/XWD/M10  MP(PMOS_RVT)
+                                                                   Xdata_bottom/X0_3/X2/XWD/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_invb)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_15/X2/XWD/M10  MP(PMOS_RVT)
+                                                                   Xdata_bottom/X0_15/X2/XWD/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_invb)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_5/X2/XWD/M10  MP(PMOS_RVT)
+                                                                   Xdata_bottom/X0_5/X2/XWD/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_invb)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_4/X2/XWD/M10  MP(PMOS_RVT)
+                                                                   Xdata_top/X0_4/X2/XWD/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_invb)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_3/X2/XWD/M10  MP(PMOS_RVT)
+                                                                   Xdata_top/X0_3/X2/XWD/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_invb)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_12/X2/XWD/M10  MP(PMOS_RVT)
+                                                                   Xdata_top/X0_12/X2/XWD/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_invb)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_2/X2/XWD/M10  MP(PMOS_RVT)
+                                                                   Xdata_bottom/X0_2/X2/XWD/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_invb)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_8/X2/XWD/M10  MP(PMOS_RVT)
+                                                                   Xdata_top/X0_8/X2/XWD/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_invb)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_5/X2/XWD/M10  MP(PMOS_RVT)
+                                                                   Xdata_top/X0_5/X2/XWD/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_invb)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_1/X2/XWD/M10  MP(PMOS_RVT)
+                                                                   Xdata_top/X0_1/X2/XWD/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_invb)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_15/X2/XWD/M10  MP(PMOS_RVT)
+                                                                   Xdata_top/X0_15/X2/XWD/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_invb)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_14/X2/XWD/M10  MP(PMOS_RVT)
+                                                                   Xdata_top/X0_14/X2/XWD/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_invb)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_14/X2/XWD/M10  MP(PMOS_RVT)
+                                                                   Xdata_bottom/X0_14/X2/XWD/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_invb)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_6/X2/XWD/M10  MP(PMOS_RVT)
+                                                                   Xdata_bottom/X0_6/X2/XWD/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_invb)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_10/X2/XWD/M10  MP(PMOS_RVT)
+                                                                   Xdata_bottom/X0_10/X2/XWD/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_invb)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_9/X2/XWD/M10  MP(PMOS_RVT)
+                                                                   Xdata_bottom/X0_9/X2/XWD/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_invb)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_9/X2/XWD/M10  MP(PMOS_RVT)
+                                                                   Xdata_top/X0_9/X2/XWD/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_invb)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_11/X2/XWD/M10  MP(PMOS_RVT)
+                                                                   Xdata_top/X0_11/X2/XWD/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_invb)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_13/X2/XWD/M10  MP(PMOS_RVT)
+                                                                   Xdata_bottom/X0_13/X2/XWD/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_invb)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_0/X2/XWD/M10  MP(PMOS_RVT)
+                                                                   Xdata_bottom/X0_0/X2/XWD/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_invb)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_7/X2/XWD/M10  MP(PMOS_RVT)
+                                                                   Xdata_top/X0_7/X2/XWD/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_invb)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_11/X2/XWD/M10  MP(PMOS_RVT)
+                                                                   Xdata_bottom/X0_11/X2/XWD/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_invb)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_12/X2/XWD/M10  MP(PMOS_RVT)
+                                                                   Xdata_bottom/X0_12/X2/XWD/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_invb)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_7/X2/XWD/M10  MP(PMOS_RVT)
+                                                                   Xdata_bottom/X0_7/X2/XWD/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smp2b)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_3/X2/XSA/M2  MP(PMOS_RVT)
+                                                                   Xdata_top/X0_3/X2/XSA/M1  MP(PMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_3/X2/XSA/M8  MN(NMOS_RVT)
+                                                                   Xdata_top/X0_3/X2/XSA/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_3/X2/XSA/M9  MN(NMOS_RVT)
+                                                                   Xdata_top/X0_3/X2/XSA/M7  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smp2b)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_9/X2/XSA/M2  MP(PMOS_RVT)
+                                                                   Xdata_bottom/X0_9/X2/XSA/M1  MP(PMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_9/X2/XSA/M9  MN(NMOS_RVT)
+                                                                   Xdata_bottom/X0_9/X2/XSA/M7  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smp2b)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_7/X2/XSA/M2  MP(PMOS_RVT)
+                                                                   Xdata_top/X0_7/X2/XSA/M1  MP(PMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_7/X2/XSA/M9  MN(NMOS_RVT)
+                                                                   Xdata_top/X0_7/X2/XSA/M7  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_7/X2/XSA/M8  MN(NMOS_RVT)
+                                                                   Xdata_top/X0_7/X2/XSA/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smp2b)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_5/X2/XSA/M2  MP(PMOS_RVT)
+                                                                   Xdata_top/X0_5/X2/XSA/M1  MP(PMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_5/X2/XSA/M8  MN(NMOS_RVT)
+                                                                   Xdata_top/X0_5/X2/XSA/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smp2b)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_3/X2/XSA/M2  MP(PMOS_RVT)
+                                                                   Xdata_bottom/X0_3/X2/XSA/M1  MP(PMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_3/X2/XSA/M9  MN(NMOS_RVT)
+                                                                   Xdata_bottom/X0_3/X2/XSA/M7  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_3/X2/XSA/M8  MN(NMOS_RVT)
+                                                                   Xdata_bottom/X0_3/X2/XSA/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smp2b)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_0/X2/XSA/M2  MP(PMOS_RVT)
+                                                                   Xdata_top/X0_0/X2/XSA/M1  MP(PMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_0/X2/XSA/M9  MN(NMOS_RVT)
+                                                                   Xdata_top/X0_0/X2/XSA/M7  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smp2b)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_15/X2/XSA/M2  MP(PMOS_RVT)
+                                                                   Xdata_top/X0_15/X2/XSA/M1  MP(PMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_15/X2/XSA/M9  MN(NMOS_RVT)
+                                                                   Xdata_top/X0_15/X2/XSA/M7  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smp2b)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_10/X2/XSA/M2  MP(PMOS_RVT)
+                                                                   Xdata_bottom/X0_10/X2/XSA/M1  MP(PMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_10/X2/XSA/M9  MN(NMOS_RVT)
+                                                                   Xdata_bottom/X0_10/X2/XSA/M7  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smp2b)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_4/X2/XSA/M2  MP(PMOS_RVT)
+                                                                   Xdata_bottom/X0_4/X2/XSA/M1  MP(PMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_4/X2/XSA/M9  MN(NMOS_RVT)
+                                                                   Xdata_bottom/X0_4/X2/XSA/M7  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_4/X2/XSA/M8  MN(NMOS_RVT)
+                                                                   Xdata_bottom/X0_4/X2/XSA/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_10/X2/XSA/M8  MN(NMOS_RVT)
+                                                                   Xdata_bottom/X0_10/X2/XSA/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smp2b)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_12/X2/XSA/M2  MP(PMOS_RVT)
+                                                                   Xdata_bottom/X0_12/X2/XSA/M1  MP(PMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_12/X2/XSA/M9  MN(NMOS_RVT)
+                                                                   Xdata_bottom/X0_12/X2/XSA/M7  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smp2b)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_13/X2/XSA/M2  MP(PMOS_RVT)
+                                                                   Xdata_top/X0_13/X2/XSA/M1  MP(PMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_13/X2/XSA/M8  MN(NMOS_RVT)
+                                                                   Xdata_top/X0_13/X2/XSA/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smp2b)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_14/X2/XSA/M2  MP(PMOS_RVT)
+                                                                   Xdata_top/X0_14/X2/XSA/M1  MP(PMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_14/X2/XSA/M8  MN(NMOS_RVT)
+                                                                   Xdata_top/X0_14/X2/XSA/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_14/X2/XSA/M9  MN(NMOS_RVT)
+                                                                   Xdata_top/X0_14/X2/XSA/M7  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_13/X2/XSA/M9  MN(NMOS_RVT)
+                                                                   Xdata_top/X0_13/X2/XSA/M7  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_15/X2/XSA/M8  MN(NMOS_RVT)
+                                                                   Xdata_top/X0_15/X2/XSA/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smp2b)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_6/X2/XSA/M2  MP(PMOS_RVT)
+                                                                   Xdata_top/X0_6/X2/XSA/M1  MP(PMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_6/X2/XSA/M9  MN(NMOS_RVT)
+                                                                   Xdata_top/X0_6/X2/XSA/M7  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_12/X2/XSA/M8  MN(NMOS_RVT)
+                                                                   Xdata_bottom/X0_12/X2/XSA/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smp2b)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_8/X2/XSA/M2  MP(PMOS_RVT)
+                                                                   Xdata_top/X0_8/X2/XSA/M1  MP(PMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_8/X2/XSA/M9  MN(NMOS_RVT)
+                                                                   Xdata_top/X0_8/X2/XSA/M7  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_8/X2/XSA/M8  MN(NMOS_RVT)
+                                                                   Xdata_top/X0_8/X2/XSA/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_6/X2/XSA/M8  MN(NMOS_RVT)
+                                                                   Xdata_top/X0_6/X2/XSA/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_9/X2/XSA/M8  MN(NMOS_RVT)
+                                                                   Xdata_bottom/X0_9/X2/XSA/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_5/X2/XSA/M9  MN(NMOS_RVT)
+                                                                   Xdata_top/X0_5/X2/XSA/M7  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smp2b)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_0/X2/XSA/M2  MP(PMOS_RVT)
+                                                                   Xdata_bottom/X0_0/X2/XSA/M1  MP(PMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_0/X2/XSA/M8  MN(NMOS_RVT)
+                                                                   Xdata_bottom/X0_0/X2/XSA/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smp2b)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_13/X2/XSA/M2  MP(PMOS_RVT)
+                                                                   Xdata_bottom/X0_13/X2/XSA/M1  MP(PMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_13/X2/XSA/M8  MN(NMOS_RVT)
+                                                                   Xdata_bottom/X0_13/X2/XSA/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smp2b)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_8/X2/XSA/M2  MP(PMOS_RVT)
+                                                                   Xdata_bottom/X0_8/X2/XSA/M1  MP(PMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_8/X2/XSA/M9  MN(NMOS_RVT)
+                                                                   Xdata_bottom/X0_8/X2/XSA/M7  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smp2b)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_9/X2/XSA/M2  MP(PMOS_RVT)
+                                                                   Xdata_top/X0_9/X2/XSA/M1  MP(PMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_9/X2/XSA/M9  MN(NMOS_RVT)
+                                                                   Xdata_top/X0_9/X2/XSA/M7  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smp2b)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_11/X2/XSA/M2  MP(PMOS_RVT)
+                                                                   Xdata_top/X0_11/X2/XSA/M1  MP(PMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_11/X2/XSA/M8  MN(NMOS_RVT)
+                                                                   Xdata_top/X0_11/X2/XSA/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_11/X2/XSA/M9  MN(NMOS_RVT)
+                                                                   Xdata_top/X0_11/X2/XSA/M7  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_9/X2/XSA/M8  MN(NMOS_RVT)
+                                                                   Xdata_top/X0_9/X2/XSA/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smp2b)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_14/X2/XSA/M2  MP(PMOS_RVT)
+                                                                   Xdata_bottom/X0_14/X2/XSA/M1  MP(PMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_14/X2/XSA/M8  MN(NMOS_RVT)
+                                                                   Xdata_bottom/X0_14/X2/XSA/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_14/X2/XSA/M9  MN(NMOS_RVT)
+                                                                   Xdata_bottom/X0_14/X2/XSA/M7  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smp2b)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_6/X2/XSA/M2  MP(PMOS_RVT)
+                                                                   Xdata_bottom/X0_6/X2/XSA/M1  MP(PMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_6/X2/XSA/M9  MN(NMOS_RVT)
+                                                                   Xdata_bottom/X0_6/X2/XSA/M7  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smp2b)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_7/X2/XSA/M2  MP(PMOS_RVT)
+                                                                   Xdata_bottom/X0_7/X2/XSA/M1  MP(PMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_7/X2/XSA/M8  MN(NMOS_RVT)
+                                                                   Xdata_bottom/X0_7/X2/XSA/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_7/X2/XSA/M9  MN(NMOS_RVT)
+                                                                   Xdata_bottom/X0_7/X2/XSA/M7  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smp2b)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_15/X2/XSA/M2  MP(PMOS_RVT)
+                                                                   Xdata_bottom/X0_15/X2/XSA/M1  MP(PMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_15/X2/XSA/M9  MN(NMOS_RVT)
+                                                                   Xdata_bottom/X0_15/X2/XSA/M7  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_15/X2/XSA/M8  MN(NMOS_RVT)
+                                                                   Xdata_bottom/X0_15/X2/XSA/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smp2b)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_11/X2/XSA/M2  MP(PMOS_RVT)
+                                                                   Xdata_bottom/X0_11/X2/XSA/M1  MP(PMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_11/X2/XSA/M8  MN(NMOS_RVT)
+                                                                   Xdata_bottom/X0_11/X2/XSA/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_11/X2/XSA/M9  MN(NMOS_RVT)
+                                                                   Xdata_bottom/X0_11/X2/XSA/M7  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smp2b)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_1/X2/XSA/M2  MP(PMOS_RVT)
+                                                                   Xdata_top/X0_1/X2/XSA/M1  MP(PMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_1/X2/XSA/M9  MN(NMOS_RVT)
+                                                                   Xdata_top/X0_1/X2/XSA/M7  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smp2b)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_1/X2/XSA/M2  MP(PMOS_RVT)
+                                                                   Xdata_bottom/X0_1/X2/XSA/M1  MP(PMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_1/X2/XSA/M9  MN(NMOS_RVT)
+                                                                   Xdata_bottom/X0_1/X2/XSA/M7  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smp2b)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_10/X2/XSA/M2  MP(PMOS_RVT)
+                                                                   Xdata_top/X0_10/X2/XSA/M1  MP(PMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_10/X2/XSA/M8  MN(NMOS_RVT)
+                                                                   Xdata_top/X0_10/X2/XSA/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_10/X2/XSA/M9  MN(NMOS_RVT)
+                                                                   Xdata_top/X0_10/X2/XSA/M7  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_1/X2/XSA/M8  MN(NMOS_RVT)
+                                                                   Xdata_top/X0_1/X2/XSA/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_1/X2/XSA/M8  MN(NMOS_RVT)
+                                                                   Xdata_bottom/X0_1/X2/XSA/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_0/X2/XSA/M9  MN(NMOS_RVT)
+                                                                   Xdata_bottom/X0_0/X2/XSA/M7  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_13/X2/XSA/M9  MN(NMOS_RVT)
+                                                                   Xdata_bottom/X0_13/X2/XSA/M7  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smp2b)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_4/X2/XSA/M2  MP(PMOS_RVT)
+                                                                   Xdata_top/X0_4/X2/XSA/M1  MP(PMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_4/X2/XSA/M8  MN(NMOS_RVT)
+                                                                   Xdata_top/X0_4/X2/XSA/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_0/X2/XSA/M8  MN(NMOS_RVT)
+                                                                   Xdata_top/X0_0/X2/XSA/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smp2b)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_2/X2/XSA/M2  MP(PMOS_RVT)
+                                                                   Xdata_top/X0_2/X2/XSA/M1  MP(PMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_2/X2/XSA/M9  MN(NMOS_RVT)
+                                                                   Xdata_top/X0_2/X2/XSA/M7  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smp2b)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_5/X2/XSA/M2  MP(PMOS_RVT)
+                                                                   Xdata_bottom/X0_5/X2/XSA/M1  MP(PMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_5/X2/XSA/M9  MN(NMOS_RVT)
+                                                                   Xdata_bottom/X0_5/X2/XSA/M7  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_5/X2/XSA/M8  MN(NMOS_RVT)
+                                                                   Xdata_bottom/X0_5/X2/XSA/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smp2b)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_2/X2/XSA/M2  MP(PMOS_RVT)
+                                                                   Xdata_bottom/X0_2/X2/XSA/M1  MP(PMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_2/X2/XSA/M9  MN(NMOS_RVT)
+                                                                   Xdata_bottom/X0_2/X2/XSA/M7  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_2/X2/XSA/M8  MN(NMOS_RVT)
+                                                                   Xdata_top/X0_2/X2/XSA/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smp2b)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_12/X2/XSA/M2  MP(PMOS_RVT)
+                                                                   Xdata_top/X0_12/X2/XSA/M1  MP(PMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_12/X2/XSA/M9  MN(NMOS_RVT)
+                                                                   Xdata_top/X0_12/X2/XSA/M7  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_12/X2/XSA/M8  MN(NMOS_RVT)
+                                                                   Xdata_top/X0_12/X2/XSA/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_6/X2/XSA/M8  MN(NMOS_RVT)
+                                                                   Xdata_bottom/X0_6/X2/XSA/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_8/X2/XSA/M8  MN(NMOS_RVT)
+                                                                   Xdata_bottom/X0_8/X2/XSA/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_bottom/X0_2/X2/XSA/M8  MN(NMOS_RVT)
+                                                                   Xdata_bottom/X0_2/X2/XSA/M6  MN(NMOS_RVT)
+
+--------------------------------------------------------------------------------------------------------------
+
+       ** unmatched injected instance **                         (_smn2b)
+
+                                                                 Devices: 
+                                                                   Xdata_top/X0_4/X2/XSA/M9  MN(NMOS_RVT)
+                                                                   Xdata_top/X0_4/X2/XSA/M7  MN(NMOS_RVT)
+
+
+**************************************************************************************************************
+                                         SUMMARY
+**************************************************************************************************************
+
+Total CPU Time:      4 sec
+Total Elapsed Time:  4 sec
