@@ -1,0 +1,1803 @@
+sh: 1: Syntax error: Bad fd number
+
+Cadence Innovus(TM) Implementation System.
+Copyright 2024 Cadence Design Systems, Inc. All rights reserved worldwide.
+
+Version:	v23.14-s088_1, built Fri Feb 28 12:25:44 PST 2025
+Options:	-no_gui -files run.tcl 
+Date:		Fri Dec  4 19:42:30 2026
+Host:		user1-EliteMini (x86_64 w/Linux 7.0.0-44-generic) (6cores*12cpus*AMD Ryzen 5 7545U 1024KB)
+OS:		Ubuntu 26.04.1 LTS
+
+License:
+		[19:42:30.206234] Configured Lic search path (23.02-s006): 5280@192.168.32.10:1700@192.168.32.10
+
+		invs	Innovus Implementation System	23.1	checkout succeeded
+		8 CPU jobs allowed with the current license(s). Use setMultiCpuUsage to set your required CPU count.
+Create and set the environment variable TMPDIR to /home/user1/Desktop/OpenFinRAM/build/tmp/innovus_20261204_194158/innovus_temp_839404_c7c2d97e-6777-46c0-8304-d9f3c8711eff_user1-EliteMini_user1_vM3S55.
+
+Change the soft stacksize limit to 0.2%RAM (26 mbytes). Set global soft_stack_size_limit to change the value.
+Info: Process UID = 839404 / c7c2d97e-6777-46c0-8304-d9f3c8711eff / oGMmWsh5A0
+source /Cadence/DDI/INNOVUS231/tools.lnx86/../etc/synth/attr_def/plus_attr_defs.tcl
+Loading attribute definitions from mini dummy db...
+Info: Defined 24215 Synthesis attributes
+Info: Skipped defining 360 Synthesis attributes already defined in Innovus
+source /Cadence/DDI/INNOVUS231/tools.lnx86/../etc/synth/attr_def/plus_msg_defs.tcl
+
+**INFO:  MMMC transition support version v31-84 
+
+[INFO] Loading PVS 21.12 fill procedures
+**WARN: Tk package not loaded. The PVS fill DRC monitor is disabled.
+Sourcing file "run.tcl" ...
+innovus 1> source run.tcl
+Setting releaseMultiCpuLicenseMode to false.
+The timeout for a remote job to respond is 3600 seconds.
+Submit command for task runs will be: local
+#% Begin Load MMMC data ... (date=12/04 19:42:49, mem=1775.8M)
+#% End Load MMMC data ... (date=12/04 19:42:49, total cpu=0:00:00.0, real=0:00:00.0, peak res=1777.3M, current mem=1777.3M)
+
+Loading LEF file /home/user1/Desktop/OpenFinRAM/build/tech/lef/asap7_tech.lef ...
+
+Loading LEF file /home/user1/Desktop/OpenFinRAM/build/tech/lef/asap7sc7p5t_28_R.lef ...
+**WARN: (IMPLF-108):	There is no overlap layer defined in any LEF file
+so you are unable to create rectilinear partition in a hierarchical flow.
+Set DBUPerIGU to M1 pitch 36.
+[19:43:07.183747] Periodic Lic check successful
+[19:43:07.183771] Feature usage summary:
+[19:43:07.183771] Innovus_Impl_System
+[19:43:07.183771] Innovus_3nm_Opt
+
+(#124) This command "init_design" required an extra checkout of license invs_3nm.
+Additional license(s) checked out: 1 'invs_3nm' (Innovus_3nm_Opt; INVS03; 23.1) license(s)
+
+##  Check design process and node:  
+##  Both design process and tech node are not set.
+
+Loading view definition file from Default.view
+Starting library reading in 'Multi-threaded flow' (with '8' threads)
+Reading AllLib timing library /home/user1/Desktop/OpenFinRAM/build/tech/lib/asap7sc7p5t_AO_RVT_TT.lib.
+Read 42 cells in library asap7sc7p5t_AO_RVT_TT.
+Reading AllLib timing library /home/user1/Desktop/OpenFinRAM/build/tech/lib/asap7sc7p5t_INVBUF_RVT_TT.lib.
+Read 37 cells in library asap7sc7p5t_INVBUF_RVT_TT.
+Reading AllLib timing library /home/user1/Desktop/OpenFinRAM/build/tech/lib/asap7sc7p5t_OA_RVT_TT.lib.
+Read 34 cells in library asap7sc7p5t_OA_RVT_TT.
+Reading AllLib timing library /home/user1/Desktop/OpenFinRAM/build/tech/lib/asap7sc7p5t_SEQ_RVT_TT.lib.
+**WARN: (TECHLIB-302):	No function defined for cell 'ICGx8DC_ASAP7_75t_R'. The cell will only be used for analysis. (File /home/user1/Desktop/OpenFinRAM/build/tech/lib/asap7sc7p5t_SEQ_RVT_TT.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'ICGx6p67DC_ASAP7_75t_R'. The cell will only be used for analysis. (File /home/user1/Desktop/OpenFinRAM/build/tech/lib/asap7sc7p5t_SEQ_RVT_TT.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'ICGx5p33DC_ASAP7_75t_R'. The cell will only be used for analysis. (File /home/user1/Desktop/OpenFinRAM/build/tech/lib/asap7sc7p5t_SEQ_RVT_TT.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'ICGx5_ASAP7_75t_R'. The cell will only be used for analysis. (File /home/user1/Desktop/OpenFinRAM/build/tech/lib/asap7sc7p5t_SEQ_RVT_TT.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'ICGx4_ASAP7_75t_R'. The cell will only be used for analysis. (File /home/user1/Desktop/OpenFinRAM/build/tech/lib/asap7sc7p5t_SEQ_RVT_TT.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'ICGx4DC_ASAP7_75t_R'. The cell will only be used for analysis. (File /home/user1/Desktop/OpenFinRAM/build/tech/lib/asap7sc7p5t_SEQ_RVT_TT.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'ICGx3_ASAP7_75t_R'. The cell will only be used for analysis. (File /home/user1/Desktop/OpenFinRAM/build/tech/lib/asap7sc7p5t_SEQ_RVT_TT.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'ICGx2p67DC_ASAP7_75t_R'. The cell will only be used for analysis. (File /home/user1/Desktop/OpenFinRAM/build/tech/lib/asap7sc7p5t_SEQ_RVT_TT.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'ICGx2_ASAP7_75t_R'. The cell will only be used for analysis. (File /home/user1/Desktop/OpenFinRAM/build/tech/lib/asap7sc7p5t_SEQ_RVT_TT.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'ICGx1_ASAP7_75t_R'. The cell will only be used for analysis. (File /home/user1/Desktop/OpenFinRAM/build/tech/lib/asap7sc7p5t_SEQ_RVT_TT.lib)
+Read 33 cells in library asap7sc7p5t_SEQ_RVT_TT.
+Reading AllLib timing library /home/user1/Desktop/OpenFinRAM/build/tech/lib/asap7sc7p5t_SIMPLE_RVT_TT.lib.
+Read 56 cells in library asap7sc7p5t_SIMPLE_RVT_TT.
+Library reading multithread flow ended.
+*** End library_loading (cpu=0.09min, real=0.02min, mem=584.1M, fe_cpu=0.35min, fe_real=0.63min, fe_mem=2347.5M) ***
+#% Begin Load netlist data ... (date=12/04 19:43:08, mem=1815.4M)
+*** Begin netlist parsing (mem=2347.5M) ***
+Created 202 new cells from 5 timing libraries.
+Reading netlist ...
+Backslashed names will retain backslash and a trailing blank character.
+Reading verilog netlist '/home/user1/Desktop/OpenFinRAM/build/tmp/syn_20261204_194158/netlist.v'
+
+*** Memory Usage v#2 (Current mem = 2347.520M, initial mem = 839.699M) ***
+*** End netlist parsing (cpu=0:00:00.0, real=0:00:00.0, mem=2347.5M) ***
+#% End Load netlist data ... (date=12/04 19:43:08, total cpu=0:00:00.1, real=0:00:00.0, peak res=1844.6M, current mem=1844.6M)
+Set top cell to ctrl_decode.
+Hooked 202 DB cells to tlib cells.
+Starting recursive module instantiation check.
+No recursion found.
+Building hierarchical netlist for Cell ctrl_decode ...
+***** UseNewTieNetMode *****.
+*** Netlist is unique.
+Set DBUPerIGU to techSite asap7sc7p5t width 54.
+** info: there are 213 modules.
+** info: there are 409 stdCell insts.
+** info: there are 409 stdCell insts with at least one signal pin.
+
+*** Memory Usage v#2 (Current mem = 2347.520M, initial mem = 839.699M) ***
+
+Honor LEF defined pitches for advanced node
+Start create_tracks
+Extraction setup Started for TopCell ctrl_decode 
+Initializing multi-corner RC extraction with 1 active RC Corners ...
+Captable file(s) not specified in multi-corner setup. PreRoute extraction will use technology file. For postRoute extraction, default value for effort level would be 'medium' and effort level 'low' would not be allowed.
+Generating auto layer map file.
+Importing multi-corner technology file(s) for preRoute extraction...
+/home/user1/Desktop/OpenFinRAM/build/tech/qrc/qrcTechFile_typ03_unscaledV02
+Generating auto layer map file.
+Completed (cpu: 0:00:07.1 real: 0:00:32.0)
+Set Shrink Factor to 1.00000
+Summary of Active RC-Corners : 
+ 
+ Analysis View: typical_view
+    RC-Corner Name        : typical_rc
+    RC-Corner Index       : 0
+    RC-Corner Temperature : 25 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PreRoute Res Factor         : 1
+    RC-Corner PreRoute Cap Factor         : 1
+    RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+    RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+    RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+    RC-Corner PreRoute Clock Res Factor   : 1	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PostRoute Clock coupling capacitance Factor : 1 {1 1 1} 
+    RC-Corner Technology file: '/home/user1/Desktop/OpenFinRAM/build/tech/qrc/qrcTechFile_typ03_unscaledV02'
+Updating RC Grid density data for preRoute extraction ...
+Initializing multi-corner resistance tables ...
+Default value for postRoute extraction mode's effortLevel (-effortLevel option of setExtractRCMode) changed to 'medium'.
+*Info: initialize multi-corner CTS.
+Multithreaded Timing Analysis is initialized with 8 threads
+
+Reading timing constraints file '/home/user1/Desktop/OpenFinRAM/build/tmp/syn_20261204_194158/timing.sdc' ...
+Current (total cpu=0:00:29.3, real=0:01:12, peak res=10399.0M, current mem=528.2M)
+**WARN: (TCLCMD-1461):	Skipped unsupported command: set_units (File /home/user1/Desktop/OpenFinRAM/build/tmp/syn_20261204_194158/timing.sdc, Line 9).
+
+**WARN: (TCLCMD-1461):	Skipped unsupported command: set_units (File /home/user1/Desktop/OpenFinRAM/build/tmp/syn_20261204_194158/timing.sdc, Line 10).
+
+ctrl_decode
+INFO (CTE): Reading of timing constraints file /home/user1/Desktop/OpenFinRAM/build/tmp/syn_20261204_194158/timing.sdc completed, with 2 WARNING
+Ending "Constraint file reading stats" (total cpu=0:00:00.1, real=0:00:00.0, peak res=564.1M, current mem=564.1M)
+Current (total cpu=0:00:29.4, real=0:01:12, peak res=10399.0M, current mem=564.1M)
+Total number of combinational cells: 169
+Total number of sequential cells: 33
+Total number of tristate cells: 0
+Total number of level shifter cells: 0
+Total number of power gating cells: 0
+Total number of isolation cells: 0
+Total number of power switch cells: 0
+Total number of pulse generator cells: 0
+Total number of always on buffers: 0
+Total number of retention cells: 0
+Total number of physical cells: 0
+List of usable buffers: BUFx10_ASAP7_75t_R BUFx12_ASAP7_75t_R BUFx12f_ASAP7_75t_R BUFx16f_ASAP7_75t_R BUFx24_ASAP7_75t_R BUFx2_ASAP7_75t_R BUFx3_ASAP7_75t_R BUFx4_ASAP7_75t_R BUFx5_ASAP7_75t_R BUFx4f_ASAP7_75t_R BUFx6f_ASAP7_75t_R BUFx8_ASAP7_75t_R HB1xp67_ASAP7_75t_R HB2xp67_ASAP7_75t_R
+Total number of usable buffers: 14
+List of unusable buffers:
+Total number of unusable buffers: 0
+List of usable inverters: CKINVDCx10_ASAP7_75t_R CKINVDCx12_ASAP7_75t_R CKINVDCx11_ASAP7_75t_R CKINVDCx14_ASAP7_75t_R CKINVDCx16_ASAP7_75t_R CKINVDCx20_ASAP7_75t_R CKINVDCx8_ASAP7_75t_R CKINVDCx5p33_ASAP7_75t_R CKINVDCx6p67_ASAP7_75t_R CKINVDCx9p33_ASAP7_75t_R INVx11_ASAP7_75t_R INVx13_ASAP7_75t_R INVx1_ASAP7_75t_R INVx2_ASAP7_75t_R INVx3_ASAP7_75t_R INVx4_ASAP7_75t_R INVx5_ASAP7_75t_R INVx6_ASAP7_75t_R INVx8_ASAP7_75t_R INVxp67_ASAP7_75t_R INVxp33_ASAP7_75t_R
+Total number of usable inverters: 21
+List of unusable inverters:
+Total number of unusable inverters: 0
+List of identified usable delay cells: HB3xp67_ASAP7_75t_R HB4xp67_ASAP7_75t_R
+Total number of identified usable delay cells: 2
+List of identified unusable delay cells:
+Total number of identified unusable delay cells: 0
+
+*** Summary of all messages that are not suppressed in this session:
+Severity  ID               Count  Summary                                  
+WARNING   IMPLF-108            1  There is no overlap layer defined in any...
+WARNING   TCLCMD-1461          2  Skipped unsupported command: %s          
+WARNING   TECHLIB-302         10  No function defined for cell '%s'. The c...
+*** Message Summary: 13 warning(s), 0 error(s)
+
+
+Honor LEF defined pitches for advanced node
+Start create_tracks
+**WARN: (IMPFP-325):	Floorplan of the design is resized. All current floorplan objects are automatically derived based on specified new floorplan. This may change blocks, fixed standard cells, existing routes and blockages.
+For 112 new insts, Inserted 112 well-taps <TAPCELL_ASAP7_75t_R> cells (prefix WELLTAP).
+*** placeDesign #1 [begin] () : totSession cpu/real = 0:00:29.8/0:01:10.9 (0.4), mem = 2606.5M
+*** Starting placeDesign default flow ***
+*** Start deleteBufferTree ***
+Info: Detect buffers to remove automatically.
+Analyzing netlist ...
+Updating netlist
+
+*summary: 0 instances (buffers/inverters) removed
+*** Finish deleteBufferTree (0:00:00.1) ***
+**INFO: Enable pre-place timing setting for timing analysis
+Set Using Default Delay Limit as 101.
+**WARN: (IMPDC-1629):	The default delay limit was set to 101. This is less than the default of 1000 and may result in inaccurate delay calculation for nets with a fanout higher than the setting.  If needed, the default delay limit may be adjusted by running the command 'set delaycal_use_default_delay_limit'.
+Set Default Net Delay as 0 ps.
+Set Default Net Load as 0 pF. 
+Set Default Input Pin Transition as 1 ps.
+**INFO: Analyzing IO path groups for slack adjustment
+Effort level <high> specified for reg2reg_tmp.839404 path_group
+AAE_INFO: opIsDesignInPostRouteState() is 0
+AAE DB initialization (MEM=995.171875 CPU=0:00:00.0 REAL=0:00:00.0) 
+#################################################################################
+# Design Stage: PreRoute
+# Design Name: ctrl_decode
+# Design Mode: 90nm
+# Analysis Mode: MMMC OCV 
+# Parasitics Mode: No SPEF/RCDB 
+# Signoff Settings: SI Off 
+#################################################################################
+Start delay calculation (fullDC) (8 T). (MEM=1024.73)
+Total number of fetched objects 423
+AAE_INFO: Total number of nets for which stage creation was skipped for all views 0
+End delay calculation. (MEM=1054.82 CPU=0:00:00.4 REAL=0:00:00.0)
+End delay calculation (fullDC). (MEM=1029.02 CPU=0:00:01.0 REAL=0:00:01.0)
+**INFO: Disable pre-place timing setting for timing analysis
+Set Using Default Delay Limit as 1000.
+Set Default Net Delay as 1000 ps.
+Set Default Input Pin Transition as 0.1 ps.
+Set Default Net Load as 0.5 pF. 
+**INFO: Pre-place timing setting for timing analysis already disabled
+Deleted 0 physical inst  (cell - / prefix -).
+Did not delete 112 physical insts as they were marked preplaced.
+INFO: #ExclusiveGroups=0
+INFO: There are no Exclusive Groups.
+Extracting standard cell pins and blockage ...... 
+**WARN: (IMPTR-2104):	Layer M10: Pitch=80 is less than min width=40 + min spacing=2000.
+**ERROR: (IMPTR-2101):	Layer M10: Pitch=720x9 is still less than min width=2000 + min spacing=40.
+**WARN: (IMPTR-2108):	For layer M10, the gaps of 187 out of 187 tracks are narrower than 2.040um (space 2.000 + width 0.040).
+Type 'man IMPTR-2108' for more detail.
+ As a result, your trialRoute congestion could be incorrect.
+Pin and blockage extraction finished
+Extracting macro/IO cell pins and blockage ...... 
+Pin and blockage extraction finished
+*** Starting "NanoPlace(TM) placement v#9 (mem=3872.0M)" ...
+Estimated loop count for BSM: 72380
+*** Build Buffered Sizing Timing Model
+(cpu=0:00:00.9 mem=3936.0M) ***
+*** Build Virtual Sizing Timing Model
+(cpu=0:00:01.0 mem=3936.0M) ***
+No user-set net weight.
+Net fanout histogram:
+2		: 300 (71.6%) nets
+3		: 29 (6.9%) nets
+4     -	14	: 89 (21.2%) nets
+15    -	39	: 1 (0.2%) nets
+40    -	79	: 0 (0.0%) nets
+80    -	159	: 0 (0.0%) nets
+160   -	319	: 0 (0.0%) nets
+320   -	639	: 0 (0.0%) nets
+640   -	1279	: 0 (0.0%) nets
+1280  -	2559	: 0 (0.0%) nets
+2560  -	5119	: 0 (0.0%) nets
+5120+		: 0 (0.0%) nets
+Scan chains were not defined.
+#std cell=521 (112 fixed + 409 movable) #buf cell=1 #inv cell=44 #block=0 (0 floating + 0 preplaced)
+#ioInst=0 #net=419 #term=1470 #term/net=3.51, #fixedIo=0, #floatIo=0, #fixedPin=290, #floatPin=0
+stdCell: 521 single + 0 double + 0 multi
+Total standard cell length = 0.1102 (mm), area = 0.0000 (mm^2)
+Average module density = 0.057.
+Density for the design = 0.057.
+       = stdcell_area 1816 sites (26 um^2) / alloc_area 31696 sites (462 um^2).
+Pin Density = 0.04605.
+            = total # of pins 1470 / total area 31920.
+Enabling multi-CPU acceleration with 8 CPU(s) for placement
+[spp] 0
+Clock gating cells determined by native netlist tracing.
+=== lastAutoLevel = 8 
+Iteration  1: Total net bbox = 4.124e+03 (1.76e+03 2.36e+03)
+              Est.  stn bbox = 4.331e+03 (1.86e+03 2.47e+03)
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 4068.0M
+Iteration  2: Total net bbox = 4.124e+03 (1.76e+03 2.36e+03)
+              Est.  stn bbox = 4.331e+03 (1.86e+03 2.47e+03)
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 4068.0M
+Iteration  3: Total net bbox = 1.325e+03 (1.09e+03 2.31e+02)
+              Est.  stn bbox = 1.577e+03 (1.33e+03 2.52e+02)
+              cpu = 0:00:00.1 real = 0:00:00.0 mem = 4292.1M
+Active setup views:
+    typical_view
+Iteration  4: Total net bbox = 1.283e+03 (1.05e+03 2.35e+02)
+              Est.  stn bbox = 1.545e+03 (1.29e+03 2.59e+02)
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 4292.1M
+Iteration  5: Total net bbox = 1.401e+03 (9.93e+02 4.09e+02)
+              Est.  stn bbox = 1.729e+03 (1.26e+03 4.72e+02)
+              cpu = 0:00:00.1 real = 0:00:00.0 mem = 4292.1M
+Iteration  6: Total net bbox = 1.903e+03 (1.01e+03 8.91e+02)
+              Est.  stn bbox = 2.231e+03 (1.28e+03 9.52e+02)
+              cpu = 0:00:00.1 real = 0:00:00.0 mem = 4420.1M
+
+[NR-eGR] Started Early Global Route kernel ( Curr Mem: 3.81 MB )
+Iteration  7: Total net bbox = 1.884e+03 (1.02e+03 8.64e+02)
+              Est.  stn bbox = 2.212e+03 (1.29e+03 9.24e+02)
+              cpu = 0:00:00.1 real = 0:00:00.0 mem = 4276.1M
+Iteration  8: Total net bbox = 1.926e+03 (1.04e+03 8.84e+02)
+              Est.  stn bbox = 2.252e+03 (1.31e+03 9.44e+02)
+              cpu = 0:00:00.6 real = 0:00:00.0 mem = 4270.1M
+Iteration  9: Total net bbox = 1.970e+03 (1.07e+03 9.04e+02)
+              Est.  stn bbox = 2.302e+03 (1.33e+03 9.69e+02)
+              cpu = 0:00:00.3 real = 0:00:01.0 mem = 4276.1M
+
+... [cut 5154 lines total] ...
+
+PreRoute RC Extraction called for design ctrl_decode.
+RC Extraction called in multi-corner(1) mode.
+RCMode: PreRoute
+      RC Corner Indexes            0   
+Capacitance Scaling Factor   : 1.00000 
+Resistance Scaling Factor    : 1.00000 
+Clock Cap. Scaling Factor    : 1.00000 
+Clock Res. Scaling Factor    : 1.00000 
+Shrink Factor                : 1.00000
+PreRoute extraction is honoring NDR/Shielding/ExtraSpace for clock nets.
+Using Quantus QRC technology file ...
+**WARN: (IMPEXT-7040):	A horizontal wire, passing through or close to location (13500,-150) on layer M3, lies outside of design boundary. Correct the wire routing and rerun extraction.
+**WARN: (IMPEXT-7040):	A horizontal wire, passing through or close to location (13500,-150) on layer M3, lies outside of design boundary. Correct the wire routing and rerun extraction.
+**WARN: (IMPEXT-7040):	A horizontal wire, passing through or close to location (13500,-150) on layer M3, lies outside of design boundary. Correct the wire routing and rerun extraction.
+**WARN: (IMPEXT-7040):	A horizontal wire, passing through or close to location (13500,-150) on layer M3, lies outside of design boundary. Correct the wire routing and rerun extraction.
+**WARN: (IMPEXT-7040):	A horizontal wire, passing through or close to location (13500,-150) on layer M3, lies outside of design boundary. Correct the wire routing and rerun extraction.
+**WARN: (IMPEXT-7040):	A horizontal wire, passing through or close to location (13500,-150) on layer M3, lies outside of design boundary. Correct the wire routing and rerun extraction.
+**WARN: (IMPEXT-7040):	A horizontal wire, passing through or close to location (13500,-150) on layer M3, lies outside of design boundary. Correct the wire routing and rerun extraction.
+**WARN: (IMPEXT-7040):	A horizontal wire, passing through or close to location (13500,-150) on layer M3, lies outside of design boundary. Correct the wire routing and rerun extraction.
+**WARN: (IMPEXT-7040):	A horizontal wire, passing through or close to location (16200,-150) on layer M3, lies outside of design boundary. Correct the wire routing and rerun extraction.
+**WARN: (IMPEXT-7040):	A horizontal wire, passing through or close to location (16200,-150) on layer M3, lies outside of design boundary. Correct the wire routing and rerun extraction.
+**WARN: (IMPEXT-7040):	A horizontal wire, passing through or close to location (16200,-150) on layer M3, lies outside of design boundary. Correct the wire routing and rerun extraction.
+**WARN: (IMPEXT-7040):	A horizontal wire, passing through or close to location (16200,-150) on layer M3, lies outside of design boundary. Correct the wire routing and rerun extraction.
+**WARN: (IMPEXT-7040):	A horizontal wire, passing through or close to location (16200,-150) on layer M3, lies outside of design boundary. Correct the wire routing and rerun extraction.
+**WARN: (IMPEXT-7040):	A horizontal wire, passing through or close to location (16200,-150) on layer M3, lies outside of design boundary. Correct the wire routing and rerun extraction.
+**WARN: (IMPEXT-7040):	A horizontal wire, passing through or close to location (16200,-150) on layer M3, lies outside of design boundary. Correct the wire routing and rerun extraction.
+**WARN: (IMPEXT-7040):	A horizontal wire, passing through or close to location (16200,-150) on layer M3, lies outside of design boundary. Correct the wire routing and rerun extraction.
+**WARN: (IMPEXT-7040):	A horizontal wire, passing through or close to location (13500,-150) on layer M3, lies outside of design boundary. Correct the wire routing and rerun extraction.
+**WARN: (IMPEXT-7040):	A horizontal wire, passing through or close to location (13500,-150) on layer M3, lies outside of design boundary. Correct the wire routing and rerun extraction.
+Updating RC Grid density data for preRoute extraction ...
+Initializing multi-corner resistance tables ...
+PreRoute RC Extraction DONE (CPU Time: 0:00:00.0  Real Time: 0:00:00.0  MEM: 5208.012M)
+Compute RC Scale Done ...
+[hotspot] +------------+---------------+---------------+
+[hotspot] |            |   max hotspot | total hotspot |
+[hotspot] +------------+---------------+---------------+
+[hotspot] | normalized |          0.00 |          0.00 |
+[hotspot] +------------+---------------+---------------+
+Local HotSpot Analysis: normalized max congestion hotspot area = 0.00, normalized total congestion hotspot area = 0.00 (area is in unit of 4 std-cell row bins)
+GigaOpt Checkpoint: Internal congRefineRouteType -postCTS -numThreads 8 -resetVeryShortNets -rescheduleForAdherence  
+Begin: GigaOpt Route Type Constraints Refinement
+*** CongRefineRouteType #2 [begin] (optDesign #1) : totSession cpu/real = 0:01:01.0/0:01:48.9 (0.6), mem = 5208.0M
+Updated routing constraints on 0 nets.
+Bottom Preferred Layer:
++-----------+------------+----------+
+|   Layer   |    CLK     |   Rule   |
++-----------+------------+----------+
+| M3 (z=3)  |        320 | default  |
++-----------+------------+----------+
+Via Pillar Rule:
+    None
+*** CongRefineRouteType #2 [finish] (optDesign #1) : cpu/real = 0:00:00.0/0:00:00.0 (2.2), totSession cpu/real = 0:01:01.0/0:01:48.9 (0.6), mem = 5208.0M
+End: GigaOpt Route Type Constraints Refinement
+skip EGR on cluster skew clock nets.
+-opt_exp_set_preroute_early_power_reclaim_recovery_split_flow false
+                                           # bool, default=false, private
+Starting delay calculation for Setup views
+AAE_INFO: opIsDesignInPostRouteState() is 0
+#################################################################################
+# Design Stage: PreRoute
+# Design Name: ctrl_decode
+# Design Mode: 90nm
+# Analysis Mode: MMMC OCV 
+# Parasitics Mode: No SPEF/RCDB 
+# Signoff Settings: SI Off 
+#################################################################################
+Start delay calculation (fullDC) (8 T). (MEM=1618.1)
+Total number of fetched objects 456
+AAE_INFO: Total number of nets for which stage creation was skipped for all views 0
+End delay calculation. (MEM=1634.9 CPU=0:00:00.1 REAL=0:00:00.0)
+End delay calculation (fullDC). (MEM=1634.9 CPU=0:00:00.1 REAL=0:00:00.0)
+*** Done Building Timing Graph (cpu=0:00:00.4 real=0:00:01.0 totSessionCpu=0:01:02 mem=5251.7M)
+Begin: GigaOpt postEco DRV Optimization
+GigaOpt Checkpoint: Internal optDRV -inPostEcoStage -smallScaleFixing -maxIter 3 -max_tran -max_cap -maxLocalDensity 0.98 -numThreads 8 -preRouteDontEndWithRefinePlaceIncrSteinerRouteDC -setupTNSCostFactor 1.0 -postCTS
+*** DrvOpt #2 [begin] (optDesign #1) : totSession cpu/real = 0:01:01.6/0:01:49.3 (0.6), mem = 5251.7M
+Info: 320 nets with fixed/cover wires excluded.
+Info: 320 clock nets excluded from IPO operation.
+	CornerforLayerOpt timing analysis view typical_view has been selected for calibration 
+	CornerforLayerOpt timing analysis view typical_view has been selected for calibration 
+	CornerforLayerOpt timing analysis view typical_view has been selected for calibration 
+	CornerforLayerOpt timing analysis view typical_view has been selected for calibration 
++-------------------------------------------------------------------------------------------------------------------------------------------------------+
+|        max-tran       |        max-cap        |  max-fanout |  max-length |       setup       |        |        |        |       |          |         |
++-------------------------------------------------------------------------------------------------------------------------------------------------------+
+| nets | terms|  wViol  | nets | terms|  wViol  | nets | terms| nets | terms|   WNS   |   TNS   |  #Buf  |  #Inv  | #Resize|Density|   Real   |   Mem   |
++-------------------------------------------------------------------------------------------------------------------------------------------------------+
+|     0|     0|     0.00|     0|     0|     0.00|     0|     0|     0|     0|     0.02|     0.00|       0|       0|       0|  6.31%|          |         |
+|     0|     0|     0.00|     0|     0|     0.00|     0|     0|     0|     0|     0.02|     0.00|       0|       0|       0|  6.31%| 0:00:00.0|  5385.8M|
++-------------------------------------------------------------------------------------------------------------------------------------------------------+
+Bottom Preferred Layer:
++-----------+------------+----------+
+|   Layer   |    CLK     |   Rule   |
++-----------+------------+----------+
+| M3 (z=3)  |        320 | default  |
++-----------+------------+----------+
+Via Pillar Rule:
+    None
+
+*** Finish DRV Fixing (cpu=0:00:00.0 real=0:00:00.0 mem=5385.8M) ***
+
+*** DrvOpt #2 [finish] (optDesign #1) : cpu/real = 0:00:00.3/0:00:00.3 (1.1), totSession cpu/real = 0:01:01.9/0:01:49.6 (0.6), mem = 5257.7M
+End: GigaOpt postEco DRV Optimization
+**INFO: Skipping refine place as no non-legal commits were detected
+#optDebug: fT-D <X 1 0 0 0>
+Register exp ratio and priority group on 0 nets on 456 nets : 
+
+Active setup views:
+ typical_view
+  Dominating endpoints: 0
+  Dominating TNS: -0.000
+
+Extraction called for design 'ctrl_decode' of instances=554 and nets=466 using extraction engine 'preRoute' .
+**WARN: (IMPEXT-3530):	The process node is not set. Use the command setDesignMode -process <process node> prior to extraction for maximum accuracy and optimal automatic threshold setting.
+Type 'man IMPEXT-3530' for more detail.
+PreRoute RC Extraction called for design ctrl_decode.
+RC Extraction called in multi-corner(1) mode.
+RCMode: PreRoute
+      RC Corner Indexes            0   
+Capacitance Scaling Factor   : 1.00000 
+Resistance Scaling Factor    : 1.00000 
+Clock Cap. Scaling Factor    : 1.00000 
+Clock Res. Scaling Factor    : 1.00000 
+Shrink Factor                : 1.00000
+PreRoute extraction is honoring NDR/Shielding/ExtraSpace for clock nets.
+Using Quantus QRC technology file ...
+**WARN: (IMPEXT-7040):	A horizontal wire, passing through or close to location (13500,-150) on layer M3, lies outside of design boundary. Correct the wire routing and rerun extraction.
+**WARN: (IMPEXT-7040):	A horizontal wire, passing through or close to location (13500,-150) on layer M3, lies outside of design boundary. Correct the wire routing and rerun extraction.
+**WARN: (EMS-27):	Message (IMPEXT-7040) has exceeded the current message display limit of 20.
+To increase the message display limit, refer to the product command reference manual.
+Updating RC Grid density data for preRoute extraction ...
+Initializing multi-corner resistance tables ...
+PreRoute RC Extraction DONE (CPU Time: 0:00:00.0  Real Time: 0:00:00.0  MEM: 5208.012M)
+Starting delay calculation for Setup views
+AAE_INFO: opIsDesignInPostRouteState() is 0
+#################################################################################
+# Design Stage: PreRoute
+# Design Name: ctrl_decode
+# Design Mode: 90nm
+# Analysis Mode: MMMC OCV 
+# Parasitics Mode: No SPEF/RCDB 
+# Signoff Settings: SI Off 
+#################################################################################
+Start delay calculation (fullDC) (8 T). (MEM=1631.42)
+Total number of fetched objects 456
+AAE_INFO: Total number of nets for which stage creation was skipped for all views 0
+End delay calculation. (MEM=1653.8 CPU=0:00:00.1 REAL=0:00:00.0)
+End delay calculation (fullDC). (MEM=1653.8 CPU=0:00:00.1 REAL=0:00:00.0)
+*** Done Building Timing Graph (cpu=0:00:00.4 real=0:00:00.0 totSessionCpu=0:01:03 mem=5251.7M)
+OPTC: user 20.0
+Reported timing to dir ./timingReports
+**optDesign ... cpu = 0:00:09, real = 0:00:23, mem = 1642.1M, totSessionCpu=0:01:03 **
+
+OptSummary:
+
+------------------------------------------------------------------
+     optDesign Final Summary
+------------------------------------------------------------------
+
+Setup views included:
+ typical_view 
+
++--------------------+---------+---------+---------+---------+
+|     Setup mode     |   all   | reg2reg |reg2cgate| default |
++--------------------+---------+---------+---------+---------+
+|           WNS (ns):|  0.016  |   N/A   |  0.016  |  0.151  |
+|           TNS (ns):|  0.000  |   N/A   |  0.000  |  0.000  |
+|    Violating Paths:|    0    |   N/A   |    0    |    0    |
+|          All Paths:|   295   |   N/A   |   282   |   13    |
++--------------------+---------+---------+---------+---------+
+
++----------------+-------------------------------+------------------+
+|                |              Real             |       Total      |
+|    DRVs        +------------------+------------+------------------|
+|                |  Nr nets(terms)  | Worst Vio  |  Nr nets(terms)  |
++----------------+------------------+------------+------------------+
+|   max_cap      |      0 (0)       |   0.000    |      0 (0)       |
+|   max_tran     |      0 (0)       |   0.000    |      0 (0)       |
+|   max_fanout   |      0 (0)       |     0      |      0 (0)       |
+|   max_length   |      0 (0)       |     0      |      0 (0)       |
++----------------+------------------+------------+------------------+
+
+Density: 6.310%
+Routing Overflow: 0.00% H and 0.00% V
+------------------------------------------------------------------
+Begin: Collecting metrics
+ ------------------------------------------------------------------------------------------------------------------------------------------------------- 
+| Snapshot                | WNS                  | TNS                  | Density (%) | Hotspot                   | Resource               | DRVs       |
+|                         | HEPG (ns) | ALL (ns) | HEPG (ns) | ALL (ns) |             | Max (bins) | Total (bins) | Real (s) | Memory (MB) | Tran | Cap |
+|-------------------------+-----------+----------+-----------+----------+-------------+------------+--------------+----------+-------------+------+-----|
+| initial_summary         |     0.010 |    0.010 |           |        0 |        6.31 |            |              | 0:00:01  |        5074 |    0 |   0 |
+| route_type_refinement   |           |          |           |          |             |            |              | 0:00:00  |        5066 |      |     |
+| simplify_netlist        |           |          |           |          |             |            |              | 0:00:00  |        5066 |      |     |
+| excluded_clk_net_fixing |           |          |           |          |             |            |              | 0:00:01  |        5066 |      |     |
+| global_opt              |           |    0.010 |           |        0 |        6.31 |            |              | 0:00:01  |        5066 |      |     |
+| area_reclaiming         |     0.010 |    0.010 |         0 |        0 |        6.31 |            |              | 0:00:00  |        5066 |      |     |
+| area_reclaiming_2       |     0.010 |    0.010 |         0 |        0 |        6.31 |            |              | 0:00:01  |        5066 |      |     |
+| area_reclaiming_3       |     0.010 |    0.010 |         0 |        0 |        6.31 |            |              | 0:00:00  |        5066 |      |     |
+| local_wire_reclaim      |           |          |           |          |             |            |              | 0:00:01  |        5226 |      |     |
+| global_route            |           |          |           |          |             |       0.00 |         0.00 | 0:00:00  |        5208 |      |     |
+| route_type_refinement_2 |           |          |           |          |             |            |              | 0:00:00  |        5208 |      |     |
+| drv_eco_fixing          |     0.016 |    0.016 |         0 |        0 |        6.31 |            |              | 0:00:00  |        5258 |    0 |   0 |
+| final_summary           |     0.016 |    0.016 |           |        0 |        6.31 |            |              | 0:00:00  |        5266 |    0 |   0 |
+ ------------------------------------------------------------------------------------------------------------------------------------------------------- 
+End: Collecting metrics
+**optDesign ... cpu = 0:00:09, real = 0:00:23, mem = 1650.9M, totSessionCpu=0:01:03 **
+*** Finished optDesign ***
+      flow.cputime  flow.realtime  timing.setup.tns  timing.setup.wns  snapshot
+UM:*                                                                   final
+      flow.cputime  flow.realtime  timing.setup.tns  timing.setup.wns  snapshot
+UM:*                                                                   opt_design_postcts
+Info: final physical memory for 9 CRR processes is 916.68MB.
+Info: Summary of CRR changes:
+      - Timing transform commits:       0
+Info: Destroy the CCOpt slew target map.
+
+*** Summary of all messages that are not suppressed in this session:
+Severity  ID               Count  Summary                                  
+WARNING   IMPEXT-7040         36  A %s wire, passing through or close to l...
+WARNING   IMPEXT-3530          2  The process node is not set. Use the com...
+WARNING   IMPOPT-7098          4  WARNING: %s is an undriven net with %d f...
+*** Message Summary: 42 warning(s), 0 error(s)
+
+*** optDesign #1 [finish] () : cpu/real = 0:00:09.9/0:00:32.0 (0.3), totSession cpu/real = 0:01:03.6/0:01:59.3 (0.5), mem = 5225.7M
+#% Begin sroute (date=12/04 19:44:32, mem=1594.8M)
+
+viaInitial starts at Fri Dec  4 19:44:32 2026
+viaInitial ends at Fri Dec  4 19:44:32 2026
+*** Begin SPECIAL ROUTE on Fri Dec  4 19:44:32 2026 ***
+SPECIAL ROUTE ran on directory: /home/user1/Desktop/OpenFinRAM/build/tmp/innovus_20261204_194158
+SPECIAL ROUTE ran on machine: user1-EliteMini (Linux 7.0.0-44-generic x86_64 2.83Ghz)
+
+Begin option processing ...
+srouteConnectPowerBump set to false
+routeSpecial set to true
+srouteConnectBlockPin set to false
+srouteConnectConverterPin set to false
+srouteConnectPadPin set to false
+srouteConnectStripe set to false
+srouteFollowCorePinEnd set to 3
+srouteFollowPadPin set to false
+srouteJogControl set to "preferWithChanges differentLayer"
+sroutePadPinAllPorts set to true
+sroutePreserveExistingRoutes set to true
+srouteRoutePowerBarPortOnBothDir set to true
+End option processing: cpu: 0:00:00, real: 0:00:00, peak: 2650.00 megs.
+
+Reading DB technology information...
+Finished reading DB technology information.
+Reading floorplan and netlist information...
+Finished reading floorplan and netlist information.
+**WARN: (IMPSR-4302):	Cap-table/qrcTechFile is found in the design, so the same information from the technology file will be ignored.
+Read in 20 layers, 10 routing layers, 0 overlap layer
+Read in 1 nondefault rule, 0 used
+Read in 212 macros, 15 used
+Read in 554 components
+  554 core components: 0 unplaced, 123 placed, 431 fixed
+Read in 300 physical pins
+  300 physical pins: 0 unplaced, 0 placed, 300 fixed
+Read in 298 nets
+Read in 2 special nets, 2 routed
+Read in 1408 terminals
+Begin power routing ...
+**WARN: (IMPSR-1249):	Special wire at (16.672 -0.009) (16.700 0.009) is out of design boundary. Ignored.
+**WARN: (IMPSR-1249):	Special wire at (15.273 -0.150) (15.299 15.270) is out of design boundary. Ignored.
+**WARN: (IMPSR-1249):	Special wire at (16.677 -0.150) (16.695 15.270) is out of design boundary. Ignored.
+**WARN: (IMPSR-1249):	Special wire at (14.877 -0.150) (14.895 15.270) is out of design boundary. Ignored.
+**WARN: (IMPSR-1249):	Special wire at (30.694 -0.009) (30.722 0.009) is out of design boundary. Ignored.
+**WARN: (IMPSR-1249):	Special wire at (30.663 -0.150) (30.681 15.270) is out of design boundary. Ignored.
+**WARN: (IMPSR-1249):	Special wire at (30.699 -0.150) (30.717 15.270) is out of design boundary. Ignored.
+**WARN: (IMPSR-1249):	Special wire at (16.731 -0.150) (16.749 15.270) is out of design boundary. Ignored.
+**WARN: (IMPSR-1249):	Special wire at (0.058 -0.009) (0.086 0.009) is out of design boundary. Ignored.
+**WARN: (IMPSR-1249):	Special wire at (14.031 -0.150) (14.049 15.270) is out of design boundary. Ignored.
+**WARN: (IMPSR-1249):	Special wire at (0.099 -0.150) (0.117 15.270) is out of design boundary. Ignored.
+**WARN: (IMPSR-1249):	Special wire at (0.063 -0.150) (0.081 15.270) is out of design boundary. Ignored.
+**WARN: (IMPSR-1249):	Special wire at (14.080 -0.009) (14.108 0.009) is out of design boundary. Ignored.
+**WARN: (IMPSR-1249):	Special wire at (14.728 -0.009) (14.828 0.009) is out of design boundary. Ignored.
+**WARN: (IMPSR-1249):	Special wire at (14.085 -0.150) (14.103 15.270) is out of design boundary. Ignored.
+**WARN: (IMPSR-1249):	Special wire at (14.733 -0.150) (14.823 15.270) is out of design boundary. Ignored.
+**WARN: (IMPSR-1249):	Special wire at (16.672 15.111) (16.700 15.129) is out of design boundary. Ignored.
+**WARN: (IMPSR-1249):	Special wire at (30.694 15.111) (30.722 15.129) is out of design boundary. Ignored.
+**WARN: (IMPSR-1249):	Special wire at (15.273 -0.150) (15.299 15.270) is out of design boundary. Ignored.
+**WARN: (IMPSR-1249):	Special wire at (16.677 -0.150) (16.695 15.270) is out of design boundary. Ignored.
+**WARN: (EMS-27):	Message (IMPSR-1249) has exceeded the current message display limit of 20.
+To increase the message display limit, refer to the product command reference manual.
+CPU time for VDD FollowPin 0 seconds
+CPU time for VSS FollowPin 0 seconds
+  Number of Core ports routed: 0
+  Number of Followpin connections: 57
+End power routing: cpu: 0:00:00, real: 0:00:00, peak: 2650.00 megs.
+
+
+
+ Begin updating DB with routing results ...
+ Updating DB with 300 io pins ...
+ Updating DB with 0 via definition ...
+sroute created 57 wires.
+ViaGen created 313 vias, deleted 0 via to avoid violation.
++--------+----------------+----------------+
+|  Layer |     Created    |     Deleted    |
++--------+----------------+----------------+
+|   M1   |       57       |       NA       |
+|   V1   |       313      |        0       |
++--------+----------------+----------------+
+innovus 2> #% End sroute (date=12/04 19:44:32, total cpu=0:00:00.2, real=0:00:00.0, peak res=1620.8M, current mem=1620.8M)
+#% Begin routeDesign (date=12/04 19:44:32, mem=1620.8M)
+#routeDesign: cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1620.92 (MB), peak = 2167.15 (MB)
+AAE_INFO: Pre Route call back at the beginning of routeDesign
+#**INFO: setDesignMode -flowEffort standard
+#**INFO: setDesignMode -powerEffort none
+**INFO: User settings:
+setNanoRouteMode -route_route_side                          front
+setNanoRouteMode -route_global_exp_timing_driven_std_delay  5.5
+setNanoRouteMode -route_exp_design_mode_top_routing_layer   5
+setDesignMode -topRoutingLayer                              M5
+setExtractRCMode -engine                                    preRoute
+setDelayCalMode -enable_high_fanout                         true
+setDelayCalMode -enable_ideal_seq_async_pins                false
+setDelayCalMode -eng_enablePrePlacedFlow                    false
+setDelayCalMode -engine                                     aae
+setDelayCalMode -ignoreNetLoad                              false
+setDelayCalMode -socv_accuracy_mode                         low
+setSIMode -separate_delta_delay_on_data                     true
+
+#**INFO: multi-cut via swapping will be performed after routing.
+#**INFO: All auto set options tuned by routeDesign will be restored to their original settings on command completion.
+Begin checking placement ... (start mem=5225.7M, init mem=5225.7M)
+*info: Placed = 554            (Fixed = 431)
+*info: Unplaced = 0           
+Placement Density:6.30%(29/462)
+Placement Density (including fixed std cells):6.96%(32/465)
+Finished checkPlace (total: cpu=0:00:00.0, real=0:00:00.0; vio checks: cpu=0:00:00.0, real=0:00:00.0; mem=5193.7M)
+
+changeUseClockNetStatus Option :  -ignoreSkipRoutingNets -noFixedNetWires 
+*** Changed status on (320) nets in Clock.
+*** End changeUseClockNetStatus (cpu=0:00:00.0, real=0:00:00.0, mem=5193.7M) ***
+#Start route 320 clock and analog nets...
+% Begin globalDetailRoute (date=12/04 19:44:32, mem=1618.5M)
+
+globalDetailRoute
+
+#Start globalDetailRoute on Fri Dec  4 19:44:32 2026
+#
+Updating RC Grid density data for preRoute extraction ...
+Initializing multi-corner resistance tables ...
+#NanoRoute Version 23.14-s088_1 NR250219-0822/23_14-UB
+#Skip comparing routing design signature in db-snapshot flow
+#Total number of trivial nets (e.g. < 2 pins) = 14 (skipped).
+#Total number of nets with skipped attribute = 132 (skipped).
+#Total number of routable nets = 320.
+#Total number of nets in the design = 466.
+#320 routable nets have routed wires.
+#132 skipped nets have only detail routed wires.
+#320 detail routed (routable) nets have been constrained (e.g. have preferred extra spacing, require shielding etc.)
+#No nets have been global routed.
+#Using multithreading with 8 threads.
+#Start routing data preparation on Fri Dec  4 19:44:32 2026
+#
+#Rebuild pin access data for design.
+#Initial pin access analysis.
+#Detail pin access analysis.
+# M1           V   Track-Pitch = 0.03600    Line-2-Via Pitch = 0.03600
+# M2           H   Track-Pitch = 0.03600    Line-2-Via Pitch = 0.03600
+# M3           V   Track-Pitch = 0.03600    Line-2-Via Pitch = 0.03600
+# M4           H   Track-Pitch = 0.04800    Line-2-Via Pitch = 0.04800
+# M5           V   Track-Pitch = 0.04800    Line-2-Via Pitch = 0.04800
+# M6           H   Track-Pitch = 0.06400    Line-2-Via Pitch = 0.06400
+# M7           V   Track-Pitch = 0.06400    Line-2-Via Pitch = 0.06400
+# M8           H   Track-Pitch = 0.08000    Line-2-Via Pitch = 0.08000
+# M9           V   Track-Pitch = 0.08000    Line-2-Via Pitch = 0.08000
+# Pad          H   Track-Pitch = 0.08000    Line-2-Via Pitch = 2.04000
+#WARNING (NRAG-44) Track pitch is too small compared with line-2-via pitch.
+#Bottom routing layer index=2(M2), bottom routing layer for shielding=4(M4), bottom shield layer=4(M4)
+#shield_bottom_stripe_layer=1(M1), shield_top_stripe_layer=5(M5)
+#pin_access_rlayer=2(M2)
+#shield_top_dpt_rlayer=-1 top_rlayer=5 top_trim_metal_rlayer=-1 rlayer_lowest=1 bottom_rlayer=4
+#enable_trim_layer_shield=F enable_dpt_layer_shield=F has_line_end_grid=F
+#enable_dpt_layer_shield=F
+#has_line_end_grid=F
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1627.55 (MB), peak = 2167.15 (MB)
+#Regenerating Ggrids automatically.
+#Auto generating G-grids with size=15 tracks, using layer M3's pitch = 0.03600.
+#Using automatically generated G-grids.
+#Done routing data preparation.
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1637.36 (MB), peak = 2167.15 (MB)
+#Start instance access analysis using 8 threads...
+#Set layer M1 to be advanced pin access layer.
+#Instance access analysis statistics:
+#Cpu time = 00:00:00
+#Elapsed time = 00:00:00
+#Increased memory = 0.01 (MB)
+#Total memory = 1637.37 (MB)
+#Peak memory = 2167.15 (MB)
+#
+#Finished routing data preparation on Fri Dec  4 19:44:32 2026
+#
+#Cpu time = 00:00:01
+#Elapsed time = 00:00:00
+#Increased memory = 15.12 (MB)
+#Total memory = 1637.54 (MB)
+#Peak memory = 2167.15 (MB)
+#
+#
+#Start global routing on Fri Dec  4 19:44:32 2026
+#
+#
+#Start global routing initialization on Fri Dec  4 19:44:32 2026
+#
+#WARNING (NRGR-22) Design is already detail routed.
+#Routing data preparation, pin analysis, global routing and track assignment statistics:
+#Cpu time = 00:00:01
+#Elapsed time = 00:00:00
+#Increased memory = 15.36 (MB)
+#Total memory = 1637.63 (MB)
+#Peak memory = 2167.15 (MB)
+#Using multithreading with 8 threads.
+#
+#Start Detail Routing..
+#start initial detail routing ...
+# ECO: 57.78% of the total area was rechecked for DRC, and 0.00% required routing.
+#   number of violations = 0
+#75 out of 554 instances (13.5%) need to be verified(marked ipoed), dirty area = 0.9%.
+#12.78% of the total area is being checked for drcs
+#12.8% of the total area was checked
+#   number of violations = 0
+#cpu time = 00:00:01, elapsed time = 00:00:00, memory = 1659.93 (MB), peak = 2167.15 (MB)
+#Complete Detail Routing.
+#Total number of nets with non-default rule or having extra spacing = 320
+#
+#  Routing Statistics
+#
+#---------------+-----------+-----+
+#  Layer        | Length(um)| Vias|
+#---------------+-----------+-----+
+#  Active ( 0H) |          0|    0|
+#  M1 ( 1V)     |          0|  655|
+#  M2 ( 2H)     |         61|  619|
+#  M3 ( 3V)     |        154|  586|
+#  M4 ( 4H)     |        357|    3|
+#  M5 ( 5V)     |          0|    0|
+#  M6 ( 6H)     |          0|    0|
+#  M7 ( 7V)     |          0|    0|
+#  M8 ( 8H)     |          0|    0|
+#  M9 ( 9V)     |          0|    0|
+#  Pad (10H)    |          0|    0|
+#---------------+-----------+-----+
+#  Total        |        572| 1863|
+#---------------+-----------+-----+
+#
+# Total half perimeter of net bounding box: 4485 um.
+#Total number of DRC violations = 0
+#Cpu time = 00:00:01
+#Elapsed time = 00:00:00
+#Increased memory = 17.07 (MB)
+#Total memory = 1654.70 (MB)
+#Peak memory = 2167.15 (MB)
+#detailRoute Statistics:
+#Cpu time = 00:00:01
+#Elapsed time = 00:00:00
+#Increased memory = 17.07 (MB)
+#Total memory = 1654.70 (MB)
+#Peak memory = 2167.15 (MB)
+#
+#globalDetailRoute statistics:
+#Cpu time = 00:00:01
+#Elapsed time = 00:00:00
+#Increased memory = 25.95 (MB)
+#Total memory = 1644.42 (MB)
+#Peak memory = 2167.15 (MB)
+#Number of warnings = 2
+#Total number of warnings = 5
+#Number of fails = 0
+#Total number of fails = 0
+#Complete globalDetailRoute on Fri Dec  4 19:44:33 2026
+#
+% End globalDetailRoute (date=12/04 19:44:33, total cpu=0:00:01.4, real=0:00:01.0, peak res=1632.7M, current mem=1632.7M)
+#**INFO: auto set of droutePostRouteSwapVia to multiCut
+% Begin globalDetailRoute (date=12/04 19:44:33, mem=1632.7M)
+
+globalDetailRoute
+
+#Start globalDetailRoute on Fri Dec  4 19:44:33 2026
+#
+#Generating timing data, please wait...
+#456 total nets, 320 already routed, 320 will ignore in trialRoute
+**WARN: (IMPEXT-3530):	The process node is not set. Use the command setDesignMode -process <process node> prior to extraction for maximum accuracy and optimal automatic threshold setting.
+**WARN: (IMPEXT-7040):	A horizontal wire, passing through or close to location (13500,-150) on layer M3, lies outside of design boundary. Correct the wire routing and rerun extraction.
+**WARN: (IMPEXT-7040):	A horizontal wire, passing through or close to location (13500,-150) on layer M3, lies outside of design boundary. Correct the wire routing and rerun extraction.
+**WARN: (IMPEXT-7040):	A horizontal wire, passing through or close to location (13500,-150) on layer M3, lies outside of design boundary. Correct the wire routing and rerun extraction.
+**WARN: (IMPEXT-7040):	A horizontal wire, passing through or close to location (13500,-150) on layer M3, lies outside of design boundary. Correct the wire routing and rerun extraction.
+**WARN: (IMPEXT-7040):	A horizontal wire, passing through or close to location (13500,-150) on layer M3, lies outside of design boundary. Correct the wire routing and rerun extraction.
+**WARN: (IMPEXT-7040):	A horizontal wire, passing through or close to location (13500,-150) on layer M3, lies outside of design boundary. Correct the wire routing and rerun extraction.
+**WARN: (IMPEXT-7040):	A horizontal wire, passing through or close to location (13500,-150) on layer M3, lies outside of design boundary. Correct the wire routing and rerun extraction.
+**WARN: (IMPEXT-7040):	A horizontal wire, passing through or close to location (13500,-150) on layer M3, lies outside of design boundary. Correct the wire routing and rerun extraction.
+**WARN: (IMPEXT-7040):	A horizontal wire, passing through or close to location (16200,-150) on layer M3, lies outside of design boundary. Correct the wire routing and rerun extraction.
+**WARN: (IMPEXT-7040):	A horizontal wire, passing through or close to location (16200,-150) on layer M3, lies outside of design boundary. Correct the wire routing and rerun extraction.
+**WARN: (IMPEXT-7040):	A horizontal wire, passing through or close to location (16200,-150) on layer M3, lies outside of design boundary. Correct the wire routing and rerun extraction.
+**WARN: (IMPEXT-7040):	A horizontal wire, passing through or close to location (16200,-150) on layer M3, lies outside of design boundary. Correct the wire routing and rerun extraction.
+**WARN: (IMPEXT-7040):	A horizontal wire, passing through or close to location (16200,-150) on layer M3, lies outside of design boundary. Correct the wire routing and rerun extraction.
+**WARN: (IMPEXT-7040):	A horizontal wire, passing through or close to location (16200,-150) on layer M3, lies outside of design boundary. Correct the wire routing and rerun extraction.
+**WARN: (IMPEXT-7040):	A horizontal wire, passing through or close to location (16200,-150) on layer M3, lies outside of design boundary. Correct the wire routing and rerun extraction.
+**WARN: (IMPEXT-7040):	A horizontal wire, passing through or close to location (16200,-150) on layer M3, lies outside of design boundary. Correct the wire routing and rerun extraction.
+**WARN: (IMPEXT-7040):	A horizontal wire, passing through or close to location (13500,-150) on layer M3, lies outside of design boundary. Correct the wire routing and rerun extraction.
+**WARN: (IMPEXT-7040):	A horizontal wire, passing through or close to location (13500,-150) on layer M3, lies outside of design boundary. Correct the wire routing and rerun extraction.
+#View pruning: cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1554.01 (MB), peak = 2167.15 (MB)
+#Reporting timing...
+###############################################################
+#  Generated by:      Cadence Innovus 23.14-s088_1
+#  OS:                Linux x86_64(Host ID user1-EliteMini)
+#  Generated on:      Fri Dec  4 19:44:33 2026
+#  Design:            ctrl_decode
+#  Command:           routeDesign
+###############################################################
+#Normalized TNS: 0.000 -> 0.000, r2r 0.000 -> 0.000, unit 1000.000, clk period 0.200 (ns)
+#Stage 1: cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1649.54 (MB), peak = 2167.15 (MB)
+#Library Standard Delay: 5.50ps
+#Slack threshold: 11.00ps
+#*** Analyzed 15 timing critical paths, and collected 15.
+#Stage 2: cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1649.76 (MB), peak = 2167.15 (MB)
+#Stage 3: cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1655.25 (MB), peak = 2167.15 (MB)
+#Default setup view is reset to typical_view.
+#Stage 4: cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1655.26 (MB), peak = 2167.15 (MB)
+#Current view: typical_view 
+#Current enabled view: typical_view 
+#Generating timing data took: cpu time = 00:00:01, elapsed time = 00:00:01, memory = 1656.03 (MB), peak = 2167.15 (MB)
+#Done generating timing data.
+#WARNING (NRIG-1303) The congestion map does not match the GCELL grid. Clearing the congestion map.
+#NanoRoute Version 23.14-s088_1 NR250219-0822/23_14-UB
+#Start routing data preparation on Fri Dec  4 19:44:33 2026
+#
+#Initial pin access analysis.
+#Detail pin access analysis.
+# M1           V   Track-Pitch = 0.03600    Line-2-Via Pitch = 0.03600
+# M2           H   Track-Pitch = 0.03600    Line-2-Via Pitch = 0.03600
+# M3           V   Track-Pitch = 0.03600    Line-2-Via Pitch = 0.03600
+# M4           H   Track-Pitch = 0.04800    Line-2-Via Pitch = 0.04800
+# M5           V   Track-Pitch = 0.04800    Line-2-Via Pitch = 0.04800
+# M6           H   Track-Pitch = 0.06400    Line-2-Via Pitch = 0.06400
+# M7           V   Track-Pitch = 0.06400    Line-2-Via Pitch = 0.06400
+# M8           H   Track-Pitch = 0.08000    Line-2-Via Pitch = 0.08000
+# M9           V   Track-Pitch = 0.08000    Line-2-Via Pitch = 0.08000
+# Pad          H   Track-Pitch = 0.08000    Line-2-Via Pitch = 2.04000
+#WARNING (NRAG-44) Track pitch is too small compared with line-2-via pitch.
+#Bottom routing layer index=2(M2), bottom routing layer for shielding=4(M4), bottom shield layer=4(M4)
+#shield_bottom_stripe_layer=1(M1), shield_top_stripe_layer=5(M5)
+#pin_access_rlayer=2(M2)
+#shield_top_dpt_rlayer=-1 top_rlayer=5 top_trim_metal_rlayer=-1 rlayer_lowest=1 bottom_rlayer=4
+#enable_trim_layer_shield=F enable_dpt_layer_shield=F has_line_end_grid=F
+#enable_dpt_layer_shield=F
+#has_line_end_grid=F
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1660.68 (MB), peak = 2167.15 (MB)
+#Regenerating Ggrids automatically.
+#Auto generating G-grids with size=15 tracks, using layer M3's pitch = 0.03600.
+#Using automatically generated G-grids.
+#Done routing data preparation.
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1670.50 (MB), peak = 2167.15 (MB)
+#Start instance access analysis using 8 threads...
+#Set layer M1 to be advanced pin access layer.
+#Instance access analysis statistics:
+#Cpu time = 00:00:00
+#Elapsed time = 00:00:00
+#Increased memory = 0.00 (MB)
+#Total memory = 1670.50 (MB)
+#Peak memory = 2167.15 (MB)
+#
+#Summary of active signal nets routing constraints set by OPT:
+#	preferred routing layers      : 0
+#	preferred routing layer effort: 0
+#	preferred extra space         : 0
+#	preferred multi-cut via       : 0
+#	avoid detour                  : 0
+#	expansion ratio               : 0
+#	net priority                  : 0
+#	s2s control                   : 0
+#	avoid chaining                : 0
+#	inst-based stacking via       : 0
+#
+#Summary of active signal nets routing constraints set by USER:
+#	preferred routing layers      : 0
+#	preferred routing layer effort     : 0
+#	preferred extra space              : 0
+#	preferred multi-cut via            : 0
+#	avoid detour                       : 0
+#	net weight                         : 0
+#	avoid chaining                     : 0
+#	cell-based stacking via (required) : 0
+#	cell-based stacking via (optional) : 0
+#
+#Start timing driven prevention iteration...
+#Setup timing driven global route constraints on 0 nets
+#
+#----------------------------------------------------
+# Summary of active signal nets routing constraints
+#+--------------------------+-----------+
+#+--------------------------+-----------+
+#
+#----------------------------------------------------
+#Skipped timing-driven prevention.
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1670.52 (MB), peak = 2167.15 (MB)
+#Total number of trivial nets (e.g. < 2 pins) = 14 (skipped).
+#Total number of routable nets = 452.
+#Total number of nets in the design = 466.
+#132 routable nets do not have any wires.
+#320 routable nets have routed wires.
+#132 nets will be global routed.
+#320 detail routed (routable) nets have been constrained (e.g. have preferred extra spacing, require shielding etc.)
+#Using multithreading with 8 threads.
+#
+#Finished routing data preparation on Fri Dec  4 19:44:34 2026
+#
+#Cpu time = 00:00:00
+#Elapsed time = 00:00:00
+#Increased memory = 0.06 (MB)
+#Total memory = 1670.58 (MB)
+#Peak memory = 2167.15 (MB)
+#
+#
+#Start global routing on Fri Dec  4 19:44:34 2026
+#
+#
+#Start global routing initialization on Fri Dec  4 19:44:34 2026
+#
+#Number of eco nets is 0
+#
+#Start global routing data preparation on Fri Dec  4 19:44:34 2026
+#
+#Start routing resource analysis on Fri Dec  4 19:44:34 2026
+#
+#Routing resource analysis is done on Fri Dec  4 19:44:34 2026
+#
+#  Resource Analysis:
+#
+#               Routing  #Avail      #Track     #Total     %Gcell
+#  Layer      Direction   Track     Blocked      Gcell    Blocked
+#  --------------------------------------------------------------
+#  M2             H         373          20        1596     0.00%
+#  M3             V         528         326        1596     0.00%
+#  M4             H         290          17        1596     0.00%
+#  M5             V         623           3        1596     0.25%
+#  --------------------------------------------------------------
+#  Total                   1815      12.25%        6384     0.06%
+#
+#  320 nets (68.67%) with 1 preferred extra spacing.
+#WARNING (NRGR-7) There are too many nets (68.67%) with extra spacing. This may later cause serious detour problem.
+#
+#
+#
+#Global routing data preparation is done on Fri Dec  4 19:44:34 2026
+#
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1673.18 (MB), peak = 2167.15 (MB)
+#
+#
+#Global routing initialization is done on Fri Dec  4 19:44:34 2026
+#
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1673.38 (MB), peak = 2167.15 (MB)
+#
+#Skip 1/2 round for no nets in the round...
+#Route nets in 2/2 round...
+#start global routing iteration 1...
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1674.10 (MB), peak = 2167.15 (MB)
+#
+#start global routing iteration 2...
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1674.23 (MB), peak = 2167.15 (MB)
+#
+#
+#Total number of trivial nets (e.g. < 2 pins) = 14 (skipped).
+#Total number of routable nets = 452.
+#Total number of nets in the design = 466.
+#
+#452 routable nets have routed wires.
+#320 detail routed (routable) nets have been constrained (e.g. have preferred extra spacing, require shielding etc.)
+#
+#Routed nets constraints summary:
+#-----------------------------
+#        Rules   Unconstrained  
+#-----------------------------
+#      Default             132  
+#-----------------------------
+#        Total             132  
+#-----------------------------
+#
+#Routing constraints summary of the whole design:
+#------------------------------------------------
+#        Rules   Pref Extra Space   Unconstrained  
+#------------------------------------------------
+#      Default                320             132  
+#------------------------------------------------
+#        Total                320             132  
+#------------------------------------------------
+#
+#
+#  Congestion Analysis: (blocked Gcells are excluded)
+#
+#                 OverCon          
+#                  #Gcell    %Gcell
+#     Layer           (1)   OverCon
+#  --------------------------------
+#  M2            0(0.00%)   (0.00%)
+#  M3            2(0.13%)   (0.13%)
+#  M4            0(0.00%)   (0.00%)
+#  M5            0(0.00%)   (0.00%)
+#  --------------------------------
+#     Total      2(0.03%)   (0.03%)
+#
+#  The worst congested Gcell overcon (routing demand over resource in number of tracks) = 1
+#  Overflow after GR: 0.00% H + 0.03% V
+#
+#Hotspot report including placement blocked areas
+[hotspot] +------------+---------------+---------------+-------------------------------------+
+[hotspot] |   layer    |  max hotspot  | total hotspot |            hotspot bbox             |
+[hotspot] +------------+---------------+---------------+-------------------------------------+
+[hotspot] |   M2(H)    |          0.00 |          0.00 |   (none)                            |
+[hotspot] |   M3(V)    |          0.00 |          0.00 |   (none)                            |
+[hotspot] |   M4(H)    |          0.00 |          0.00 |   (none)                            |
+[hotspot] |   M5(V)    |          0.00 |          0.00 |   (none)                            |
+[hotspot] +------------+---------------+---------------+-------------------------------------+
+[hotspot] |   worst    |          0.00 |          0.00 |                                     |
+[hotspot] +------------+---------------+---------------+-------------------------------------+
+[hotspot] | all layers |          0.00 |          0.00 |                                     |
+[hotspot] +------------+---------------+---------------+-------------------------------------+
+Local HotSpot Analysis (blockage included) (3d): normalized congestion max/total hotspot area = 0.00/0.00 (area is in unit of 4 std-cell row bins)
+#Complete Global Routing.
+#Total number of nets with non-default rule or having extra spacing = 320
+#
+#  Routing Statistics
+#
+#---------------+-----------+-----+
+#  Layer        | Length(um)| Vias|
+#---------------+-----------+-----+
+#  Active ( 0H) |          0|    0|
+#  M1 ( 1V)     |          0| 1239|
+#  M2 ( 2H)     |        269| 1106|
+#  M3 ( 3V)     |        441|  846|
+#  M4 ( 4H)     |        998|   87|
+#  M5 ( 5V)     |         84|    0|
+#  M6 ( 6H)     |          0|    0|
+#  M7 ( 7V)     |          0|    0|
+#  M8 ( 8H)     |          0|    0|
+#  M9 ( 9V)     |          0|    0|
+#  Pad (10H)    |          0|    0|
+#---------------+-----------+-----+
+#  Total        |       1792| 3278|
+#---------------+-----------+-----+
+#
+# Total half perimeter of net bounding box: 5784 um.
+#Total number of involved regular nets 66
+#Maximum src to sink distance  24.8
+#Average of max src_to_sink distance  12.0
+#Average of ave src_to_sink distance  8.1
+#Max overcon = 1 tracks.
+#Total overcon = 0.03%.
+#Worst layer Gcell overcon rate = 0.13%.
+#
+#Global routing statistics:
+#Cpu time = 00:00:00
+#Elapsed time = 00:00:00
+#Increased memory = 2.17 (MB)
+#Total memory = 1672.75 (MB)
+#Peak memory = 2167.15 (MB)
+#
+#Finished global routing on Fri Dec  4 19:44:34 2026
+#
+#
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1672.75 (MB), peak = 2167.15 (MB)
+#Start Track Assignment.
+#Done with 448 horizontal wires in 1 hboxes and 378 vertical wires in 2 hboxes.
+#Done with 36 horizontal wires in 1 hboxes and 39 vertical wires in 2 hboxes.
+#Done with 1 horizontal wires in 1 hboxes and 2 vertical wires in 2 hboxes.
+#
+#Track assignment summary:
+# layer   (wire length)   (overlap)     (long ovlp)	(with obs/pg/clk)  
+#------------------------------------------------------------------------
+# M2           206.17 	  0.08%  	  0.00% 	  0.00%
+# M3           287.03 	  0.12%  	  0.00% 	  0.10%
+# M4           640.49 	  0.34%  	  0.00% 	  0.29%
+# M5            82.94 	  0.00%  	  0.00% 	  0.00%
+#------------------------------------------------------------------------
+# All        1216.64  	  0.22% 	  0.00% 	  0.00%
+#Complete Track Assignment.
+#Total number of nets with non-default rule or having extra spacing = 320
+#
+#  Routing Statistics
+#
+#---------------+-----------+-----+
+#  Layer        | Length(um)| Vias|
+#---------------+-----------+-----+
+#  Active ( 0H) |          0|    0|
+#  M1 ( 1V)     |          0| 1239|
+#  M2 ( 2H)     |        265| 1106|
+#  M3 ( 3V)     |        438|  846|
+#  M4 ( 4H)     |        996|   87|
+#  M5 ( 5V)     |         82|    0|
+#  M6 ( 6H)     |          0|    0|
+#  M7 ( 7V)     |          0|    0|
+#  M8 ( 8H)     |          0|    0|
+#  M9 ( 9V)     |          0|    0|
+#  Pad (10H)    |          0|    0|
+#---------------+-----------+-----+
+#  Total        |       1780| 3278|
+#---------------+-----------+-----+
+#
+# Total half perimeter of net bounding box: 5784 um.
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1673.86 (MB), peak = 2167.15 (MB)
+#
+#number of short segments in preferred routing layers
+#	
+#	
+#
+#Start post global route fixing for timing critical nets ...
+#
+#* Updating design timing data...
+#Extracting RC...
+Un-suppress "**WARN ..." messages.
+#
+#Start tQuantus RC extraction...
+#Finish check_net_pin_list step Enter extract_rc_after_routing
+#Extract in track assign mode
+#Start extraction data preparation
+#Start building rc corner(s)...
+#Number of RC Corner = 1
+#Corner typical_rc /home/user1/Desktop/OpenFinRAM/build/tech/qrc/qrcTechFile_typ03_unscaledV02 25.000000 (real) 
+#(i=10, n=10 2000)
+#LISD -> M1 (1)
+#M1 -> M2 (2)
+#M2 -> M3 (3)
+#M3 -> M4 (4)
+#M4 -> M5 (5)
+#M5 -> M6 (6)
+#M6 -> M7 (7)
+#M7 -> M8 (8)
+#M8 -> M9 (9)
+#M9 -> Pad (10)
+#SADV_On
+# Corner(s) : 
+#typical_rc [25.00]
+# Corner id: 0
+# Layout Scale: 1.000000
+# Has Metal Fill model: yes
+# Temperature was set
+# Temperature : 25.000000
+# Ref. Temp   : 25.000000
+#
+#layer[1] tech width 36 != ict width  50.0
+#
+#layer[1] tech spc 36 != ict spc  58.0
+#
+#layer[4] tech width 48 != ict width  36.0
+#
+#layer[4] tech spc 48 != ict spc  36.0
+#
+#layer[6] tech width 64 != ict width  48.0
+#
+#layer[6] tech spc 64 != ict spc  48.0
+#
+#layer[8] tech width 80 != ict width  64.0
+#
+#layer[8] tech spc 80 != ict spc  64.0
+#
+#layer[10] tech spc 4000 != ict spc  80.0
+#total pattern=220 [10, 605]
+#Generating the tQuantus model file automatically.
+#num_tile=17896 avg_aspect_ratio=6.432257 
+#Vertical num_row 49 per_row= 360 halo= 2400 
+#hor_num_col = 14 final aspect_ratio= 7.036721
+#Build RC corners: cpu time = 00:00:06, elapsed time = 00:00:06, memory = 1742.21 (MB), peak = 2167.15 (MB)
+#Finish check_net_pin_list step Enter extract
+#Start init net ripin tree building
+#Finish init net ripin tree building
+#Cpu time = 00:00:00
+#Elapsed time = 00:00:00
+#Increased memory = 0.00 (MB)
+#Total memory = 1746.43 (MB)
+#Peak memory = 2167.15 (MB)
+#Using multithreading with 8 threads.
+#begin processing metal fill model file
+#end processing metal fill model file
+#
+#Start Post Track Assignment Wire Spread.
+#Done with 120 horizontal wires in 1 hboxes and 13 vertical wires in 2 hboxes.
+#Complete Post Track Assignment Wire Spread.
+#
+#Length limit = 200 pitches
+#opt mode = 2
+#Finish check_net_pin_list step Fix net pin list
+#Start generate extraction boxes.
+#
+#Extract using 30 x 30 Hboxes
+#3x2 initial hboxes
+#Use area based hbox pruning.
+#0/0 hboxes pruned.
+#Complete generating extraction boxes.
+#Start step Extraction
+#Extract 2 hboxes with 8 threads on machine with  3.15GHz 1024KB Cache 12CPU...
+#Process 0 special clock nets for rc extraction
+#Total 452 nets were built. 14 nodes added to break long wires. 0 net(s) have incomplete routes.
+#Run Statistics for Extraction:
+#   Cpu time = 00:00:00, elapsed time = 00:00:00 .
+#   Increased memory =     3.93 (MB), total memory =  1752.25 (MB), peak memory =  2167.15 (MB)
+#
+#Scale RC for track assignment: res 1.000000; cap 1.000000; clk res 1.000000; clk cap 1.000000, xcap 1.000000
+#Simplify RC tree: cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1745.06 (MB), peak = 2167.15 (MB)
+#RC Statistics: 2084 Res, 1165 Ground Cap, 0 XCap (Edge to Edge)
+#RC V/H edge ratio: 0.50, Avg V/H Edge Length: 1243.85 (1192), Avg L-Edge Length: 2362.04 (635)
+#Register nets and terms for rcdb /home/user1/Desktop/OpenFinRAM/build/tmp/innovus_20261204_194158/innovus_temp_839404_c7c2d97e-6777-46c0-8304-d9f3c8711eff_user1-EliteMini_user1_vM3S55/nr839404_2rG24i.rcdb.d
+#Finish registering nets and terms for rcdb.
+#Start writing RC data.
+#Finish writing RC data
+#Finish writing rcdb with 2701 nodes, 2249 edges, and 0 xcaps
+#14 inserted nodes are removed
+#Restored 0 tie nets, 0 tie snets, 0 partial nets
+#Remove Post Track Assignment Wire Spread
+Restoring parasitic data from file '/home/user1/Desktop/OpenFinRAM/build/tmp/innovus_20261204_194158/innovus_temp_839404_c7c2d97e-6777-46c0-8304-d9f3c8711eff_user1-EliteMini_user1_vM3S55/nr839404_2rG24i.rcdb.d' ...
+Reading RCDB with compressed RC data.
+Reading RCDB with compressed RC data.
+Begin read_parasitics... (cpu: 0:00:00.0 real: 0:00:00.0 mem: 5257.676M)
+Following multi-corner parasitics specified:
+	/home/user1/Desktop/OpenFinRAM/build/tmp/innovus_20261204_194158/innovus_temp_839404_c7c2d97e-6777-46c0-8304-d9f3c8711eff_user1-EliteMini_user1_vM3S55/nr839404_2rG24i.rcdb.d (rcdb)
+Reading RCDB with compressed RC data.
+		Cell ctrl_decode has rcdb /home/user1/Desktop/OpenFinRAM/build/tmp/innovus_20261204_194158/innovus_temp_839404_c7c2d97e-6777-46c0-8304-d9f3c8711eff_user1-EliteMini_user1_vM3S55/nr839404_2rG24i.rcdb.d specified
+Cell ctrl_decode, hinst 
+Reading RCDB with compressed RC data.
+Done read_parasitics... (cpu: 0:00:00.0 real: 0:00:00.0 mem: 5257.676M)
+#
+#Restore RCDB.
+#Remove Post Track Assignment Wire Spread
+#
+#Complete tQuantus RC extraction.
+#Cpu time = 00:00:07
+#Elapsed time = 00:00:07
+#Increased memory = 71.37 (MB)
+#Total memory = 1745.29 (MB)
+#Peak memory = 2167.15 (MB)
+#
+Un-suppress "**WARN ..." messages.
+#RC Extraction Completed...
+AAE_INFO: switching setDelayCal -siAware from false to true ...
+AAE_INFO: The setting is changed from false to true in setDelayCalMode -SIAware
+#Reporting timing...
+###############################################################
+#  Generated by:      Cadence Innovus 23.14-s088_1
+#  OS:                Linux x86_64(Host ID user1-EliteMini)
+#  Generated on:      Fri Dec  4 19:44:42 2026
+#  Design:            ctrl_decode
+#  Command:           routeDesign
+###############################################################
+#Normalized TNS: -0.157 -> -0.785, r2r -0.157 -> -0.785, unit 1000.000, clk period 0.200 (ns)
+#Stage 1: cpu time = 00:00:02, elapsed time = 00:00:01, memory = 2017.18 (MB), peak = 2167.15 (MB)
+#Library Standard Delay: 5.50ps
+#Slack threshold: 0.00ps
+#*** Analyzed 48 timing critical paths, and collected 38.
+#Stage 2: cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2017.19 (MB), peak = 2167.15 (MB)
+#Stage 3: cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2017.32 (MB), peak = 2167.15 (MB)
+Worst slack reported in the design = 0.163600 (late)
+
+*** writeDesignTiming (0:00:00.0) ***
+#Stage 4: cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2019.95 (MB), peak = 2167.15 (MB)
+Un-suppress "**WARN ..." messages.
+#Number of victim nets: 0
+#Number of aggressor nets: 0
+#Number of weak nets: 11
+#Number of critical nets: 11
+#	level 1 [ -14.6,   -4.6]: 9 nets
+#	level 2 [ -12.1,  -12.1]: 1 nets
+#	level 3 [ -14.6,  -14.6]: 1 nets
+#Total number of nets: 452
+#Total number of significant detoured timing critical nets is 0
+#Total number of selected detoured timing critical nets is 0
+#Setup timing driven post global route constraints on 11 nets
+#1 critical nets are selected for extra spacing.
+#WARNING (NRGR-7) There are too many nets (68.88%) with extra spacing. This may later cause serious detour problem.
+#Postfix stack gain threshold: Min=0.2 ps, 1-stack=11 ps
+#0 nets (0 um) assigned to layer M4
+#0 inserted nodes are removed
+#Restored 0 tie nets, 0 tie snets, 0 partial nets
+#WARNING (NRGR-7) There are too many nets (68.88%) with extra spacing. This may later cause serious detour problem.
+#
+#  Congestion Analysis: (blocked Gcells are excluded)
+#
+#                 OverCon          
+#                  #Gcell    %Gcell
+#     Layer           (1)   OverCon
+#  --------------------------------
+#  M2            0(0.00%)   (0.00%)
+#  M3            2(0.13%)   (0.13%)
+#  M4            0(0.00%)   (0.00%)
+#  M5            0(0.00%)   (0.00%)
+#  --------------------------------
+#     Total      2(0.03%)   (0.03%)
+#
+#  The worst congested Gcell overcon (routing demand over resource in number of tracks) = 1
+#  Overflow after GR: 0.00% H + 0.03% V
+#
+#Hotspot report including placement blocked areas
+[hotspot] +------------+---------------+---------------+-------------------------------------+
+[hotspot] |   layer    |  max hotspot  | total hotspot |            hotspot bbox             |
+[hotspot] +------------+---------------+---------------+-------------------------------------+
+[hotspot] |   M2(H)    |          0.00 |          0.00 |   (none)                            |
+[hotspot] |   M3(V)    |          0.00 |          0.00 |   (none)                            |
+[hotspot] |   M4(H)    |          0.00 |          0.00 |   (none)                            |
+[hotspot] |   M5(V)    |          0.00 |          0.00 |   (none)                            |
+[hotspot] +------------+---------------+---------------+-------------------------------------+
+[hotspot] |   worst    |          0.00 |          0.00 |                                     |
+[hotspot] +------------+---------------+---------------+-------------------------------------+
+[hotspot] | all layers |          0.00 |          0.00 |                                     |
+[hotspot] +------------+---------------+---------------+-------------------------------------+
+Local HotSpot Analysis (blockage included) (3d): normalized congestion max/total hotspot area = 0.00/0.00 (area is in unit of 4 std-cell row bins)
+#Max overcon = 1 tracks.
+#Total overcon = 0.03%.
+#Worst layer Gcell overcon rate = 0.13%.
+#
+#----------------------------------------------------
+# Summary of active signal nets routing constraints
+#+--------------------------+-----------+
+#| Prefer Extra Space       |         1 |
+#+--------------------------+-----------+
+#
+#----------------------------------------------------
+#Complete Global Routing.
+#Total number of nets with non-default rule or having extra spacing = 321
+#
+#  Routing Statistics
+#
+#---------------+-----------+-----+
+#  Layer        | Length(um)| Vias|
+#---------------+-----------+-----+
+#  Active ( 0H) |          0|    0|
+#  M1 ( 1V)     |          0| 1239|
+#  M2 ( 2H)     |        266| 1106|
+#  M3 ( 3V)     |        438|  846|
+#  M4 ( 4H)     |        996|   87|
+#  M5 ( 5V)     |         82|    0|
+#  M6 ( 6H)     |          0|    0|
+#  M7 ( 7V)     |          0|    0|
+#  M8 ( 8H)     |          0|    0|
+#  M9 ( 9V)     |          0|    0|
+#  Pad (10H)    |          0|    0|
+#---------------+-----------+-----+
+#  Total        |       1782| 3278|
+#---------------+-----------+-----+
+#
+# Total half perimeter of net bounding box: 5784 um.
+#Total number of involved regular nets 66
+#Maximum src to sink distance  25.0
+#Average of max src_to_sink distance  12.3
+#Average of ave src_to_sink distance  8.3
+#Total number of involved priority nets 320
+#Maximum src to sink distance for priority net 18.0
+#Average of max src_to_sink distance for priority net 4.3
+#Average of ave src_to_sink distance for priority net 4.0
+#cpu time = 00:00:01, elapsed time = 00:00:01, memory = 2014.59 (MB), peak = 2167.15 (MB)
+Current (total cpu=0:01:17, real=0:02:13, peak res=10399.0M, current mem=1813.3M)
+ctrl_decode
+Ending "Constraint file reading stats" (total cpu=0:00:00.1, real=0:00:01.0, peak res=1824.0M, current mem=1824.0M)
+Current (total cpu=0:01:17, real=0:02:14, peak res=10399.0M, current mem=1824.0M)
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1824.03 (MB), peak = 2167.15 (MB)
+#* Importing design timing data...
+#Number of victim nets: 0
+#Number of aggressor nets: 0
+#Number of weak nets: 11
+#Number of critical nets: 11
+#	level 1 [ -14.6,   -4.6]: 9 nets
+#	level 2 [ -12.1,  -12.1]: 1 nets
+#	level 3 [ -14.6,  -14.6]: 1 nets
+#Total number of nets: 452
+#
+#timing driven effort level: 3
+#Start Track Assignment With Timing Driven.
+#Done with 30 horizontal wires in 1 hboxes and 7 vertical wires in 2 hboxes.
+#Done with 3 horizontal wires in 1 hboxes and 0 vertical wires in 2 hboxes.
+#Done with 1 horizontal wires in 1 hboxes and 2 vertical wires in 2 hboxes.
+#
+#Track assignment summary:
+# layer   (wire length)   (overlap)     (long ovlp)	(with obs/pg/clk)  
+#------------------------------------------------------------------------
+# M2           206.68 	  0.02%  	  0.00% 	  0.00%
+# M3           286.58 	  0.06%  	  0.00% 	  0.06%
+# M4           640.42 	  0.49%  	  0.00% 	  0.48%
+# M5            82.84 	  0.00%  	  0.00% 	  0.00%
+#------------------------------------------------------------------------
+# All        1216.52  	  0.28% 	  0.00% 	  0.00%
+#Complete Track Assignment With Timing Driven.
+#Total number of nets with non-default rule or having extra spacing = 321
+#
+#  Routing Statistics
+#
+#---------------+-----------+-----+
+#  Layer        | Length(um)| Vias|
+#---------------+-----------+-----+
+#  Active ( 0H) |          0|    0|
+#  M1 ( 1V)     |          0| 1239|
+#  M2 ( 2H)     |        266| 1106|
+#  M3 ( 3V)     |        437|  846|
+#  M4 ( 4H)     |        996|   87|
+#  M5 ( 5V)     |         82|    0|
+#  M6 ( 6H)     |          0|    0|
+#  M7 ( 7V)     |          0|    0|
+#  M8 ( 8H)     |          0|    0|
+#  M9 ( 9V)     |          0|    0|
+#  Pad (10H)    |          0|    0|
+#---------------+-----------+-----+
+#  Total        |       1781| 3278|
+#---------------+-----------+-----+
+#
+# Total half perimeter of net bounding box: 5784 um.
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1824.27 (MB), peak = 2167.15 (MB)
+#
+#Routing data preparation, pin analysis, global routing and track assignment statistics:
+#Cpu time = 00:00:11
+#Elapsed time = 00:00:10
+#Increased memory = 167.59 (MB)
+#Total memory = 1824.34 (MB)
+#Peak memory = 2167.15 (MB)
+#Using multithreading with 8 threads.
+#Start reading timing information from file .timing_file_839404.tif.gz ...
+#Read in timing information for 298 ports, 442 instances from timing file .timing_file_839404.tif.gz.
+#
+#Start Detail Routing...
+#start initial detail routing ...
+#   number of violations = 22
+#
+#  By Layer and Type:
+#
+#---------+-------+-----+-------+-------+-----+-------+-------+-------+
+#  -      | MetSpc| Loop| CShort| WidTbl| Rect| OffGrd| Others| Totals|
+#---------+-------+-----+-------+-------+-----+-------+-------+-------+
+#  M1     |      0|    0|      0|      0|    0|      0|      0|      0|
+#  M2     |      1|    0|      0|      0|    0|      0|      2|      3|
+#  M3     |      0|    0|      0|      0|    0|      0|      0|      0|
+#  M4     |      0|    0|      2|      0|    0|      0|      0|      2|
+#  M5     |      3|    2|      0|      2|    4|      6|      0|     17|
+#  Totals |      4|    2|      2|      2|    4|      6|      2|     22|
+#---------+-------+-----+-------+-------+-----+-------+-------+-------+
+#
+#cpu time = 00:00:02, elapsed time = 00:00:00, memory = 1852.32 (MB), peak = 2167.15 (MB)
+#start 1st optimization iteration ...
+#   number of violations = 0
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1851.27 (MB), peak = 2167.15 (MB)
+#Complete Detail Routing.
+#Total number of nets with non-default rule or having extra spacing = 321
+#
+#  Routing Statistics
+#
+#---------------+-----------+-----+
+#  Layer        | Length(um)| Vias|
+#---------------+-----------+-----+
+#  Active ( 0H) |          0|    0|
+#  M1 ( 1V)     |          0| 1258|
+#  M2 ( 2H)     |        410| 1283|
+#  M3 ( 3V)     |        473|  785|
+#  M4 ( 4H)     |        856|   63|
+#  M5 ( 5V)     |         39|    0|
+#  M6 ( 6H)     |          0|    0|
+#  M7 ( 7V)     |          0|    0|
+#  M8 ( 8H)     |          0|    0|
+#  M9 ( 9V)     |          0|    0|
+#  Pad (10H)    |          0|    0|
+#---------------+-----------+-----+
+#  Total        |       1779| 3389|
+#---------------+-----------+-----+
+#
+# Total half perimeter of net bounding box: 5784 um.
+#Total number of DRC violations = 0
+#Cpu time = 00:00:02
+#Elapsed time = 00:00:01
+#Increased memory = 22.20 (MB)
+#Total memory = 1846.54 (MB)
+#Peak memory = 2167.15 (MB)
+#
+#Start Post Route via swapping...
+#65.94% of area are rerouted by ECO routing.
+#   number of violations = 0
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1847.39 (MB), peak = 2167.15 (MB)
+#CELL_VIEW ctrl_decode,init has no DRC violation.
+#Total number of DRC violations = 0
+#No via is swapped.
+#Post Route via swapping is done.
+#Total number of nets with non-default rule or having extra spacing = 321
+#
+#  Routing Statistics
+#
+#---------------+-----------+-----+
+#  Layer        | Length(um)| Vias|
+#---------------+-----------+-----+
+#  Active ( 0H) |          0|    0|
+#  M1 ( 1V)     |          0| 1258|
+#  M2 ( 2H)     |        410| 1283|
+#  M3 ( 3V)     |        473|  785|
+#  M4 ( 4H)     |        856|   63|
+#  M5 ( 5V)     |         39|    0|
+#  M6 ( 6H)     |          0|    0|
+#  M7 ( 7V)     |          0|    0|
+#  M8 ( 8H)     |          0|    0|
+#  M9 ( 9V)     |          0|    0|
+#  Pad (10H)    |          0|    0|
+#---------------+-----------+-----+
+#  Total        |       1779| 3389|
+#---------------+-----------+-----+
+#
+# Total half perimeter of net bounding box: 5784 um.
+#
+#Start Post Route wire spreading..
+#
+#Start DRC checking..
+#   number of violations = 0
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1848.26 (MB), peak = 2167.15 (MB)
+#CELL_VIEW ctrl_decode,init has no DRC violation.
+#Total number of DRC violations = 0
+#
+#Start data preparation for wire spreading...
+#
+#Data preparation is done on Fri Dec  4 19:44:44 2026
+#
+#
+#Start Post Route Wire Spread.
+#Done with 0 horizontal wires in 2 hboxes and 0 vertical wires in 4 hboxes.
+#Complete Post Route Wire Spread.
+#
+#Total number of nets with non-default rule or having extra spacing = 321
+#
+#  Routing Statistics
+#
+#---------------+-----------+-----+
+#  Layer        | Length(um)| Vias|
+#---------------+-----------+-----+
+#  Active ( 0H) |          0|    0|
+#  M1 ( 1V)     |          0| 1258|
+#  M2 ( 2H)     |        410| 1283|
+#  M3 ( 3V)     |        473|  785|
+#  M4 ( 4H)     |        856|   63|
+#  M5 ( 5V)     |         39|    0|
+#  M6 ( 6H)     |          0|    0|
+#  M7 ( 7V)     |          0|    0|
+#  M8 ( 8H)     |          0|    0|
+#  M9 ( 9V)     |          0|    0|
+#  Pad (10H)    |          0|    0|
+#---------------+-----------+-----+
+#  Total        |       1779| 3389|
+#---------------+-----------+-----+
+#
+# Total half perimeter of net bounding box: 5784 um.
+#
+#Start DRC checking..
+#   number of violations = 0
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1850.60 (MB), peak = 2167.15 (MB)
+#CELL_VIEW ctrl_decode,init has no DRC violation.
+#Total number of DRC violations = 0
+#   number of violations = 0
+#cpu time = 00:00:01, elapsed time = 00:00:00, memory = 1846.09 (MB), peak = 2167.15 (MB)
+#CELL_VIEW ctrl_decode,init has no DRC violation.
+#Total number of DRC violations = 0
+#Post Route wire spread is done.
+#Total number of nets with non-default rule or having extra spacing = 321
+#
+#  Routing Statistics
+#
+#---------------+-----------+-----+
+#  Layer        | Length(um)| Vias|
+#---------------+-----------+-----+
+#  Active ( 0H) |          0|    0|
+#  M1 ( 1V)     |          0| 1258|
+#  M2 ( 2H)     |        410| 1283|
+#  M3 ( 3V)     |        473|  785|
+#  M4 ( 4H)     |        856|   63|
+#  M5 ( 5V)     |         39|    0|
+#  M6 ( 6H)     |          0|    0|
+#  M7 ( 7V)     |          0|    0|
+#  M8 ( 8H)     |          0|    0|
+#  M9 ( 9V)     |          0|    0|
+#  Pad (10H)    |          0|    0|
+#---------------+-----------+-----+
+#  Total        |       1779| 3389|
+#---------------+-----------+-----+
+#
+# Total half perimeter of net bounding box: 5784 um.
+#detailRoute Statistics:
+#Cpu time = 00:00:03
+#Elapsed time = 00:00:01
+#Increased memory = 21.80 (MB)
+#Total memory = 1846.14 (MB)
+#Peak memory = 2167.15 (MB)
+#
+#globalDetailRoute statistics:
+#Cpu time = 00:00:15
+#Elapsed time = 00:00:12
+#Increased memory = 198.59 (MB)
+#Total memory = 1831.32 (MB)
+#Peak memory = 2167.15 (MB)
+#Number of warnings = 6
+#Total number of warnings = 12
+#Number of fails = 0
+#Total number of fails = 0
+#Complete globalDetailRoute on Fri Dec  4 19:44:45 2026
+#
+% End globalDetailRoute (date=12/04 19:44:45, total cpu=0:00:14.7, real=0:00:12.0, peak res=1824.0M, current mem=1821.6M)
+#Default setup view is reset to typical_view.
+#Default setup view is reset to typical_view.
+AAE_INFO: Post Route call back at the end of routeDesign
+#routeDesign: cpu time = 00:00:16, elapsed time = 00:00:13, memory = 1814.58 (MB), peak = 2167.15 (MB)
+#
+#  Scalability Statistics
+#
+#----------------------------+---------+-------------+------------+
+#  routeDesign               | cpu time| elapsed time| scalability|
+#----------------------------+---------+-------------+------------+
+#  Pre Callback              | 00:00:00|     00:00:00|         1.0|
+#  Post Callback             | 00:00:00|     00:00:00|         1.0|
+#  Timing Data Generation    | 00:00:10|     00:00:10|         1.1|
+#  DB Import                 | 00:00:00|     00:00:00|         1.0|
+#  DB Export                 | 00:00:00|     00:00:00|         1.0|
+#  Cell Pin Access           | 00:00:00|     00:00:00|         1.0|
+#  Instance Pin Access       | 00:00:00|     00:00:00|         1.0|
+#  Data Preparation          | 00:00:00|     00:00:00|         1.0|
+#  Global Routing            | 00:00:00|     00:00:00|         1.0|
+#  Track Assignment          | 00:00:00|     00:00:00|         1.0|
+#  Detail Routing            | 00:00:03|     00:00:01|         1.0|
+#  Post Route Via Swapping   | 00:00:00|     00:00:00|         1.0|
+#  Post Route Wire Spreading | 00:00:01|     00:00:00|         1.0|
+#  Entire Command            | 00:00:16|     00:00:13|         1.3|
+#----------------------------+---------+-------------+------------+
+#
+
+*** Summary of all messages that are not suppressed in this session:
+Severity  ID               Count  Summary                                  
+WARNING   IMPEXT-7040         18  A %s wire, passing through or close to l...
+WARNING   IMPEXT-3530          1  The process node is not set. Use the com...
+WARNING   NRAG-44              1  Track pitch is too small compared with l...
+WARNING   NRGR-7               3  There are too many nets (%.2f%%) with ex...
+WARNING   NRIG-1303            1  The congestion map does not match the GC...
+WARNING   NRIF-38              1  Option %s%s is not a Boolean option.     
+WARNING   TCLCMD-1403          1  '%s'                                     
+*** Message Summary: 26 warning(s), 0 error(s)
+
+#% End routeDesign (date=12/04 19:44:45, total cpu=0:00:16.4, real=0:00:13.0, peak res=1824.0M, current mem=1814.6M)
+**WARN: (IMPSP-5217):	addFiller command is running on a postRoute database. It is recommended to be followed by ecoRoute -target command to make the DRC clean.
+Type 'man IMPSP-5217' for more detail.
+**Info: (IMPSP-2055): Transparent Filler Flow is OFF !
+
+INFO: No filler could be restored
+*INFO: Adding fillers to top-module.
+*INFO:   Added 1165 filler insts (cell DECAPx10_ASAP7_75t_R / prefix FILLER_DECAP_).
+*INFO: Total 1165 filler insts added - prefix FILLER_DECAP_ (CPU: 0:00:00.1).
+For 1165 new insts, *INFO: Filler mode add_fillers_with_drc is default true to avoid gaps, which may add fillers with violations. Please check the violations for FILLER_incr* fillers and fix them before routeDesign. Set it to false can avoid the violation but may leave gaps.
+*INFO: Second pass addFiller without DRC checking.
+*INFO: Adding fillers to top-module.
+*INFO:   Added 0 filler inst of any cell-type.
+**WARN: (IMPSP-5217):	addFiller command is running on a postRoute database. It is recommended to be followed by ecoRoute -target command to make the DRC clean.
+Type 'man IMPSP-5217' for more detail.
+**Info: (IMPSP-2055): Transparent Filler Flow is OFF !
+
+INFO: No filler could be restored
+*INFO: Adding fillers to top-module.
+*INFO:   Added 114 filler insts (cell DECAPx6_ASAP7_75t_R / prefix FILLER_DECAP_).
+*INFO: Total 114 filler insts added - prefix FILLER_DECAP_ (CPU: 0:00:00.0).
+For 114 new insts, *INFO: Filler mode add_fillers_with_drc is default true to avoid gaps, which may add fillers with violations. Please check the violations for FILLER_incr* fillers and fix them before routeDesign. Set it to false can avoid the violation but may leave gaps.
+*INFO: Second pass addFiller without DRC checking.
+*INFO: Adding fillers to top-module.
+*INFO:   Added 0 filler inst of any cell-type.
+**WARN: (IMPSP-5217):	addFiller command is running on a postRoute database. It is recommended to be followed by ecoRoute -target command to make the DRC clean.
+Type 'man IMPSP-5217' for more detail.
+**Info: (IMPSP-2055): Transparent Filler Flow is OFF !
+
+INFO: No filler could be restored
+*INFO: Adding fillers to top-module.
+*INFO:   Added 49 filler insts (cell DECAPx4_ASAP7_75t_R / prefix FILLER_DECAP_).
+*INFO: Total 49 filler insts added - prefix FILLER_DECAP_ (CPU: 0:00:00.0).
+For 49 new insts, *INFO: Filler mode add_fillers_with_drc is default true to avoid gaps, which may add fillers with violations. Please check the violations for FILLER_incr* fillers and fix them before routeDesign. Set it to false can avoid the violation but may leave gaps.
+*INFO: Second pass addFiller without DRC checking.
+*INFO: Adding fillers to top-module.
+*INFO:   Added 0 filler inst of any cell-type.
+**WARN: (IMPSP-5217):	addFiller command is running on a postRoute database. It is recommended to be followed by ecoRoute -target command to make the DRC clean.
+Type 'man IMPSP-5217' for more detail.
+**Info: (IMPSP-2055): Transparent Filler Flow is OFF !
+
+INFO: No filler could be restored
+*INFO: Adding fillers to top-module.
+*INFO:   Added 704 filler insts (cell TAPCELL_ASAP7_75t_R / prefix FILLER_TAP_).
+*INFO: Total 704 filler insts added - prefix FILLER_TAP_ (CPU: 0:00:00.0).
+For 704 new insts, *INFO: Filler mode add_fillers_with_drc is default true to avoid gaps, which may add fillers with violations. Please check the violations for FILLER_incr* fillers and fix them before routeDesign. Set it to false can avoid the violation but may leave gaps.
+*INFO: Second pass addFiller without DRC checking.
+*INFO: Adding fillers to top-module.
+*INFO:   Added 0 filler inst of any cell-type.
+**WARN: (IMPSP-5217):	addFiller command is running on a postRoute database. It is recommended to be followed by ecoRoute -target command to make the DRC clean.
+Type 'man IMPSP-5217' for more detail.
+**Info: (IMPSP-2055): Transparent Filler Flow is OFF !
+
+INFO: No filler could be restored
+*INFO: Adding fillers to top-module.
+*INFO:   Added 187 filler insts (cell FILLER_ASAP7_75t_R / prefix FILLER_).
+*INFO:   Added 198 filler insts (cell FILLERxp5_ASAP7_75t_R / prefix FILLER_).
+*INFO: Total 385 filler insts added - prefix FILLER_ (CPU: 0:00:00.0).
+For 385 new insts, Merge file: /home/user1/Desktop/OpenFinRAM/build/tech/gds/asap7sc7p5t_28_R_220121a.gds has version number: 5
+Parse flat map file '/home/user1/Desktop/OpenFinRAM/build/tech/TechLib/asap7_fromAPR.layermap'
+Writing GDSII file ...
+	****** db unit per micron = 1000 ******
+	****** output gds2 file unit per micron = 4000 ******
+	****** unit scaling factor = 4 ******
+Output for instance
+Output for bump
+Output for physical terminals
+Output for logical terminals
+Output for regular nets
+Output for special nets and metal fills
+Convert 0 swires and 0 svias from compressed groups
+Output for via structure generation total number 10
+Statistics for GDS generated (version 5)
+----------------------------------------
+Stream Out Layer Mapping Information:
+GDS Layer Number          GDS Layer Name
+----------------------------------------
+    101                             COMP
+    235                          DIEAREA
+    95                                V9
+    90                                M9
+    85                                V8
+    80                                M8
+    75                                V7
+    70                                M7
+    65                                V6
+    60                                M6
+    30                                M3
+    20                                M2
+    18                                V0
+    25                                V2
+    50                                M5
+    19                                M1
+    35                                V3
+    40                                M4
+    21                                V1
+    55                                V5
+    45                                V4
+    95                               Pad
+
+
+Stream Out Information Processed for GDS version 5:
+Units: 4000 DBU
+
+Object                             Count
+----------------------------------------
+Instances                           2971
+
+Ports/Pins                           300
+    metal layer M3                   282
+    metal layer M5                    18
+
+Nets                                3069
+    metal layer M2                  1384
+    metal layer M3                  1144
+    metal layer M4                   516
+    metal layer M5                    25
+
+    Via Instances                   3389
+
+Special Nets                          68
+    metal layer M1                    57
+    metal layer M3                    11
+
+    Via Instances                    626
+
+Metal Fills                            0
+
+    Via Instances                      0
+
+Metal FillOPCs                         0
+
+    Via Instances                      0
+
+Metal FillDRCs                         0
+
+    Via Instances                      0
+
+Text                                 302
+    metal layer M3                   284
+    metal layer M5                    18
+
+
+Blockages                              0
+
+
+Custom Text                            0
+
+
+Custom Box                             0
+
+Trim Metal                             0
+
+Scanning GDS file /home/user1/Desktop/OpenFinRAM/build/tech/gds/asap7sc7p5t_28_R_220121a.gds to register cell name ......
+Merging GDS file /home/user1/Desktop/OpenFinRAM/build/tech/gds/asap7sc7p5t_28_R_220121a.gds ......
+	****** Merge file: /home/user1/Desktop/OpenFinRAM/build/tech/gds/asap7sc7p5t_28_R_220121a.gds has version number: 5.
+	****** Merge file: /home/user1/Desktop/OpenFinRAM/build/tech/gds/asap7sc7p5t_28_R_220121a.gds has units: 4000 per micron.
+	****** unit scaling factor = 1 ******
+######Streamout is finished!
+Writing Netlist "netlist_for_lvs.v" ...
+Pwr name (VDD).
+Gnd name (VSS).
+1 Pwr names and 1 Gnd names.
+
+*** Memory Usage v#2 (Current mem = 4623.828M, initial mem = 839.699M) ***
+*** Message Summary: 213 warning(s), 4 error(s)
+
+--- Ending "Innovus" (totcpu=0:01:21, real=0:02:15, mem=4623.8M) ---
+

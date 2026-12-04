@@ -1,0 +1,165 @@
+//  Calibre v2025.2_38.18    Mon Jun 2 16:41:43 PDT 2025
+//  Calibre Utility Library   v0-10_13-2017-1    Wed Dec 11 07:38:03 PST 2024
+//  Litho Libraries v2025.2_38.18  Mon Jun 2 16:41:43 PDT 2025
+//
+//                   Copyright Siemens 1996-2025
+//                       All Rights Reserved.
+//   THIS WORK CONTAINS TRADE SECRET AND PROPRIETARY INFORMATION
+//      WHICH IS THE PROPERTY OF MENTOR GRAPHICS CORPORATION
+//        OR ITS LICENSORS AND IS SUBJECT TO LICENSE TERMS.
+//
+//  The registered trademark Linux is used pursuant to a sublicense from LMI, the
+//  exclusive licensee of Linus Torvalds, owner of the mark on a world-wide basis.
+//
+//  Mentor Graphics software executing under x86-64 Linux
+//
+//  Running on Linux user1-EliteMini (127.0.1.1) 7.0.0-44-generic #44-Ubuntu SMP PREEMPT_DYNAMIC Fri Nov  6 02:38:04 UTC 2026 x86_64 glibc 2.43/NPTL 2.43
+//  OS: Ubuntu 26.04.1 LTS[7.0.0-44-generic]
+//
+//  Entries in /proc/meminfo:
+//
+//  MemTotal:       13556620 kB
+//  MemFree:        10379700 kB
+//  MemAvailable:   11566592 kB
+//  Buffers:           24440 kB
+//  Cached:          1286144 kB
+//  SwapCached:       169164 kB
+//  Active:          1361160 kB
+//  Inactive:         579768 kB
+//  Active(anon):     479156 kB
+//  Inactive(anon):   153224 kB
+//  Active(file):     882004 kB
+//  Inactive(file):   426544 kB
+//  Unevictable:         172 kB
+//  Mlocked:             172 kB
+//  SwapTotal:      62499836 kB
+//  SwapFree:       53294072 kB
+//  Zswap:                 0 kB
+//  Zswapped:              0 kB
+//  Dirty:             12076 kB
+//  Writeback:             0 kB
+//  AnonPages:        610836 kB
+//  Mapped:           316408 kB
+//  Shmem:              2068 kB
+//  KReclaimable:     209900 kB
+//  Slab:             497520 kB
+//  SReclaimable:     209900 kB
+//  SUnreclaim:       287620 kB
+//  KernelStack:       22600 kB
+//  PageTables:        79608 kB
+//  SecPageTables:      3692 kB
+//  NFS_Unstable:          0 kB
+//  Bounce:                0 kB
+//  WritebackTmp:          0 kB
+//  CommitLimit:    69278144 kB
+//  Committed_AS:   24285372 kB
+//  VmallocTotal:   34359738367 kB
+//  VmallocUsed:      157004 kB
+//  VmallocChunk:          0 kB
+//  Percpu:            18336 kB
+//  HardwareCorrupted:     0 kB
+//  AnonHugePages:         0 kB
+//  ShmemHugePages:        0 kB
+//  ShmemPmdMapped:        0 kB
+//  FileHugePages:     92160 kB
+//  FilePmdMapped:      4096 kB
+//  CmaTotal:              0 kB
+//  CmaFree:         2423908 kB
+//  Unaccepted:            0 kB
+//  Balloon:               0 kB
+//  GPUActive:       1964808 kB
+//  GPUReclaim:            0 kB
+//  HugePages_Total:       0
+//  HugePages_Free:        0
+//  HugePages_Rsvd:        0
+//  HugePages_Surp:        0
+//  Hugepagesize:       2048 kB
+//  Hugetlb:               0 kB
+//  DirectMap4k:     3429892 kB
+//  DirectMap2M:     9977856 kB
+//  DirectMap1G:     2097152 kB
+//
+//  User limits:
+//
+//  Data size: unlimited
+//  RSS: unlimited
+//  Stack size: 8192 kB
+//  Max user processes: 42600
+//  VM: unlimited
+//  Current active profile: Unknown
+//  net.netfilter.nf_conntrack_max: 262144
+//  vm.max_map_count: 1048576
+//  vm.overcommit_memory: 0
+//  kernel.pid_max: 4194304
+//
+WARNING: Please increase descriptors limit for best performance (1024)
+//
+//  Processor AMD Ryzen 5 7545U [251200] (4th generation)
+//  CPU Info: Cores = 6, SMT enabled with 6 additional virtual processors, affinity = (12/12/12)
+//  Max file descriptors: 1024
+//  64 bit virtual addressing enabled
+//  Running aok_cal_2025.2_38.18/pkgs/icv/pvt/calibre -lvs -flatten -nowait ./_run_control.svrf
+//  Process ID: 2254636
+//
+//  Starting time: Thu Dec  3 19:34:43 2026
+//
+
+--- CALIBRE_* ENVIRONMENT VARIABLES:
+
+CALIBRE_ATOMIC_LVHEAP='0'
+CALIBRE_CMD_LINE='/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/icv/pvt/calibre  -lvs -flatten -nowait ./_run_control.svrf'
+CALIBRE_HOME='/Mentor/Calibre/aok_cal_2025.2_38.18'
+CALIBRE_INITIAL_CMD_LINE='/Mentor/Calibre/aok_cal_2025.2_38.18/bin/calibre -lvs -flatten -nowait ./_run_control.svrf'
+CALIBRE_READDB_LD_LIBRARY_PATH='/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/icv/julia/1.5/lib/julia:/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/icv/julia/1.5/lib:/Mentor/Calibre/aok_cal_2025.2_38.18/shared/pkgs/icv/tools/calibre_client/lib/64:/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/calibre_base/lib64:/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/icv_lib/lib64:/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/icv_qt5_comp/plugins:/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/icv_oa/22.41p004/lib/linux_rhel68_gcc44x_64/opt:/lib:/lib32:/usr/lib:/usr/lib32:/usr/local/lib'
+CALIBRE_SKIP_OS_CHECKS=''
+//  Running on 1 CPU (pending licensing) 
+//
+//
+
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+-----          STANDARD VERIFICATION RULE FILE COMPILATION MODULE          -----
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+
+--- RULE FILE = ./_run_control.svrf
+
+LAYOUT PATH "/home/user1/Desktop/OpenFinRAM/build/results/sram_x128x20x1_20261203_193204/sram_x128x20x1.gds"
+LAYOUT SYSTEM GDSII
+LAYOUT PRIMARY "sram_x128x20x1"
+
+SOURCE PATH "/home/user1/Desktop/OpenFinRAM/build/results/sram_x128x20x1_20261203_193204/sram_x128x20x1.sp"
+SOURCE SYSTEM SPICE
+SOURCE PRIMARY "sram_x128x20x1"
+
+MASK SVDB DIRECTORY "svdb" QUERY
+
+LVS REPORT "sram_x128x20x1.lvs.report"
+
+LVS POWER NAME "vdd!" "VDD!" "vdd" "VDD"
+LVS GROUND NAME "VSS" "VSS!" "GND" "GND!"
+
+LVS REPORT MAXIMUM ALL
+
+LVS EXECUTE ERC YES
+
+ERC RESULTS DATABASE "sram_x128x20x1.erc.results"
+ERC CELL NAME YES CELL SPACE XFORM
+
+ERC SUMMARY REPORT "sram_x128x20x1.erc.summary" HIER
+
+DRC ICSTATION YES
+
+INCLUDE /home/user1/Desktop/OpenFinRAM/build/tech/calibre/ruledirs/lvs/lvsRules_calibre_asap7.rul
+
+
+--- STANDARD VERIFICATION RULE FILE COMPILATION MODULE COMPLETED.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3
+
+--- VARIABLES:
+    delta 0
+    nfin_delta 0
+
+--- DEFINES:
+
+ERROR: Can not open source netlist file /home/user1/Desktop/OpenFinRAM/build/results/sram_x128x20x1_20261203_193204/sram_x128x20x1.sp for input.
+
