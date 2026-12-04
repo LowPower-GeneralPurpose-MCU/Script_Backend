@@ -55,13 +55,28 @@ fi
     echo "== $f"; grep -E '[*][*]ERROR|^Error|ERROR ' "$f" | sort | uniq -c | sort -rn | head -60
   done
 } > "$OUT/errors.txt" 2>/dev/null
-LVS=$(ls -dt "$BUILD"/tmp/lvs_* 2>/dev/null | head -1)
-if [ -n "$LVS" ]; then
-  mkdir -p "$OUT/lvs"
-  for f in "$LVS"/log_lvs.txt "$LVS"/*.report "$LVS"/*.rep "$LVS"/_run_control.svrf; do
-    [ -f "$f" ] && copy_cut "$f" "$OUT/lvs/$(basename "$f")"
+# LVS: moi lan ./OpenFinRAM tao 1 thu muc tmp/lvs_<ts> (moi cau hinh 1 cai) ->
+# gom 4 thu muc moi nhat vao lvs/<ten>/.  Calibre ghi <cell>.lvs.report,
+# <cell>.erc.summary, log_lvs.txt; _run_control.svrf cho biet SOURCE PATH
+# (file SPICE co ton tai khong -> ghi vao source_check.txt).
+for LVS in $(ls -dt "$BUILD"/tmp/lvs_* 2>/dev/null | head -4); do
+  D="$OUT/lvs/$(basename "$LVS")"; mkdir -p "$D"
+  for f in "$LVS"/log_lvs.txt "$LVS"/*.report "$LVS"/*.rep "$LVS"/*.summary "$LVS"/*.sum "$LVS"/_run_control.svrf; do
+    [ -f "$f" ] && copy_cut "$f" "$D/$(basename "$f")"
   done
-fi
+  ls -la "$LVS" > "$D/ls.txt"
+  {
+    for k in "LAYOUT PATH" "SOURCE PATH"; do
+      p=$(grep -E "^$k" "$LVS/_run_control.svrf" 2>/dev/null | sed -E 's/^[A-Z ]+"([^"]*)".*/\1/')
+      [ -z "$p" ] && continue
+      case "$p" in /*) ap="$p" ;; *) ap="$LVS/$p" ;; esac
+      if [ -f "$ap" ]; then echo "$k OK   $(ls -la "$ap")"; else echo "$k MISSING $p"; fi
+    done
+    grep -E '^INCLUDE' "$LVS/_run_control.svrf" 2>/dev/null | while read -r _ inc; do
+      [ -f "$inc" ] && echo "INCLUDE OK   $inc" || echo "INCLUDE MISSING $inc"
+    done
+  } > "$D/source_check.txt"
+done
 for f in "$BUILD"/v2lvs.log "$INV"/v2lvs.log; do
   [ -f "$f" ] && copy_cut "$f" "$OUT/innovus/v2lvs.$(basename "$(dirname "$f")").log"
 done
