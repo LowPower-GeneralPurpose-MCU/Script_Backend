@@ -1,0 +1,19 @@
+PASS
+che do   : func
+udp_init : q = 1'b0 o moi flop/latch (run_func/udp_init.v) (-)
+netlist  : /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/outputs/top_soc_pnr.v (2026-12-04 02:24)
+sdf      : /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/outputs/top_soc_pnr_ss.sdf (2026-12-04 02:23)
+flash    : /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/netsim/tb/netsim_flash.hex (2026-12-07 14:39)
+ket qua  : PASS t=31599000 UART "NETSIM OK" qua boot ROM -> flash -> SRAM, flash doc 10 lan
+UART     : 10 byte nhan tren PA0
+flash    : 10 lenh doc da log @000000 @000010 @000020 @000030 @000070 @000040 @000050 @000080 ...
+SDF      : Annotation completed with 0 Errors and 8514 Warnings; SDF statistics:
+timing   : tat (-notimingchecks)
+canh bao SDF (run_func/sdf.log, top 10):
+    *W,SDFNEP     500
+    *W,SDFNDP     222
+    (model SRAM tb/models chi co IOPATH clk->Q -> canh bao TIMINGCHECK o 84 instance SRAM la binh thuong;
+     SDFNSB con xuat hien nghia la dang dung model SRAM khong co specify)
+canh bao log (top 10): *W,CUVWSI=1000, *W,SDFNEP=500, *W,SDFNDP=222, *W,DLCPTH=165, *W,MXWARN=2, *W,CUVWSP=1, *W,LIBNOU=1, *W,NTCNTX=1
+LUU Y: NS_UDP_INIT=0 - flop/latch khong reset duoc gan gia tri dau, KHONG phai
+       netsim that.  Phai PASS ca NS_UDP_INIT=0 lan 1 moi ket luan X chi la bi quan cua cong.
