@@ -44,7 +44,22 @@ export VAR_M4_YOFFSET VAR_M5_XOFFSET VAR_M6_YOFFSET VAR_M7_XOFFSET
 
 # clean_drc / clean_lvs KHONG khai .PHONY: make bo qua pattern rule clean_%
 # cho target .PHONY.
-.PHONY: setup drc drc_lic lvs all clean gdscheck
+.PHONY: setup drc drc_lic lvs all clean gdscheck view
+
+# Mo GDS trong Calibre DESIGNrev (Verification > Start RVE > LVS > run_lvs/svdb).
+# calibredrv la script bash nhung /bin/sh la dash -> goi qua bash.  calibrewb
+# can libtiff.so.5, Ubuntu chi co .so.6 -> symlink trong ~/calibre_libs (khong
+# can sudo, chi anh huong tien trinh nay).
+CALIBREDRV ?= $(shell command -v calibredrv 2>/dev/null)
+view:
+	@test -n "$(CALIBREDRV)" || { echo "khong thay calibredrv trong PATH - dat CALIBREDRV=..."; exit 1; }
+	@mkdir -p $(HOME)/calibre_libs
+	@if ! ldconfig -p | grep -q 'libtiff.so.5 '; then \
+	    t=$$(ls /usr/lib/x86_64-linux-gnu/libtiff.so.6* 2>/dev/null | head -1); \
+	    if [ -n "$$t" ]; then ln -sf $$t $(HOME)/calibre_libs/libtiff.so.5; echo "libtiff.so.5 -> $$t"; \
+	    else echo "khong thay libtiff.so.6 - DESIGNrev co the khong mo duoc"; fi; fi
+	cd $(if $(wildcard run_lvs),run_lvs,.) && \
+	LD_LIBRARY_PATH=$(HOME)/calibre_libs:$$LD_LIBRARY_PATH bash $(CALIBREDRV) $(abspath $(GDS_TOP)) &
 
 # Trung ten std cell giua GDS macro OpenFinRAM va GDS thu vien (LVS 2026-12-07:
 # 86 std cell INCORRECT, VSS nhap VDD).  Chi doc file, vai phut voi top 680 MB.
