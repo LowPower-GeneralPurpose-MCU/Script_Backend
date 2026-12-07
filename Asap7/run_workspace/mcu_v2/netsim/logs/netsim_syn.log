@@ -1,4 +1,4 @@
-TOOL:	xrun(64)	24.09-s006: Started on Dec 07, 2026 at 14:40:28 JST
+TOOL:	xrun(64)	24.09-s006: Started on Dec 07, 2026 at 15:07:06 JST
 xrun(64): 24.09-s006: (c) Copyright 1995-2025 Cadence Design Systems, Inc.
 DEFINE std       ./STD
 |
@@ -270,6 +270,35 @@ xmvlog: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,14): cds.lib In
 DEFINE cds_amsfunctions ./CDS_AMSFUNCTIONS
 |
 xmvlog: *W,DLCPTH (/Cadence/XCELIUM/tools/inca/files/cdsvhdl.lib,15): cds.lib Invalid path '/Cadence/XCELIUM/tools/inca/files/CDS_AMSFUNCTIONS' (cds.lib command ignored).
+file: udp_init.v
+	primitive worklib.altos_latch:v
+		errors: 0, warnings: 0
+	primitive worklib.altos_dff_err:v
+		errors: 0, warnings: 0
+	primitive worklib.altos_dff:v
+		errors: 0, warnings: 0
+	primitive worklib.altos_dff_r_err:v
+		errors: 0, warnings: 0
+	primitive worklib.altos_dff_r:v
+		errors: 0, warnings: 0
+	primitive worklib.altos_dff_s_err:v
+		errors: 0, warnings: 0
+	primitive worklib.altos_dff_s:v
+		errors: 0, warnings: 0
+	primitive worklib.altos_dff_sr_err:v
+		errors: 0, warnings: 0
+	primitive worklib.altos_dff_sr_0:v
+		errors: 0, warnings: 0
+	primitive worklib.altos_dff_sr_1:v
+		errors: 0, warnings: 0
+	primitive worklib.altos_latch_r:v
+		errors: 0, warnings: 0
+	primitive worklib.altos_latch_s:v
+		errors: 0, warnings: 0
+	primitive worklib.altos_latch_sr_0:v
+		errors: 0, warnings: 0
+	primitive worklib.altos_latch_sr_1:v
+		errors: 0, warnings: 0
 file: /home/user1/Desktop/asap7/asap7sc7p5t_28/Verilog/asap7sc7p5t_AO_RVT_TT_201020.v
 	module worklib.A2O1A1Ixp33_ASAP7_75t_R:v
 		errors: 0, warnings: 0
@@ -354,34 +383,6 @@ file: /home/user1/Desktop/asap7/asap7sc7p5t_28/Verilog/asap7sc7p5t_AO_RVT_TT_201
 	module worklib.AOI333xp33_ASAP7_75t_R:v
 		errors: 0, warnings: 0
 	module worklib.AOI33xp33_ASAP7_75t_R:v
-		errors: 0, warnings: 0
-	primitive worklib.altos_latch:v
-		errors: 0, warnings: 0
-	primitive worklib.altos_dff_err:v
-		errors: 0, warnings: 0
-	primitive worklib.altos_dff:v
-		errors: 0, warnings: 0
-	primitive worklib.altos_dff_r_err:v
-		errors: 0, warnings: 0
-	primitive worklib.altos_dff_r:v
-		errors: 0, warnings: 0
-	primitive worklib.altos_dff_s_err:v
-		errors: 0, warnings: 0
-	primitive worklib.altos_dff_s:v
-		errors: 0, warnings: 0
-	primitive worklib.altos_dff_sr_err:v
-		errors: 0, warnings: 0
-	primitive worklib.altos_dff_sr_0:v
-		errors: 0, warnings: 0
-	primitive worklib.altos_dff_sr_1:v
-		errors: 0, warnings: 0
-	primitive worklib.altos_latch_r:v
-		errors: 0, warnings: 0
-	primitive worklib.altos_latch_s:v
-		errors: 0, warnings: 0
-	primitive worklib.altos_latch_sr_0:v
-		errors: 0, warnings: 0
-	primitive worklib.altos_latch_sr_1:v
 		errors: 0, warnings: 0
 file: /home/user1/Desktop/asap7/asap7sc7p5t_28/Verilog/asap7sc7p5t_INVBUF_RVT_TT_201020.v
 	module worklib.BUFx10_ASAP7_75t_R:v
@@ -9509,8 +9510,8 @@ xcelium> run
 [FLASH] nap flash.hex: header 4255434d
 [NETSIM] timeout 400 us
 [NETSIM] t=100000 nha rst_n / trst_n
-[NETSIM][RESULT] FAIL: PA0 (UART0_TX) = x (t=434000, UART 0/10 byte, flash doc 0 lan)
-Simulation complete via $finish(1) at time 434 NS + 1
+[NETSIM][RESULT] FAIL: PA0 (UART0_TX) = x (t=494000, UART 0/10 byte, flash doc 0 lan)
+Simulation complete via $finish(1) at time 494 NS + 1
 ../tb/tb_netsim.sv:140         $finish;
 xcelium> exit
-TOOL:	xrun(64)	24.09-s006: Exiting on Dec 07, 2026 at 14:40:44 JST  (total: 00:00:16)
+TOOL:	xrun(64)	24.09-s006: Exiting on Dec 07, 2026 at 15:07:24 JST  (total: 00:00:18)
