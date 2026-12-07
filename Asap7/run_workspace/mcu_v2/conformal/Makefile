@@ -19,6 +19,7 @@ REVISED ?= ../innovus/outputs/top_soc_pnr.v
 VERDICT := reports/lec_verdict.txt
 RTL_DOFILE  ?= ../genus/outputs/genus_mapping_hints.do
 RTL_VERDICT := reports/lec_rtl_verdict.txt
+RTL_THREADS ?= 1
 
 export LEC_GOLDEN  := $(abspath $(GOLDEN))
 export LEC_REVISED := $(abspath $(REVISED))
@@ -48,11 +49,16 @@ rtl: $(RTL_DOFILE)
 	@# lec <defunct>.  Bo no; LEC_RTL_CVI=1 giu lai.
 	@# set_parallel_option / set_compare_options -threads cua dofile Genus: compare
 	@# tach 4 tien trinh con, ca 4 chet ngay (<defunct>), cha cho mai (run 2026-12-07,
-	@# CPU dung o 290 s trong 27 phut).  conformal.tcl (make all) khong goi lenh nay
-	@# nen khong bi.  Bo ca hai -> compare chay trong mot tien trinh.
+	@# CPU dung o 290 s trong 27 phut).  Xoa hai lenh (ban truoc) chua du: run
+	@# 2026-12-07 21:02 van tach con o analyze_datapath (riscv_pipeline, 8 datapath
+	@# module), con chet sau 13 s, cha cho > 1 gio.  Nay ep -threads $(RTL_THREADS)
+	@# (mac dinh 1) tren ca hai lenh, va them set_parallel_option neu dofile khong co.
 	sed -E -e '$(if $(LEC_RTL_CVI),s/^$$//,s/^([[:space:]]*)check_verification_information[[:space:]]*$$/\1puts "make rtl: bo check_verification_information"/)' \
-	    -e 's/^([[:space:]]*)(set_parallel_option|set_compare_options)([[:space:]].*)?$$/\1puts "make rtl: bo \2"/' \
+	    -e '/^[[:space:]]*(set_parallel_option|set_compare_options)([[:space:]]|$$)/{/-threads/!s/$$/ -threads $(RTL_THREADS)/;s/-threads[[:space:]]+[0-9,]+/-threads $(RTL_THREADS)/g;}' \
 	    $(RTL_DOFILE) > run_rtl/lec_rtl.do
+	grep -qE '^[[:space:]]*set_parallel_option([[:space:]]|$$)' run_rtl/lec_rtl.do || \
+	    sed -i '1i set_parallel_option -threads $(RTL_THREADS)' run_rtl/lec_rtl.do
+	@echo "make rtl: cac dong -threads trong run_rtl/lec_rtl.do:"; grep -nE -- '-threads' run_rtl/lec_rtl.do
 	-cd run_rtl && $(LEC) -xl -NOGui -LOGfile ../logs/lec_rtl.log -Dofile lec_rtl.do
 	-cp run_rtl/logs/lec_genus.log logs/lec_rtl_genus.log
 	@# dofile Genus doi log sang ./logs/lec_genus.log (set_log_file) ngay dau
