@@ -13,16 +13,16 @@ in a license agreement controlling such use and disclosure.
 // Command: usage -auto -elapse
 CPU time     : 0.09    seconds
 Elapse time  : 1       seconds
-Memory usage : 67.80   M bytes
+Memory usage : 67.64   M bytes
 0
 // Command: set_mapping_method -sensitive
 0
 // Command: set_verification_information fv_map_top_soc_synv_db
 // Verification information is set to /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/conformal/run_rtl/fv_map_top_soc_synv_db.
 0
-CPU time     : 1.60    seconds
+CPU time     : 1.61    seconds
 Elapse time  : 2       seconds
-Memory usage : 215.73  M bytes
+Memory usage : 215.83  M bytes
 // Command: read_implementation_information fv/top_soc -golden fv_map -revised top_soc_synv -use_rtl_names
 // Reading implementation information from fv/top_soc ...
 // Note: Implementation information 'fv_map.fv.json' will be used
@@ -41,9 +41,9 @@ Memory usage : 215.73  M bytes
 ================================================================================
 // Note: Read implementation information successfully.
 0
-CPU time     : 4.53    seconds
+CPU time     : 4.55    seconds
 Elapse time  : 10      seconds
-Memory usage : 377.39  M bytes
+Memory usage : 377.64  M bytes
 // Command: puts "make rtl: bo set_parallel_option"
 make rtl: bo set_parallel_option
 // Command: puts "make rtl: bo set_compare_options"
@@ -100,43 +100,66 @@ make rtl: bo set_compare_options
 //              /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_LVT_TT_ccs_211120.lib \
 //              /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_SS_ccs_211120.lib \
 //              /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_TT_ccs_211120.lib
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x128x20x1/sram_x128x20x1.lib ...
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x256x32x1/sram_x256x32x1.lib ...
-// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_AO_LVT_SS_ccs_211120.lib ...
-// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_AO_LVT_TT_ccs_211120.lib ...
-// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_AO_RVT_SS_ccs_211120.lib ...
-// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_AO_RVT_TT_ccs_211120.lib ...
-// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_INVBUF_LVT_SS_ccs_220122.lib ...
-// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_INVBUF_LVT_TT_ccs_220122.lib ...
-// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_INVBUF_RVT_SS_ccs_220122.lib ...
-// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_INVBUF_RVT_TT_ccs_220122.lib ...
-// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_OA_LVT_SS_ccs_211120.lib ...
-// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_OA_LVT_TT_ccs_211120.lib ...
-// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_OA_RVT_SS_ccs_211120.lib ...
-// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_OA_RVT_TT_ccs_211120.lib ...
-// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SEQ_LVT_SS_ccs_220123.lib ...
-// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SEQ_LVT_TT_ccs_220123.lib ...
-// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SEQ_RVT_SS_ccs_220123.lib ...
-// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SEQ_RVT_TT_ccs_220123.lib ...
-// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_LVT_SS_ccs_211120.lib ...
-// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_LVT_TT_ccs_211120.lib ...
-// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_SS_ccs_211120.lib ...
-// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_TT_ccs_211120.lib ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x128x20x1/sram_x128x20x1.lib ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x256x32x1/sram_x256x32x1.lib ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_AO_LVT_SS_ccs_211120.lib ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_AO_LVT_TT_ccs_211120.lib ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_AO_RVT_SS_ccs_211120.lib ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_AO_RVT_TT_ccs_211120.lib ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_INVBUF_LVT_SS_ccs_220122.lib ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_INVBUF_LVT_TT_ccs_220122.lib ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_INVBUF_RVT_SS_ccs_220122.lib ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_INVBUF_RVT_TT_ccs_220122.lib ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_OA_LVT_SS_ccs_211120.lib ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_OA_LVT_TT_ccs_211120.lib ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_OA_RVT_SS_ccs_211120.lib ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_OA_RVT_TT_ccs_211120.lib ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SEQ_LVT_SS_ccs_220123.lib ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SEQ_LVT_TT_ccs_220123.lib ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SEQ_RVT_SS_ccs_220123.lib ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SEQ_RVT_TT_ccs_220123.lib ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_LVT_SS_ccs_211120.lib ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_LVT_TT_ccs_211120.lib ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_SS_ccs_211120.lib ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_TT_ccs_211120.lib ...sh: 0: Illegal option --
+
 // Warning: (RTL9.21) Liberty cell with interface_timing attribute set to true was not an empty cell (occurrence:2)
 // Note: (RTL9.26) Liberty pin with internal_node use default input_map (occurrence:40)
 // Warning: (IGN3.2) Duplicate modules/entities are detected. Subsequent modules/entities are ignored (occurrence:404)
 // Note: (HRC1.2) Module/entity is not translated (blackboxed) (occurrence:2)
 // Note: Read Liberty library successfully
 0
-CPU time     : 12.65   seconds
+CPU time     : 12.57   seconds
 Elapse time  : 19      seconds
-Memory usage : 425.18  M bytes
+Memory usage : 425.60  M bytes
 // Command: read_design -verilog95   -golden -lastmod -noelab fv/top_soc/fv_map.v.gz
-// Parsing file fv/top_soc/fv_map.v.gz ...
+// Parsing file fv/top_soc/fv_map.v.gz ...sh: 0: Illegal option --
+
 0
-CPU time     : 15.85   seconds
+CPU time     : 15.64   seconds
 Elapse time  : 22      seconds
-Memory usage : 582.20  M bytes
+Memory usage : 582.38  M bytes
 // Command: elaborate_design -golden -root {top_soc}
 // Golden root module is set to 'top_soc'
 // Warning: (RTL14) Signal has input but it has no output (occurrence:2295)
@@ -144,15 +167,16 @@ Memory usage : 582.20  M bytes
 // Warning: (HRC3.10a) An input port is declared, but it is not completely used in the module (occurrence:2209)
 // Warning: Total black box modules referenced in Golden = 2
 0
-CPU time     : 18.25   seconds
+CPU time     : 17.98   seconds
 Elapse time  : 24      seconds
-Memory usage : 557.38  M bytes
+Memory usage : 557.62  M bytes
 // Command: read_design -verilog95   -revised -lastmod -noelab /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/outputs/top_soc_syn.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/outputs/top_soc_syn.v ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/outputs/top_soc_syn.v ...sh: 0: Illegal option --
+
 0
-CPU time     : 21.88   seconds
+CPU time     : 21.52   seconds
 Elapse time  : 28      seconds
-Memory usage : 704.25  M bytes
+Memory usage : 704.37  M bytes
 // Command: elaborate_design -revised -root {top_soc}
 // Revised root module is set to 'top_soc'
 // Warning: (RTL2.5) Net is referenced without an assignment. Design verification will be based on set_undriven_signal setting (occurrence:1920)
@@ -164,15 +188,15 @@ Memory usage : 704.25  M bytes
 // Warning: There are 2171 undriven nets in Revised
 // Warning: There are 2171 undriven pins in Revised
 0
-CPU time     : 25.60   seconds
-Elapse time  : 32      seconds
-Memory usage : 727.46  M bytes
+CPU time     : 25.03   seconds
+Elapse time  : 31      seconds
+Memory usage : 727.52  M bytes
 // Command: write_design -golden fv_map_top_soc_synv_db/elab.v -replace
 // Note: Wrote VERILOG design successfully
 0
-CPU time     : 29.06   seconds
-Elapse time  : 35      seconds
-Memory usage : 729.96  M bytes
+CPU time     : 28.46   seconds
+Elapse time  : 34      seconds
+Memory usage : 730.20  M bytes
 // Command: report_design_data
 ============================================
 Summary           Golden         Revised
@@ -7970,9 +7994,9 @@ Revised:
       cg_icg__RC_CG_MOD_296 
       cg_icg__RC_CG_MOD_302 
 0
-CPU time     : 29.22   seconds
+CPU time     : 28.63   seconds
 Elapse time  : 35      seconds
-Memory usage : 729.96  M bytes
+Memory usage : 730.33  M bytes
 // Command: set_flatten_model -seq_constant
 0
 // Command: set_flatten_model -seq_constant_x_to 0
@@ -8022,9 +8046,9 @@ For safety of verification, PIs and POs should be mapped by name.
 // Reading mapping information file fv_map_top_soc_synv_1.map.do ...
 // 37203 mapping information records are added
 0
-CPU time     : 30.80   seconds
-Elapse time  : 38      seconds
-Memory usage : 744.14  M bytes
+CPU time     : 30.18   seconds
+Elapse time  : 37      seconds
+Memory usage : 744.47  M bytes
 // Command: check_mapping_setup -mapping_file_quality -summary
 // Note: PI and PO are ignored due to set_mapping_method -MAPPING_FILE_NOPIPO
 ===============================================
@@ -8036,9 +8060,9 @@ Valid                 37029        37029
 Mapped by File        36945        36945
 ===============================================
 0
-CPU time     : 31.55   seconds
-Elapse time  : 39      seconds
-Memory usage : 758.39  M bytes
+CPU time     : 30.90   seconds
+Elapse time  : 38      seconds
+Memory usage : 758.72  M bytes
 // Command: set lec_version_required "20.10100"
 20.10100
 // Command: if {$lec_version >= $lec_version_required} {
@@ -8059,9 +8083,9 @@ make rtl: bo check_verification_information
 // (F14) Remodeled 36098 gated-clock DFF/DLAT(s)
 // Cut 257 feedback loop(s) due to name correspondence
 // (F28) Converted 2171 internal output port(s) to inout port(s)
-CPU time     : 109.49  seconds
-Elapse time  : 117     seconds
-Memory usage : 1126.46 M bytes
+CPU time     : 107.94  seconds
+Elapse time  : 115     seconds
+Memory usage : 1126.52 M bytes
 // Mapping key points ...
 // Applying mapping information ...
 // Mapped 37018 key point(s) by mapping information
@@ -8098,9 +8122,9 @@ Unmapped points   DLAT      Total
 --------------------------------------------------------------------------------
 Unreachable       1736      1736    
 ================================================================================
-CPU time     : 140.01  seconds
-Elapse time  : 147     seconds
-Memory usage : 1165.68 M bytes
+CPU time     : 138.20  seconds
+Elapse time  : 145     seconds
+Memory usage : 1165.76 M bytes
 // Running automatic setup...
 // (F3.3) Removed 257 CUT(s) in Golden
 // (F3.3) Removed 257 CUT(s) in Revised
@@ -8140,9 +8164,9 @@ Unreachable       1736      1736
 ================================================================================
 // Automatic setup finished.
 0
-CPU time     : 280.62  seconds
-Elapse time  : 288     seconds
-Memory usage : 1416.03 M bytes
+CPU time     : 278.70  seconds
+Elapse time  : 286     seconds
+Memory usage : 1415.43 M bytes
 // Command: report_unmapped_points -summary
 ================================================================================
 Golden:
@@ -8165,9 +8189,9 @@ Unreachable       1736      1736
 // Command: add_compared_points -all
 // 37390 compared points added to compare list
 0
-CPU time     : 280.80  seconds
-Elapse time  : 288     seconds
-Memory usage : 1416.03 M bytes
+CPU time     : 278.87  seconds
+Elapse time  : 287     seconds
+Memory usage : 1415.43 M bytes
 // Command: compare
 ================================================================================
 Compared points      PO     DFF    DLAT   BBOX   CUT       Total   
@@ -8175,9 +8199,9 @@ Compared points      PO     DFF    DLAT   BBOX   CUT       Total
 Equivalent           115    36933  1      84     257       37390   
 ================================================================================
 0
-CPU time     : 307.19  seconds
-Elapse time  : 314     seconds
-Memory usage : 1432.19 M bytes
+CPU time     : 305.13  seconds
+Elapse time  : 313     seconds
+Memory usage : 1432.38 M bytes
 // Command: report_compare_data -class nonequivalent -class abort -class notcompared
 0 Non-equivalent point(s) reported
 0 Abort point(s) reported
@@ -8239,9 +8263,9 @@ Category                                                                  Count
      Number of Uncompared compare points :                     0
 ================================================================================
 pass
-CPU time     : 307.51  seconds
-Elapse time  : 315     seconds
-Memory usage : 1432.81 M bytes
+CPU time     : 305.43  seconds
+Elapse time  : 313     seconds
+Memory usage : 1432.88 M bytes
 // Command: report_statistics
 Mapping and compare statistics
 ================================================================================
@@ -8288,15 +8312,15 @@ State key points                           38927              38927
 // Command: if {![is_pass]} {
 //              error "// ERROR: Compare was not equivalent."
 //          }
-CPU time     : 307.80  seconds
-Elapse time  : 315     seconds
-Memory usage : 1432.98 M bytes
+CPU time     : 305.70  seconds
+Elapse time  : 313     seconds
+Memory usage : 1433.00 M bytes
 // Command: write_verification_information
 // Verification information is written to fv_map_top_soc_synv_db.
 0
-CPU time     : 308.37  seconds
-Elapse time  : 316     seconds
-Memory usage : 1433.10 M bytes
+CPU time     : 306.25  seconds
+Elapse time  : 314     seconds
+Memory usage : 1433.12 M bytes
 // Command: report_verification_information
 // Generating reports on verification information at /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/conformal/run_rtl/fv_map_top_soc_synv_db...
 LEC run scores:
@@ -8325,9 +8349,9 @@ sequential_phase    36934     0              sequential_phase.json
 The tables can be viewed directly using web interface.
 // Done with reporting verification information.
 0
-CPU time     : 308.68  seconds
-Elapse time  : 322     seconds
-Memory usage : 1433.10 M bytes
+CPU time     : 306.52  seconds
+Elapse time  : 321     seconds
+Memory usage : 1433.12 M bytes
 // Command: report_implementation_information
 // Reporting implementation information...
 // Information summary:
@@ -8345,9 +8369,9 @@ Memory usage : 1433.10 M bytes
   Combinational loop breaker         0         0         0         0         0
 ================================================================================
 0
-CPU time     : 309.40  seconds
-Elapse time  : 323     seconds
-Memory usage : 1438.60 M bytes
+CPU time     : 307.18  seconds
+Elapse time  : 321     seconds
+Memory usage : 1438.75 M bytes
 // Command: reset
 // Warning: Reset the system and deleting all design data
 // Warning: Existing golden design has been deleted
@@ -8355,9 +8379,9 @@ Memory usage : 1438.60 M bytes
 // Warning: Existing revised design has been deleted
 // Warning: Existing revised library has been deleted
 0
-CPU time     : 312.04  seconds
-Elapse time  : 326     seconds
-Memory usage : 1226.73 M bytes
+CPU time     : 309.72  seconds
+Elapse time  : 324     seconds
+Memory usage : 1226.76 M bytes
 // Command: set_mapping_method -sensitive
 0
 // Command: set_verification_information rtl_fv_map_db
@@ -8380,9 +8404,9 @@ Memory usage : 1226.73 M bytes
 ================================================================================
 // Note: Read implementation information successfully.
 0
-CPU time     : 313.93  seconds
-Elapse time  : 330     seconds
-Memory usage : 1228.73 M bytes
+CPU time     : 311.55  seconds
+Elapse time  : 328     seconds
+Memory usage : 1229.01 M bytes
 // Command: puts "make rtl: bo set_parallel_option"
 make rtl: bo set_parallel_option
 // Command: puts "make rtl: bo set_compare_options"
@@ -8439,37 +8463,59 @@ make rtl: bo set_compare_options
 //              /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_LVT_TT_ccs_211120.lib \
 //              /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_SS_ccs_211120.lib \
 //              /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_TT_ccs_211120.lib
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x128x20x1/sram_x128x20x1.lib ...
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x256x32x1/sram_x256x32x1.lib ...
-// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_AO_LVT_SS_ccs_211120.lib ...
-// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_AO_LVT_TT_ccs_211120.lib ...
-// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_AO_RVT_SS_ccs_211120.lib ...
-// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_AO_RVT_TT_ccs_211120.lib ...
-// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_INVBUF_LVT_SS_ccs_220122.lib ...
-// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_INVBUF_LVT_TT_ccs_220122.lib ...
-// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_INVBUF_RVT_SS_ccs_220122.lib ...
-// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_INVBUF_RVT_TT_ccs_220122.lib ...
-// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_OA_LVT_SS_ccs_211120.lib ...
-// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_OA_LVT_TT_ccs_211120.lib ...
-// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_OA_RVT_SS_ccs_211120.lib ...
-// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_OA_RVT_TT_ccs_211120.lib ...
-// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SEQ_LVT_SS_ccs_220123.lib ...
-// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SEQ_LVT_TT_ccs_220123.lib ...
-// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SEQ_RVT_SS_ccs_220123.lib ...
-// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SEQ_RVT_TT_ccs_220123.lib ...
-// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_LVT_SS_ccs_211120.lib ...
-// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_LVT_TT_ccs_211120.lib ...
-// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_SS_ccs_211120.lib ...
-// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_TT_ccs_211120.lib ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x128x20x1/sram_x128x20x1.lib ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x256x32x1/sram_x256x32x1.lib ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_AO_LVT_SS_ccs_211120.lib ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_AO_LVT_TT_ccs_211120.lib ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_AO_RVT_SS_ccs_211120.lib ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_AO_RVT_TT_ccs_211120.lib ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_INVBUF_LVT_SS_ccs_220122.lib ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_INVBUF_LVT_TT_ccs_220122.lib ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_INVBUF_RVT_SS_ccs_220122.lib ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_INVBUF_RVT_TT_ccs_220122.lib ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_OA_LVT_SS_ccs_211120.lib ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_OA_LVT_TT_ccs_211120.lib ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_OA_RVT_SS_ccs_211120.lib ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_OA_RVT_TT_ccs_211120.lib ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SEQ_LVT_SS_ccs_220123.lib ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SEQ_LVT_TT_ccs_220123.lib ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SEQ_RVT_SS_ccs_220123.lib ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SEQ_RVT_TT_ccs_220123.lib ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_LVT_SS_ccs_211120.lib ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_LVT_TT_ccs_211120.lib ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_SS_ccs_211120.lib ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_SIMPLE_RVT_TT_ccs_211120.lib ...sh: 0: Illegal option --
+
 // Warning: (RTL9.21) Liberty cell with interface_timing attribute set to true was not an empty cell (occurrence:2)
 // Note: (RTL9.26) Liberty pin with internal_node use default input_map (occurrence:40)
 // Warning: (IGN3.2) Duplicate modules/entities are detected. Subsequent modules/entities are ignored (occurrence:404)
 // Note: (HRC1.2) Module/entity is not translated (blackboxed) (occurrence:2)
 // Note: Read Liberty library successfully
 0
-CPU time     : 321.98  seconds
-Elapse time  : 338     seconds
-Memory usage : 1228.86 M bytes
+CPU time     : 319.66  seconds
+Elapse time  : 336     seconds
+Memory usage : 1229.04 M bytes
 // Command: set_undriven_signal 0 -golden
 0
 // Command: set_naming_style genus -golden
@@ -8513,7 +8559,8 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/utils/cdc_bridge.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/utils/cdc_bridge.v ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/utils/cdc_bridge.v ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -8527,7 +8574,8 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/utils/clock_gate.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/utils/clock_gate.v ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/utils/clock_gate.v ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -8541,7 +8589,8 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/utils/pmu_pd_ctrl.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/utils/pmu_pd_ctrl.v ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/utils/pmu_pd_ctrl.v ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -8555,7 +8604,8 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/utils/pd_power_switch.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/utils/pd_power_switch.v ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/utils/pd_power_switch.v ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -8569,7 +8619,8 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/utils/pd_iso_cell.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/utils/pd_iso_cell.v ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/utils/pd_iso_cell.v ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -8583,7 +8634,8 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/utils/fifo_sync.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/utils/fifo_sync.v ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/utils/fifo_sync.v ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -8597,7 +8649,8 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/utils/utils_axi_interconnect.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/utils/utils_axi_interconnect.v ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/utils/utils_axi_interconnect.v ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -8611,7 +8664,8 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/utils/utils_dma.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/utils/utils_dma.v ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/utils/utils_dma.v ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -8625,7 +8679,8 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/bus/apb_interconnect/apb_interconnect.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/bus/apb_interconnect/apb_interconnect.v ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/bus/apb_interconnect/apb_interconnect.v ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -8639,7 +8694,8 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/bus/axi_interconnect/axi_dispatcher_channel.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/bus/axi_interconnect/axi_dispatcher_channel.v ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/bus/axi_interconnect/axi_dispatcher_channel.v ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -8653,7 +8709,8 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/bus/axi_interconnect/axi_slave_arbitration.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/bus/axi_interconnect/axi_slave_arbitration.v ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/bus/axi_interconnect/axi_slave_arbitration.v ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -8667,7 +8724,8 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/bus/axi_interconnect/axi_interconnect.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/bus/axi_interconnect/axi_interconnect.v ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/bus/axi_interconnect/axi_interconnect.v ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -8681,7 +8739,8 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/bus/axi_to_apb_bridge.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/bus/axi_to_apb_bridge.v ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/bus/axi_to_apb_bridge.v ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -8695,7 +8754,8 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/core/block_unit/branch_prediction_unit.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/core/block_unit/branch_prediction_unit.v ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/core/block_unit/branch_prediction_unit.v ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -8709,8 +8769,10 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/core/block_unit/control_unit.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/core/block_unit/control_unit.v ...
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/core/fpu_defines.vh ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/core/block_unit/control_unit.v ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/core/fpu_defines.vh ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -8724,7 +8786,8 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/core/block_unit/forwarding_unit.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/core/block_unit/forwarding_unit.v ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/core/block_unit/forwarding_unit.v ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -8738,7 +8801,8 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/core/block_unit/multiplier_divider_unit.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/core/block_unit/multiplier_divider_unit.v ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/core/block_unit/multiplier_divider_unit.v ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -8752,7 +8816,8 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/core/block_unit/pipeline_control_unit.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/core/block_unit/pipeline_control_unit.v ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/core/block_unit/pipeline_control_unit.v ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -8766,7 +8831,8 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/core/block_unit/pmp_unit.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/core/block_unit/pmp_unit.v ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/core/block_unit/pmp_unit.v ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -8780,7 +8846,8 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/core/pipeline_register/pipeline_register.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/core/pipeline_register/pipeline_register.v ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/core/pipeline_register/pipeline_register.v ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -8794,7 +8861,8 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/core/pipeline_stage/pipeline_stage.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/core/pipeline_stage/pipeline_stage.v ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/core/pipeline_stage/pipeline_stage.v ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -8808,8 +8876,10 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/core/register_file/register_file.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/core/register_file/register_file.v ...
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/core/fpu_defines.vh ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/core/register_file/register_file.v ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/core/fpu_defines.vh ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -8823,7 +8893,8 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/core/riscv_pipeline.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/core/riscv_pipeline.v ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/core/riscv_pipeline.v ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -8837,7 +8908,8 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/debug/dtm_axi_master.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/debug/dtm_axi_master.v ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/debug/dtm_axi_master.v ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -8851,7 +8923,8 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/debug/rv_debug_module_sba.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/debug/rv_debug_module_sba.v ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/debug/rv_debug_module_sba.v ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -8865,7 +8938,8 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/debug/rv_jtag_dtm.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/debug/rv_jtag_dtm.v ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/debug/rv_jtag_dtm.v ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -8879,8 +8953,10 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT/clint_core.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT/clint_core.v ...
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT/clint_defines.vh ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT/clint_core.v ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT/clint_defines.vh ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -8894,8 +8970,10 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT/clint_reg_bus.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT/clint_reg_bus.v ...
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT/clint_defines.vh ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT/clint_reg_bus.v ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT/clint_defines.vh ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -8909,8 +8987,10 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT/clint.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT/clint.v ...
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT/clint_defines.vh ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT/clint.v ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT/clint_defines.vh ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -8924,8 +9004,10 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma/dma_axi_master.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma/dma_axi_master.v ...
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma/dma_defines.vh ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma/dma_axi_master.v ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma/dma_defines.vh ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -8939,8 +9021,10 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma/dma_core.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma/dma_core.v ...
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma/dma_defines.vh ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma/dma_core.v ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma/dma_defines.vh ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -8954,8 +9038,10 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma/dma.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma/dma.v ...
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma/dma_defines.vh ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma/dma.v ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma/dma_defines.vh ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -8969,7 +9055,8 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/clic/clic.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/clic/clic.v ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/clic/clic.v ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -8983,7 +9070,8 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/memory/asap7_sram_1rw.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/memory/asap7_sram_1rw.v ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/memory/asap7_sram_1rw.v ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -8997,7 +9085,8 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/memory/cache_sram_array.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/memory/cache_sram_array.v ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/memory/cache_sram_array.v ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -9011,7 +9100,8 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/memory/axi_ram.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/memory/axi_ram.v ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/memory/axi_ram.v ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -9025,7 +9115,8 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/memory/tcm.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/memory/tcm.v ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/memory/tcm.v ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -9039,8 +9130,10 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/memory/axi_rom.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/memory/axi_rom.v ...
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/memory/boot_rom_image.vh ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/memory/axi_rom.v ...sh: 0: Illegal option --
+
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/memory/boot_rom_image.vh ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -9054,7 +9147,8 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/memory/axi_sdram_controller.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/memory/axi_sdram_controller.v ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/memory/axi_sdram_controller.v ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -9068,7 +9162,8 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/memory/axi_spi_flash.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/memory/axi_spi_flash.v ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/memory/axi_spi_flash.v ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -9082,7 +9177,8 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/memory/dcache.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/memory/dcache.v ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/memory/dcache.v ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -9096,7 +9192,8 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/memory/icache.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/memory/icache.v ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/memory/icache.v ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -9110,7 +9207,8 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/peripheral/apb_cordic.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/peripheral/apb_cordic.v ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/peripheral/apb_cordic.v ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -9124,7 +9222,8 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/peripheral/apb_gpio.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/peripheral/apb_gpio.v ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/peripheral/apb_gpio.v ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -9138,7 +9237,8 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/peripheral/apb_i2c.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/peripheral/apb_i2c.v ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/peripheral/apb_i2c.v ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -9152,7 +9252,8 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/peripheral/apb_pinmux.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/peripheral/apb_pinmux.v ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/peripheral/apb_pinmux.v ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -9166,7 +9267,8 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/peripheral/apb_pwm.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/peripheral/apb_pwm.v ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/peripheral/apb_pwm.v ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -9180,7 +9282,8 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/peripheral/apb_spi.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/peripheral/apb_spi.v ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/peripheral/apb_spi.v ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -9194,7 +9297,8 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/peripheral/apb_syscon.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/peripheral/apb_syscon.v ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/peripheral/apb_syscon.v ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -9208,7 +9312,8 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/peripheral/apb_timer.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/peripheral/apb_timer.v ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/peripheral/apb_timer.v ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -9222,7 +9327,8 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/peripheral/apb_uart.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/peripheral/apb_uart.v ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/peripheral/apb_uart.v ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -9236,7 +9342,8 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/peripheral/apb_watchdog.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/peripheral/apb_watchdog.v ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/peripheral/apb_watchdog.v ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -9250,7 +9357,8 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/apb_ascon/trng_128b.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/apb_ascon/trng_128b.v ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/apb_ascon/trng_128b.v ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -9264,7 +9372,8 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/apb_ascon/ascon_core.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/apb_ascon/ascon_core.v ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/apb_ascon/ascon_core.v ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -9278,7 +9387,8 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/apb_ascon/ro_puf.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/apb_ascon/ro_puf.v ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/apb_ascon/ro_puf.v ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -9292,7 +9402,8 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/apb_ascon/apb_ascon.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/apb_ascon/apb_ascon.v ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/apb_ascon/apb_ascon.v ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -9306,7 +9417,8 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/peripheral/pd_acc.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/peripheral/pd_acc.v ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/peripheral/pd_acc.v ...sh: 0: Illegal option --
+
 0
 // Command: set lec_version_required "20.10100"
 20.10100
@@ -9320,7 +9432,8 @@ Memory usage : 1228.86 M bytes
 // Command: add_search_path /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/CLINT /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/interrupt/dma -design -golden
 0
 // Command: read_design  -define ASAP7 -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -verilog2k /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/top_soc.v
-// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/top_soc.v ...
+// Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/rtl/top_soc.v ...sh: 0: Illegal option --
+
 0
 // Command: elaborate_design -golden -root {top_soc} -rootonly 
 // Golden root module is set to 'top_soc'
@@ -9366,15 +9479,16 @@ Memory usage : 1228.86 M bytes
 // Warning: Total black box modules referenced in Golden = 2
 // Warning: Total black box modules referenced in Golden = 2
 0
-CPU time     : 324.36  seconds
-Elapse time  : 341     seconds
-Memory usage : 1229.32 M bytes
+CPU time     : 322.11  seconds
+Elapse time  : 339     seconds
+Memory usage : 1229.59 M bytes
 // Command: read_design -verilog95   -revised -lastmod -noelab fv/top_soc/fv_map.v.gz
-// Parsing file fv/top_soc/fv_map.v.gz ...
+// Parsing file fv/top_soc/fv_map.v.gz ...sh: 0: Illegal option --
+
 0
-CPU time     : 327.89  seconds
-Elapse time  : 345     seconds
-Memory usage : 1344.32 M bytes
+CPU time     : 325.73  seconds
+Elapse time  : 343     seconds
+Memory usage : 1344.59 M bytes
 // Command: elaborate_design -revised -root {top_soc}
 // Revised root module is set to 'top_soc'
 // Warning: (RTL14) Signal has input but it has no output (occurrence:2295)
@@ -9382,15 +9496,15 @@ Memory usage : 1344.32 M bytes
 // Warning: (HRC3.10a) An input port is declared, but it is not completely used in the module (occurrence:2209)
 // Warning: Total black box modules referenced in Revised = 2
 0
-CPU time     : 331.11  seconds
-Elapse time  : 348     seconds
-Memory usage : 1233.57 M bytes
+CPU time     : 328.96  seconds
+Elapse time  : 346     seconds
+Memory usage : 1233.84 M bytes
 // Command: write_design -golden rtl_fv_map_db/elab.v -replace
 // Note: Wrote VERILOG design successfully
 0
-CPU time     : 333.29  seconds
-Elapse time  : 350     seconds
-Memory usage : 1233.57 M bytes
+CPU time     : 331.12  seconds
+Elapse time  : 348     seconds
+Memory usage : 1233.84 M bytes
 // Command: uniquify -all -nolib -golden
 Uniquified 3 instance(s) referring to module 'sync_ff_DATA_W32_DEPTH16_AFULL_TH4_AEMPTY_TH1_OUTREG0_PTR_W4' in Golden
 Uniquified 1 instance(s) referring to module 'sync_ff_DATA_W4_DEPTH4_AFULL_TH1_AEMPTY_TH1_OUTREG0_PTR_W2' in Golden
@@ -9441,9 +9555,9 @@ Uniquified 3 instance(s) referring to module 'VDW_mult_boothrca_s17_s17_34' in G
 Uniquified 11 instance(s) referring to module 'clock_gate' in Golden
 Uniquified 47 module(s)
 0
-CPU time     : 334.67  seconds
-Elapse time  : 351     seconds
-Memory usage : 1233.75 M bytes
+CPU time     : 332.41  seconds
+Elapse time  : 349     seconds
+Memory usage : 1234.00 M bytes
 // Command: report_design_data
 ============================================
 Summary           Golden         Revised
@@ -16251,9 +16365,9 @@ Revised:
       cg_icg__RC_CG_MOD_1857 
       cg_icg__RC_CG_MOD_1892 
 0
-CPU time     : 334.91  seconds
-Elapse time  : 352     seconds
-Memory usage : 1233.75 M bytes
+CPU time     : 332.62  seconds
+Elapse time  : 350     seconds
+Memory usage : 1234.00 M bytes
 // Command: set_flatten_model -seq_constant
 0
 // Command: set_flatten_model -seq_constant_x_to 0
@@ -16281,9 +16395,9 @@ For safety of verification, PIs and POs should be mapped by name.
 // Note: Converted 37029 name(s) from Genus pin mapping file to RTL name(s)
 // 37203 mapping information records are added
 0
-CPU time     : 341.40  seconds
-Elapse time  : 358     seconds
-Memory usage : 1234.16 M bytes
+CPU time     : 339.04  seconds
+Elapse time  : 356     seconds
+Memory usage : 1234.44 M bytes
 // Command: check_mapping_setup -mapping_file_quality -summary
 // Note: PI and PO are ignored due to set_mapping_method -MAPPING_FILE_NOPIPO
 ===============================================
@@ -16296,9 +16410,9 @@ Mapped by File        36945        36945
 Unmapped              15273         1725
 ===============================================
 0
-CPU time     : 341.98  seconds
-Elapse time  : 359     seconds
-Memory usage : 1234.16 M bytes
+CPU time     : 339.57  seconds
+Elapse time  : 356     seconds
+Memory usage : 1234.44 M bytes
 // Command: set lec_version_required "20.10100"
 20.10100
 // Command: if {$lec_version >= $lec_version_required} {
@@ -16381,9 +16495,9 @@ Unmapped points   DLAT      Total
 Unreachable       1736      1736    
 ================================================================================
 // Warning: Key point mapping is incomplete
-CPU time     : 463.79  seconds
-Elapse time  : 480     seconds
-Memory usage : 1293.23 M bytes
+CPU time     : 460.83  seconds
+Elapse time  : 478     seconds
+Memory usage : 1293.59 M bytes
 --------------------------------------------------------------------------------
 // Starting hierarchical dofile generation ...
 --------------------------------------------------------------------------------
@@ -19117,9 +19231,9 @@ Mapping method    PI     PO     DFF    DLAT   CUT    BBOX   Total
 Name              59     115    0      0      263    0      437   
 User              0      0      36933  1      0      84     37018 
 ================================================================================
-CPU time     : 469.05  seconds
-Elapse time  : 486     seconds
-Memory usage : 1301.11 M bytes
+CPU time     : 466.04  seconds
+Elapse time  : 483     seconds
+Memory usage : 1301.41 M bytes
 // Command: report unmapped point -summary
 ================================================================================
 Golden:
@@ -19136,9 +19250,9 @@ Unmapped points   DLAT      Total
 Unreachable       1736      1736    
 ================================================================================
 0
-CPU time     : 469.27  seconds
-Elapse time  : 486     seconds
-Memory usage : 1301.11 M bytes
+CPU time     : 466.25  seconds
+Elapse time  : 483     seconds
+Memory usage : 1301.41 M bytes
 // Command: run_hier_compare hier_tmp2.lec.do -dynamic_hierarchy
 // Command: vpxmode
 // Command: delete set_seq_merge
@@ -19610,9 +19724,9 @@ Memory usage : 1301.11 M bytes
 // Collected 3 sequential constant(s) via setup info for Golden
 // (F18) Converted 3 DFF/DLAT(s) in (G) to ZERO/ONE
 // (F14) Remodeled 4 gated-clock DFF/DLAT(s)
-CPU time     : 469.83  seconds
-Elapse time  : 487     seconds
-Memory usage : 1301.36 M bytes
+CPU time     : 466.80  seconds
+Elapse time  : 484     seconds
+Memory usage : 1301.54 M bytes
 // Warning: Golden and Revised have different numbers of key points:
 // Golden  key points = 62
 // Revised key points = 53
@@ -19650,9 +19764,9 @@ Unmapped points   DLAT      Total
 --------------------------------------------------------------------------------
 Unreachable       1         1       
 ================================================================================
-CPU time     : 470.19  seconds
-Elapse time  : 487     seconds
-Memory usage : 1301.36 M bytes
+CPU time     : 467.14  seconds
+Elapse time  : 484     seconds
+Memory usage : 1301.54 M bytes
 // Running automatic setup...
 ================================================================================
 Mapped points: SYSTEM class
@@ -19760,8 +19874,8 @@ There is no abort/specified point to be analyzed.
 // Command: add_black_box pipeline_control_unit -module -hier -Revised
 0
 // Command: usage
-CPU time     : 470.25  seconds
-Memory usage : 1303.20 M bytes
+CPU time     : 467.19  seconds
+Memory usage : 1303.38 M bytes
 0
 Processed 1 out of 57 module pairs	EQ: 1	NEQ: 0	ABORT: 0
 // Running Module riscv_pipeline and riscv_pipeline
@@ -19795,9 +19909,9 @@ HIER: (G R) pipeline_control_unit
 // (F18) Converted 386 DFF/DLAT(s) in (G) to ZERO/ONE
 // Converted 8 DFF/DLAT(s) in (G) to ZERO/ONE
 // (F14) Remodeled 4437 gated-clock DFF/DLAT(s)
-CPU time     : 478.62  seconds
-Elapse time  : 495     seconds
-Memory usage : 1303.20 M bytes
+CPU time     : 475.50  seconds
+Elapse time  : 493     seconds
+Memory usage : 1303.38 M bytes
 // Warning: Golden and Revised have different numbers of key points:
 // Golden  key points = 5213
 // Revised key points = 4893
@@ -19837,9 +19951,9 @@ Unmapped points   DLAT      Total
 --------------------------------------------------------------------------------
 Unreachable       104       104     
 ================================================================================
-CPU time     : 482.23  seconds
-Elapse time  : 499     seconds
-Memory usage : 1303.32 M bytes
+CPU time     : 479.07  seconds
+Elapse time  : 496     seconds
+Memory usage : 1303.38 M bytes
 // Running automatic setup...
 ================================================================================
 Mapped points: SYSTEM class
@@ -19876,9 +19990,9 @@ Unreachable       104       104
 ================================================================================
 // Automatic setup finished.
 0
-CPU time     : 489.28  seconds
-Elapse time  : 506     seconds
-Memory usage : 1303.32 M bytes
+CPU time     : 486.05  seconds
+Elapse time  : 503     seconds
+Memory usage : 1303.38 M bytes
 // Command: report_design_data
 ============================================
 Summary           Golden         Revised
