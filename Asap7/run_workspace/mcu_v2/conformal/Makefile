@@ -21,6 +21,8 @@ RTL_DOFILE  ?= ../genus/outputs/genus_mapping_hints.do
 RTL_VERDICT := reports/lec_rtl_verdict.txt
 # De trong = xoa set_parallel_option/set_compare_options (khong remote agent).
 RTL_THREADS ?=
+# 1 = bo analyze_datapath (no tach lec -rmt_agent, agent treo tren may nay)
+LEC_RTL_NODP ?= 1
 comma := ,
 
 export LEC_GOLDEN  := $(abspath $(GOLDEN))
@@ -63,9 +65,10 @@ rtl: $(RTL_DOFILE)
 	    $(RTL_DOFILE) > run_rtl/lec_rtl.do
 	@# analyze_datapath (trong -prepend_string cua write_hier_compare_dofile) tach
 	@# lec -rmt_agent; tren may nay agent ngu mai (run 2026-12-07 23:17, riscv_pipeline).
-	@# LEC_RTL_NODP=1 bo no: compare chay mot tien trinh, module co MULT/DIV co the
-	@# Abort -> verdict FAIL nhung co ket qua thay vi treo.
-	$(if $(LEC_RTL_NODP),sed -E -i '/prepend_string|^[[:space:]]*(eval[[:space:]]+)?analyze_datapath/s/(eval[[:space:]]+)?analyze_datapath[^;"]*;?[[:space:]]*//g' run_rtl/lec_rtl.do,@true)
+	@# Mac dinh (LEC_RTL_NODP=1) bo no: compare chay mot tien trinh, module co
+	@# MULT/DIV co the Abort -> verdict FAIL nhung co ket qua thay vi treo.  May
+	@# cua thay, khong sua duoc /etc/hosts.  LEC_RTL_NODP=0 giu analyze_datapath.
+	$(if $(filter-out 0,$(LEC_RTL_NODP)),sed -E -i '/prepend_string|^[[:space:]]*(eval[[:space:]]+)?analyze_datapath/s/(eval[[:space:]]+)?analyze_datapath[^;"]*;?[[:space:]]*//g' run_rtl/lec_rtl.do,@true)
 	@echo "make rtl: dong parallel/compare_options trong run_rtl/lec_rtl.do:"; grep -nE 'set_parallel_option|set_compare_options|make rtl: bo' run_rtl/lec_rtl.do || true
 	-cd run_rtl && $(LEC) -xl -NOGui -LOGfile ../logs/lec_rtl.log -Dofile lec_rtl.do
 	-cp run_rtl/logs/lec_genus.log logs/lec_rtl_genus.log
