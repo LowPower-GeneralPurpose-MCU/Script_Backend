@@ -159,6 +159,11 @@ proc lec_module_body {text name} {
 proc lec_module_canon {body children_var} {
     upvar 1 $children_var children
     set canon {}
+    # Bo chu thich truoc khi tach cau: Innovus ghi "// Internal wires" ngay
+    # truoc khai bao wire, Genus thi khong -> run 2026-12-07 bao RingOscillator
+    # "khac nhau" du cell va day noi giong het.
+    regsub -all {/\*.*?\*/} $body " " body
+    regsub -all -line {//.*$} $body "" body
     set first 1
     foreach stmt [split $body ";"] {
         if {$first} {
