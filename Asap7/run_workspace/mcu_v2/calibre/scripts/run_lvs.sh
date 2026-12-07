@@ -66,6 +66,9 @@ echo "SOURCE SYSTEM SPICE"                             >> $cal
 echo "LVS REPORT \"$DESIGN.lvs.report\""               >> $cal
 echo "ERC RESULTS DATABASE \"$DESIGN.erc.db\" ASCII"   >> $cal
 echo "ERC SUMMARY REPORT \"$DESIGN.lvs.summary\" REPLACE HIER" >> $cal
+# svdb cho Calibre RVE (calibre -rve -lvs svdb): truoc 2026-12-08 khong ghi nen
+# RVE khong mo duoc ket qua LVS.  Deck ASAP7 khong khai MASK SVDB.
+echo "MASK SVDB DIRECTORY \"svdb\" QUERY"               >> $cal
 # mcu_v2: LVS_EXTRA_POWER (project_setup.tcl) = net nguon them, vd. VDD_ACC cua
 # mien tat duoc PD_ACC.  Khong khai thi Calibre coi VDD_ACC la net tin hieu.
 extra_pwr=""
