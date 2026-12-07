@@ -44,7 +44,21 @@ export VAR_M4_YOFFSET VAR_M5_XOFFSET VAR_M6_YOFFSET VAR_M7_XOFFSET
 
 # clean_drc / clean_lvs KHONG khai .PHONY: make bo qua pattern rule clean_%
 # cho target .PHONY.
-.PHONY: setup drc drc_lic lvs all clean
+.PHONY: setup drc drc_lic lvs all clean gdscheck
+
+# Trung ten std cell giua GDS macro OpenFinRAM va GDS thu vien (LVS 2026-12-07:
+# 86 std cell INCORRECT, VSS nhap VDD).  Chi doc file, vai phut voi top 680 MB.
+#     make gdscheck  -> reports/gds_dup_check.rpt
+GDS_TOP ?= $(if $(CAL_GDS),$(CAL_GDS),../innovus/outputs/top_soc.gds)
+gdscheck:
+	@/bin/mkdir -p reports
+	echo 'source ../innovus/tcl/project_config.tcl; puts "@@LIB $$STD_GDS_FILES"; puts "@@MAC $$SRAM_BB_GDS_FILES"' \
+	    | tclsh | sed -n 's/^@@//p' > reports/.gds_paths
+	@cat reports/.gds_paths
+	python3 -I $(CAL_SCRIPTS)/gds_dup_check.py --top $(GDS_TOP) \
+	    --lib $$(sed -n 's/^LIB //p' reports/.gds_paths) \
+	    --macro $$(sed -n 's/^MAC //p' reports/.gds_paths) \
+	    --lvs-summary $(SUMMARY_LVS) --out reports/gds_dup_check.rpt
 
 setup:
 	@tclsh $(CAL_SCRIPTS)/gen_env.tcl
