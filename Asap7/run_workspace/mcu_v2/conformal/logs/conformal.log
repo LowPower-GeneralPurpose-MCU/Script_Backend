@@ -11,9 +11,6 @@ in a license agreement controlling such use and disclosure.
 
 // Command: set_dofile_abort exit
 0
-CPU time     : 0.14    seconds
-Elapse time  : 1       seconds
-Memory usage : 62.85   M bytes
 // Command: foreach dir {logs reports} {
 //              file mkdir $dir
 //          }
@@ -181,13 +178,13 @@ Dec  3 2026 20:57:58 JST (Dec  3 2026 11:57:58 UTC)
 //              return [array get seen]
 //          }
 // Command: array set ro_golden  [lec_subtree_canon [lec_read_file $GOLDEN_NETLIST]  $RO_MODULE]
-CPU time     : 1.16    seconds
+CPU time     : 1.03    seconds
 Elapse time  : 2       seconds
-Memory usage : 66.82   M bytes
+Memory usage : 71.40   M bytes
 // Command: array set ro_revised [lec_subtree_canon [lec_read_file $REVISED_NETLIST] $RO_MODULE]
-CPU time     : 2.31    seconds
+CPU time     : 2.13    seconds
 Elapse time  : 3       seconds
-Memory usage : 118.43  M bytes
+Memory usage : 123.07  M bytes
 // Command: if {![info exists ro_golden($RO_MODULE)] || ![info exists ro_revised($RO_MODULE)]} {
 //              error "Khong thay module $RO_MODULE trong golden hoac revised - TRNG da bi toi uu mat?"
 //          }
