@@ -60,8 +60,9 @@ rtl: $(RTL_DOFILE)
 	 n_res=$$(grep -c "Compare Results:" $$L); \
 	 n_pass=$$(grep -c "Compare Results: *PASS" $$L); \
 	 n_err=$$(grep -cE "^ERROR: (Different|Abort|Unknown|No compare)" $$L); \
-	 if [ "$$n_res" -ge 1 ] && [ "$$n_pass" = "$$n_res" ] && [ "$$n_err" = 0 ]; then v=PASS; else v=FAIL; fi; \
-	 { echo $$v; echo "LEC RTL -> netlist Genus: $$n_pass/$$n_res compare PASS, $$n_err dong ERROR"; \
+	 n_need=$$(grep -cE "^[[:space:]]*(compare|run_hier_compare)([[:space:]]|$$)" run_rtl/lec_rtl.do); \
+	 if [ "$$n_res" -ge "$$n_need" ] && [ "$$n_res" -ge 1 ] && [ "$$n_pass" = "$$n_res" ] && [ "$$n_err" = 0 ]; then v=PASS; else v=FAIL; fi; \
+	 { echo $$v; echo "LEC RTL -> netlist Genus: $$n_pass/$$n_res compare PASS (dofile co $$n_need lan compare), $$n_err dong ERROR"; \
 	   echo "log: $$L"; \
 	   grep -hE "Compare Results:|^ERROR|LMC-|Equivalent|Non-equivalent|Abort|Unknown" logs/lec_rtl.log $$L | tail -40; } > $(RTL_VERDICT); \
 	 head -n 2 $(RTL_VERDICT); [ $$v = PASS ]
