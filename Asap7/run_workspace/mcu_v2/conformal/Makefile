@@ -61,6 +61,11 @@ rtl: $(RTL_DOFILE)
 	sed -E -e '$(if $(LEC_RTL_CVI),s/^$$//,s/^([[:space:]]*)check_verification_information[[:space:]]*$$/\1puts "make rtl: bo check_verification_information"/)' \
 	    -e '$(if $(RTL_THREADS),/^[[:space:]]*(set_parallel_option|set_compare_options)([[:space:]]|$$)/{/-threads/!s/$$/ -threads $(RTL_THREADS)/;s/-threads[[:space:]]+[0-9$(comma)]+/-threads $(RTL_THREADS)/g;},s/^([[:space:]]*)(set_parallel_option|set_compare_options)([[:space:]].*)?$$/\1puts "make rtl: bo \2"/)' \
 	    $(RTL_DOFILE) > run_rtl/lec_rtl.do
+	@# analyze_datapath (trong -prepend_string cua write_hier_compare_dofile) tach
+	@# lec -rmt_agent; tren may nay agent ngu mai (run 2026-12-07 23:17, riscv_pipeline).
+	@# LEC_RTL_NODP=1 bo no: compare chay mot tien trinh, module co MULT/DIV co the
+	@# Abort -> verdict FAIL nhung co ket qua thay vi treo.
+	$(if $(LEC_RTL_NODP),sed -E -i '/prepend_string|^[[:space:]]*(eval[[:space:]]+)?analyze_datapath/s/(eval[[:space:]]+)?analyze_datapath[^;"]*;?[[:space:]]*//g' run_rtl/lec_rtl.do,@true)
 	@echo "make rtl: dong parallel/compare_options trong run_rtl/lec_rtl.do:"; grep -nE 'set_parallel_option|set_compare_options|make rtl: bo' run_rtl/lec_rtl.do || true
 	-cd run_rtl && $(LEC) -xl -NOGui -LOGfile ../logs/lec_rtl.log -Dofile lec_rtl.do
 	-cp run_rtl/logs/lec_genus.log logs/lec_rtl_genus.log
