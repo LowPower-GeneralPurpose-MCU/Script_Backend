@@ -180,13 +180,13 @@ Dec  3 2026 20:57:58 JST (Dec  3 2026 11:57:58 UTC)
 //              return [array get seen]
 //          }
 // Command: array set ro_golden  [lec_subtree_canon [lec_read_file $GOLDEN_NETLIST]  $RO_MODULE]
-CPU time     : 1.03    seconds
+CPU time     : 1.08    seconds
 Elapse time  : 2       seconds
-Memory usage : 71.32   M bytes
+Memory usage : 71.18   M bytes
 // Command: array set ro_revised [lec_subtree_canon [lec_read_file $REVISED_NETLIST] $RO_MODULE]
-CPU time     : 2.10    seconds
+CPU time     : 2.15    seconds
 Elapse time  : 3       seconds
-Memory usage : 123.09  M bytes
+Memory usage : 122.95  M bytes
 // Command: if {![info exists ro_golden($RO_MODULE)] || ![info exists ro_revised($RO_MODULE)]} {
 //              error "Khong thay module $RO_MODULE trong golden hoac revised - TRNG da bi toi uu mat?"
 //          }
@@ -250,16 +250,16 @@ Ring oscillator: 23 module duoi RingOscillator giong het o golden va revised
 // Note: (HRC1.2) Module/entity is not translated (blackboxed) (occurrence:2)
 // Note: Read Liberty library successfully
 0
-CPU time     : 6.14    seconds
-Elapse time  : 7       seconds
-Memory usage : 131.31  M bytes
+CPU time     : 6.19    seconds
+Elapse time  : 8       seconds
+Memory usage : 131.15  M bytes
 // Command: read_design -verilog -sensitive -golden -noelab $GOLDEN_NETLIST
 // Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/genus/outputs/top_soc_syn.v ...sh: 0: Illegal option --
 
 0
-CPU time     : 9.42    seconds
-Elapse time  : 10      seconds
-Memory usage : 296.55  M bytes
+CPU time     : 9.50    seconds
+Elapse time  : 11      seconds
+Memory usage : 296.23  M bytes
 // Command: elaborate_design -golden -root $TOP
 // Golden root module is set to 'top_soc'
 // Warning: (RTL2.5) Net is referenced without an assignment. Design verification will be based on set_undriven_signal setting (occurrence:1920)
@@ -272,16 +272,16 @@ Memory usage : 296.55  M bytes
 // Warning: There are 2171 undriven nets in Golden
 // Warning: There are 2171 undriven pins in Golden
 0
-CPU time     : 11.95   seconds
+CPU time     : 12.06   seconds
 Elapse time  : 13      seconds
-Memory usage : 265.06  M bytes
+Memory usage : 264.97  M bytes
 // Command: read_design -verilog -sensitive -revised -noelab $REVISED_NETLIST
 // Parsing file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/outputs/top_soc_pnr.v ...sh: 0: Illegal option --
 
 0
-CPU time     : 16.23   seconds
-Elapse time  : 17      seconds
-Memory usage : 435.31  M bytes
+CPU time     : 16.62   seconds
+Elapse time  : 18      seconds
+Memory usage : 435.22  M bytes
 // Command: elaborate_design -revised -root $TOP
 // Revised root module is set to 'top_soc'
 // Warning: (RTL2.5) Net is referenced without an assignment. Design verification will be based on set_undriven_signal setting (occurrence:1937)
@@ -297,9 +297,9 @@ Memory usage : 435.31  M bytes
 // Warning: There are 2173 undriven nets in Revised
 // Warning: There are 2173 undriven pins in Revised
 0
-CPU time     : 19.14   seconds
-Elapse time  : 20      seconds
-Memory usage : 392.14  M bytes
+CPU time     : 19.59   seconds
+Elapse time  : 21      seconds
+Memory usage : 392.03  M bytes
 // Command: report_design_data
 ============================================
 Summary           Golden         Revised
@@ -4270,9 +4270,9 @@ Mapping method    PI     PO     DFF    DLAT   CUT    BBOX   Total
 --------------------------------------------------------------------------------
 Name              59     115    36933  1      256    85     37449 
 ================================================================================
-CPU time     : 43.51   seconds
-Elapse time  : 45      seconds
-Memory usage : 928.59  M bytes
+CPU time     : 44.52   seconds
+Elapse time  : 46      seconds
+Memory usage : 927.90  M bytes
 // Command: report unmapped point -summary
 ================================================================================
 Golden:
@@ -4292,9 +4292,9 @@ Unreachable       1736   5837      7573
 // Warning: There are 46 undriven nets in Golden
 // Warning: There are 46 undriven pins in Golden
 0
-CPU time     : 43.81   seconds
-Elapse time  : 45      seconds
-Memory usage : 928.90  M bytes
+CPU time     : 44.82   seconds
+Elapse time  : 46      seconds
+Memory usage : 928.33  M bytes
 // Command: set_root_module dma_engine_N_CH4_N_CH_W2_ADDR_W32_LEN_W4_ID_W4_FIFO_DEPTH16_MAX_BURST64_BURST_W7_TOKEN_W4_OUT_W4_TIMEOUT_W12_PERIPH_NUM_W5_LEN_FIELD_W16_APB_ADDR_W14_DEF_TOKENS4_DEF_OUTS4 -Revised
 // Warning: There are 46 undriven nets in Revised
 // Warning: There are 46 undriven pins in Revised
@@ -4315,9 +4315,9 @@ Memory usage : 928.90  M bytes
 // Processing Revised ...
 // Modeling Revised ...
 // (F14) Remodeled 3111 gated-clock DFF/DLAT(s)
-CPU time     : 44.35   seconds
-Elapse time  : 45      seconds
-Memory usage : 929.02  M bytes
+CPU time     : 45.35   seconds
+Elapse time  : 47      seconds
+Memory usage : 928.51  M bytes
 // Warning: Golden and Revised have different numbers of key points:
 // Golden  key points = 3619
 // Revised key points = 3620
@@ -4346,17 +4346,17 @@ Unmapped points   PI     DLAT      Total
 Extra             1      0         1       
 Unreachable       0      144       144     
 ================================================================================
-CPU time     : 44.72   seconds
-Elapse time  : 46      seconds
-Memory usage : 929.02  M bytes
+CPU time     : 45.70   seconds
+Elapse time  : 47      seconds
+Memory usage : 928.51  M bytes
 // Running automatic setup...
 // Remodeled 102 DLAT/DFF for inserting sequential redundancy.
 // Remodeled 51 DLAT/DFF (G) and 51 DLAT/DFF (R) for removing sequential redundancy.
 // Automatic setup finished.
 0
-CPU time     : 113.35  seconds
-Elapse time  : 114     seconds
-Memory usage : 930.04  M bytes
+CPU time     : 113.61  seconds
+Elapse time  : 115     seconds
+Memory usage : 929.78  M bytes
 // Command: add_compared_points -all
 // 3343 compared points added to compare list
 0
@@ -4371,14 +4371,14 @@ Non-equivalent       0      1         1
 --------------------------------------------------------------------------------
 Not-compared         0      3191      3191    
 ================================================================================
-CPU time     : 113.47  seconds
+CPU time     : 113.72  seconds
 Elapse time  : 115     seconds
-Memory usage : 930.04  M bytes
+Memory usage : 929.78  M bytes
 // Command: set_system_mode setup
 0
 // Command: usage
-CPU time     : 113.48  seconds
-Memory usage : 930.17  M bytes
+CPU time     : 113.73  seconds
+Memory usage : 929.91  M bytes
 0
 // Modules 'dma_engine_N_CH4_N_CH_W2_ADDR_W32_LEN_W4_ID_W4_FIFO_DEPTH16_MAX_BURST64_BURST_W7_TOKEN_W4_OUT_W4_TIMEOUT_W12_PERIPH_NUM_W5_LEN_FIELD_W16_APB_ADDR_W14_DEF_TOKENS4_DEF_OUTS4(G) and dma_engine_N_CH4_N_CH_W2_ADDR_W32_LEN_W4_ID_W4_FIFO_DEPTH16_MAX_BURST64_BURST_W7_TOKEN_W4_OUT_W4_TIMEOUT_W12_PERIPH_NUM_W5_LEN_FIELD_W16_APB_ADDR_W14_DEF_TOKENS4_DEF_OUTS4(R)' will not be blackboxed,
    and automatically recompared at the parent level.
@@ -4398,9 +4398,9 @@ Processed 1 out of 52 module pairs	EQ: 0	NEQ: 1	ABORT: 0
 0
 // Command: report_black_box -NOHidden
 0
-CPU time     : 113.67  seconds
+CPU time     : 113.92  seconds
 Elapse time  : 115     seconds
-Memory usage : 930.17  M bytes
+Memory usage : 929.91  M bytes
 // Applying constraints to module boundaries ...
 // 105 Golden and 112 Revised pins marked as unreachable
 // 0 Golden and 68 Revised pin equivalences applied
@@ -4413,9 +4413,9 @@ Memory usage : 930.17  M bytes
 // Modeling Revised ...
 // (F14) Remodeled 4441 gated-clock DFF/DLAT(s)
 // (F28) Converted 7 internal output port(s) to inout port(s)
-CPU time     : 114.90  seconds
-Elapse time  : 116     seconds
-Memory usage : 930.17  M bytes
+CPU time     : 115.14  seconds
+Elapse time  : 117     seconds
+Memory usage : 929.91  M bytes
 // Mapping key points ...
 ================================================================================
 Mapped points: SYSTEM class
@@ -4440,17 +4440,17 @@ Unmapped points   DLAT      Total
 --------------------------------------------------------------------------------
 Unreachable       105       105     
 ================================================================================
-CPU time     : 115.41  seconds
+CPU time     : 115.67  seconds
 Elapse time  : 117     seconds
-Memory usage : 930.17  M bytes
+Memory usage : 929.91  M bytes
 // Running automatic setup...
 // Remodeled 470 DLAT/DFF for inserting sequential redundancy.
 // Remodeled 235 DLAT/DFF (G) and 235 DLAT/DFF (R) for removing sequential redundancy.
 // Automatic setup finished.
 0
-CPU time     : 129.61  seconds
+CPU time     : 129.86  seconds
 Elapse time  : 131     seconds
-Memory usage : 930.64  M bytes
+Memory usage : 930.90  M bytes
 // Command: add_compared_points -all
 // 4612 compared points added to compare list
 0
@@ -4465,14 +4465,14 @@ Non-equivalent       0      1         1
 --------------------------------------------------------------------------------
 Not-compared         28     199       227     
 ================================================================================
-CPU time     : 129.74  seconds
+CPU time     : 130.00  seconds
 Elapse time  : 131     seconds
-Memory usage : 930.64  M bytes
+Memory usage : 930.90  M bytes
 // Command: set_system_mode setup
 0
 // Command: usage
-CPU time     : 129.79  seconds
-Memory usage : 930.64  M bytes
+CPU time     : 130.04  seconds
+Memory usage : 930.90  M bytes
 0
 // Modules 'riscv_pipeline(G) and riscv_pipeline(R)' will not be blackboxed,
    and automatically recompared at the parent level.
@@ -4548,8 +4548,8 @@ Not-compared         1      0         1
 // Command: set_system_mode setup
 0
 // Command: usage
-CPU time     : 129.98  seconds
-Memory usage : 930.82  M bytes
+CPU time     : 130.22  seconds
+Memory usage : 931.05  M bytes
 0
 // Modules 'rv_debug_module_sba(G) and rv_debug_module_sba(R)' will not be blackboxed,
    and automatically recompared at the parent level.
@@ -4622,8 +4622,8 @@ There is no abort/specified point to be analyzed.
 // Command: add_black_box rv_jtag_dtm -module -hier -Revised
 0
 // Command: usage
-CPU time     : 130.05  seconds
-Memory usage : 931.00  M bytes
+CPU time     : 130.29  seconds
+Memory usage : 931.22  M bytes
 0
 Processed 4 out of 52 module pairs	EQ: 1	NEQ: 3	ABORT: 0
 // Running Module apb_syscon and apb_syscon
@@ -4690,8 +4690,8 @@ Not-compared         0      5         5
 // Command: set_system_mode setup
 0
 // Command: usage
-CPU time     : 130.12  seconds
-Memory usage : 931.12  M bytes
+CPU time     : 130.35  seconds
+Memory usage : 931.35  M bytes
 0
 // Modules 'apb_syscon(G) and apb_syscon(R)' will not be blackboxed,
    and automatically recompared at the parent level.
@@ -4721,9 +4721,9 @@ Processed 5 out of 52 module pairs	EQ: 1	NEQ: 4	ABORT: 0
 // Processing Revised ...
 // Modeling Revised ...
 // (F14) Remodeled 236 gated-clock DFF/DLAT(s)
-CPU time     : 130.29  seconds
-Elapse time  : 131     seconds
-Memory usage : 931.12  M bytes
+CPU time     : 130.51  seconds
+Elapse time  : 132     seconds
+Memory usage : 931.35  M bytes
 // Mapping key points ...
 ================================================================================
 Mapped points: SYSTEM class
@@ -4751,9 +4751,9 @@ Unreachable       35        35
 // Running automatic setup...
 // Automatic setup finished.
 0
-CPU time     : 130.94  seconds
-Elapse time  : 132     seconds
-Memory usage : 931.12  M bytes
+CPU time     : 131.18  seconds
+Elapse time  : 133     seconds
+Memory usage : 931.35  M bytes
 // Command: add_compared_points -all
 // 336 compared points added to compare list
 0
@@ -4771,8 +4771,8 @@ Not-compared         1      311       312
 // Command: set_system_mode setup
 0
 // Command: usage
-CPU time     : 130.96  seconds
-Memory usage : 931.12  M bytes
+CPU time     : 131.21  seconds
+Memory usage : 931.35  M bytes
 0
 // Modules 'clic_NUM_IRQ32_CTLBITS3_TRIG_EDGE_RST67108864(G) and clic_NUM_IRQ32_CTLBITS3_TRIG_EDGE_RST67108864(R)' will not be blackboxed,
    and automatically recompared at the parent level.
@@ -4799,9 +4799,9 @@ Processed 6 out of 52 module pairs	EQ: 1	NEQ: 5	ABORT: 0
 // Processing Revised ...
 // Modeling Revised ...
 // (F14) Remodeled 713 gated-clock DFF/DLAT(s)
-CPU time     : 131.12  seconds
-Elapse time  : 132     seconds
-Memory usage : 931.12  M bytes
+CPU time     : 131.37  seconds
+Elapse time  : 133     seconds
+Memory usage : 931.35  M bytes
 // Mapping key points ...
 ================================================================================
 Mapped points: SYSTEM class
@@ -4829,9 +4829,9 @@ Unreachable       11        11
 // Running automatic setup...
 // Automatic setup finished.
 0
-CPU time     : 131.47  seconds
+CPU time     : 131.75  seconds
 Elapse time  : 133     seconds
-Memory usage : 931.12  M bytes
+Memory usage : 931.35  M bytes
 // Command: add_compared_points -all
 // 1169 compared points added to compare list
 0
@@ -4853,8 +4853,8 @@ There is no abort/specified point to be analyzed.
 // Command: add_black_box ascon_core -module -hier -Revised
 0
 // Command: usage
-CPU time     : 131.49  seconds
-Memory usage : 931.12  M bytes
+CPU time     : 131.77  seconds
+Memory usage : 931.35  M bytes
 0
 Processed 7 out of 52 module pairs	EQ: 2	NEQ: 5	ABORT: 0
 // Running Module puf_counter_W24 and puf_counter_W24
@@ -4906,8 +4906,8 @@ Not-compared         9      0         9
 // Command: set_system_mode setup
 0
 // Command: usage
-CPU time     : 131.52  seconds
-Memory usage : 931.12  M bytes
+CPU time     : 131.80  seconds
+Memory usage : 931.35  M bytes
 0
 // Modules 'puf_counter_W24(G) and puf_counter_W24(R)' will not be blackboxed,
    and automatically recompared at the parent level.
@@ -4961,8 +4961,8 @@ Not-compared         6      0         6
 // Command: set_system_mode setup
 0
 // Command: usage
-CPU time     : 131.54  seconds
-Memory usage : 931.12  M bytes
+CPU time     : 131.82  seconds
+Memory usage : 931.35  M bytes
 0
 // Modules 'puf_counter_W24_1(G) and puf_counter_W24_1(R)' will not be blackboxed,
    and automatically recompared at the parent level.
@@ -4992,9 +4992,9 @@ Processed 9 out of 52 module pairs	EQ: 2	NEQ: 7	ABORT: 0
 // Modeling Revised ...
 // (F14) Remodeled 342 gated-clock DFF/DLAT(s)
 // Cut 256 feedback loop(s) due to name correspondence
-CPU time     : 131.69  seconds
+CPU time     : 131.99  seconds
 Elapse time  : 133     seconds
-Memory usage : 931.25  M bytes
+Memory usage : 931.47  M bytes
 // Mapping key points ...
 ================================================================================
 Mapped points: SYSTEM class
@@ -5027,9 +5027,9 @@ Unreachable       6         6
 // CUTs have been updated.
 // Automatic setup finished.
 0
-CPU time     : 136.54  seconds
+CPU time     : 136.81  seconds
 Elapse time  : 138     seconds
-Memory usage : 939.38  M bytes
+Memory usage : 939.60  M bytes
 // Command: add_compared_points -all
 // 827 compared points added to compare list
 0
@@ -5047,8 +5047,8 @@ Not-compared         0      343    0         343
 // Command: set_system_mode setup
 0
 // Command: usage
-CPU time     : 136.55  seconds
-Memory usage : 939.38  M bytes
+CPU time     : 136.83  seconds
+Memory usage : 939.60  M bytes
 0
 // Modules 'ro_puf_N_PAIRS128_N_STAGES7_CNT_W24(G) and ro_puf_N_PAIRS128_N_STAGES7_CNT_W24(R)' will not be blackboxed,
    and automatically recompared at the parent level.
@@ -5118,8 +5118,8 @@ Not-compared         0      8         8
 // Command: set_system_mode setup
 0
 // Command: usage
-CPU time     : 136.62  seconds
-Memory usage : 939.38  M bytes
+CPU time     : 136.89  seconds
+Memory usage : 939.60  M bytes
 0
 // Modules 'apb_watchdog(G) and apb_watchdog(R)' will not be blackboxed,
    and automatically recompared at the parent level.
@@ -5193,8 +5193,8 @@ Not-compared         0      7         7
 // Command: set_system_mode setup
 0
 // Command: usage
-CPU time     : 136.79  seconds
-Memory usage : 939.38  M bytes
+CPU time     : 137.07  seconds
+Memory usage : 939.60  M bytes
 0
 // Modules 'apb_i2c(G) and apb_i2c(R)' will not be blackboxed,
    and automatically recompared at the parent level.
@@ -5263,8 +5263,8 @@ Not-compared         4      8         12
 // Command: set_system_mode setup
 0
 // Command: usage
-CPU time     : 136.96  seconds
-Memory usage : 939.38  M bytes
+CPU time     : 137.24  seconds
+Memory usage : 939.60  M bytes
 0
 // Modules 'apb_gpio(G) and apb_gpio(R)' will not be blackboxed,
    and automatically recompared at the parent level.
@@ -5339,8 +5339,8 @@ There is no abort/specified point to be analyzed.
 // Command: add_black_box uart_rx_1 -module -hier -Revised
 0
 // Command: usage
-CPU time     : 136.99  seconds
-Memory usage : 939.38  M bytes
+CPU time     : 137.27  seconds
+Memory usage : 939.60  M bytes
 0
 Processed 14 out of 52 module pairs	EQ: 3	NEQ: 11	ABORT: 0
 // Running Module axi_spi_flash_ID_WIDTH7 and axi_spi_flash_ID_WIDTH7
@@ -5416,8 +5416,8 @@ There is no abort/specified point to be analyzed.
 // Command: add_black_box axi_spi_flash_ID_WIDTH7 -module -hier -Revised
 0
 // Command: usage
-CPU time     : 137.08  seconds
-Memory usage : 939.38  M bytes
+CPU time     : 137.36  seconds
+Memory usage : 939.60  M bytes
 0
 Processed 15 out of 52 module pairs	EQ: 4	NEQ: 11	ABORT: 0
 // Running Module sa_B_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_TRANS_WR_RESP_W2 and sa_B_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_TRANS_WR_RESP_W2
@@ -5491,8 +5491,8 @@ Not-compared         0      7         7
 // Command: set_system_mode setup
 0
 // Command: usage
-CPU time     : 137.13  seconds
-Memory usage : 939.38  M bytes
+CPU time     : 137.41  seconds
+Memory usage : 939.60  M bytes
 0
 // Modules 'sa_B_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_TRANS_WR_RESP_W2(G) and sa_B_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_TRANS_WR_RESP_W2(R)' will not be blackboxed,
    and automatically recompared at the parent level.
@@ -5570,8 +5570,8 @@ There is no abort/specified point to be analyzed.
 // Command: add_black_box sa_R_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_DATA_WIDTH32_ADDR_WIDTH32_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_DSP_RID_W5 -module -hier -Revised
 0
 // Command: usage
-CPU time     : 137.29  seconds
-Memory usage : 939.38  M bytes
+CPU time     : 137.57  seconds
+Memory usage : 939.60  M bytes
 0
 Processed 17 out of 52 module pairs	EQ: 5	NEQ: 12	ABORT: 0
 // Running Module arbiter_iwrr_1cycle_P_REQUESTER_NUM4_P_REQUESTER_WEIGHTx00000005000000040000000300000001_P_NUM_GRANT_REQ_W1_3 and arbiter_iwrr_1cycle_P_REQUESTER_NUM4_P_REQUESTER_WEIGHTx00000005000000040000000300000001_P_NUM_GRANT_REQ_W1_3
@@ -5643,8 +5643,8 @@ There is no abort/specified point to be analyzed.
 // Command: add_black_box arbiter_iwrr_1cycle_P_REQUESTER_NUM4_P_REQUESTER_WEIGHTx00000005000000040000000300000001_P_NUM_GRANT_REQ_W1_3 -module -hier -Revised
 0
 // Command: usage
-CPU time     : 137.34  seconds
-Memory usage : 939.38  M bytes
+CPU time     : 137.62  seconds
+Memory usage : 939.60  M bytes
 0
 Processed 18 out of 52 module pairs	EQ: 6	NEQ: 12	ABORT: 0
 // Running Module sa_B_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_TRANS_WR_RESP_W2_1 and sa_B_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_TRANS_WR_RESP_W2_1
@@ -5718,8 +5718,8 @@ Not-compared         0      7         7
 // Command: set_system_mode setup
 0
 // Command: usage
-CPU time     : 137.38  seconds
-Memory usage : 939.38  M bytes
+CPU time     : 137.66  seconds
+Memory usage : 939.60  M bytes
 0
 // Modules 'sa_B_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_TRANS_WR_RESP_W2_1(G) and sa_B_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_TRANS_WR_RESP_W2_1(R)' will not be blackboxed,
    and automatically recompared at the parent level.
@@ -5797,8 +5797,8 @@ There is no abort/specified point to be analyzed.
 // Command: add_black_box sa_R_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_DATA_WIDTH32_ADDR_WIDTH32_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_DSP_RID_W5_1 -module -hier -Revised
 0
 // Command: usage
-CPU time     : 137.54  seconds
-Memory usage : 939.38  M bytes
+CPU time     : 137.82  seconds
+Memory usage : 939.60  M bytes
 0
 Processed 20 out of 52 module pairs	EQ: 7	NEQ: 13	ABORT: 0
 // Running Module arbiter_iwrr_1cycle_P_REQUESTER_NUM4_P_REQUESTER_WEIGHTx00000005000000040000000300000001_P_NUM_GRANT_REQ_W1_5 and arbiter_iwrr_1cycle_P_REQUESTER_NUM4_P_REQUESTER_WEIGHTx00000005000000040000000300000001_P_NUM_GRANT_REQ_W1_5
@@ -5870,8 +5870,8 @@ There is no abort/specified point to be analyzed.
 // Command: add_black_box arbiter_iwrr_1cycle_P_REQUESTER_NUM4_P_REQUESTER_WEIGHTx00000005000000040000000300000001_P_NUM_GRANT_REQ_W1_5 -module -hier -Revised
 0
 // Command: usage
-CPU time     : 137.59  seconds
-Memory usage : 939.38  M bytes
+CPU time     : 137.87  seconds
+Memory usage : 939.60  M bytes
 0
 Processed 21 out of 52 module pairs	EQ: 8	NEQ: 13	ABORT: 0
 // Running Module sa_B_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_TRANS_WR_RESP_W2_2 and sa_B_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_TRANS_WR_RESP_W2_2
@@ -5945,8 +5945,8 @@ Not-compared         0      7         7
 // Command: set_system_mode setup
 0
 // Command: usage
-CPU time     : 137.64  seconds
-Memory usage : 939.38  M bytes
+CPU time     : 137.92  seconds
+Memory usage : 939.60  M bytes
 0
 // Modules 'sa_B_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_TRANS_WR_RESP_W2_2(G) and sa_B_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_TRANS_WR_RESP_W2_2(R)' will not be blackboxed,
    and automatically recompared at the parent level.
@@ -6024,8 +6024,8 @@ There is no abort/specified point to be analyzed.
 // Command: add_black_box sa_R_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_DATA_WIDTH32_ADDR_WIDTH32_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_DSP_RID_W5_2 -module -hier -Revised
 0
 // Command: usage
-CPU time     : 137.81  seconds
-Memory usage : 939.38  M bytes
+CPU time     : 138.09  seconds
+Memory usage : 939.60  M bytes
 0
 Processed 23 out of 52 module pairs	EQ: 9	NEQ: 14	ABORT: 0
 // Running Module arbiter_iwrr_1cycle_P_REQUESTER_NUM4_P_REQUESTER_WEIGHTx00000005000000040000000300000001_P_NUM_GRANT_REQ_W1_7 and arbiter_iwrr_1cycle_P_REQUESTER_NUM4_P_REQUESTER_WEIGHTx00000005000000040000000300000001_P_NUM_GRANT_REQ_W1_7
@@ -6097,8 +6097,8 @@ There is no abort/specified point to be analyzed.
 // Command: add_black_box arbiter_iwrr_1cycle_P_REQUESTER_NUM4_P_REQUESTER_WEIGHTx00000005000000040000000300000001_P_NUM_GRANT_REQ_W1_7 -module -hier -Revised
 0
 // Command: usage
-CPU time     : 137.86  seconds
-Memory usage : 939.38  M bytes
+CPU time     : 138.14  seconds
+Memory usage : 939.60  M bytes
 0
 Processed 24 out of 52 module pairs	EQ: 10	NEQ: 14	ABORT: 0
 // Running Module sa_B_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_TRANS_WR_RESP_W2_3 and sa_B_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_TRANS_WR_RESP_W2_3
@@ -6172,8 +6172,8 @@ Not-compared         0      7         7
 // Command: set_system_mode setup
 0
 // Command: usage
-CPU time     : 137.91  seconds
-Memory usage : 939.38  M bytes
+CPU time     : 138.19  seconds
+Memory usage : 939.60  M bytes
 0
 // Modules 'sa_B_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_TRANS_WR_RESP_W2_3(G) and sa_B_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_TRANS_WR_RESP_W2_3(R)' will not be blackboxed,
    and automatically recompared at the parent level.
@@ -6251,8 +6251,8 @@ There is no abort/specified point to be analyzed.
 // Command: add_black_box sa_R_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_DATA_WIDTH32_ADDR_WIDTH32_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_DSP_RID_W5_3 -module -hier -Revised
 0
 // Command: usage
-CPU time     : 138.07  seconds
-Memory usage : 939.38  M bytes
+CPU time     : 138.36  seconds
+Memory usage : 939.60  M bytes
 0
 Processed 26 out of 52 module pairs	EQ: 11	NEQ: 15	ABORT: 0
 // Running Module arbiter_iwrr_1cycle_P_REQUESTER_NUM4_P_REQUESTER_WEIGHTx00000005000000040000000300000001_P_NUM_GRANT_REQ_W1_9 and arbiter_iwrr_1cycle_P_REQUESTER_NUM4_P_REQUESTER_WEIGHTx00000005000000040000000300000001_P_NUM_GRANT_REQ_W1_9
@@ -6324,8 +6324,8 @@ There is no abort/specified point to be analyzed.
 // Command: add_black_box arbiter_iwrr_1cycle_P_REQUESTER_NUM4_P_REQUESTER_WEIGHTx00000005000000040000000300000001_P_NUM_GRANT_REQ_W1_9 -module -hier -Revised
 0
 // Command: usage
-CPU time     : 138.12  seconds
-Memory usage : 939.38  M bytes
+CPU time     : 138.41  seconds
+Memory usage : 939.60  M bytes
 0
 Processed 27 out of 52 module pairs	EQ: 12	NEQ: 15	ABORT: 0
 // Running Module sa_B_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_TRANS_WR_RESP_W2_4 and sa_B_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_TRANS_WR_RESP_W2_4
@@ -6399,8 +6399,8 @@ Not-compared         0      7         7
 // Command: set_system_mode setup
 0
 // Command: usage
-CPU time     : 138.17  seconds
-Memory usage : 939.38  M bytes
+CPU time     : 138.45  seconds
+Memory usage : 939.60  M bytes
 0
 // Modules 'sa_B_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_TRANS_WR_RESP_W2_4(G) and sa_B_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_TRANS_WR_RESP_W2_4(R)' will not be blackboxed,
    and automatically recompared at the parent level.
@@ -6478,8 +6478,8 @@ There is no abort/specified point to be analyzed.
 // Command: add_black_box sa_R_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_DATA_WIDTH32_ADDR_WIDTH32_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_DSP_RID_W5_4 -module -hier -Revised
 0
 // Command: usage
-CPU time     : 138.33  seconds
-Memory usage : 939.38  M bytes
+CPU time     : 138.61  seconds
+Memory usage : 939.60  M bytes
 0
 Processed 29 out of 52 module pairs	EQ: 13	NEQ: 16	ABORT: 0
 // Running Module sa_B_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_TRANS_WR_RESP_W2_5 and sa_B_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_TRANS_WR_RESP_W2_5
@@ -6553,8 +6553,8 @@ Not-compared         0      7         7
 // Command: set_system_mode setup
 0
 // Command: usage
-CPU time     : 138.38  seconds
-Memory usage : 939.38  M bytes
+CPU time     : 138.67  seconds
+Memory usage : 939.60  M bytes
 0
 // Modules 'sa_B_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_TRANS_WR_RESP_W2_5(G) and sa_B_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_TRANS_WR_RESP_W2_5(R)' will not be blackboxed,
    and automatically recompared at the parent level.
@@ -6613,9 +6613,9 @@ Unreachable       21        21
 // Remodeled 134 DLAT/DFF (G) and 134 DLAT/DFF (R) for removing sequential redundancy.
 // Automatic setup finished.
 0
-CPU time     : 139.23  seconds
-Elapse time  : 140     seconds
-Memory usage : 939.38  M bytes
+CPU time     : 139.51  seconds
+Elapse time  : 141     seconds
+Memory usage : 939.60  M bytes
 // Command: add_compared_points -all
 // 337 compared points added to compare list
 0
@@ -6633,8 +6633,8 @@ Not-compared         0      294       294
 // Command: set_system_mode setup
 0
 // Command: usage
-CPU time     : 139.23  seconds
-Memory usage : 939.38  M bytes
+CPU time     : 139.52  seconds
+Memory usage : 939.60  M bytes
 0
 // Modules 'sa_R_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_DATA_WIDTH32_ADDR_WIDTH32_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_DSP_RID_W5_5(G) and sa_R_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_DATA_WIDTH32_ADDR_WIDTH32_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_DSP_RID_W5_5(R)' will not be blackboxed,
    and automatically recompared at the parent level.
@@ -6708,8 +6708,8 @@ There is no abort/specified point to be analyzed.
 // Command: add_black_box arbiter_iwrr_1cycle_P_REQUESTER_NUM4_P_REQUESTER_WEIGHTx00000005000000040000000300000001_P_NUM_GRANT_REQ_W1_13 -module -hier -Revised
 0
 // Command: usage
-CPU time     : 139.28  seconds
-Memory usage : 939.38  M bytes
+CPU time     : 139.57  seconds
+Memory usage : 939.60  M bytes
 0
 Processed 32 out of 52 module pairs	EQ: 14	NEQ: 18	ABORT: 0
 // Running Module sa_B_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_TRANS_WR_RESP_W2_6 and sa_B_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_TRANS_WR_RESP_W2_6
@@ -6783,8 +6783,8 @@ Not-compared         0      7         7
 // Command: set_system_mode setup
 0
 // Command: usage
-CPU time     : 139.33  seconds
-Memory usage : 939.38  M bytes
+CPU time     : 139.62  seconds
+Memory usage : 939.60  M bytes
 0
 // Modules 'sa_B_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_TRANS_WR_RESP_W2_6(G) and sa_B_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_TRANS_WR_RESP_W2_6(R)' will not be blackboxed,
    and automatically recompared at the parent level.
@@ -6862,8 +6862,8 @@ There is no abort/specified point to be analyzed.
 // Command: add_black_box sa_R_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_DATA_WIDTH32_ADDR_WIDTH32_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_DSP_RID_W5_6 -module -hier -Revised
 0
 // Command: usage
-CPU time     : 139.49  seconds
-Memory usage : 939.38  M bytes
+CPU time     : 139.80  seconds
+Memory usage : 939.60  M bytes
 0
 Processed 34 out of 52 module pairs	EQ: 15	NEQ: 19	ABORT: 0
 // Running Module axi_interconnect_MST_AMT4_SLV_AMT7_OUTSTANDING_AMT4_MST_WEIGHTx00000005000000040000000300000001_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_SLV_BASE_ADDRx20020000020000004000000080000000300000002000000000010000_SLV_ADDR_MASKxfffe0000ffff0000f8000000fc000000ff000000fffe0000ffff8000_SLV_W_FIFO_DEPTHx00000008000000020000000200000008000000020000000800000002_DSP_RDATA_DEPTH2_AXI_SIDEBAND_EN0_AXI_LOCK_CONST0_AXI_CACHE_CONST3_AXI_QOS_CONST0_AXI_REGION_CONST0 and axi_interconnect_MST_AMT4_SLV_AMT7_OUTSTANDING_AMT4_MST_WEIGHTx00000005000000040000000300000001_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_SLV_BASE_ADDRx20020000020000004000000080000000300000002000000000010000_SLV_ADDR_MASKxfffe0000ffff0000f8000000fc000000ff000000fffe0000ffff8000_SLV_W_FIFO_DEPTHx00000008000000020000000200000008000000020000000800000002_DSP_RDATA_DEPTH2_AXI_SIDEBAND_EN0_AXI_LOCK_CONST0_AXI_CACHE_CONST3_AXI_QOS_CONST0_AXI_REGION_CONST0
@@ -6894,9 +6894,9 @@ HIER: (G R) sa_R_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_DATA_WIDTH32_ADDR_W
 HIER: (G R) sa_R_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_DATA_WIDTH32_ADDR_WIDTH32_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_DSP_RID_W5_4
 HIER: (G R) sa_R_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_DATA_WIDTH32_ADDR_WIDTH32_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_DSP_RID_W5_6
 0
-CPU time     : 141.45  seconds
+CPU time     : 141.79  seconds
 Elapse time  : 143     seconds
-Memory usage : 939.38  M bytes
+Memory usage : 939.60  M bytes
 // Applying constraints to module boundaries ...
 // 1062 Golden and 1064 Revised pins marked as unreachable
 // 0 Golden and 194 Revised pin equivalences applied
@@ -6911,9 +6911,9 @@ Memory usage : 939.38  M bytes
 // (F14) Remodeled 12782 gated-clock DFF/DLAT(s)
 // (F32) Created 669 Z gate(s) for floating net(s) and floating pin(s)
 // (F28) Converted 302 internal output port(s) to inout port(s)
-CPU time     : 143.13  seconds
-Elapse time  : 144     seconds
-Memory usage : 939.38  M bytes
+CPU time     : 143.56  seconds
+Elapse time  : 145     seconds
+Memory usage : 939.60  M bytes
 // Warning: Golden and Revised have different numbers of key points:
 // Golden  key points = 16468
 // Revised key points = 16469
@@ -6942,17 +6942,17 @@ Unmapped points   PI     DLAT   Z         Total
 Extra             1      0      0         1       
 Unreachable       0      805    669       1474    
 ================================================================================
-CPU time     : 144.74  seconds
-Elapse time  : 146     seconds
-Memory usage : 939.50  M bytes
+CPU time     : 145.23  seconds
+Elapse time  : 147     seconds
+Memory usage : 939.60  M bytes
 // Running automatic setup...
 // Remodeled 66 DLAT/DFF for inserting sequential redundancy.
 // Remodeled 33 DLAT/DFF (G) and 33 DLAT/DFF (R) for removing sequential redundancy.
 // Automatic setup finished.
 0
-CPU time     : 155.40  seconds
-Elapse time  : 157     seconds
-Memory usage : 939.50  M bytes
+CPU time     : 156.20  seconds
+Elapse time  : 158     seconds
+Memory usage : 939.60  M bytes
 // Command: add_compared_points -all
 // 13904 compared points added to compare list
 0
@@ -6967,9 +6967,9 @@ Non-equivalent       0      1      0         1
 --------------------------------------------------------------------------------
 Not-compared         1      114    1         116     
 ================================================================================
-CPU time     : 155.61  seconds
-Elapse time  : 157     seconds
-Memory usage : 939.50  M bytes
+CPU time     : 156.42  seconds
+Elapse time  : 158     seconds
+Memory usage : 939.60  M bytes
 // Modules 'arbiter_iwrr_1cycle_P_REQUESTER_NUM4_P_REQUESTER_WEIGHTx00000005000000040000000300000001_P_NUM_GRANT_REQ_W1_7(G) and arbiter_iwrr_1cycle_P_REQUESTER_NUM4_P_REQUESTER_WEIGHTx00000005000000040000000300000001_P_NUM_GRANT_REQ_W1_7(R)' will be unblackboxed,
    and automatically recompared at the parent level
 // Command: set_system_mode setup
@@ -6995,9 +6995,9 @@ Memory usage : 939.50  M bytes
 // (F14) Remodeled 13073 gated-clock DFF/DLAT(s)
 // (F32) Created 536 Z gate(s) for floating net(s) and floating pin(s)
 // (F28) Converted 427 internal output port(s) to inout port(s)
-CPU time     : 157.54  seconds
-Elapse time  : 159     seconds
-Memory usage : 939.50  M bytes
+CPU time     : 158.42  seconds
+Elapse time  : 160     seconds
+Memory usage : 939.60  M bytes
 // Warning: Golden and Revised have different numbers of key points:
 // Golden  key points = 16658
 // Revised key points = 16659
@@ -7026,17 +7026,17 @@ Unmapped points   PI     DLAT   Z         Total
 Extra             1      0      0         1       
 Unreachable       0      828    536       1364    
 ================================================================================
-CPU time     : 159.24  seconds
-Elapse time  : 160     seconds
-Memory usage : 939.50  M bytes
+CPU time     : 160.08  seconds
+Elapse time  : 162     seconds
+Memory usage : 939.60  M bytes
 // Running automatic setup...
 // Remodeled 98 DLAT/DFF for inserting sequential redundancy.
 // Remodeled 49 DLAT/DFF (G) and 49 DLAT/DFF (R) for removing sequential redundancy.
 // Automatic setup finished.
 0
-CPU time     : 170.37  seconds
-Elapse time  : 172     seconds
-Memory usage : 939.50  M bytes
+CPU time     : 171.18  seconds
+Elapse time  : 173     seconds
+Memory usage : 939.72  M bytes
 // Command: add_compared_points -all
 // 14204 compared points added to compare list
 0
@@ -7051,14 +7051,14 @@ Non-equivalent       0      1      0         1
 --------------------------------------------------------------------------------
 Not-compared         1      125    0         126     
 ================================================================================
-CPU time     : 170.60  seconds
-Elapse time  : 172     seconds
-Memory usage : 939.50  M bytes
+CPU time     : 171.40  seconds
+Elapse time  : 173     seconds
+Memory usage : 939.72  M bytes
 // Command: set_system_mode setup
 0
 // Command: usage
-CPU time     : 170.62  seconds
-Memory usage : 939.50  M bytes
+CPU time     : 171.42  seconds
+Memory usage : 939.72  M bytes
 0
 // Modules 'axi_interconnect_MST_AMT4_SLV_AMT7_OUTSTANDING_AMT4_MST_WEIGHTx00000005000000040000000300000001_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_SLV_BASE_ADDRx20020000020000004000000080000000300000002000000000010000_SLV_ADDR_MASKxfffe0000ffff0000f8000000fc000000ff000000fffe0000ffff8000_SLV_W_FIFO_DEPTHx00000008000000020000000200000008000000020000000800000002_DSP_RDATA_DEPTH2_AXI_SIDEBAND_EN0_AXI_LOCK_CONST0_AXI_CACHE_CONST3_AXI_QOS_CONST0_AXI_REGION_CONST0(G) and axi_interconnect_MST_AMT4_SLV_AMT7_OUTSTANDING_AMT4_MST_WEIGHTx00000005000000040000000300000001_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_SLV_BASE_ADDRx20020000020000004000000080000000300000002000000000010000_SLV_ADDR_MASKxfffe0000ffff0000f8000000fc000000ff000000fffe0000ffff8000_SLV_W_FIFO_DEPTHx00000008000000020000000200000008000000020000000800000002_DSP_RDATA_DEPTH2_AXI_SIDEBAND_EN0_AXI_LOCK_CONST0_AXI_CACHE_CONST3_AXI_QOS_CONST0_AXI_REGION_CONST0(R)' will not be blackboxed,
    and automatically recompared at the parent level.
@@ -7135,8 +7135,8 @@ Not-compared         0      0      1         1
 // Command: set_system_mode setup
 0
 // Command: usage
-CPU time     : 170.75  seconds
-Memory usage : 939.50  M bytes
+CPU time     : 171.56  seconds
+Memory usage : 939.72  M bytes
 0
 // Modules 'asap7_sram_1rw_ADDR_W11_DATA_W32_3(G) and asap7_sram_1rw_ADDR_W11_DATA_W32_3(R)' will not be blackboxed,
    and automatically recompared at the parent level.
@@ -7212,8 +7212,8 @@ There is no abort/specified point to be analyzed.
 // Command: add_black_box asap7_sram_tag_512x20_ADDR_W9_DATA_W19_2 -module -hier -Revised
 0
 // Command: usage
-CPU time     : 170.79  seconds
-Memory usage : 939.50  M bytes
+CPU time     : 171.60  seconds
+Memory usage : 939.72  M bytes
 0
 Processed 37 out of 52 module pairs	EQ: 16	NEQ: 21	ABORT: 0
 // Running Module asap7_sram_tag_512x20_ADDR_W9_DATA_W19_3 and asap7_sram_tag_512x20_ADDR_W9_DATA_W19_3
@@ -7287,8 +7287,8 @@ There is no abort/specified point to be analyzed.
 // Command: add_black_box asap7_sram_tag_512x20_ADDR_W9_DATA_W19_3 -module -hier -Revised
 0
 // Command: usage
-CPU time     : 170.82  seconds
-Memory usage : 939.50  M bytes
+CPU time     : 171.63  seconds
+Memory usage : 939.72  M bytes
 0
 Processed 38 out of 52 module pairs	EQ: 17	NEQ: 21	ABORT: 0
 // Running Module data_cache_C_CACHE_SIZE16384_C_BLOCK_SIZE16_C_WAYS2_STORE_BUF_DEPTH4 and data_cache_C_CACHE_SIZE16384_C_BLOCK_SIZE16_C_WAYS2_STORE_BUF_DEPTH4
@@ -7321,9 +7321,9 @@ SYSTEM: (G R) sram_x256x32x1
 // Processing Revised ...
 // Modeling Revised ...
 // (F14) Remodeled 2060 gated-clock DFF/DLAT(s)
-CPU time     : 171.43  seconds
-Elapse time  : 173     seconds
-Memory usage : 939.50  M bytes
+CPU time     : 172.25  seconds
+Elapse time  : 174     seconds
+Memory usage : 939.72  M bytes
 // Mapping key points ...
 ================================================================================
 Mapped points: SYSTEM class
@@ -7348,15 +7348,15 @@ Unmapped points   DLAT      Total
 --------------------------------------------------------------------------------
 Unreachable       19        19      
 ================================================================================
-CPU time     : 171.66  seconds
-Elapse time  : 173     seconds
-Memory usage : 939.50  M bytes
+CPU time     : 172.48  seconds
+Elapse time  : 174     seconds
+Memory usage : 939.72  M bytes
 // Running automatic setup...
 // Automatic setup finished.
 0
-CPU time     : 191.48  seconds
-Elapse time  : 193     seconds
-Memory usage : 939.50  M bytes
+CPU time     : 192.85  seconds
+Elapse time  : 194     seconds
+Memory usage : 939.72  M bytes
 // Command: add_compared_points -all
 // 2216 compared points added to compare list
 0
@@ -7371,14 +7371,14 @@ Non-equivalent       0      1      0         1
 --------------------------------------------------------------------------------
 Not-compared         3      1938   0         1941    
 ================================================================================
-CPU time     : 191.66  seconds
-Elapse time  : 193     seconds
-Memory usage : 939.50  M bytes
+CPU time     : 193.03  seconds
+Elapse time  : 195     seconds
+Memory usage : 939.72  M bytes
 // Command: set_system_mode setup
 0
 // Command: usage
-CPU time     : 191.69  seconds
-Memory usage : 939.50  M bytes
+CPU time     : 193.06  seconds
+Memory usage : 939.72  M bytes
 0
 // Modules 'data_cache_C_CACHE_SIZE16384_C_BLOCK_SIZE16_C_WAYS2_STORE_BUF_DEPTH4(G) and data_cache_C_CACHE_SIZE16384_C_BLOCK_SIZE16_C_WAYS2_STORE_BUF_DEPTH4(R)' will not be blackboxed,
    and automatically recompared at the parent level.
@@ -7454,8 +7454,8 @@ There is no abort/specified point to be analyzed.
 // Command: add_black_box asap7_sram_tag_512x20_ADDR_W9_DATA_W19 -module -hier -Revised
 0
 // Command: usage
-CPU time     : 191.74  seconds
-Memory usage : 939.50  M bytes
+CPU time     : 193.11  seconds
+Memory usage : 939.72  M bytes
 0
 Processed 40 out of 52 module pairs	EQ: 18	NEQ: 22	ABORT: 0
 // Running Module asap7_sram_tag_512x20_ADDR_W9_DATA_W19_1 and asap7_sram_tag_512x20_ADDR_W9_DATA_W19_1
@@ -7529,8 +7529,8 @@ There is no abort/specified point to be analyzed.
 // Command: add_black_box asap7_sram_tag_512x20_ADDR_W9_DATA_W19_1 -module -hier -Revised
 0
 // Command: usage
-CPU time     : 191.77  seconds
-Memory usage : 939.50  M bytes
+CPU time     : 193.14  seconds
+Memory usage : 939.72  M bytes
 0
 Processed 41 out of 52 module pairs	EQ: 19	NEQ: 22	ABORT: 0
 // Running Module instruction_cache_C_CACHE_SIZE16384_C_BLOCK_SIZE16_C_WAYS2 and instruction_cache_C_CACHE_SIZE16384_C_BLOCK_SIZE16_C_WAYS2
@@ -7563,9 +7563,9 @@ SYSTEM: (G R) sram_x256x32x1
 // Processing Revised ...
 // Modeling Revised ...
 // (F14) Remodeled 1730 gated-clock DFF/DLAT(s)
-CPU time     : 192.31  seconds
-Elapse time  : 194     seconds
-Memory usage : 939.50  M bytes
+CPU time     : 193.71  seconds
+Elapse time  : 195     seconds
+Memory usage : 939.72  M bytes
 // Mapping key points ...
 ================================================================================
 Mapped points: SYSTEM class
@@ -7590,15 +7590,15 @@ Unmapped points   DLAT      Total
 --------------------------------------------------------------------------------
 Unreachable       10        10      
 ================================================================================
-CPU time     : 192.50  seconds
-Elapse time  : 194     seconds
-Memory usage : 939.50  M bytes
+CPU time     : 193.91  seconds
+Elapse time  : 196     seconds
+Memory usage : 939.72  M bytes
 // Running automatic setup...
 // Automatic setup finished.
 0
-CPU time     : 194.08  seconds
-Elapse time  : 195     seconds
-Memory usage : 939.50  M bytes
+CPU time     : 195.57  seconds
+Elapse time  : 197     seconds
+Memory usage : 939.72  M bytes
 // Command: add_compared_points -all
 // 1815 compared points added to compare list
 0
@@ -7616,8 +7616,8 @@ Not-compared         5      586    6         597
 // Command: set_system_mode setup
 0
 // Command: usage
-CPU time     : 194.14  seconds
-Memory usage : 939.50  M bytes
+CPU time     : 195.62  seconds
+Memory usage : 939.72  M bytes
 0
 // Modules 'instruction_cache_C_CACHE_SIZE16384_C_BLOCK_SIZE16_C_WAYS2(G) and instruction_cache_C_CACHE_SIZE16384_C_BLOCK_SIZE16_C_WAYS2(R)' will not be blackboxed,
    and automatically recompared at the parent level.
@@ -7695,8 +7695,8 @@ There is no abort/specified point to be analyzed.
 // Command: add_black_box axi_rom_ID_WIDTH7_ADDR_MASK32h00007fff_MEM_DEPTH8192_INIT_FILE152h72746c2f6d656d6f72792f626f6f742e6d656d -module -hier -Revised
 0
 // Command: usage
-CPU time     : 194.23  seconds
-Memory usage : 939.50  M bytes
+CPU time     : 195.72  seconds
+Memory usage : 939.72  M bytes
 0
 Processed 43 out of 52 module pairs	EQ: 20	NEQ: 23	ABORT: 0
 // Running Module asap7_sram_1rw_ADDR_W15_DATA_W32_1 and asap7_sram_1rw_ADDR_W15_DATA_W32_1
@@ -7722,9 +7722,9 @@ SYSTEM: (G R) sram_x256x32x1
 // Processing Revised ...
 // Modeling Revised ...
 // (F14) Remodeled 1029 gated-clock DFF/DLAT(s)
-CPU time     : 194.40  seconds
-Elapse time  : 196     seconds
-Memory usage : 939.50  M bytes
+CPU time     : 195.89  seconds
+Elapse time  : 197     seconds
+Memory usage : 939.72  M bytes
 // Mapping key points ...
 ================================================================================
 Mapped points: SYSTEM class
@@ -7749,15 +7749,15 @@ Unmapped points   DLAT      Total
 --------------------------------------------------------------------------------
 Unreachable       33        33      
 ================================================================================
-CPU time     : 194.54  seconds
-Elapse time  : 196     seconds
-Memory usage : 939.50  M bytes
+CPU time     : 196.02  seconds
+Elapse time  : 198     seconds
+Memory usage : 939.72  M bytes
 // Running automatic setup...
 // Automatic setup finished.
 0
-CPU time     : 194.84  seconds
-Elapse time  : 196     seconds
-Memory usage : 939.50  M bytes
+CPU time     : 196.31  seconds
+Elapse time  : 198     seconds
+Memory usage : 939.72  M bytes
 // Command: add_compared_points -all
 // 1125 compared points added to compare list
 0
@@ -7779,8 +7779,8 @@ There is no abort/specified point to be analyzed.
 // Command: add_black_box asap7_sram_1rw_ADDR_W15_DATA_W32_1 -module -hier -Revised
 0
 // Command: usage
-CPU time     : 194.86  seconds
-Memory usage : 939.50  M bytes
+CPU time     : 196.32  seconds
+Memory usage : 939.72  M bytes
 0
 Processed 44 out of 52 module pairs	EQ: 21	NEQ: 23	ABORT: 0
 // Running Module axi_ram_ID_WIDTH7_ADDR_MASK32h0001ffff_MEM_DEPTH32768_1 and axi_ram_ID_WIDTH7_ADDR_MASK32h0001ffff_MEM_DEPTH32768_1
@@ -7859,8 +7859,8 @@ There is no abort/specified point to be analyzed.
 // Command: add_black_box axi_ram_ID_WIDTH7_ADDR_MASK32h0001ffff_MEM_DEPTH32768_1 -module -hier -Revised
 0
 // Command: usage
-CPU time     : 194.99  seconds
-Memory usage : 939.50  M bytes
+CPU time     : 196.45  seconds
+Memory usage : 939.72  M bytes
 0
 Processed 45 out of 52 module pairs	EQ: 22	NEQ: 23	ABORT: 0
 // Running Module asap7_sram_1rw_ADDR_W15_DATA_W32 and asap7_sram_1rw_ADDR_W15_DATA_W32
@@ -7887,9 +7887,9 @@ SYSTEM: (G R) sram_x256x32x1
 // Processing Revised ...
 // Modeling Revised ...
 // (F14) Remodeled 1029 gated-clock DFF/DLAT(s)
-CPU time     : 195.17  seconds
-Elapse time  : 196     seconds
-Memory usage : 939.50  M bytes
+CPU time     : 196.62  seconds
+Elapse time  : 198     seconds
+Memory usage : 939.72  M bytes
 // Mapping key points ...
 ================================================================================
 Mapped points: SYSTEM class
@@ -7914,15 +7914,15 @@ Unmapped points   DLAT      Total
 --------------------------------------------------------------------------------
 Unreachable       33        33      
 ================================================================================
-CPU time     : 195.30  seconds
-Elapse time  : 197     seconds
-Memory usage : 939.50  M bytes
+CPU time     : 196.75  seconds
+Elapse time  : 198     seconds
+Memory usage : 939.72  M bytes
 // Running automatic setup...
 // Automatic setup finished.
 0
-CPU time     : 195.60  seconds
-Elapse time  : 197     seconds
-Memory usage : 939.50  M bytes
+CPU time     : 197.03  seconds
+Elapse time  : 199     seconds
+Memory usage : 939.72  M bytes
 // Command: add_compared_points -all
 // 1125 compared points added to compare list
 0
@@ -7944,8 +7944,8 @@ There is no abort/specified point to be analyzed.
 // Command: add_black_box asap7_sram_1rw_ADDR_W15_DATA_W32 -module -hier -Revised
 0
 // Command: usage
-CPU time     : 195.62  seconds
-Memory usage : 939.50  M bytes
+CPU time     : 197.05  seconds
+Memory usage : 939.72  M bytes
 0
 Processed 46 out of 52 module pairs	EQ: 23	NEQ: 23	ABORT: 0
 // Running Module axi_ram_ID_WIDTH7_ADDR_MASK32h0001ffff_MEM_DEPTH32768 and axi_ram_ID_WIDTH7_ADDR_MASK32h0001ffff_MEM_DEPTH32768
@@ -8024,8 +8024,8 @@ There is no abort/specified point to be analyzed.
 // Command: add_black_box axi_ram_ID_WIDTH7_ADDR_MASK32h0001ffff_MEM_DEPTH32768 -module -hier -Revised
 0
 // Command: usage
-CPU time     : 195.74  seconds
-Memory usage : 939.50  M bytes
+CPU time     : 197.19  seconds
+Memory usage : 939.72  M bytes
 0
 Processed 47 out of 52 module pairs	EQ: 24	NEQ: 23	ABORT: 0
 // Running Module asap7_sram_1rw_ADDR_W12_DATA_W32 and asap7_sram_1rw_ADDR_W12_DATA_W32
@@ -8099,8 +8099,8 @@ There is no abort/specified point to be analyzed.
 // Command: add_black_box asap7_sram_1rw_ADDR_W12_DATA_W32 -module -hier -Revised
 0
 // Command: usage
-CPU time     : 195.84  seconds
-Memory usage : 939.50  M bytes
+CPU time     : 197.28  seconds
+Memory usage : 939.72  M bytes
 0
 Processed 48 out of 52 module pairs	EQ: 25	NEQ: 23	ABORT: 0
 // Running Module tcm_SIZE_BYTES16384_HAS_FETCH_PORT1 and tcm_SIZE_BYTES16384_HAS_FETCH_PORT1
@@ -8179,8 +8179,8 @@ There is no abort/specified point to be analyzed.
 // Command: add_black_box tcm_SIZE_BYTES16384_HAS_FETCH_PORT1 -module -hier -Revised
 0
 // Command: usage
-CPU time     : 195.91  seconds
-Memory usage : 939.50  M bytes
+CPU time     : 197.35  seconds
+Memory usage : 939.72  M bytes
 0
 Processed 49 out of 52 module pairs	EQ: 26	NEQ: 23	ABORT: 0
 // Running Module asap7_sram_1rw_ADDR_W12_DATA_W32_1 and asap7_sram_1rw_ADDR_W12_DATA_W32_1
@@ -8254,8 +8254,8 @@ There is no abort/specified point to be analyzed.
 // Command: add_black_box asap7_sram_1rw_ADDR_W12_DATA_W32_1 -module -hier -Revised
 0
 // Command: usage
-CPU time     : 196.01  seconds
-Memory usage : 939.50  M bytes
+CPU time     : 197.45  seconds
+Memory usage : 939.72  M bytes
 0
 Processed 50 out of 52 module pairs	EQ: 27	NEQ: 23	ABORT: 0
 // Running Module tcm_SIZE_BYTES16384_HAS_FETCH_PORT0 and tcm_SIZE_BYTES16384_HAS_FETCH_PORT0
@@ -8334,8 +8334,8 @@ There is no abort/specified point to be analyzed.
 // Command: add_black_box tcm_SIZE_BYTES16384_HAS_FETCH_PORT0 -module -hier -Revised
 0
 // Command: usage
-CPU time     : 196.07  seconds
-Memory usage : 939.50  M bytes
+CPU time     : 197.52  seconds
+Memory usage : 939.72  M bytes
 0
 Processed 51 out of 52 module pairs	EQ: 28	NEQ: 23	ABORT: 0
 // Running Module top_soc and top_soc
@@ -8349,9 +8349,9 @@ Processed 51 out of 52 module pairs	EQ: 28	NEQ: 23	ABORT: 0
 // Warning: There are 1483 undriven nets in Revised
 // Warning: There are 1483 undriven pins in Revised
 0
-CPU time     : 196.29  seconds
-Elapse time  : 198     seconds
-Memory usage : 939.50  M bytes
+CPU time     : 197.73  seconds
+Elapse time  : 199     seconds
+Memory usage : 939.72  M bytes
 // Command: set_module_property -instance / -Golden
 0
 // Command: set_module_property -instance / -Revised
@@ -8398,9 +8398,9 @@ HIER: (G R) uart_rx_1
 // Cut 256 feedback loop(s) due to name correspondence
 // (F32) Created 1031 Z gate(s) for floating net(s) and floating pin(s)
 // (F28) Converted 1483 internal output port(s) to inout port(s)
-CPU time     : 210.54  seconds
-Elapse time  : 212     seconds
-Memory usage : 939.50  M bytes
+CPU time     : 212.03  seconds
+Elapse time  : 214     seconds
+Memory usage : 939.72  M bytes
 // Mapping key points ...
 ================================================================================
 Mapped points: SYSTEM class
@@ -8425,9 +8425,9 @@ Unmapped points   DLAT   Z         Total
 --------------------------------------------------------------------------------
 Unreachable       1487   1031      2518    
 ================================================================================
-CPU time     : 215.40  seconds
-Elapse time  : 217     seconds
-Memory usage : 939.50  M bytes
+CPU time     : 216.92  seconds
+Elapse time  : 219     seconds
+Memory usage : 939.72  M bytes
 // Running automatic setup...
 // (F3.3) Removed 256 CUT(s) in Golden
 // (F3.3) Removed 256 CUT(s) in Revised
@@ -8436,15 +8436,15 @@ Memory usage : 939.50  M bytes
 // CUTs have been updated.
 // Automatic setup finished.
 0
-CPU time     : 320.02  seconds
-Elapse time  : 322     seconds
-Memory usage : 1099.25 M bytes
+CPU time     : 321.52  seconds
+Elapse time  : 323     seconds
+Memory usage : 1099.47 M bytes
 // Command: add_compared_points -all
 // 31836 compared points added to compare list
 0
-CPU time     : 320.20  seconds
-Elapse time  : 322     seconds
-Memory usage : 1099.25 M bytes
+CPU time     : 321.72  seconds
+Elapse time  : 324     seconds
+Memory usage : 1099.47 M bytes
 // Command: compare -noneq_stop 1   
 // Compare will stop on the 1st non-equivalent point
 ================================================================================
@@ -8452,26 +8452,26 @@ Compared points      PO     DFF    DLAT   BBOX   CUT       Total
 --------------------------------------------------------------------------------
 Equivalent           115    31431  3      31     256       31836   
 ================================================================================
-CPU time     : 321.37  seconds
-Elapse time  : 323     seconds
-Memory usage : 1099.25 M bytes
+CPU time     : 322.83  seconds
+Elapse time  : 325     seconds
+Memory usage : 1099.47 M bytes
 // Command: analyze abort -compare
 There is no abort/specified point to be analyzed.
 // Command: save_hier_compare_result
 0
-CPU time     : 321.92  seconds
-Elapse time  : 323     seconds
-Memory usage : 1099.25 M bytes
+CPU time     : 323.36  seconds
+Elapse time  : 325     seconds
+Memory usage : 1099.47 M bytes
 // Command: set_system_mode setup
 0
 // Command: usage
-CPU time     : 321.96  seconds
-Memory usage : 1099.25 M bytes
+CPU time     : 323.40  seconds
+Memory usage : 1099.47 M bytes
 0
 Processed 52 out of 52 module pairs	EQ: 29	NEQ: 23	ABORT: 0
 
 // Note: 25 module pair(s) are dynamically flattened for hierarchical comparison
-  Usage: 148.00 secs.
+  Usage: 150.00 secs.
   (2 dynamically flattened module pair(s) were equivalent)
   (23 dynamically flattened module pair(s) were non-equivalent)
 // Use "REPort HIer_compare Result -DYNamicflattened" to report them
@@ -8489,53 +8489,53 @@ Status          Golden                            Revised                       
 -----------------------------------------------------------------------------------------------------
 Equivalent    : sa_R_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_DATA_WIDTH32_ADDR_WIDTH32_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_DSP_RID_W5_1  sa_R_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_DATA_WIDTH32_ADDR_WIDTH32_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_DSP_RID_W5_1 0.14 sec  0 sec
 Equivalent    : tcm_SIZE_BYTES16384_HAS_FETCH_PORT1  tcm_SIZE_BYTES16384_HAS_FETCH_PORT1 0.06 sec  0 sec
-Equivalent    : asap7_sram_1rw_ADDR_W12_DATA_W32_1  asap7_sram_1rw_ADDR_W12_DATA_W32_1 0.09 sec  0 sec
-Equivalent    : asap7_sram_tag_512x20_ADDR_W9_DATA_W19_2  asap7_sram_tag_512x20_ADDR_W9_DATA_W19_2 0.02 sec  0 sec
-Equivalent    : sa_R_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_DATA_WIDTH32_ADDR_WIDTH32_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_DSP_RID_W5_2  sa_R_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_DATA_WIDTH32_ADDR_WIDTH32_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_DSP_RID_W5_2 0.14 sec  0 sec
+Equivalent    : asap7_sram_1rw_ADDR_W12_DATA_W32_1  asap7_sram_1rw_ADDR_W12_DATA_W32_1 0.08 sec  0 sec
+Equivalent    : asap7_sram_tag_512x20_ADDR_W9_DATA_W19_2  asap7_sram_tag_512x20_ADDR_W9_DATA_W19_2 0.03 sec  0 sec
+Equivalent    : sa_R_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_DATA_WIDTH32_ADDR_WIDTH32_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_DSP_RID_W5_6  sa_R_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_DATA_WIDTH32_ADDR_WIDTH32_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_DSP_RID_W5_6 0.15 sec  0 sec
 Equivalent    : asap7_sram_1rw_ADDR_W12_DATA_W32  asap7_sram_1rw_ADDR_W12_DATA_W32 0.08 sec  0 sec
-Equivalent    : axi_rom_ID_WIDTH7_ADDR_MASK32h00007fff_MEM_DEPTH8192_INIT_FILE152h72746c2f6d656d6f72792f626f6f742e6d656d  axi_rom_ID_WIDTH7_ADDR_MASK32h00007fff_MEM_DEPTH8192_INIT_FILE152h72746c2f6d656d6f72792f626f6f742e6d656d 0.07 sec  0 sec
-Equivalent    : arbiter_iwrr_1cycle_P_REQUESTER_NUM4_P_REQUESTER_WEIGHTx00000005000000040000000300000001_P_NUM_GRANT_REQ_W1_9  arbiter_iwrr_1cycle_P_REQUESTER_NUM4_P_REQUESTER_WEIGHTx00000005000000040000000300000001_P_NUM_GRANT_REQ_W1_9 0.04 sec  0 sec
+Equivalent    : ascon_core                        ascon_core                       0.52 sec  0 sec
+Equivalent    : arbiter_iwrr_1cycle_P_REQUESTER_NUM4_P_REQUESTER_WEIGHTx00000005000000040000000300000001_P_NUM_GRANT_REQ_W1_9  arbiter_iwrr_1cycle_P_REQUESTER_NUM4_P_REQUESTER_WEIGHTx00000005000000040000000300000001_P_NUM_GRANT_REQ_W1_9 0.03 sec  0 sec
 Equivalent    : tcm_SIZE_BYTES16384_HAS_FETCH_PORT0  tcm_SIZE_BYTES16384_HAS_FETCH_PORT0 0.05 sec  0 sec
-Equivalent    : sa_R_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_DATA_WIDTH32_ADDR_WIDTH32_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_DSP_RID_W5  sa_R_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_DATA_WIDTH32_ADDR_WIDTH32_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_DSP_RID_W5 0.13 sec  0 sec
-Equivalent    : sa_R_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_DATA_WIDTH32_ADDR_WIDTH32_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_DSP_RID_W5_4  sa_R_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_DATA_WIDTH32_ADDR_WIDTH32_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_DSP_RID_W5_4 0.14 sec  0 sec
+Equivalent    : sa_R_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_DATA_WIDTH32_ADDR_WIDTH32_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_DSP_RID_W5  sa_R_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_DATA_WIDTH32_ADDR_WIDTH32_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_DSP_RID_W5 0.14 sec  0 sec
+Equivalent    : asap7_sram_tag_512x20_ADDR_W9_DATA_W19  asap7_sram_tag_512x20_ADDR_W9_DATA_W19 0.02 sec  0 sec
 Equivalent    : asap7_sram_tag_512x20_ADDR_W9_DATA_W19_1  asap7_sram_tag_512x20_ADDR_W9_DATA_W19_1 0.02 sec  0 sec
-Equivalent    : arbiter_iwrr_1cycle_P_REQUESTER_NUM4_P_REQUESTER_WEIGHTx00000005000000040000000300000001_P_NUM_GRANT_REQ_W1_3  arbiter_iwrr_1cycle_P_REQUESTER_NUM4_P_REQUESTER_WEIGHTx00000005000000040000000300000001_P_NUM_GRANT_REQ_W1_3 0.04 sec  0 sec
-Equivalent    : rv_jtag_dtm                       rv_jtag_dtm                      0.05 sec  0 sec
+Equivalent    : arbiter_iwrr_1cycle_P_REQUESTER_NUM4_P_REQUESTER_WEIGHTx00000005000000040000000300000001_P_NUM_GRANT_REQ_W1_3  arbiter_iwrr_1cycle_P_REQUESTER_NUM4_P_REQUESTER_WEIGHTx00000005000000040000000300000001_P_NUM_GRANT_REQ_W1_3 0.03 sec  0 sec
+Equivalent    : axi_ram_ID_WIDTH7_ADDR_MASK32h0001ffff_MEM_DEPTH32768  axi_ram_ID_WIDTH7_ADDR_MASK32h0001ffff_MEM_DEPTH32768 0.10 sec  0 sec
 Equivalent    : arbiter_iwrr_1cycle_P_REQUESTER_NUM4_P_REQUESTER_WEIGHTx00000005000000040000000300000001_P_NUM_GRANT_REQ_W1_13  arbiter_iwrr_1cycle_P_REQUESTER_NUM4_P_REQUESTER_WEIGHTx00000005000000040000000300000001_P_NUM_GRANT_REQ_W1_13 0.04 sec  0 sec
-Equivalent    : asap7_sram_tag_512x20_ADDR_W9_DATA_W19  asap7_sram_tag_512x20_ADDR_W9_DATA_W19 0.03 sec  0 sec
-Equivalent    : axi_ram_ID_WIDTH7_ADDR_MASK32h0001ffff_MEM_DEPTH32768_1  axi_ram_ID_WIDTH7_ADDR_MASK32h0001ffff_MEM_DEPTH32768_1 0.09 sec  0 sec
-Equivalent    : axi_spi_flash_ID_WIDTH7           axi_spi_flash_ID_WIDTH7          0.08 sec  0 sec
-Equivalent    : uart_rx_1                         uart_rx_1                        0.03 sec  0 sec
-Equivalent    : axi_ram_ID_WIDTH7_ADDR_MASK32h0001ffff_MEM_DEPTH32768  axi_ram_ID_WIDTH7_ADDR_MASK32h0001ffff_MEM_DEPTH32768 0.09 sec  0 sec
-Equivalent    : arbiter_iwrr_1cycle_P_REQUESTER_NUM4_P_REQUESTER_WEIGHTx00000005000000040000000300000001_P_NUM_GRANT_REQ_W1_5  arbiter_iwrr_1cycle_P_REQUESTER_NUM4_P_REQUESTER_WEIGHTx00000005000000040000000300000001_P_NUM_GRANT_REQ_W1_5 0.03 sec  0 sec
+Equivalent    : axi_ram_ID_WIDTH7_ADDR_MASK32h0001ffff_MEM_DEPTH32768_1  axi_ram_ID_WIDTH7_ADDR_MASK32h0001ffff_MEM_DEPTH32768_1 0.10 sec  0 sec
 Equivalent    : asap7_sram_tag_512x20_ADDR_W9_DATA_W19_3  asap7_sram_tag_512x20_ADDR_W9_DATA_W19_3 0.02 sec  0 sec
-Equivalent    : asap7_sram_1rw_ADDR_W15_DATA_W32  asap7_sram_1rw_ADDR_W15_DATA_W32 0.56 sec  1 sec
-Equivalent    : sa_R_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_DATA_WIDTH32_ADDR_WIDTH32_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_DSP_RID_W5_6  sa_R_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_DATA_WIDTH32_ADDR_WIDTH32_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_DSP_RID_W5_6 0.13 sec  1 sec
-Equivalent    : asap7_sram_1rw_ADDR_W15_DATA_W32_1  asap7_sram_1rw_ADDR_W15_DATA_W32_1 0.55 sec  1 sec
-Equivalent    : ascon_core                        ascon_core                       0.48 sec  1 sec
-Equivalent    : top_soc                           top_soc                          123.10 sec  127 sec
-Dyn-flattened (NEQ): data_cache_C_CACHE_SIZE16384_C_BLOCK_SIZE16_C_WAYS2_STORE_BUF_DEPTH4  data_cache_C_CACHE_SIZE16384_C_BLOCK_SIZE16_C_WAYS2_STORE_BUF_DEPTH4 19.71 sec 21 sec
-Dyn-flattened (NEQ): sa_B_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_TRANS_WR_RESP_W2_5  sa_B_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_TRANS_WR_RESP_W2_5 0.04 sec 1 sec
+Equivalent    : arbiter_iwrr_1cycle_P_REQUESTER_NUM4_P_REQUESTER_WEIGHTx00000005000000040000000300000001_P_NUM_GRANT_REQ_W1_5  arbiter_iwrr_1cycle_P_REQUESTER_NUM4_P_REQUESTER_WEIGHTx00000005000000040000000300000001_P_NUM_GRANT_REQ_W1_5 0.03 sec  0 sec
+Equivalent    : uart_rx_1                         uart_rx_1                        0.03 sec  0 sec
+Equivalent    : axi_spi_flash_ID_WIDTH7           axi_spi_flash_ID_WIDTH7          0.07 sec  0 sec
+Equivalent    : rv_jtag_dtm                       rv_jtag_dtm                      0.06 sec  0 sec
+Equivalent    : axi_rom_ID_WIDTH7_ADDR_MASK32h00007fff_MEM_DEPTH8192_INIT_FILE152h72746c2f6d656d6f72792f626f6f742e6d656d  axi_rom_ID_WIDTH7_ADDR_MASK32h00007fff_MEM_DEPTH8192_INIT_FILE152h72746c2f6d656d6f72792f626f6f742e6d656d 0.07 sec  0 sec
+Equivalent    : sa_R_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_DATA_WIDTH32_ADDR_WIDTH32_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_DSP_RID_W5_4  sa_R_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_DATA_WIDTH32_ADDR_WIDTH32_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_DSP_RID_W5_4 0.14 sec  0 sec
+Equivalent    : asap7_sram_1rw_ADDR_W15_DATA_W32_1  asap7_sram_1rw_ADDR_W15_DATA_W32_1 0.53 sec  1 sec
+Equivalent    : asap7_sram_1rw_ADDR_W15_DATA_W32  asap7_sram_1rw_ADDR_W15_DATA_W32 0.53 sec  1 sec
+Equivalent    : sa_R_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_DATA_WIDTH32_ADDR_WIDTH32_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_DSP_RID_W5_2  sa_R_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_DATA_WIDTH32_ADDR_WIDTH32_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_DSP_RID_W5_2 0.14 sec  1 sec
+Equivalent    : top_soc                           top_soc                          123.20 sec  126 sec
+Dyn-flattened (NEQ): data_cache_C_CACHE_SIZE16384_C_BLOCK_SIZE16_C_WAYS2_STORE_BUF_DEPTH4  data_cache_C_CACHE_SIZE16384_C_BLOCK_SIZE16_C_WAYS2_STORE_BUF_DEPTH4 20.21 sec 22 sec
+Dyn-flattened (NEQ): sa_B_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_TRANS_WR_RESP_W2_5  sa_B_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_TRANS_WR_RESP_W2_5 0.04 sec 0 sec
 Dyn-flattened : arbiter_iwrr_1cycle_P_REQUESTER_NUM4_P_REQUESTER_WEIGHTx00000005000000040000000300000001_P_NUM_GRANT_REQ_W1_7  arbiter_iwrr_1cycle_P_REQUESTER_NUM4_P_REQUESTER_WEIGHTx00000005000000040000000300000001_P_NUM_GRANT_REQ_W1_7 0.04 sec 0 sec
-Dyn-flattened (NEQ): apb_gpio                          apb_gpio                         0.15 sec 0 sec
+Dyn-flattened (NEQ): apb_gpio                          apb_gpio                         0.14 sec 0 sec
 Dyn-flattened (NEQ): sa_B_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_TRANS_WR_RESP_W2_3  sa_B_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_TRANS_WR_RESP_W2_3 0.04 sec 0 sec
-Dyn-flattened (NEQ): axi_interconnect_MST_AMT4_SLV_AMT7_OUTSTANDING_AMT4_MST_WEIGHTx00000005000000040000000300000001_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_SLV_BASE_ADDRx20020000020000004000000080000000300000002000000000010000_SLV_ADDR_MASKxfffe0000ffff0000f8000000fc000000ff000000fffe0000ffff8000_SLV_W_FIFO_DEPTHx00000008000000020000000200000008000000020000000800000002_DSP_RDATA_DEPTH2_AXI_SIDEBAND_EN0_AXI_LOCK_CONST0_AXI_CACHE_CONST3_AXI_QOS_CONST0_AXI_REGION_CONST0  axi_interconnect_MST_AMT4_SLV_AMT7_OUTSTANDING_AMT4_MST_WEIGHTx00000005000000040000000300000001_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_SLV_BASE_ADDRx20020000020000004000000080000000300000002000000000010000_SLV_ADDR_MASKxfffe0000ffff0000f8000000fc000000ff000000fffe0000ffff8000_SLV_W_FIFO_DEPTHx00000008000000020000000200000008000000020000000800000002_DSP_RDATA_DEPTH2_AXI_SIDEBAND_EN0_AXI_LOCK_CONST0_AXI_CACHE_CONST3_AXI_QOS_CONST0_AXI_REGION_CONST0 30.10 sec 31 sec
+Dyn-flattened (NEQ): axi_interconnect_MST_AMT4_SLV_AMT7_OUTSTANDING_AMT4_MST_WEIGHTx00000005000000040000000300000001_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_SLV_BASE_ADDRx20020000020000004000000080000000300000002000000000010000_SLV_ADDR_MASKxfffe0000ffff0000f8000000fc000000ff000000fffe0000ffff8000_SLV_W_FIFO_DEPTHx00000008000000020000000200000008000000020000000800000002_DSP_RDATA_DEPTH2_AXI_SIDEBAND_EN0_AXI_LOCK_CONST0_AXI_CACHE_CONST3_AXI_QOS_CONST0_AXI_REGION_CONST0  axi_interconnect_MST_AMT4_SLV_AMT7_OUTSTANDING_AMT4_MST_WEIGHTx00000005000000040000000300000001_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_SLV_BASE_ADDRx20020000020000004000000080000000300000002000000000010000_SLV_ADDR_MASKxfffe0000ffff0000f8000000fc000000ff000000fffe0000ffff8000_SLV_W_FIFO_DEPTHx00000008000000020000000200000008000000020000000800000002_DSP_RDATA_DEPTH2_AXI_SIDEBAND_EN0_AXI_LOCK_CONST0_AXI_CACHE_CONST3_AXI_QOS_CONST0_AXI_REGION_CONST0 30.58 sec 32 sec
 Dyn-flattened (NEQ): sa_B_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_TRANS_WR_RESP_W2_6  sa_B_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_TRANS_WR_RESP_W2_6 0.04 sec 0 sec
-Dyn-flattened (NEQ): puf_counter_W24                   puf_counter_W24                  0.01 sec 0 sec
-Dyn-flattened (NEQ): apb_watchdog                      apb_watchdog                     0.06 sec 0 sec
-Dyn-flattened (NEQ): ro_puf_N_PAIRS128_N_STAGES7_CNT_W24  ro_puf_N_PAIRS128_N_STAGES7_CNT_W24 3.92 sec 5 sec
-Dyn-flattened (NEQ): instruction_cache_C_CACHE_SIZE16384_C_BLOCK_SIZE16_C_WAYS2  instruction_cache_C_CACHE_SIZE16384_C_BLOCK_SIZE16_C_WAYS2 2.26 sec 2 sec
-Dyn-flattened (NEQ): sa_B_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_TRANS_WR_RESP_W2_1  sa_B_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_TRANS_WR_RESP_W2_1 0.04 sec 1 sec
-Dyn-flattened (NEQ): apb_i2c                           apb_i2c                          0.15 sec 0 sec
-Dyn-flattened (NEQ): sa_R_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_DATA_WIDTH32_ADDR_WIDTH32_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_DSP_RID_W5_5  sa_R_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_DATA_WIDTH32_ADDR_WIDTH32_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_DSP_RID_W5_5 0.80 sec 0 sec
-Dyn-flattened (NEQ): rv_debug_module_sba               rv_debug_module_sba              0.15 sec 0 sec
+Dyn-flattened (NEQ): puf_counter_W24                   puf_counter_W24                  0.02 sec 0 sec
+Dyn-flattened (NEQ): apb_watchdog                      apb_watchdog                     0.05 sec 0 sec
+Dyn-flattened (NEQ): ro_puf_N_PAIRS128_N_STAGES7_CNT_W24  ro_puf_N_PAIRS128_N_STAGES7_CNT_W24 3.94 sec 5 sec
+Dyn-flattened (NEQ): instruction_cache_C_CACHE_SIZE16384_C_BLOCK_SIZE16_C_WAYS2  instruction_cache_C_CACHE_SIZE16384_C_BLOCK_SIZE16_C_WAYS2 2.38 sec 2 sec
+Dyn-flattened (NEQ): sa_B_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_TRANS_WR_RESP_W2_1  sa_B_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_TRANS_WR_RESP_W2_1 0.04 sec 0 sec
+Dyn-flattened (NEQ): apb_i2c                           apb_i2c                          0.15 sec 1 sec
+Dyn-flattened (NEQ): sa_R_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_DATA_WIDTH32_ADDR_WIDTH32_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_DSP_RID_W5_5  sa_R_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_DATA_WIDTH32_ADDR_WIDTH32_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_DSP_RID_W5_5 0.82 sec 1 sec
+Dyn-flattened (NEQ): rv_debug_module_sba               rv_debug_module_sba              0.14 sec 0 sec
 Dyn-flattened (NEQ): sa_B_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_TRANS_WR_RESP_W2_4  sa_B_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_TRANS_WR_RESP_W2_4 0.04 sec 0 sec
-Dyn-flattened (NEQ): dma_engine_N_CH4_N_CH_W2_ADDR_W32_LEN_W4_ID_W4_FIFO_DEPTH16_MAX_BURST64_BURST_W7_TOKEN_W4_OUT_W4_TIMEOUT_W12_PERIPH_NUM_W5_LEN_FIELD_W16_APB_ADDR_W14_DEF_TOKENS4_DEF_OUTS4  dma_engine_N_CH4_N_CH_W2_ADDR_W32_LEN_W4_ID_W4_FIFO_DEPTH16_MAX_BURST64_BURST_W7_TOKEN_W4_OUT_W4_TIMEOUT_W12_PERIPH_NUM_W5_LEN_FIELD_W16_APB_ADDR_W14_DEF_TOKENS4_DEF_OUTS4 68.49 sec 70 sec
+Dyn-flattened (NEQ): dma_engine_N_CH4_N_CH_W2_ADDR_W32_LEN_W4_ID_W4_FIFO_DEPTH16_MAX_BURST64_BURST_W7_TOKEN_W4_OUT_W4_TIMEOUT_W12_PERIPH_NUM_W5_LEN_FIELD_W16_APB_ADDR_W14_DEF_TOKENS4_DEF_OUTS4  dma_engine_N_CH4_N_CH_W2_ADDR_W32_LEN_W4_ID_W4_FIFO_DEPTH16_MAX_BURST64_BURST_W7_TOKEN_W4_OUT_W4_TIMEOUT_W12_PERIPH_NUM_W5_LEN_FIELD_W16_APB_ADDR_W14_DEF_TOKENS4_DEF_OUTS4 67.82 sec 69 sec
 Dyn-flattened (NEQ): asap7_sram_1rw_ADDR_W11_DATA_W32_3  asap7_sram_1rw_ADDR_W11_DATA_W32_3 0.06 sec 0 sec
 Dyn-flattened (NEQ): clic_NUM_IRQ32_CTLBITS3_TRIG_EDGE_RST67108864  clic_NUM_IRQ32_CTLBITS3_TRIG_EDGE_RST67108864 0.79 sec 1 sec
 Dyn-flattened (NEQ): puf_counter_W24_1                 puf_counter_W24_1                0.02 sec 0 sec
-Dyn-flattened : sa_R_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_DATA_WIDTH32_ADDR_WIDTH32_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_DSP_RID_W5_3  sa_R_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_DATA_WIDTH32_ADDR_WIDTH32_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_DSP_RID_W5_3 0.13 sec 0 sec
-Dyn-flattened (NEQ): riscv_pipeline                    riscv_pipeline                   16.00 sec 16 sec
+Dyn-flattened : sa_R_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_DATA_WIDTH32_ADDR_WIDTH32_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_DSP_RID_W5_3  sa_R_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_DATA_WIDTH32_ADDR_WIDTH32_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_DSP_RID_W5_3 0.14 sec 0 sec
+Dyn-flattened (NEQ): riscv_pipeline                    riscv_pipeline                   16.03 sec 17 sec
 Dyn-flattened (NEQ): apb_syscon                        apb_syscon                       0.05 sec 0 sec
 Dyn-flattened (NEQ): sa_B_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_TRANS_WR_RESP_W2  sa_B_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_TRANS_WR_RESP_W2 0.04 sec 0 sec
 Dyn-flattened (NEQ): sa_B_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_TRANS_WR_RESP_W2_2  sa_B_channel_MST_AMT4_OUTSTANDING_AMT4_MST_ID_W2_TRANS_MST_ID_W5_TRANS_SLV_ID_W7_TRANS_WR_RESP_W2_2 0.04 sec 0 sec
@@ -8592,9 +8592,9 @@ Category                                                                  Count
 ================================================================================
 
 0
-CPU time     : 322.08  seconds
-Elapse time  : 324     seconds
-Memory usage : 1099.25 M bytes
+CPU time     : 323.52  seconds
+Elapse time  : 325     seconds
+Memory usage : 1099.47 M bytes
 // Command: lec_capture ./reports/lec_unmapped.rpt {report_unmapped_points -summary}
 ================================================================================
 Golden:

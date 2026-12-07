@@ -1,0 +1,121 @@
+FAIL
+Calibre LVS top_soc - 2026-12-07 23:01
+  GDS     : /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/outputs/top_soc.gds (2026-12-04 02:25)
+  netlist : /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/outputs/top_soc_pnr_pg.v (2026-12-04 02:24)
+  deck    : /home/user1/Desktop/Script_Backend/Asap7/asap7/asap7sc7p5t_28/rul/calibreLVS.rul (run_lvs/asap7_lvs.rul: LVS REPORT / POWER NAME / GROUND NAME / RECOGNIZE GATES da comment)
+  dbu     : 20000 dbu/um (ban ghi UNITS cua GDS) = LAYOUT PRECISION, PRECISION deck 4000 (x0.2)
+  LVS BOX : sram_x256x32x1 sram_x128x20x1
+  magnify : AUTO -> 0.2 (dong '--- LAYOUT MAGNIFICATION' -> 'MAGNIFICATION:' cua log)
+  cell    : 233 master, 2808945 instance: 228 master co CDL (hcell), 5 master stub rong, 2 master LVS BOX (reports/lvs_cell_usage.rpt)
+  ket qua : INCORRECT
+  cell    : CORRECT 75, INCORRECT 86, NOT COMPARED 59 (CELL SUMMARY)
+  chi tiet: reports/top_soc.lvs.report, reports/top_soc.lvs.report.ext, run_lvs/svdb (Calibre RVE), log logs/calibre_lvs.log
+
+Error / Warning cua OVERALL COMPARISON RESULTS:
+  Error:    Components with non-identical signal pins.
+  Error:    Different numbers of ports.
+  Error:    Different numbers of nets.
+  Error:    Different numbers of instances.
+  Error:    Power or ground net missing.
+  Error:    Connectivity errors.
+  Error:    Cells with non-floating extra pins.
+  Warning:  Extra ports in source.
+  Warning:  Components with non-identical power or ground pins.
+  Warning:  Ambiguity points were found and resolved arbitrarily.
+
+Cell khong CORRECT (layout / source):
+  INCORRECT  A2O1A1O1Ixp25_ASAP7_75t_R  A2O1A1O1Ixp25_ASAP7_75t_R
+  INCORRECT  AND2x2_ASAP7_75t_L  AND2x2_ASAP7_75t_L
+  INCORRECT  AND3x2_ASAP7_75t_L  AND3x2_ASAP7_75t_L
+  INCORRECT  AND3x2_ASAP7_75t_R  AND3x2_ASAP7_75t_R
+  INCORRECT  AO211x2_ASAP7_75t_R  AO211x2_ASAP7_75t_R
+  INCORRECT  AO22x2_ASAP7_75t_L  AO22x2_ASAP7_75t_L
+  INCORRECT  AO22x2_ASAP7_75t_R  AO22x2_ASAP7_75t_R
+  INCORRECT  AO31x2_ASAP7_75t_R  AO31x2_ASAP7_75t_R
+  INCORRECT  AO322x2_ASAP7_75t_R  AO322x2_ASAP7_75t_R
+  INCORRECT  AO32x2_ASAP7_75t_L  AO32x2_ASAP7_75t_L
+  INCORRECT  AO32x2_ASAP7_75t_R  AO32x2_ASAP7_75t_R
+  INCORRECT  AO33x2_ASAP7_75t_R  AO33x2_ASAP7_75t_R
+  INCORRECT  AOI21xp33_ASAP7_75t_L  AOI21xp33_ASAP7_75t_L
+  NOT COMPARED  AOI21xp33_ASAP7_75t_R  AOI21xp33_ASAP7_75t_R
+  INCORRECT  AOI21xp5_ASAP7_75t_L  AOI21xp5_ASAP7_75t_L
+  INCORRECT  AOI21xp5_ASAP7_75t_R  AOI21xp5_ASAP7_75t_R
+  INCORRECT  AOI221x1_ASAP7_75t_R  AOI221x1_ASAP7_75t_R
+  INCORRECT  AOI22xp33_ASAP7_75t_L  AOI22xp33_ASAP7_75t_L
+  INCORRECT  AOI22xp33_ASAP7_75t_R  AOI22xp33_ASAP7_75t_R
+  INCORRECT  AOI31xp67_ASAP7_75t_R  AOI31xp67_ASAP7_75t_R
+  INCORRECT  AOI32xp33_ASAP7_75t_R  AOI32xp33_ASAP7_75t_R
+  INCORRECT  AOI33xp33_ASAP7_75t_R  AOI33xp33_ASAP7_75t_R
+  INCORRECT  BUFx10_ASAP7_75t_L  BUFx10_ASAP7_75t_L
+  INCORRECT  BUFx10_ASAP7_75t_R  BUFx10_ASAP7_75t_R
+  INCORRECT  BUFx12_ASAP7_75t_R  BUFx12_ASAP7_75t_R
+  INCORRECT  BUFx12f_ASAP7_75t_L  BUFx12f_ASAP7_75t_L
+  NOT COMPARED  BUFx12f_ASAP7_75t_R  BUFx12f_ASAP7_75t_R
+  INCORRECT  BUFx16f_ASAP7_75t_R  BUFx16f_ASAP7_75t_R
+  INCORRECT  BUFx24_ASAP7_75t_R  BUFx24_ASAP7_75t_R
+  INCORRECT  BUFx2_ASAP7_75t_L  BUFx2_ASAP7_75t_L
+
+INITIAL NUMBERS OF OBJECTS (cell dau tien trong report):
+  --------------------------
+                  Layout    Source         Component Type
+                  ------    ------         --------------
+   Ports:              7         7
+   Nets:              10        10
+   Instances:          4         4         MN (4 pins)
+                       4         4         MP (4 pins)
+                  ------    ------
+   Total Inst:         8         8
+
+NUMBERS OF OBJECTS AFTER TRANSFORMATION (cell dau tien trong report):
+  ---------------------------------------
+                  Layout    Source         Component Type
+                  ------    ------         --------------
+   Ports:              7         7
+   Nets:               7         7
+   Instances:          1         1         MP (4 pins)
+                       1         1         SPUP_2_1 (4 pins)
+                       1         1         SPMN((2+1)*1) (6 pins)
+                  ------    ------
+   Total Inst:         3         3
+
+Bao cao trich xuat (reports/top_soc.lvs.report.ext, 40 dong dau khop):
+  WARNING: BAD DEVICE on layer P_GATE at location (14.094,17.4965) in cell sram_x256x32x1
+  WARNING: BAD DEVICE on layer P_GATE at location (14.094,32.8) in cell sram_x256x32x1
+  WARNING: BAD DEVICE on layer P_GATE at location (14.111,17.4965) in cell sram_x256x32x1
+  WARNING: BAD DEVICE on layer P_GATE at location (14.111,32.8) in cell sram_x256x32x1
+  WARNING: BAD DEVICE on layer P_GATE at location (14.14,17.28) in cell sram_x256x32x1
+  WARNING: BAD DEVICE on layer P_GATE at location (14.14,32.886) in cell sram_x256x32x1
+  WARNING: BAD DEVICE on layer P_GATE at location (14.165,17.4965) in cell sram_x256x32x1
+  WARNING: BAD DEVICE on layer P_GATE at location (14.165,32.8) in cell sram_x256x32x1
+  WARNING: BAD DEVICE on layer P_GATE at location (16.651,17.4965) in cell sram_x256x32x1
+  WARNING: BAD DEVICE on layer P_GATE at location (16.651,32.8) in cell sram_x256x32x1
+  WARNING: BAD DEVICE on layer P_GATE at location (16.676,17.4965) in cell sram_x256x32x1
+  WARNING: BAD DEVICE on layer P_GATE at location (16.676,32.8) in cell sram_x256x32x1
+  WARNING: BAD DEVICE on layer N_GATE at location (0.054,17.4555) in cell sram_x256x32x1
+  WARNING: BAD DEVICE on layer N_GATE at location (0.071,17.4555) in cell sram_x256x32x1
+  WARNING: BAD DEVICE on layer N_GATE at location (0.073,32.8585) in cell sram_x256x32x1
+  WARNING: BAD DEVICE on layer N_GATE at location (14.059,17.4555) in cell sram_x256x32x1
+  WARNING: BAD DEVICE on layer N_GATE at location (14.084,17.4555) in cell sram_x256x32x1
+  WARNING: BAD DEVICE on layer N_GATE at location (14.094,17.4425) in cell sram_x256x32x1
+  WARNING: BAD DEVICE on layer N_GATE at location (14.094,32.9125) in cell sram_x256x32x1
+  WARNING: BAD DEVICE on layer N_GATE at location (14.111,17.4425) in cell sram_x256x32x1
+  WARNING: BAD DEVICE on layer N_GATE at location (14.111,32.9125) in cell sram_x256x32x1
+  WARNING: BAD DEVICE on layer N_GATE at location (14.113,17.3885) in cell sram_x256x32x1
+  WARNING: BAD DEVICE on layer N_GATE at location (14.113,32.8725) in cell sram_x256x32x1
+  WARNING: BAD DEVICE on layer N_GATE at location (14.138,32.8725) in cell sram_x256x32x1
+  WARNING: BAD DEVICE on layer N_GATE at location (14.165,17.3885) in cell sram_x256x32x1
+  WARNING: BAD DEVICE on layer N_GATE at location (14.165,32.8725) in cell sram_x256x32x1
+  WARNING: BAD DEVICE on layer N_GATE at location (14.273,17.294) in cell sram_x256x32x1
+  WARNING: BAD DEVICE on layer N_GATE at location (14.273,17.483) in cell sram_x256x32x1
+  WARNING: BAD DEVICE on layer N_GATE at location (14.275,17.4965) in cell sram_x256x32x1
+  WARNING: BAD DEVICE on layer N_GATE at location (14.275,32.827) in cell sram_x256x32x1
+  WARNING: BAD DEVICE on layer N_GATE at location (14.273,32.832) in cell sram_x256x32x1
+  WARNING: BAD DEVICE on layer N_GATE at location (14.273,32.967) in cell sram_x256x32x1
+  WARNING: BAD DEVICE on layer N_GATE at location (14.3,17.294) in cell sram_x256x32x1
+  WARNING: BAD DEVICE on layer N_GATE at location (14.3,17.483) in cell sram_x256x32x1
+  WARNING: BAD DEVICE on layer N_GATE at location (14.3,17.4965) in cell sram_x256x32x1
+  WARNING: BAD DEVICE on layer N_GATE at location (14.3,32.827) in cell sram_x256x32x1
+  WARNING: BAD DEVICE on layer N_GATE at location (14.3,32.832) in cell sram_x256x32x1
+  WARNING: BAD DEVICE on layer N_GATE at location (14.3,32.9665) in cell sram_x256x32x1
+  WARNING: BAD DEVICE on layer N_GATE at location (14.327,17.294) in cell sram_x256x32x1
+  WARNING: BAD DEVICE on layer N_GATE at location (14.327,17.483) in cell sram_x256x32x1
