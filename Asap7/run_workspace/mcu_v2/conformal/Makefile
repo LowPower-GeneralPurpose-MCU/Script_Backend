@@ -43,7 +43,11 @@ rtl: $(RTL_DOFILE)
 	rm -f $(RTL_VERDICT) run_rtl/fv logs/lec_rtl.log logs/lec_rtl_genus.log
 	@test -d ../genus/fv || { echo "thieu ../genus/fv - Genus chua chay toi syn_map"; exit 1; }
 	ln -s ../../genus/fv run_rtl/fv
-	cp $(RTL_DOFILE) run_rtl/lec_rtl.do
+	@# check_verification_information (chi la buoc chan doan) de treo: run 2026-12-07
+	@# dung 62 phut o "Checking Synthesis equation...", CPU 1 %, tien trinh con
+	@# lec <defunct>.  Bo no; LEC_RTL_CVI=1 giu lai.
+	sed -E '$(if $(LEC_RTL_CVI),s/^$$//,s/^([[:space:]]*)check_verification_information[[:space:]]*$$/\1puts "make rtl: bo check_verification_information"/)' \
+	    $(RTL_DOFILE) > run_rtl/lec_rtl.do
 	-cd run_rtl && $(LEC) -xl -NOGui -LOGfile ../logs/lec_rtl.log -Dofile lec_rtl.do
 	-cp run_rtl/logs/lec_genus.log logs/lec_rtl_genus.log
 	@# dofile Genus doi log sang ./logs/lec_genus.log (set_log_file) ngay dau
