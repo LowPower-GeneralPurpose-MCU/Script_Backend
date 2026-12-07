@@ -1,7 +1,7 @@
 # mcu_v2: MCU `top_soc` với SRAM thật sinh bằng OpenFinRAM
 
 `mcu_v2` là bản sao **chỉ gồm script/config/RTL** của `run_workspace/mcu`
-(Genus, Innovus, Quantus/Tempus/Voltus; không có Calibre/ECO). Khác biệt duy nhất là
+(Genus, Innovus, Quantus/Tempus/Voltus, Netsim, Conformal LEC, Calibre; không có ECO). Khác biệt duy nhất là
 84 macro SRAM:
 
 | | `mcu` (cũ) | `mcu_v2` |
@@ -111,6 +111,53 @@ Giới hạn riêng mcu_v2 (đều được ghi WARNING trong file tóm tắt):
   tổng công suất và sụt áp lạc quan. Timing qua SRAM chỉ định hướng (clk→Q hằng số).
 - Tempus/Voltus không đọc UPF; rail chỉ VDD/VSS, net `VDD_ACC` không phân tích sụt áp.
 
+### 6. Netsim → Conformal LEC → Calibre DRC/LVS (thêm 2026-12-07)
+
+Chép từ `mcu/{netsim,conformal,calibre}`. Cả ba đọc `innovus/tcl/project_config.tcl`
+(→ `genus/rtl/flow/project_config.tcl`) của mcu_v2, nên tên macro, LEF/LIB
+(`mcu_ofr_file`) và cell UPF giống Genus/Innovus. Đầu vào là output KHỐI 16:
+`innovus/outputs/top_soc_pnr{,_pg}.v`, `top_soc_pnr_{ss,ff}.sdf`, `top_soc.gds`,
+`top_soc_pnr.def`; netlist Genus `genus/outputs/top_soc_syn.v`.
+
+**Trước khi chạy, phải `git pull` trên Linux.** Kiểm bằng `ls Asap7/run_workspace/mcu_v2/netsim/tb/models`
+(phải thấy `sram_x256x32x1.v sram_x128x20x1.v asap7_lp_cells.v`).
+
+```bash
+cd ~/Desktop/Script_Backend && git pull
+cd Asap7/run_workspace/mcu_v2/netsim
+make rtl            # tb trên RTL (nhanh, chạy trước)
+make syn            # netlist Genus, unit delay
+make func           # netlist PnR + SDF SS, không kiểm timing
+make -k sdf_max sdf_min   # SDF SS/FF + kiểm setup/hold (tuỳ chọn)
+cd ../conformal
+make all            # LEC netlist Genus vs netlist PnR   -> reports/lec_verdict.txt
+make rtl            # LEC RTL vs netlist Genus (dofile Genus) -> reports/lec_rtl_verdict.txt
+cd ../calibre
+make drc            # -> reports/drc_summary.rpt
+make lvs            # -> reports/lvs_summary.rpt
+```
+
+Push về (từ `Script_Backend/`):
+
+```bash
+git add -f Asap7/run_workspace/mcu_v2/{netsim,conformal,calibre}/{reports,logs}
+git commit -m "mcu_v2 netsim/lec/calibre run" && git push
+```
+
+Dòng đầu mỗi file tóm tắt là PASS/FAIL. Khác `mcu`:
+
+| Flow | Riêng mcu_v2 |
+|---|---|
+| Netsim | `tb/models/sram_x*.v`: model hành vi macro OpenFinRAM (giống `macros/sim/`, `Q = X` ngoài chu kỳ đọc) + `specify clk→Q` cho SDF. `tb/models/asap7_lp_cells.v`: ISOLO/ISOHI/HDRSW (thư viện Verilog ASAP7 không có); switch luôn đóng, không mô phỏng tắt PD_ACC |
+| Conformal | SRAM là hộp đen (`add_notranslate_modules`), như mcu. Isolation có `function` nên được so; chuỗi HDRSWx1 tương đương BUFx2 giữ chỗ của golden. Hier báo khác ở `pd_power_switch` → `make all LEC_MODE=flat`. `make rtl` thay cho thư mục `mcu/lec_rtl` chạy tay |
+| Calibre DRC | Mặc định `EXCLUDE CELL` 2 macro SRAM: DRC của chính macro OpenFinRAM chưa sạch. `DRC_EXCLUDE_CELLS=NONE` để xem |
+| Calibre LVS | `LVS BOX` 2 macro SRAM (LVS macro đang lỗi, đã biết): chỉ so chân. Nhãn TEXT trong GDS macro (`A[i] D[i] Q[i] clk ce_n we_n oe_n sdel[i] vdd vss`) trùng tên chân LEF. `LVS POWER NAME` thêm `VDD_ACC`. 3 cell UPF không có GDS/CDL → bị bỏ ở cả hai phía như filler: LVS **không** kiểm switch và isolation |
+
+GDS macro trong `Asap7/Script/sram_gen/macros/sram_x128x20x1/` là bản cũ (dựng từ netlist còn
+chập wordline). LVS BOX và EXCLUDE CELL không nhìn vào bên trong macro, nên chip DRC/LVS không đổi.
+Muốn GDS chip chứa macro mới: chép `~/Desktop/OpenFinRAM/build/results/sram_x128x20x1_20261204_232737/`
+bằng `export_macros.sh` vào `mcu_v2/macros/`, rồi chạy lại KHỐI 16.
+
 ## LEF abstract chi tiết (2026-12-03)
 
 LEF gốc của OpenFinRAM phủ OBS kín M1–M5 và chân nguồn chỉ là 2 sợi M3 18 nm ở
@@ -152,6 +199,6 @@ Chưa chạy trên Genus/Innovus thật: các lệnh low-power viết theo tài 
 ## Giới hạn (chưa phải signoff)
 
 - Liberty của macro là ước lượng TT; timing qua SRAM chỉ để định hướng.
-- LVS/DRC của chính macro OpenFinRAM chưa sạch (run 19:15: `LVS failed`); LVS chip
-  với SRAM thật cần deck nhận bitcell 6T của ASAP7 — chưa làm.
+- LVS/DRC của chính macro OpenFinRAM chưa sạch (run 19:15: `LVS failed`); chip LVS
+  dùng LVS BOX cho macro, DRC chip `EXCLUDE CELL` macro (mục 6).
 - Diện tích SRAM tăng ~18 % (30.888×50.328 so với 30.348×43.2) nên lõi lớn hơn bản `mcu`.

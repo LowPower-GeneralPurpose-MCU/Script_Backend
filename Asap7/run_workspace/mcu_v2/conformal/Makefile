@@ -1,0 +1,62 @@
+# Conformal LEC cho top_soc: netlist Genus (golden) vs netlist Innovus (revised).
+# Chay sau KHOI 16 cua innovus/tcl/innovus.tcl:
+#     cd Asap7/run_workspace/mcu_v2/conformal && make all
+#
+# Bien doi duoc tu dong lenh:
+#     make all LEC=lec_64            ten lenh Conformal tren may
+#     make all LEC_MODE=flat         so phang thay cho so phan cap
+#     make all LEC_THREADS=4         so thread (mac dinh 1: nhieu thread lam
+#                                    lec treo tren may nay, xem conformal.tcl)
+#
+# RTL -> netlist Genus (thay cho mcu/lec_rtl/ chay tay): dofile Genus tu sinh
+# (genus/outputs/genus_mapping_hints.do = write_do_lec, so rtl -> fv_map ->
+# netlist, SRAM da la notranslate).  Chay trong run_rtl/, fv -> ../../genus/fv:
+#     make rtl                       -> reports/lec_rtl_verdict.txt (PASS/FAIL)
+
+LEC     ?= lec
+GOLDEN  ?= ../genus/outputs/top_soc_syn.v
+REVISED ?= ../innovus/outputs/top_soc_pnr.v
+VERDICT := reports/lec_verdict.txt
+RTL_DOFILE  ?= ../genus/outputs/genus_mapping_hints.do
+RTL_VERDICT := reports/lec_rtl_verdict.txt
+
+export LEC_GOLDEN  := $(abspath $(GOLDEN))
+export LEC_REVISED := $(abspath $(REVISED))
+export LEC_MODE
+export LEC_THREADS
+
+.PHONY: all rtl clean
+
+# Ma thoat cua lec khong dung lam ket luan (bo qua bang dau '-'); ket luan la
+# dong dau cua $(VERDICT) do conformal.tcl ghi.  Thieu file = lec chet giua chung.
+all: $(GOLDEN) $(REVISED)
+	mkdir -p logs reports
+	rm -f $(VERDICT)
+	-$(LEC) -xl -LOGfile logs/conformal.log -NOGui -Dofile conformal.tcl -TclMode
+	@test -f $(VERDICT) || { echo "LEC khong ghi $(VERDICT) - doc logs/conformal.log"; exit 1; }
+	@head -n 1 $(VERDICT) | grep -qx PASS || { echo "LEC KHONG DAT - xem $(VERDICT) va reports/"; exit 1; }
+
+# Ket luan: moi lan compare cua dofile ghi "Compare Results: PASS" va dofile
+# khong in dong "ERROR: ..." nao (Different / Abort / Unknown / No compare).
+rtl: $(RTL_DOFILE)
+	mkdir -p logs reports run_rtl/logs
+	rm -f $(RTL_VERDICT) run_rtl/fv logs/lec_rtl.log logs/lec_rtl_genus.log
+	@test -d ../genus/fv || { echo "thieu ../genus/fv - Genus chua chay toi syn_map"; exit 1; }
+	ln -s ../../genus/fv run_rtl/fv
+	cp $(RTL_DOFILE) run_rtl/lec_rtl.do
+	-cd run_rtl && $(LEC) -xl -NOGui -LOGfile ../logs/lec_rtl.log -Dofile lec_rtl.do
+	-cp run_rtl/logs/lec_genus.log logs/lec_rtl_genus.log
+	@# dofile Genus doi log sang ./logs/lec_genus.log (set_log_file) ngay dau
+	@L=logs/lec_rtl_genus.log; [ -s $$L ] || L=logs/lec_rtl.log; \
+	 n_res=$$(grep -c "Compare Results:" $$L); \
+	 n_pass=$$(grep -c "Compare Results: *PASS" $$L); \
+	 n_err=$$(grep -cE "^ERROR: (Different|Abort|Unknown|No compare)" $$L); \
+	 if [ "$$n_res" -ge 1 ] && [ "$$n_pass" = "$$n_res" ] && [ "$$n_err" = 0 ]; then v=PASS; else v=FAIL; fi; \
+	 { echo $$v; echo "LEC RTL -> netlist Genus: $$n_pass/$$n_res compare PASS, $$n_err dong ERROR"; \
+	   echo "log: $$L"; \
+	   grep -hE "Compare Results:|^ERROR|LMC-|Equivalent|Non-equivalent|Abort|Unknown" logs/lec_rtl.log $$L | tail -40; } > $(RTL_VERDICT); \
+	 head -n 2 $(RTL_VERDICT); [ $$v = PASS ]
+
+# LEC.tmp.<pid> la thu muc tam cua lec; chi xoa khi tien trinh do da thoat.
+clean:
+	rm -rf logs reports hier.do run_rtl LEC.tmp.* *~
