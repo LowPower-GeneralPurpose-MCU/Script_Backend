@@ -32,7 +32,9 @@ def main():
     ap.add_argument("gds")
     ap.add_argument("-x", action="append", default=[], help="bo cell nay (thu nghiem)")
     ap.add_argument("--low", action="store_true", help="them LISD/LIG/V0")
-    ap.add_argument("--diff", action="store_true", help="them active S/D (can --low)")
+    ap.add_argument("--diff", action="store_true",
+                    help="them FEOL + substrate theo calibreLVS.rul (tu bat --low)")
+    ap.add_argument("--nosub", action="store_true", help="bo noi substrate (de khoanh vung)")
     a = ap.parse_args()
     if a.diff:
         a.low = True
@@ -96,15 +98,48 @@ def main():
         l2n.connect(v0, lig)
         l2n.connect(lig, lisd)
         if a.diff:
-            # source/drain = Active - Gate, noi voi LISD (Calibre noi nhu vay;
-            # active lien mach khong co gate cat = chap vdd/vss duoi M1)
-            act = db.Region(top.begin_shapes_rec(merged(11)))
-            gate = db.Region(top.begin_shapes_rec(merged(7)))
-            sdl = ly.layer(11, 1001)
-            top.shapes(sdl).insert(act - gate)
-            sd = l2n.make_layer(sdl, "sd")
-            l2n.connect(sd)
-            l2n.connect(sd, lisd)
+            # Chep dung calibreLVS.rul (asap7sc7p5t_28/rul) dong 147-187:
+            # S/D, gate (Gate NOT GCut, Dummy bo gate), substrate psub/nsub.
+            R = lambda n: db.Region(top.begin_shapes_rec(merged(n)))
+            act, psel, nsel = R(11), R(13), R(12)
+            well, sdt, dummy = R(1), R(88), R(8)
+            gate1 = R(7) - R(10)
+            pdif, ndif = act & psel, act & nsel
+            n_sd = ndif - ((gate1 & ndif) - dummy)
+            p_sd = pdif - ((gate1 & pdif) - dummy)
+            bulk = db.Region(top.bbox())
+            nsub = bulk & well
+            psub = bulk - well
+            n_cont1 = act.not_interacting(psel) & nsub
+            p_cont1 = act.not_interacting(nsel) & psub
+            mp_cont = p_sd & psub          # PMOS S/D ngoai well -> psub
+            mn_cont = n_sd & nsub          # NMOS S/D trong well -> nsub
+            mk = {}
+            for i, (nm, rg) in enumerate((("gate1", gate1), ("n_sd", n_sd), ("p_sd", p_sd),
+                                           ("sdt", sdt), ("nsub", nsub), ("psub", psub),
+                                           ("n_cont1", n_cont1), ("p_cont1", p_cont1),
+                                           ("mp_cont", mp_cont), ("mn_cont", mn_cont))):
+                li = ly.layer(500 + i, 0)
+                top.shapes(li).insert(rg)
+                mk[nm] = l2n.make_layer(li, nm)
+                l2n.connect(mk[nm])
+            if a.nosub:
+                skip = {"mp_cont", "mn_cont", "n_cont1", "p_cont1"}
+            else:
+                skip = set()
+            l2n.connect(mk["gate1"], lig)
+            for d in ("n_sd", "p_sd", "n_cont1", "p_cont1"):
+                if d in skip:
+                    continue
+                l2n.connect(lisd, mk["sdt"])      # gan dung "connect LISD x by SDT"
+                l2n.connect(mk["sdt"], mk[d])
+            for c, d, s in (("mp_cont", "p_sd", "psub"), ("mn_cont", "n_sd", "nsub"),
+                            ("n_cont1", "n_cont1", "nsub"), ("p_cont1", "p_cont1", "psub")):
+                if c in skip:
+                    continue
+                l2n.connect(mk[c], mk[d])
+                l2n.connect(mk[c], mk[s])
+            sub_dbg = (mp_cont, mn_cont)
     l2n.extract_netlist()
 
     bynet = collections.defaultdict(list)

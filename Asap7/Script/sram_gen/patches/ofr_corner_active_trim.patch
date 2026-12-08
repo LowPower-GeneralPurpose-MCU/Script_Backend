@@ -1,0 +1,60 @@
+# [Script_Backend] cat ACTIVE cua dummy_corner_lr theo SELECT cua no.
+# Lat ACTIVE 8 nm lan vao NSELECT+WELL cua tapcell_dummy_6t122_lr -> N S/D vss
+# trong well vdd -> Calibre bao vdd/vss chap (run 20261208_125651, 4 goc filler).
+# check_macro_short.py --diff: truoc 83 net/1 chap, sau 84 net/0 chap.
+diff --git a/src/filler_generator.cpp b/src/filler_generator.cpp
+index 11db896..4663f7e 100644
+--- a/src/filler_generator.cpp
++++ b/src/filler_generator.cpp
+@@ -12,6 +12,7 @@
+ 
+ #include <plog/Log.h>
+ 
++#include <algorithm>
+ #include <cmath>
+ #include <cstring>
+ #include <cstdio>
+@@ -969,7 +970,42 @@ bool load_filler_cells_from_library(
+     filler_lib.tapcell_dummy_6t122_lr = gds_lib.get_cell("tapcell_dummy_6t122_lr");
+     filler_lib.filler_blank_colgrp_topnbot = gds_lib.get_cell("FILLER_BLANK_COLGRP_TOPnBOT");
+     filler_lib.filler_blank_srambank = gds_lib.get_cell("FILLER_BLANK_srambank_32_v4_221104");
+-    
++
++    // [Script_Backend] ACTIVE cua dummy_corner_lr thong ra ngoai NSELECT/PSELECT
++    // cua chinh no 8 nm, lan vao NSELECT + WELL cua tapcell_dummy_6t122_lr ke ben.
++    // Lat 8 nm do thanh N S/D trong well (calibreLVS.rul: mn_cont -> nsub) ma
++    // SDT/LISD tren no la vss -> vdd/vss chap qua well o ca 4 goc FILLER_top/bottom.
++    // DRM cung yeu cau mep ACTIVE trung mep SELECT -> cat ACTIVE theo x cua SELECT.
++    if (filler_lib.dummy_corner_lr != nullptr) {
++        gdstk::Cell* c = filler_lib.dummy_corner_lr;
++        double sx0 = 1e9, sx1 = -1e9;
++        for (uint64_t i = 0; i < c->polygon_array.count; i++) {
++            gdstk::Polygon* p = c->polygon_array[i];
++            if (p->tag == gdstk::make_tag(12, 0) || p->tag == gdstk::make_tag(13, 0)) {
++                for (uint64_t j = 0; j < p->point_array.count; j++) {
++                    sx0 = std::min(sx0, p->point_array[j].x);
++                    sx1 = std::max(sx1, p->point_array[j].x);
++                }
++            }
++        }
++        int trimmed = 0;
++        if (sx0 < sx1) {
++            for (uint64_t i = 0; i < c->polygon_array.count; i++) {
++                gdstk::Polygon* p = c->polygon_array[i];
++                if (p->tag != gdstk::make_tag(11, 0)) continue;
++                bool hit = false;
++                for (uint64_t j = 0; j < p->point_array.count; j++) {
++                    double& x = p->point_array[j].x;
++                    if (x < sx0 - 1e-6) { x = sx0; hit = true; }
++                    if (x > sx1 + 1e-6) { x = sx1; hit = true; }
++                }
++                if (hit) trimmed++;
++            }
++        }
++        LOGI << "  dummy_corner_lr: cat " << trimmed << " polygon ACTIVE vao x=["
++             << sx0 << ", " << sx1 << "] (SELECT)";
++    }
++
+     // Log what we found
+     if (filler_lib.filler_blank_6t122) LOGI << "  Found: FILLER_BLANK_6t122";
+     else LOGW << "  Missing: FILLER_BLANK_6t122";
