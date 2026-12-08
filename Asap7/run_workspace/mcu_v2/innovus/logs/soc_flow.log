@@ -686,3 +686,96 @@ Tiep theo: KHOI 16 (xuat file)
 12-08 20:39:02 >>> KHOI 3: dat mam 84 SRAM
 12-08 20:39:02 ============================================================
 12-08 20:39:02 >>> LOI: KHOI 3: dat mam 84 SRAM: Loi hien tai {2.484 2.484 573.912 448.524} khac loi luc luu {2.484 2.484 573.912 413.964} - xoa ./tcl/manual/soc_sram_place.tcl de xep mam lai
+12-08 20:47:21 Std cell: 20728.2 um^2 (glue top-level 2529.8 um^2)
+12-08 20:47:21 ============================================================
+12-08 20:47:21 >>> KHOI 1: floorPlan
+12-08 20:47:21 ============================================================
+12-08 20:47:21 Cho danh cho SRAM RAM_LO   133.3 x 445.9   tai (2.5, 2.5)
+12-08 20:47:21 Cho danh cho SRAM RAM_HI   133.3 x 445.9   tai (440.6, 2.5)
+12-08 20:47:21 Cho danh cho SRAM CACHE    254.7 x 110.6   tai (140.8, 2.5)
+12-08 20:47:21 Cho danh cho SRAM TAG       35.2 x 93.3    tai (400.4, 2.5)
+12-08 20:47:22 >>> XONG: KHOI 1: floorPlan
+12-08 20:47:22 ============================================================
+12-08 20:47:22 >>> KHOI 2: core ring
+12-08 20:47:22 ============================================================
+12-08 20:47:22 Ring loi: le 2.484 | trong 0.200 | VSS 0.480 | trong 0.160 | VDD 0.480 | trong 1.164 -> loi
+12-08 20:47:23 Ring loi VDD: 2 doan M8, 2 doan M9
+12-08 20:47:23 Ring loi VSS: 2 doan M8, 2 doan M9
+12-08 20:47:23 >>> XONG: KHOI 2: core ring
+12-08 20:47:23 ============================================================
+12-08 20:47:23 >>> KHOI 3: dat mam 84 SRAM
+12-08 20:47:23 ============================================================
+12-08 20:47:23 Cum RAM_LO: 32 macro
+12-08 20:47:23 Cum RAM_HI: 32 macro
+12-08 20:47:23 Cum CACHE: 16 macro
+12-08 20:47:23 Cum TAG: 4 macro
+12-08 20:47:23 Kiem tra mam: 0 loi
+12-08 20:47:23 >>> XONG: KHOI 3: dat mam 84 SRAM
+12-08 20:47:23 ============================================================
+12-08 20:47:23 >>> KHOI 4: snap + FIXED + luu FloorPlan_withMacro.fp
+12-08 20:47:23 ============================================================
+12-08 20:47:23 Da luu 84 SRAM vao ./tcl/manual/soc_sram_place.tcl
+12-08 20:47:29 >>> XONG: KHOI 4: snap + FIXED + luu FloorPlan_withMacro.fp
+12-08 20:47:29 ============================================================
+12-08 20:47:29 >>> KHOI 5: luoi nguon M4/M5 cho tung cum SRAM
+12-08 20:47:29 ============================================================
+12-08 20:47:29 Ring loi VDD: 2 doan M8, 2 doan M9
+12-08 20:47:29 Ring loi VSS: 2 doan M8, 2 doan M9
+12-08 20:47:29 84 SRAM -> 8 cum
+12-08 20:47:29 Cap M5 tren than SRAM (big, rong 30.888): 7 kenh: 0.048..0.540, 3.072..3.564, 6.096..6.588, 9.120..9.612, 19.392..19.884, 22.416..22.908, 25.440..25.932
+12-08 20:47:31 Cum RAM_LO(8)         1 cot: M4 ngang  18/18  doan, M5 doc 116/116 doan
+12-08 20:47:36 Cum RAM_LO(16)        2 cot: M4 ngang  36/36  doan, M5 doc 230/230 doan
+12-08 20:47:39 Cum RAM_LO(8)         1 cot: M4 ngang  18/18  doan, M5 doc 116/116 doan
+12-08 20:47:41 Cum RAM_HI(8)         1 cot: M4 ngang  18/18  doan, M5 doc 116/116 doan
+12-08 20:47:46 Cum RAM_HI(16)        2 cot: M4 ngang  36/36  doan, M5 doc 230/230 doan
+12-08 20:47:48 Cum RAM_HI(8)         1 cot: M4 ngang  18/18  doan, M5 doc 116/116 doan
+12-08 20:47:54 Cum CACHE(16)         8 cot: M4 ngang  48/48  doan, M5 doc 242/242 doan
+12-08 20:47:54 Cap M5 tren than SRAM (tag, rong 17.064): 6 kenh: 0.048..0.540, 3.072..3.564, 6.096..6.588, 10.176..10.668, 13.200..13.692, 16.224..16.716
+12-08 20:47:55 Cum TAG(4)            2 cot: M4 ngang  12/12  doan, M5 doc  54/54  doan
+12-08 20:47:55 >>> XONG: KHOI 5: luoi nguon M4/M5 cho tung cum SRAM
+12-08 20:47:55 ============================================================
+12-08 20:47:55 >>> KHOI 6: luoi M6/M7/M8/M9
+12-08 20:47:55 ============================================================
+12-08 20:47:55 Ring loi VDD: 2 doan M8, 2 doan M9
+12-08 20:47:55 Ring loi VSS: 2 doan M8, 2 doan M9
+12-08 20:47:56 Luoi nguon toan chip: M7 132 doan, M6 104 doan, M8 206 doan, M9 264 doan (phu ca than SRAM)
+12-08 20:47:56 Ring loi VDD: 2 doan M8, 2 doan M9
+12-08 20:47:56 Ring loi VSS: 2 doan M8, 2 doan M9
+12-08 20:47:56 >>> XONG: KHOI 6: luoi M6/M7/M8/M9
+12-08 20:47:56 ============================================================
+12-08 20:47:56 >>> KHOI 7: blockage + pin
+12-08 20:47:56 ============================================================
+12-08 20:47:56 INFO: da gan 174 pin top_soc: tren 134, duoi 40, x 141.8..434.6
+12-08 20:47:56 >>> XONG: KHOI 7: blockage + pin
+12-08 20:47:56 ============================================================
+12-08 20:47:56 >>> KHOI 8: verify + saveDesign
+12-08 20:47:56 ============================================================
+12-08 20:47:56 Ring loi VDD: 2 doan M8, 2 doan M9
+12-08 20:47:56 Ring loi VSS: 2 doan M8, 2 doan M9
+12-08 20:47:57 --- ./verify_rpt/drc_powerplan.rpt
+12-08 20:47:57   0 vi pham
+12-08 20:47:58 PG: doan stripe (VDD + VSS): M4 204, M5 1220, M6 104, M7 132, M8 206, M9 264
+12-08 20:47:58 PG: VDD: 48228 special via: V8 14070, V7 6930, khac 27228
+12-08 20:47:58 PG:   ten via chua phan loai (nhieu nhat truoc): {VIAGEN_1 19146} {VIAGEN_2 4650} {VIAGEN_3 3432}
+12-08 20:47:58 PG: WARNING: VDD: khong nhan ra via V4 nao theo ten (VIA45* / M5_M4*) - KHONG ket luan duoc so via tren than SRAM; sua soc_pg_via_class theo ten o dong tren
+12-08 20:47:58 PG: VSS: 48228 special via: V8 14070, V7 6930, khac 27228
+12-08 20:47:58 PG:   ten via chua phan loai (nhieu nhat truoc): {VIAGEN_1 19146} {VIAGEN_2 4650} {VIAGEN_3 3432}
+12-08 20:47:58 PG: WARNING: VSS: khong nhan ra via V4 nao theo ten (VIA45* / M5_M4*) - KHONG ket luan duoc so via tren than SRAM; sua soc_pg_via_class theo ten o dong tren
+12-08 20:47:58 PG: WARNING: bao cao khong day du - doc ./reports/pg_grid.rpt va dem tay trong GUI (mot cap M5 tren than SRAM phai co via V4 o moi rail M4)
+12-08 20:48:01 ============================================================
+12-08 20:48:01 FLOORPLAN + POWER GRID XONG - saved/top_soc_powerplan.enc
+  verify_rpt/connectivity_powerplan.rpt : moi SRAM phai noi VDD/VSS
+      (open o chan std cell la binh thuong - rail M1 chua lam)
+  verify_rpt/drc_powerplan.rpt          : phai 0 vi pham PG
+  reports/pg_grid.rpt                   : so stripe / via tung lop; moi SRAM
+      lon ~224 via V4 moi net (7 cap M5 x 32 rail), nguong chan la 56
+  GUI: Tools > Violation Browser de xem tung loi
+Tiep theo: KHOI 9 (placement), KHOI 10 (rail M1 + stripe M5 std cell)
+12-08 20:48:01 ============================================================
+12-08 20:48:01 >>> XONG: KHOI 8: verify + saveDesign
+12-08 20:48:01 ============================================================
+12-08 20:48:01 >>> KHOI 8B: mien nguon PD_ACC (fence + switch)
+12-08 20:48:01 ============================================================
+12-08 20:48:01 Ring loi VDD: 2 doan M8, 2 doan M9
+12-08 20:48:01 Ring loi VSS: 2 doan M8, 2 doan M9
+12-08 20:48:01 >>> LOI: KHOI 8B: mien nguon PD_ACC (fence + switch): Khong co std cell nao duoi u_pd_acc/ - Genus da flatten u_pd_acc? (genus.tcl PRESERVE_MODULES, MCU_POWER_INTENT=1)

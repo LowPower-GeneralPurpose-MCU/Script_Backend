@@ -2,90 +2,90 @@
 # Xoa file de KHOI 3 xep lai vi tri mam.
 # Toa do la micron cua database MCU_SCALE=1 (soc_load_sram_place doi ti le).
 set SOC_SRAM_PLACE_SCALE 1
-set SOC_SRAM_PLACE_CORE {2.484 2.484 573.912 413.964}
+set SOC_SRAM_PLACE_CORE {2.484 2.484 573.912 448.524}
 set SOC_SRAM_PLACE {
     {{u_axi_ram_lo/u_mem/G_SRAM_BANK[0].u_sram} 2.4840 2.4840 R0}
-    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[1].u_sram} 2.4840 54.0540 R0}
-    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[2].u_sram} 2.4840 105.6240 R0}
-    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[3].u_sram} 2.4840 157.1940 R0}
-    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[4].u_sram} 2.4840 208.7640 R0}
-    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[5].u_sram} 2.4840 260.3340 R0}
-    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[6].u_sram} 2.4840 311.9040 R0}
-    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[7].u_sram} 2.4840 363.4740 R0}
+    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[1].u_sram} 2.4840 58.3740 R0}
+    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[2].u_sram} 2.4840 114.2640 R0}
+    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[3].u_sram} 2.4840 170.1540 R0}
+    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[4].u_sram} 2.4840 226.0440 R0}
+    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[5].u_sram} 2.4840 281.9340 R0}
+    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[6].u_sram} 2.4840 337.8240 R0}
+    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[7].u_sram} 2.4840 393.7140 R0}
     {{u_axi_ram_lo/u_mem/G_SRAM_BANK[8].u_sram} 37.6920 2.4840 MY}
-    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[9].u_sram} 37.6920 54.0540 MY}
-    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[10].u_sram} 37.6920 105.6240 MY}
-    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[11].u_sram} 37.6920 157.1940 MY}
-    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[12].u_sram} 37.6920 208.7640 MY}
-    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[13].u_sram} 37.6920 260.3340 MY}
-    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[14].u_sram} 37.6920 311.9040 MY}
-    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[15].u_sram} 37.6920 363.4740 MY}
+    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[9].u_sram} 37.6920 58.3740 MY}
+    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[10].u_sram} 37.6920 114.2640 MY}
+    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[11].u_sram} 37.6920 170.1540 MY}
+    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[12].u_sram} 37.6920 226.0440 MY}
+    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[13].u_sram} 37.6920 281.9340 MY}
+    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[14].u_sram} 37.6920 337.8240 MY}
+    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[15].u_sram} 37.6920 393.7140 MY}
     {{u_axi_ram_lo/u_mem/G_SRAM_BANK[16].u_sram} 69.6600 2.4840 R0}
-    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[17].u_sram} 69.6600 54.0540 R0}
-    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[18].u_sram} 69.6600 105.6240 R0}
-    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[19].u_sram} 69.6600 157.1940 R0}
-    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[20].u_sram} 69.6600 208.7640 R0}
-    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[21].u_sram} 69.6600 260.3340 R0}
-    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[22].u_sram} 69.6600 311.9040 R0}
-    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[23].u_sram} 69.6600 363.4740 R0}
+    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[17].u_sram} 69.6600 58.3740 R0}
+    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[18].u_sram} 69.6600 114.2640 R0}
+    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[19].u_sram} 69.6600 170.1540 R0}
+    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[20].u_sram} 69.6600 226.0440 R0}
+    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[21].u_sram} 69.6600 281.9340 R0}
+    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[22].u_sram} 69.6600 337.8240 R0}
+    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[23].u_sram} 69.6600 393.7140 R0}
     {{u_axi_ram_lo/u_mem/G_SRAM_BANK[24].u_sram} 104.8680 2.4840 MY}
-    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[25].u_sram} 104.8680 54.0540 MY}
-    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[26].u_sram} 104.8680 105.6240 MY}
-    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[27].u_sram} 104.8680 157.1940 MY}
-    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[28].u_sram} 104.8680 208.7640 MY}
-    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[29].u_sram} 104.8680 260.3340 MY}
-    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[30].u_sram} 104.8680 311.9040 MY}
-    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[31].u_sram} 104.8680 363.4740 MY}
+    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[25].u_sram} 104.8680 58.3740 MY}
+    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[26].u_sram} 104.8680 114.2640 MY}
+    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[27].u_sram} 104.8680 170.1540 MY}
+    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[28].u_sram} 104.8680 226.0440 MY}
+    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[29].u_sram} 104.8680 281.9340 MY}
+    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[30].u_sram} 104.8680 337.8240 MY}
+    {{u_axi_ram_lo/u_mem/G_SRAM_BANK[31].u_sram} 104.8680 393.7140 MY}
     {{u_axi_ram_hi/u_mem/G_SRAM_BANK[0].u_sram} 440.6400 2.4840 R0}
-    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[1].u_sram} 440.6400 54.0540 R0}
-    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[2].u_sram} 440.6400 105.6240 R0}
-    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[3].u_sram} 440.6400 157.1940 R0}
-    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[4].u_sram} 440.6400 208.7640 R0}
-    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[5].u_sram} 440.6400 260.3340 R0}
-    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[6].u_sram} 440.6400 311.9040 R0}
-    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[7].u_sram} 440.6400 363.4740 R0}
+    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[1].u_sram} 440.6400 58.3740 R0}
+    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[2].u_sram} 440.6400 114.2640 R0}
+    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[3].u_sram} 440.6400 170.1540 R0}
+    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[4].u_sram} 440.6400 226.0440 R0}
+    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[5].u_sram} 440.6400 281.9340 R0}
+    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[6].u_sram} 440.6400 337.8240 R0}
+    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[7].u_sram} 440.6400 393.7140 R0}
     {{u_axi_ram_hi/u_mem/G_SRAM_BANK[8].u_sram} 475.8480 2.4840 MY}
-    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[9].u_sram} 475.8480 54.0540 MY}
-    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[10].u_sram} 475.8480 105.6240 MY}
-    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[11].u_sram} 475.8480 157.1940 MY}
-    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[12].u_sram} 475.8480 208.7640 MY}
-    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[13].u_sram} 475.8480 260.3340 MY}
-    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[14].u_sram} 475.8480 311.9040 MY}
-    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[15].u_sram} 475.8480 363.4740 MY}
+    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[9].u_sram} 475.8480 58.3740 MY}
+    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[10].u_sram} 475.8480 114.2640 MY}
+    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[11].u_sram} 475.8480 170.1540 MY}
+    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[12].u_sram} 475.8480 226.0440 MY}
+    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[13].u_sram} 475.8480 281.9340 MY}
+    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[14].u_sram} 475.8480 337.8240 MY}
+    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[15].u_sram} 475.8480 393.7140 MY}
     {{u_axi_ram_hi/u_mem/G_SRAM_BANK[16].u_sram} 507.8160 2.4840 R0}
-    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[17].u_sram} 507.8160 54.0540 R0}
-    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[18].u_sram} 507.8160 105.6240 R0}
-    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[19].u_sram} 507.8160 157.1940 R0}
-    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[20].u_sram} 507.8160 208.7640 R0}
-    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[21].u_sram} 507.8160 260.3340 R0}
-    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[22].u_sram} 507.8160 311.9040 R0}
-    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[23].u_sram} 507.8160 363.4740 R0}
+    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[17].u_sram} 507.8160 58.3740 R0}
+    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[18].u_sram} 507.8160 114.2640 R0}
+    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[19].u_sram} 507.8160 170.1540 R0}
+    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[20].u_sram} 507.8160 226.0440 R0}
+    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[21].u_sram} 507.8160 281.9340 R0}
+    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[22].u_sram} 507.8160 337.8240 R0}
+    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[23].u_sram} 507.8160 393.7140 R0}
     {{u_axi_ram_hi/u_mem/G_SRAM_BANK[24].u_sram} 543.0240 2.4840 MY}
-    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[25].u_sram} 543.0240 54.0540 MY}
-    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[26].u_sram} 543.0240 105.6240 MY}
-    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[27].u_sram} 543.0240 157.1940 MY}
-    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[28].u_sram} 543.0240 208.7640 MY}
-    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[29].u_sram} 543.0240 260.3340 MY}
-    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[30].u_sram} 543.0240 311.9040 MY}
-    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[31].u_sram} 543.0240 363.4740 MY}
+    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[25].u_sram} 543.0240 58.3740 MY}
+    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[26].u_sram} 543.0240 114.2640 MY}
+    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[27].u_sram} 543.0240 170.1540 MY}
+    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[28].u_sram} 543.0240 226.0440 MY}
+    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[29].u_sram} 543.0240 281.9340 MY}
+    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[30].u_sram} 543.0240 337.8240 MY}
+    {{u_axi_ram_hi/u_mem/G_SRAM_BANK[31].u_sram} 543.0240 393.7140 MY}
     {{u_dcache/DATA_RAM_G_DATA_WAY[0].u_sram/G_SRAM_BANK[0].u_sram} 140.7780 2.4840 R0}
-    {{u_dcache/DATA_RAM_G_DATA_WAY[0].u_sram/G_SRAM_BANK[1].u_sram} 140.7780 54.0540 R0}
+    {{u_dcache/DATA_RAM_G_DATA_WAY[0].u_sram/G_SRAM_BANK[1].u_sram} 140.7780 58.3740 R0}
     {{u_dcache/DATA_RAM_G_DATA_WAY[1].u_sram/G_SRAM_BANK[0].u_sram} 172.7460 2.4840 MY}
-    {{u_dcache/DATA_RAM_G_DATA_WAY[1].u_sram/G_SRAM_BANK[1].u_sram} 172.7460 54.0540 MY}
+    {{u_dcache/DATA_RAM_G_DATA_WAY[1].u_sram/G_SRAM_BANK[1].u_sram} 172.7460 58.3740 MY}
     {{u_dtcm/u_mem/G_SRAM_BANK[0].u_sram} 204.7140 2.4840 R0}
-    {{u_dtcm/u_mem/G_SRAM_BANK[1].u_sram} 204.7140 54.0540 R0}
+    {{u_dtcm/u_mem/G_SRAM_BANK[1].u_sram} 204.7140 58.3740 R0}
     {{u_dtcm/u_mem/G_SRAM_BANK[2].u_sram} 236.6820 2.4840 MY}
-    {{u_dtcm/u_mem/G_SRAM_BANK[3].u_sram} 236.6820 54.0540 MY}
+    {{u_dtcm/u_mem/G_SRAM_BANK[3].u_sram} 236.6820 58.3740 MY}
     {{u_icache/DATA_RAM_G_DATA_WAY[0].u_sram/G_SRAM_BANK[0].u_sram} 268.6500 2.4840 R0}
-    {{u_icache/DATA_RAM_G_DATA_WAY[0].u_sram/G_SRAM_BANK[1].u_sram} 268.6500 54.0540 R0}
+    {{u_icache/DATA_RAM_G_DATA_WAY[0].u_sram/G_SRAM_BANK[1].u_sram} 268.6500 58.3740 R0}
     {{u_icache/DATA_RAM_G_DATA_WAY[1].u_sram/G_SRAM_BANK[0].u_sram} 300.6180 2.4840 MY}
-    {{u_icache/DATA_RAM_G_DATA_WAY[1].u_sram/G_SRAM_BANK[1].u_sram} 300.6180 54.0540 MY}
+    {{u_icache/DATA_RAM_G_DATA_WAY[1].u_sram/G_SRAM_BANK[1].u_sram} 300.6180 58.3740 MY}
     {{u_itcm/u_mem/G_SRAM_BANK[0].u_sram} 332.5860 2.4840 R0}
-    {{u_itcm/u_mem/G_SRAM_BANK[1].u_sram} 332.5860 54.0540 R0}
+    {{u_itcm/u_mem/G_SRAM_BANK[1].u_sram} 332.5860 58.3740 R0}
     {{u_itcm/u_mem/G_SRAM_BANK[2].u_sram} 364.5540 2.4840 MY}
-    {{u_itcm/u_mem/G_SRAM_BANK[3].u_sram} 364.5540 54.0540 MY}
+    {{u_itcm/u_mem/G_SRAM_BANK[3].u_sram} 364.5540 58.3740 MY}
     {{u_dcache/TAG_RAM_G_TAG_WAY[0].G_TAG_MACRO.u_sram/u_sram} 400.4100 2.4840 R0}
-    {{u_dcache/TAG_RAM_G_TAG_WAY[1].G_TAG_MACRO.u_sram/u_sram} 400.4100 42.7140 R0}
+    {{u_dcache/TAG_RAM_G_TAG_WAY[1].G_TAG_MACRO.u_sram/u_sram} 400.4100 49.7340 R0}
     {{u_icache/TAG_RAM_G_TAG_WAY[0].G_TAG_MACRO.u_sram/u_sram} 418.5540 2.4840 MY}
-    {{u_icache/TAG_RAM_G_TAG_WAY[1].G_TAG_MACRO.u_sram/u_sram} 418.5540 42.7140 MY}
+    {{u_icache/TAG_RAM_G_TAG_WAY[1].G_TAG_MACRO.u_sram/u_sram} 418.5540 49.7340 MY}
 }
