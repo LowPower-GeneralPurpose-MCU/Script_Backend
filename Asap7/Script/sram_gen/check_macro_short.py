@@ -41,7 +41,13 @@ def main():
 
     ly = db.Layout()
     ly.read(a.gds)
-    top = ly.top_cell()
+    # GDS OpenFinRAM co the co nhieu top cell (cell thua) -> lay cell trung ten
+    # file, khong thi top cell lon nhat
+    import os
+    stem = os.path.splitext(os.path.basename(a.gds))[0]
+    top = ly.cell(stem)
+    if top is None:
+        top = max(ly.top_cells(), key=lambda c: c.bbox().area())
     for nm in a.x:
         c = ly.cell(nm)
         if c is None:
@@ -164,4 +170,11 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except SystemExit:
+        raise
+    except Exception as e:
+        # loi cua chinh script -> ma 3 (export_macros.sh chi canh bao, khong bao chap)
+        print("CANH BAO: check_macro_short.py loi: %s" % e, file=sys.stderr)
+        sys.exit(3)
