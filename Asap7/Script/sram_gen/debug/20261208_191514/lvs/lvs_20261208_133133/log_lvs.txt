@@ -1,0 +1,1803 @@
+//  Calibre v2025.2_38.18    Mon Jun 2 16:41:43 PDT 2025
+//  Calibre Utility Library   v0-10_13-2017-1    Wed Dec 11 07:38:03 PST 2024
+//  Litho Libraries v2025.2_38.18  Mon Jun 2 16:41:43 PDT 2025
+//
+//                   Copyright Siemens 1996-2025
+//                       All Rights Reserved.
+//   THIS WORK CONTAINS TRADE SECRET AND PROPRIETARY INFORMATION
+//      WHICH IS THE PROPERTY OF MENTOR GRAPHICS CORPORATION
+//        OR ITS LICENSORS AND IS SUBJECT TO LICENSE TERMS.
+//
+//  The registered trademark Linux is used pursuant to a sublicense from LMI, the
+//  exclusive licensee of Linus Torvalds, owner of the mark on a world-wide basis.
+//
+//  Mentor Graphics software executing under x86-64 Linux
+//
+//  Running on Linux user1-EliteMini (127.0.1.1) 7.0.0-44-generic #44-Ubuntu SMP PREEMPT_DYNAMIC Fri Nov  6 02:38:04 UTC 2026 x86_64 glibc 2.43/NPTL 2.43
+//  OS: Ubuntu 26.04.1 LTS[7.0.0-44-generic]
+//
+//  Entries in /proc/meminfo:
+//
+//  MemTotal:       13556620 kB
+//  MemFree:         9521292 kB
+//  MemAvailable:   10672644 kB
+//  Buffers:           33544 kB
+//  Cached:          1252140 kB
+//  SwapCached:       354972 kB
+//  Active:          1954540 kB
+//  Inactive:         521708 kB
+//  Active(anon):    1009420 kB
+//  Inactive(anon):   182356 kB
+//  Active(file):     945120 kB
+//  Inactive(file):   339352 kB
+//  Unevictable:         172 kB
+//  Mlocked:             172 kB
+//  SwapTotal:      62499836 kB
+//  SwapFree:       59605308 kB
+//  Zswap:                 0 kB
+//  Zswapped:              0 kB
+//  Dirty:             10476 kB
+//  Writeback:             0 kB
+//  AnonPages:       1178208 kB
+//  Mapped:           257372 kB
+//  Shmem:               892 kB
+//  KReclaimable:     198436 kB
+//  Slab:             503536 kB
+//  SReclaimable:     198436 kB
+//  SUnreclaim:       305100 kB
+//  KernelStack:       22976 kB
+//  PageTables:        87844 kB
+//  SecPageTables:      3744 kB
+//  NFS_Unstable:          0 kB
+//  Bounce:                0 kB
+//  WritebackTmp:          0 kB
+//  CommitLimit:    69278144 kB
+//  Committed_AS:   24264252 kB
+//  VmallocTotal:   34359738367 kB
+//  VmallocUsed:      159096 kB
+//  VmallocChunk:          0 kB
+//  Percpu:            19440 kB
+//  HardwareCorrupted:     0 kB
+//  AnonHugePages:         0 kB
+//  ShmemHugePages:        0 kB
+//  ShmemPmdMapped:        0 kB
+//  FileHugePages:     69632 kB
+//  FilePmdMapped:      2048 kB
+//  CmaTotal:              0 kB
+//  CmaFree:         2428668 kB
+//  Unaccepted:            0 kB
+//  Balloon:               0 kB
+//  GPUActive:      30470084 kB
+//  GPUReclaim:            0 kB
+//  HugePages_Total:       0
+//  HugePages_Free:        0
+//  HugePages_Rsvd:        0
+//  HugePages_Surp:        0
+//  Hugepagesize:       2048 kB
+//  Hugetlb:               0 kB
+//  DirectMap4k:    10677764 kB
+//  DirectMap2M:     2729984 kB
+//  DirectMap1G:     2097152 kB
+//
+//  User limits:
+//
+//  Data size: unlimited
+//  RSS: unlimited
+//  Stack size: 8192 kB
+//  Max user processes: 42600
+//  VM: unlimited
+//  Current active profile: Unknown
+//  net.netfilter.nf_conntrack_max: 262144
+//  vm.max_map_count: 1048576
+//  vm.overcommit_memory: 0
+//  kernel.pid_max: 4194304
+//
+WARNING: Please increase descriptors limit for best performance (1024)
+//
+//  Processor AMD Ryzen 5 7545U [251200] (4th generation)
+//  CPU Info: Cores = 6, SMT enabled with 6 additional virtual processors, affinity = (12/12/12)
+//  Max file descriptors: 1024
+//  64 bit virtual addressing enabled
+//  Running aok_cal_2025.2_38.18/pkgs/icv/pvt/calibre -lvs -flatten -nowait ./_run_control.svrf
+//  Process ID: 1558504
+//
+//  Starting time: Tue Dec  8 13:34:13 2026
+//
+
+--- CALIBRE_* ENVIRONMENT VARIABLES:
+
+CALIBRE_ATOMIC_LVHEAP=0
+CALIBRE_CMD_LINE='/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/icv/pvt/calibre  -lvs -flatten -nowait ./_run_control.svrf'
+CALIBRE_HOME=/Mentor/Calibre/aok_cal_2025.2_38.18
+CALIBRE_INITIAL_CMD_LINE='/Mentor/Calibre/aok_cal_2025.2_38.18/bin/calibre -lvs -flatten -nowait ./_run_control.svrf'
+CALIBRE_READDB_LD_LIBRARY_PATH=/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/icv/julia/1.5/lib/julia:/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/icv/julia/1.5/lib:/Mentor/Calibre/aok_cal_2025.2_38.18/shared/pkgs/icv/tools/calibre_client/lib/64:/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/calibre_base/lib64:/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/icv_lib/lib64:/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/icv_qt5_comp/plugins:/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/icv_oa/22.41p004/lib/linux_rhel68_gcc44x_64/opt:/lib:/lib32:/usr/lib:/usr/lib32:/usr/local/lib
+CALIBRE_SKIP_OS_CHECKS=
+//  Running on 1 CPU (pending licensing) 
+//
+//
+
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+-----          STANDARD VERIFICATION RULE FILE COMPILATION MODULE          -----
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+
+--- RULE FILE = ./_run_control.svrf
+
+LAYOUT PATH "/home/user1/Desktop/OpenFinRAM/build/results/sram_x256x32x1_20261208_133133/sram_x256x32x1.gds"
+LAYOUT SYSTEM GDSII
+LAYOUT PRIMARY "sram_x256x32x1"
+
+SOURCE PATH "/home/user1/Desktop/OpenFinRAM/build/results/sram_x256x32x1_20261208_133133/sram_x256x32x1.sp"
+SOURCE SYSTEM SPICE
+SOURCE PRIMARY "sram_x256x32x1"
+
+MASK SVDB DIRECTORY "svdb" QUERY
+
+LVS REPORT "sram_x256x32x1.lvs.report"
+
+LVS POWER NAME "vdd!" "VDD!" "vdd" "VDD"
+LVS GROUND NAME "VSS" "VSS!" "GND" "GND!"
+
+LVS REPORT MAXIMUM ALL
+
+LVS EXECUTE ERC YES
+
+ERC RESULTS DATABASE "sram_x256x32x1.erc.results"
+ERC CELL NAME YES CELL SPACE XFORM
+
+ERC SUMMARY REPORT "sram_x256x32x1.erc.summary" HIER
+
+DRC ICSTATION YES
+
+INCLUDE /home/user1/Desktop/OpenFinRAM/build/tech/calibre/ruledirs/lvs/lvsRules_calibre_asap7.rul
+
+
+--- STANDARD VERIFICATION RULE FILE COMPILATION MODULE COMPLETED.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3
+
+--- VARIABLES:
+    delta 0
+    nfin_delta 0
+
+--- DEFINES:
+
+--- CALIBRE_* ENVIRONMENT VARIABLES:
+
+CALIBRE_ATOMIC_LVHEAP=0
+CALIBRE_CMD_LINE='/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/icv/pvt/calibre  -lvs -flatten -nowait ./_run_control.svrf'
+CALIBRE_HOME=/Mentor/Calibre/aok_cal_2025.2_38.18
+CALIBRE_INITIAL_CMD_LINE='/Mentor/Calibre/aok_cal_2025.2_38.18/bin/calibre -lvs -flatten -nowait ./_run_control.svrf'
+CALIBRE_READDB_LD_LIBRARY_PATH=/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/icv/julia/1.5/lib/julia:/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/icv/julia/1.5/lib:/Mentor/Calibre/aok_cal_2025.2_38.18/shared/pkgs/icv/tools/calibre_client/lib/64:/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/calibre_base/lib64:/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/icv_lib/lib64:/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/icv_qt5_comp/plugins:/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/icv_oa/22.41p004/lib/linux_rhel68_gcc44x_64/opt:/lib:/lib32:/usr/lib:/usr/lib32:/usr/local/lib
+CALIBRE_SKIP_OS_CHECKS=
+
+
+--- CALIBRE::HIERARCHICAL CIRCUIT EXTRACTOR - Tue Dec  8 13:34:14 2026
+
+//  Applying licensing policy...
+//  calibrelvs license acquired.
+
+//  Licensed Products
+//  -----------------
+//  Base products running on 1 core:
+//  - LVS (Flat)
+
+--- CALIBRE::LVS LICENSING MODULE COMPLETED.  CPU TIME = 0  REAL TIME = 0  ELAPSED TIME = 1
+
+
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+-----                   CALIBRE LAYOUT DATA INPUT MODULE                   -----
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+
+--- LAYOUT SYSTEM = GDS
+--- LAYOUT MAGNIFICATION = 1
+
+--------------------------------------------------------------------------------
+-----                     GDS FILE SUMMARY INFORMATION                     -----
+--------------------------------------------------------------------------------
+
+GDS FILENAME:        /home/user1/Desktop/OpenFinRAM/build/results/sram_x256x32x1_20261208_133133/sram_x256x32x1.gds
+GDS VERSION:         600
+LIBRARY NAME:        DesignLib
+LAST MODIFIED:       ON 2026/12/8 AT 13:34:12
+LAST ACCESSED:       ON 2026/12/8 AT 13:34:12
+DATABASE PRECISION:  0.00025 user units per database unit
+PHYSICAL PRECISION:  2.5e-10 meters per database unit
+MAGNIFICATION:       1
+SIZE:                1633682
+
+--------------------------------------------------------------------------------
+-----                 GDS INPUT DATA FOR INDIVIDUAL CELLS                  -----
+--------------------------------------------------------------------------------
+     CELL NAME                  PLACEMENTS   ARRAYS   POLYGONS    PATHS    TEXTS
+--------------------------------------------------------------------------------
+ctrl_decode                           7961        0       4354     2315     4225
+ctrl_decode_VIA5                         0        0          4        0        0
+ctrl_decode_VIA4                         0        0          3        0        0
+ctrl_decode_VIA3                         0        0          3        0        0
+ctrl_decode_VIA2                         0        0          3        0        0
+ctrl_decode_VIA1                         0        0          3        0        0
+ctrl_decode_VIA0                         0        0          3        0        0
+VIA45                                    0        0          3        0        0
+VIA34                                    0        0          3        0        0
+VIA23                                    0        0          3        0        0
+VIA12                                    0        0          3        0        0
+NOR2xp33_ASAP7_75t_R                     0        0         53        0        7
+NOR3xp33_ASAP7_75t_R                     0        0         62        0        8
+HB1xp67_ASAP7_75t_R                      0        0         57        0        6
+O2A1O1Ixp33_ASAP7_75t_R                  0        0         80        0        9
+TAPCELL_ASAP7_75t_R                      0        0         31        0        2
+INVxp67_ASAP7_75t_R                      0        0         45        0        6
+INVx1_ASAP7_75t_R                        0        0         45        0        6
+NAND2xp5_ASAP7_75t_R                     0        0         53        0        7
+DECAPx10_ASAP7_75t_R                     0        0        150        0        4
+AND2x2_ASAP7_75t_R                       0        0         72        0        7
+AO22x1_ASAP7_75t_R                       0        0        105        0        9
+NAND2xp33_ASAP7_75t_R                    0        0         53        0        7
+FILLERxp5_ASAP7_75t_R                    0        0         22        0        4
+FILLER_ASAP7_75t_R                       0        0         25        0        4
+DFFHQNx1_ASAP7_75t_R                     0        0        218        0        7
+BUFx2_ASAP7_75t_R                        0        0         66        0        6
+AOI21xp33_ASAP7_75t_R                    0        0         66        0        8
+DECAPx6_ASAP7_75t_R                      0        0        106        0        4
+DECAPx4_ASAP7_75t_R                      0        0         84        0        4
+INVxp33_ASAP7_75t_R                      0        0         45        0        6
+AOI22xp33_ASAP7_75t_R                    0        0         75        0        9
+OR2x2_ASAP7_75t_R                        0        0         72        0        7
+ctrl_decode_with_filler                  1        0       2632        0        0
+FILLER_BLANK_6t122                       0        0         13        0        0
+dummy_corner_v2_lr                       0        0         71        0       10
+dummy_vertical_6t122_lr                  0        0         76        0        9
+dummy_corner_lr                          0        0         80        0        9
+tapcell_dummy_6t122_lr                   0        0         51        0        3
+FILLER_BLANK_srambank_32_v4_221104
+                                         0        0         13        0        0
+FILLER_BLANK_COLGRP_TOPnBOT              0        1          0        0        0
+FILLER_32x2_top                         45        0          3        0        0
+FILLER_32x2_bottom                      45        0          3        0        0
+sramcol_x128                             2        2          1        0      132
+sram_cell_6t_122                         0        0         82        0        9
+wrasst_prech_ymux_x4_sram_6t122_v2
+                                         4        0          8        0        0
+colgrp_x128x32                           5        0          3        0      280
+tapcell_sram_6t122                       0        0         54        0        2
+TBUF_0                                   0        0        487        0       11
+iocolgrp_sram_6t122_v2                   5        0         23        0       52
+array_x4x128                             8        0          1        0      139
+sram_prech_ymux_6t112_v1                 0        0        137        0       11
+dummy_topbot_v2                          0        0         75        0       12
+senseamp_sram_6t122                      0        0        184        0       10
+io_nand_3f_6f                            0        0         69        0        5
+sram_prech_ymux_6t112_v2                 0        0        139        0       11
+dummy_sram_6t122                         0        0         81        0        9
+write_draslatch_02                       1        0        175        0       11
+srlatch_sram_6t122                       7        0         65        0       10
+stacked_colgrp_x256x16                   0        1          1        0      312
+INVx1_ASAP7_75t_R_asap7sc7p5t_18_R_old
+                                         0        0         45        0        6
+io_inv_3f                                0        0         44        0        3
+FILLER_cgedge                            0        8          1        0        0
+dummy_topbot_v1                          0        0         76        0        6
+io_tapcell                               0        0         27        0        0
+stacked_colgrp_x256x16x1                 1        0          1        0        0
+sram_x256x32x1                           5        0        387        0       84
+
+--------------------------------------------------------------------------------
+-----                LAYOUT DATABASE CONSTRUCTOR CONCLUSION                -----
+--------------------------------------------------------------------------------
+
+DATABASE PREP:                      CPU TIME = 0  REAL TIME = 0
+DATABASE READ:                      CPU TIME = 0  REAL TIME = 0
+TEXT UPDATE:                        CPU TIME = 0  REAL TIME = 0
+MISC:                               CPU TIME = 0  REAL TIME = 0
+RECURSIVE REFERENCE CHECK:          CPU TIME = 0  REAL TIME = 0
+EXTENT UPDATE:                      CPU TIME = 0  REAL TIME = 0
+
+NOTE: UNUSED geometric data is present on the following layer/datatype pairs:
+    LAYER = 2 DATATYPE = 0
+    LAYER = 99 DATATYPE = 0
+    LAYER = 100 DATATYPE = 0
+
+... [cut 2007 lines total] ...
+
+    SORTING PLACEMENTS BY CELL
+    SORT COMPLETE. CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/5/67
+    PACKING HIERARCHY. (C=2 CN=1 P1=0 P2=0 P3=0 XF=0) LVHEAP = 3/5/67
+    PACKING COMPLETE. (C=1 CN=1 P=0 XF=0) CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/5/67
+    COMPUTING PLACEMENT OVERLAPS
+    COMPUTE COMPLETE (OC=0 V1=0 V2=0 SC=0 FC=0). CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/5/67
+    COMPUTING CELL OVERLAP AREAS
+    COMPUTE COMPLETE. CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/5/67
+    COMPUTING PLACEMENT / OVERLAP AREA INTERSECTIONS
+    COMPUTE COMPLETE. CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/5/67
+HIERARCHICAL DATABASE CONSTRUCTOR COMPLETE. CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/5/67
+(C=1 CN=1 P=0 G=66 GH=1 D=0 TXT=2 XF=0 PO=0)
+
+--------------------------------------------------------------------------------
+-----                           VPC REQUIREMENTS                           -----
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+-----               TEXT OBJECTS FOR CONNECTIVITY EXTRACTION               -----
+--------------------------------------------------------------------------------
+
+vdd (0.071,37.6515) 3251 sram_x256x32x1
+vss (0.108,37.6515) 3251 sram_x256x32x1
+clk (14.718,27.594) 5251 sram_x256x32x1
+ce_n (14.814,27.594) 5251 sram_x256x32x1
+we_n (14.91,27.594) 5251 sram_x256x32x1
+oe_n (15.006,27.594) 5251 sram_x256x32x1
+sdel[3] (15.102,27.594) 5251 sram_x256x32x1
+D[15] (15.174,1.25) 3251 sram_x256x32x1
+D[14] (15.174,2.33) 3251 sram_x256x32x1
+D[13] (15.174,3.41) 3251 sram_x256x32x1
+D[12] (15.174,4.49) 3251 sram_x256x32x1
+D[11] (15.174,5.57) 3251 sram_x256x32x1
+D[10] (15.174,6.65) 3251 sram_x256x32x1
+D[9] (15.174,7.73) 3251 sram_x256x32x1
+D[8] (15.174,8.81) 3251 sram_x256x32x1
+D[7] (15.174,9.89) 3251 sram_x256x32x1
+D[6] (15.174,10.97) 3251 sram_x256x32x1
+D[5] (15.174,12.05) 3251 sram_x256x32x1
+D[4] (15.174,13.13) 3251 sram_x256x32x1
+D[3] (15.174,14.21) 3251 sram_x256x32x1
+D[2] (15.174,15.29) 3251 sram_x256x32x1
+D[1] (15.174,16.37) 3251 sram_x256x32x1
+D[0] (15.174,17.45) 3251 sram_x256x32x1
+D[16] (15.174,37.738) 3251 sram_x256x32x1
+D[17] (15.174,38.818) 3251 sram_x256x32x1
+D[18] (15.174,39.898) 3251 sram_x256x32x1
+D[19] (15.174,40.978) 3251 sram_x256x32x1
+D[20] (15.174,42.058) 3251 sram_x256x32x1
+D[21] (15.174,43.138) 3251 sram_x256x32x1
+D[22] (15.174,44.218) 3251 sram_x256x32x1
+D[23] (15.174,45.298) 3251 sram_x256x32x1
+D[24] (15.174,46.378) 3251 sram_x256x32x1
+D[25] (15.174,47.458) 3251 sram_x256x32x1
+D[26] (15.174,48.538) 3251 sram_x256x32x1
+D[27] (15.174,49.618) 3251 sram_x256x32x1
+D[28] (15.174,50.698) 3251 sram_x256x32x1
+D[29] (15.174,51.778) 3251 sram_x256x32x1
+D[30] (15.174,52.858) 3251 sram_x256x32x1
+D[31] (15.174,53.938) 3251 sram_x256x32x1
+sdel[2] (15.198,27.594) 5251 sram_x256x32x1
+sdel[1] (15.294,27.594) 5251 sram_x256x32x1
+sdel[0] (15.39,27.594) 5251 sram_x256x32x1
+A[0] (15.486,27.594) 5251 sram_x256x32x1
+A[1] (15.582,27.594) 5251 sram_x256x32x1
+A[2] (15.678,27.594) 5251 sram_x256x32x1
+Q[15] (15.7545,0.904) 3251 sram_x256x32x1
+Q[14] (15.7545,1.984) 3251 sram_x256x32x1
+Q[13] (15.7545,3.064) 3251 sram_x256x32x1
+Q[12] (15.7545,4.144) 3251 sram_x256x32x1
+Q[11] (15.7545,5.224) 3251 sram_x256x32x1
+Q[10] (15.7545,6.304) 3251 sram_x256x32x1
+Q[9] (15.7545,7.384) 3251 sram_x256x32x1
+Q[8] (15.7545,8.464) 3251 sram_x256x32x1
+Q[7] (15.7545,9.544) 3251 sram_x256x32x1
+Q[6] (15.7545,10.624) 3251 sram_x256x32x1
+Q[5] (15.7545,11.704) 3251 sram_x256x32x1
+Q[4] (15.7545,12.784) 3251 sram_x256x32x1
+Q[3] (15.7545,13.864) 3251 sram_x256x32x1
+Q[2] (15.7545,14.944) 3251 sram_x256x32x1
+Q[1] (15.7545,16.024) 3251 sram_x256x32x1
+Q[0] (15.7545,17.104) 3251 sram_x256x32x1
+Q[16] (15.7545,38.084) 3251 sram_x256x32x1
+Q[17] (15.7545,39.164) 3251 sram_x256x32x1
+Q[18] (15.7545,40.244) 3251 sram_x256x32x1
+Q[19] (15.7545,41.324) 3251 sram_x256x32x1
+Q[20] (15.7545,42.404) 3251 sram_x256x32x1
+Q[21] (15.7545,43.484) 3251 sram_x256x32x1
+Q[22] (15.7545,44.564) 3251 sram_x256x32x1
+Q[23] (15.7545,45.644) 3251 sram_x256x32x1
+Q[24] (15.7545,46.724) 3251 sram_x256x32x1
+Q[25] (15.7545,47.804) 3251 sram_x256x32x1
+Q[26] (15.7545,48.884) 3251 sram_x256x32x1
+Q[27] (15.7545,49.964) 3251 sram_x256x32x1
+Q[28] (15.7545,51.044) 3251 sram_x256x32x1
+Q[29] (15.7545,52.124) 3251 sram_x256x32x1
+Q[30] (15.7545,53.204) 3251 sram_x256x32x1
+Q[31] (15.7545,54.284) 3251 sram_x256x32x1
+A[3] (15.774,27.594) 5251 sram_x256x32x1
+A[4] (15.87,27.594) 5251 sram_x256x32x1
+A[5] (15.966,27.594) 5251 sram_x256x32x1
+A[6] (16.062,27.594) 5251 sram_x256x32x1
+A[7] (16.158,27.594) 5251 sram_x256x32x1
+A[8] (16.254,27.594) 5251 sram_x256x32x1
+A[9] (16.35,27.594) 5251 sram_x256x32x1
+
+--------------------------------------------------------------------------------
+-----                TEXT OBJECTS FOR WITH TEXT OPERATIONS                 -----
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+-----               TEXT OBJECTS FOR EXPAND TEXT OPERATIONS                -----
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+-----                  TEXT OBJECTS FOR CAPI OPERATIONS                    -----
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+-----                                PORTS                                 -----
+--------------------------------------------------------------------------------
+
+vdd (0.071,37.6515) 3251 sram_x256x32x1
+vss (0.108,37.6515) 3251 sram_x256x32x1
+clk (14.718,27.594) 5251 sram_x256x32x1
+ce_n (14.814,27.594) 5251 sram_x256x32x1
+we_n (14.91,27.594) 5251 sram_x256x32x1
+oe_n (15.006,27.594) 5251 sram_x256x32x1
+sdel[3] (15.102,27.594) 5251 sram_x256x32x1
+D[15] (15.174,1.25) 3251 sram_x256x32x1
+D[14] (15.174,2.33) 3251 sram_x256x32x1
+D[13] (15.174,3.41) 3251 sram_x256x32x1
+D[12] (15.174,4.49) 3251 sram_x256x32x1
+D[11] (15.174,5.57) 3251 sram_x256x32x1
+D[10] (15.174,6.65) 3251 sram_x256x32x1
+D[9] (15.174,7.73) 3251 sram_x256x32x1
+D[8] (15.174,8.81) 3251 sram_x256x32x1
+D[7] (15.174,9.89) 3251 sram_x256x32x1
+D[6] (15.174,10.97) 3251 sram_x256x32x1
+D[5] (15.174,12.05) 3251 sram_x256x32x1
+D[4] (15.174,13.13) 3251 sram_x256x32x1
+D[3] (15.174,14.21) 3251 sram_x256x32x1
+D[2] (15.174,15.29) 3251 sram_x256x32x1
+D[1] (15.174,16.37) 3251 sram_x256x32x1
+D[0] (15.174,17.45) 3251 sram_x256x32x1
+D[16] (15.174,37.738) 3251 sram_x256x32x1
+D[17] (15.174,38.818) 3251 sram_x256x32x1
+D[18] (15.174,39.898) 3251 sram_x256x32x1
+D[19] (15.174,40.978) 3251 sram_x256x32x1
+D[20] (15.174,42.058) 3251 sram_x256x32x1
+D[21] (15.174,43.138) 3251 sram_x256x32x1
+D[22] (15.174,44.218) 3251 sram_x256x32x1
+D[23] (15.174,45.298) 3251 sram_x256x32x1
+D[24] (15.174,46.378) 3251 sram_x256x32x1
+D[25] (15.174,47.458) 3251 sram_x256x32x1
+D[26] (15.174,48.538) 3251 sram_x256x32x1
+D[27] (15.174,49.618) 3251 sram_x256x32x1
+D[28] (15.174,50.698) 3251 sram_x256x32x1
+D[29] (15.174,51.778) 3251 sram_x256x32x1
+D[30] (15.174,52.858) 3251 sram_x256x32x1
+D[31] (15.174,53.938) 3251 sram_x256x32x1
+sdel[2] (15.198,27.594) 5251 sram_x256x32x1
+sdel[1] (15.294,27.594) 5251 sram_x256x32x1
+sdel[0] (15.39,27.594) 5251 sram_x256x32x1
+A[0] (15.486,27.594) 5251 sram_x256x32x1
+A[1] (15.582,27.594) 5251 sram_x256x32x1
+A[2] (15.678,27.594) 5251 sram_x256x32x1
+Q[15] (15.7545,0.904) 3251 sram_x256x32x1
+Q[14] (15.7545,1.984) 3251 sram_x256x32x1
+Q[13] (15.7545,3.064) 3251 sram_x256x32x1
+Q[12] (15.7545,4.144) 3251 sram_x256x32x1
+Q[11] (15.7545,5.224) 3251 sram_x256x32x1
+Q[10] (15.7545,6.304) 3251 sram_x256x32x1
+Q[9] (15.7545,7.384) 3251 sram_x256x32x1
+Q[8] (15.7545,8.464) 3251 sram_x256x32x1
+Q[7] (15.7545,9.544) 3251 sram_x256x32x1
+Q[6] (15.7545,10.624) 3251 sram_x256x32x1
+Q[5] (15.7545,11.704) 3251 sram_x256x32x1
+Q[4] (15.7545,12.784) 3251 sram_x256x32x1
+Q[3] (15.7545,13.864) 3251 sram_x256x32x1
+Q[2] (15.7545,14.944) 3251 sram_x256x32x1
+Q[1] (15.7545,16.024) 3251 sram_x256x32x1
+Q[0] (15.7545,17.104) 3251 sram_x256x32x1
+Q[16] (15.7545,38.084) 3251 sram_x256x32x1
+Q[17] (15.7545,39.164) 3251 sram_x256x32x1
+Q[18] (15.7545,40.244) 3251 sram_x256x32x1
+Q[19] (15.7545,41.324) 3251 sram_x256x32x1
+Q[20] (15.7545,42.404) 3251 sram_x256x32x1
+Q[21] (15.7545,43.484) 3251 sram_x256x32x1
+Q[22] (15.7545,44.564) 3251 sram_x256x32x1
+Q[23] (15.7545,45.644) 3251 sram_x256x32x1
+Q[24] (15.7545,46.724) 3251 sram_x256x32x1
+Q[25] (15.7545,47.804) 3251 sram_x256x32x1
+Q[26] (15.7545,48.884) 3251 sram_x256x32x1
+Q[27] (15.7545,49.964) 3251 sram_x256x32x1
+Q[28] (15.7545,51.044) 3251 sram_x256x32x1
+Q[29] (15.7545,52.124) 3251 sram_x256x32x1
+Q[30] (15.7545,53.204) 3251 sram_x256x32x1
+Q[31] (15.7545,54.284) 3251 sram_x256x32x1
+A[3] (15.774,27.594) 5251 sram_x256x32x1
+A[4] (15.87,27.594) 5251 sram_x256x32x1
+A[5] (15.966,27.594) 5251 sram_x256x32x1
+A[6] (16.062,27.594) 5251 sram_x256x32x1
+A[7] (16.158,27.594) 5251 sram_x256x32x1
+A[8] (16.254,27.594) 5251 sram_x256x32x1
+A[9] (16.35,27.594) 5251 sram_x256x32x1
+
+--------------------------------------------------------------------------------
+-----             LAYER READ SUMMARY (SIMPLE LAYER GEOMETRIES)             -----
+--------------------------------------------------------------------------------
+SIMPLE LAYER      GEOMETRIES                                                    
+--------------------------------------------------------------------------------
+
+  1                     43
+  7                   1420
+  8                      0
+  10                   159
+  11                   112
+  12                    54
+  13                    50
+  16                   185
+  17                   380
+  18                   735
+  19                   409
+  20                  1431
+  21                   117
+  25                    93
+  30                  1187
+  35                   321
+  40                   305
+  45                     1
+  50                    27
+  55                     0
+  60                     0
+  65                     0
+  70                     0
+  75                     0
+  80                     0
+  85                     0
+  88                   380
+  90                     0
+  95                     0
+  96                     0
+  97                     0
+  98                     0
+  110                    1
+
+--------------------------------------------------------------------------------
+-----            LAYER READ SUMMARY (ORIGINAL LAYER GEOMETRIES)            -----
+--------------------------------------------------------------------------------
+ORIGINAL LAYER       INITIAL GEOMETRIES                 FINAL GEOMETRIES        
+--------------------------------------------------------------------------------
+
+LIG                      185 (148692)                  148692 (148692)          
+V0                       735 (384779)                  384779 (384779)          
+LISD                     380 (316480)                  316480 (316480)          
+SDT                      380 (381011)                  381011 (381011)          
+Active                   112 (142462)                  142462 (142462)          
+Pselect                   50 (39047)                    39047 (39047)           
+Nselect                   54 (71883)                    71883 (71883)           
+Gcut                     159 (149320)                  149320 (149320)          
+Gate                    1420 (116870)                  116870 (116870)          
+Dummy                      0 (0)                            0 (0)               
+LVT                        0 (0)                            0 (0)               
+SLVT                       0 (0)                            0 (0)               
+SRAMVT                     1 (32768)                    32768 (32768)           
+well                      43 (38207)                    38207 (38207)           
+M1                       409 (259397)                  259397 (259397)          
+M2                      1431 (244097)                  244097 (244097)          
+M3                      1187 (40360)                    40360 (40360)           
+M4                       305 (710)                        710 (710)             
+M5                        27 (60)                          60 (60)              
+M6                         0 (0)                            0 (0)               
+M7                         0 (0)                            0 (0)               
+M8                         0 (0)                            0 (0)               
+M9                         0 (0)                            0 (0)               
+pad                        0 (0)                            0 (0)               
+V1                       117 (239573)                  239573 (239573)          
+V2                        93 (72245)                    72245 (72245)           
+V3                       321 (693)                        693 (693)             
+V4                         1 (34)                          34 (34)              
+V5                         0 (0)                            0 (0)               
+V6                         0 (0)                            0 (0)               
+V7                         0 (0)                            0 (0)               
+V8                         0 (0)                            0 (0)               
+V9                         0 (0)                            0 (0)               
+
+--------------------------------------------------------------------------------
+-----         LAYER READ SUMMARY (TEXT FOR CONNECTIVITY EXTRACTION)        -----
+--------------------------------------------------------------------------------
+SIMPLE LAYER              TEXTS                                                 
+--------------------------------------------------------------------------------
+
+  3251                    66 (66)              
+  5251                    18 (18)              
+
+--------------------------------------------------------------------------------
+-----          LAYER READ SUMMARY (TEXT FOR WITH TEXT OPERATIONS)          -----
+--------------------------------------------------------------------------------
+SIMPLE LAYER              TEXTS                                                 
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+-----         LAYER READ SUMMARY (TEXT FOR EXPAND TEXT OPERATIONS)         -----
+--------------------------------------------------------------------------------
+SIMPLE LAYER              TEXTS                                                 
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+-----            LAYER READ SUMMARY (TEXT FOR CAPI OPERATIONS)             -----
+--------------------------------------------------------------------------------
+SIMPLE LAYER              TEXTS                                                 
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+-----                      LAYER READ SUMMARY (PORTS)                      -----
+--------------------------------------------------------------------------------
+SIMPLE LAYER              TEXTS                                                 
+--------------------------------------------------------------------------------
+
+  3251                    66 (66)              
+  5251                    18 (18)              
+--------------------------------------------------------------------------------
+-----               LAYOUT INPUT EXCEPTION SEVERITY SUMMARY                -----
+--------------------------------------------------------------------------------
+EXCEPTION                           SEVERITY  DEFAULT  COUNT        RDB         
+--------------------------------------------------------------------------------
+
+AREF_ANGLED                            0         Y       0         
+AREF_DIAGONAL                          0         Y       0         
+AREF_PLACEMENT                         0         Y       24        
+AREF_UNPLACED                          0         Y       0         
+ARRAY_PITCH_ZERO                       0         Y       0         
+REPETITION_TYPE_8_9_10_11              0         Y       0         
+DUPLICATE_CELL                         2         Y       0         
+EXCLUDE_CELL_NAME                      1         Y       0         
+EXPAND_CELL                            1         Y       1         
+EXTENT_CELL                            1         Y       0         
+INSIDE_CELL                            1         Y       0         
+MISSING_REFERENCE                      2         Y       0         
+RENAME_CELL                            0         Y       0         
+TOP_CELL_CHOSEN                        1         Y       0         
+TOP_CELL_MULTIPLE                      0         Y       0         
+LAYER_DIRECTORY                        2         Y       0         
+DATATYPE_MAP_SOURCE                    1         Y       0         
+DATATYPE_MAP_TARGET                    1         Y       0         
+EMPTY_BASE_LAYER                       1         Y       0         
+EMPTY_LAYER                            1         Y       13        
+LAYER_OVER_BUMP                        1         Y       0         
+LAYER_BUMP_DUPLICATE                   0         Y       0         
+UNUSED_DATA                            1         Y       5         
+MAGNIFICATION_AUTO                     0         Y       0         
+BOX_RECORD                             0         Y       67        
+CIRCLE                                 2         Y       0         
+CIRCLE_RADIUS_ZERO                     1         Y       0         
+CTRAPEZOID_AREA_ZERO                   1         Y       0         
+CTRAPEZOID_DEGENERATE                  2         Y       0         
+TRAPEZOID_AREA_ZERO                    1         Y       0         
+TRAPEZOID_DEGENERATE                   2         Y       0         
+XGEOMETRY_UNSUPPORTED                  2         Y       0         
+NODE_RECORD                            0         Y       67        
+XELEMENT_UNSUPPORTED                   2         Y       0         
+XNAME_UNSUPPORTED                      2         Y       0         
+PATH_ACUTE                             1         Y       2315      
+PATH_ANGLED                            1         Y       2315      
+PATH_SKEW                              1         Y       2315      
+PATH_BIG                               0         Y       0         
+PATH_CIRCULAR                          1         Y       0         
+PATH_COINCIDENT                        1         Y       2315      
+PATH_DEGENERATE                        2         Y       0         
+PATH_ENDSEGMENT_SHORT                  1         Y       0         
+PATH_EXTENSION                         2         Y       0         
+PATH_EXTENSION_MULTIPLE                1         Y       0         
+PATH_NEGATIVE                          1         Y       0         
+PATH_NONORIENTABLE                     2         Y       0         
+PATH_NONSIMPLE                         0         Y       0         
+PATH_SPIKE                             2         Y       0         
+PATH_VARIABLE                          1         Y       0         
+PATH_WIDTH_ABSOLUTE                    2         Y       0         
+PATH_WIDTH_MULTIPLE                    1         Y       0         
+PATH_WIDTH_ODD                         0         Y       0         
+PATH_WIDTH_ZERO                        1         Y       0         
+LAYOUT_PATH_LAYER_GDS                  1         Y       0         
+PLACEMENT_ANGLE_ABSOLUTE               2         Y       0         
+PLACEMENT_MAGNIFICATION_ABSOLUTE       2         Y       0         
+PLACEMENT_MAGNIFICATION_NONPOSITIVE    2         Y       0         
+PLACEMENT_MAGNIFIED                    0         Y       0         
+PLACEMENT_MULTIPLE                     0         Y       0         
+LAYOUT_POLYGON                         1         Y       0         
+POLYGON_ACUTE                          0         Y       0         
+POLYGON_AREA_ZERO                      1         Y       0         
+POLYGON_DEGENERATE                     2         Y       0         
+POLYGON_IS_RECTANGLE                   0         Y       0         
+POLYGON_NONORIENTABLE                  2         Y       0         
+POLYGON_NONSIMPLE                      0         Y       0         
+POLYGON_NOT_CLOSED                     0         Y       0         
+POLYGON_SPIKE                          0         Y       0         
+RECTANGLE_SIDE_ZERO                    1         Y       0         
+CELLNAME_NSTRING                       2         Y       0         
+PROPNAME_NSTRING                       2         Y       0         
+TEXT_LENGTH                            1         Y       0         
+TEXTSTRING_ASTRING                     2         Y       0         
+LAYOUT_TEXT                            1         Y       0         
+TEXT_BIG                               2         Y       0         
+TEXT_DEGENERATE                        2         Y       0         
+METRIC_INPUT_FILE                      2         Y       0         
+METRIC_RULE_FILE                       1         Y       0         
+PRECISION_LAYOUT                       2         Y       0         
+PRECISION_INPUT_FILE                   2         Y       0         
+PRECISION_RULE_FILE                    2         Y       0         
+
+
+--------------------------------------------------------------------------------
+-----                      CELL AND PLACEMENT SUMMARY                      -----
+--------------------------------------------------------------------------------
+CELL TYPE                 CELLS           PLACEMENTS       FLAT PLACEMENTS      
+--------------------------------------------------------------------------------
+
+USER                          1                    0                     0
+ VERY SMALL                   0                    0                     0
+ TOP LAYER                    0                    0                     0
+  VERY SMALL                  0                    0                     0
+PSEUDO                        0                    0                     0
+TOTAL                         1                    0                     0
+
+--------------------------------------------------------------------------------
+-----                   LAYOUT DATA INPUT MODULE SUMMARY                   -----
+--------------------------------------------------------------------------------
+
+--- TOTAL GEOMETRIES READ FROM SIMPLE LAYERS = 7410
+--- TOTAL GEOMETRIES READ FROM ORIGINAL LAYERS = 7410 (2678688)
+--- TOTAL GEOMETRIES WRITTEN TO ORIGINAL LAYERS = 2678688 (2678688)
+--- LVHEAP = 3/5/67
+--- DATABASE EXTENT = [ -0.054 , -0.022 ] -> [ 30.834 , 55.21 ]
+--- GEOMETRIC DEPTH = ALL
+--- TEXT DEPTH FOR CONNECTIVITY EXTRACTION = PRIMARY
+--- TOTAL TEXT OBJECTS FOR CONNECTIVITY EXTRACTION = 84 (84)
+--- TOTAL TEXT OBJECTS FOR WITH TEXT OPERATIONS = 0 (0)
+--- TOTAL TEXT OBJECTS FOR EXPAND TEXT OPERATIONS = 0 (0)
+--- TOTAL TEXT OBJECTS FOR CAPI OPERATIONS = 0 (0)
+--- TOTAL PORT OBJECTS = 84 (84)
+--- GEOMETRY FLAGGING = ACUTE (NO)  SKEW (NO)  ANGLED (NO)  OFFGRID (NO)
+                        NONSIMPLE POLYGON (NO)  NONSIMPLE PATH (NO)
+--- PRIMARY CELL = sram_x256x32x1
+--- EXCLUDED CELLS =
+--- LAYOUT BASE LAYER = (NOT SPECIFIED)
+--- LAYOUT TOP LAYER = (NOT SPECIFIED)
+--- LAYOUT IGNORE LAYER [INVERSE] = (NOT SPECIFIED)
+
+--- CALIBRE LAYOUT DATA INPUT MODULE COMPLETED.  CPU TIME = 0  REAL TIME = 0
+
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+-----      CALIBRE::HIERARCHICAL CIRCUIT EXTRACTOR - EXECUTIVE MODULE      -----
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+
+V0 = OR V0
+----------
+V0 (HIER TYP=1 CFG=0 HGC=196427 FGC=196427 HEC=785708 FEC=785708 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/9/67  MALLOC = 84/84/84  OPS COMPLETE = 1 OF 65  ELAPSED TIME = 1
+
+Original Layer V0 DELETED -- LVHEAP = 3/9/67
+
+LIG = OR LIG
+------------
+LIG (HIER TYP=1 CFG=3 HGC=106871 FGC=106871 HEC=427484 FEC=427484 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/9/67  MALLOC = 84/84/84  OPS COMPLETE = 2 OF 65  ELAPSED TIME = 1
+
+Original Layer LIG DELETED -- LVHEAP = 3/9/67
+
+V0LIG = V0 AND LIG
+------------------
+V0LIG (HIER TYP=1 CFG=3 HGC=84751 FGC=84751 HEC=339004 FEC=339004 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/9/67  MALLOC = 84/84/84  OPS COMPLETE = 3 OF 65  ELAPSED TIME = 1
+
+M1 = OR M1
+----------
+M1 (HIER TYP=1 CFG=3 HGC=93575 FGC=93575 HEC=536776 FEC=536776 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/9/67  MALLOC = 84/84/84  OPS COMPLETE = 4 OF 65  ELAPSED TIME = 1
+
+Original Layer M1 DELETED -- LVHEAP = 3/9/67
+
+LISD = OR LISD
+--------------
+LISD (HIER TYP=1 CFG=3 HGC=192802 FGC=192802 HEC=772304 FEC=772304 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/9/67  MALLOC = 84/84/84  OPS COMPLETE = 5 OF 65  ELAPSED TIME = 1
+
+Original Layer LISD DELETED -- LVHEAP = 3/9/67
+
+V0LISD = V0 AND LISD
+--------------------
+V0LISD (HIER TYP=1 CFG=3 HGC=126569 FGC=126569 HEC=506276 FEC=506276 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/9/67  MALLOC = 84/84/84  OPS COMPLETE = 6 OF 65  ELAPSED TIME = 2
+
+Layer V0 DELETED -- LVHEAP = 3/9/67
+
+V1 = OR V1
+----------
+V1 (HIER TYP=1 CFG=3 HGC=139853 FGC=139853 HEC=559412 FEC=559412 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/9/67  MALLOC = 84/84/84  OPS COMPLETE = 7 OF 65  ELAPSED TIME = 2
+
+Original Layer V1 DELETED -- LVHEAP = 3/9/67
+
+M2 = OR M2
+----------
+M2 (HIER TYP=1 CFG=3 HGC=39456 FGC=39456 HEC=157824 FEC=157824 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/9/67  MALLOC = 84/84/84  OPS COMPLETE = 8 OF 65  ELAPSED TIME = 2
+
+Original Layer M2 DELETED -- LVHEAP = 3/9/67
+
+V2 = OR V2
+----------
+V2 (HIER TYP=1 CFG=3 HGC=39413 FGC=39413 HEC=157652 FEC=157652 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/9/67  MALLOC = 84/84/84  OPS COMPLETE = 9 OF 65  ELAPSED TIME = 2
+
+Original Layer V2 DELETED -- LVHEAP = 3/9/67
+
+M3 = OR M3
+----------
+M3 (HIER TYP=1 CFG=3 HGC=1298 FGC=1298 HEC=5192 FEC=5192 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/9/67  MALLOC = 84/84/84  OPS COMPLETE = 10 OF 65  ELAPSED TIME = 2
+
+Original Layer M3 DELETED -- LVHEAP = 3/9/67
+
+V3 = OR V3
+----------
+V3 (HIER TYP=1 CFG=3 HGC=693 FGC=693 HEC=2772 FEC=2772 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/9/67  MALLOC = 84/84/84  OPS COMPLETE = 11 OF 65  ELAPSED TIME = 2
+
+Original Layer V3 DELETED -- LVHEAP = 3/9/67
+
+M4 = OR M4
+----------
+M4 (HIER TYP=1 CFG=3 HGC=240 FGC=240 HEC=960 FEC=960 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/9/67  MALLOC = 84/84/84  OPS COMPLETE = 12 OF 65  ELAPSED TIME = 2
+
+Original Layer M4 DELETED -- LVHEAP = 3/9/67
+
+V4 = OR V4
+----------
+V4 (HIER TYP=1 CFG=3 HGC=34 FGC=34 HEC=136 FEC=136 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/9/67  MALLOC = 84/84/84  OPS COMPLETE = 13 OF 65  ELAPSED TIME = 2
+
+Original Layer V4 DELETED -- LVHEAP = 3/9/67
+
+M5 = OR M5
+----------
+M5 (HIER TYP=1 CFG=3 HGC=26 FGC=26 HEC=104 FEC=104 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/9/67  MALLOC = 84/84/84  OPS COMPLETE = 14 OF 65  ELAPSED TIME = 2
+
+Original Layer M5 DELETED -- LVHEAP = 3/9/67
+
+V5 = OR V5
+----------
+V5 (HIER TYP=1 CFG=3 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/9/67  MALLOC = 84/84/84  OPS COMPLETE = 15 OF 65  ELAPSED TIME = 2
+
+Original Layer V5 DELETED -- LVHEAP = 3/9/67
+
+M6 = OR M6
+----------
+M6 (HIER TYP=1 CFG=3 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/9/67  MALLOC = 84/84/84  OPS COMPLETE = 16 OF 65  ELAPSED TIME = 2
+
+Original Layer M6 DELETED -- LVHEAP = 3/9/67
+
+V6 = OR V6
+----------
+V6 (HIER TYP=1 CFG=3 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/9/67  MALLOC = 84/84/84  OPS COMPLETE = 17 OF 65  ELAPSED TIME = 2
+
+Original Layer V6 DELETED -- LVHEAP = 3/9/67
+
+M7 = OR M7
+----------
+M7 (HIER TYP=1 CFG=3 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/9/67  MALLOC = 84/84/84  OPS COMPLETE = 18 OF 65  ELAPSED TIME = 2
+
+Original Layer M7 DELETED -- LVHEAP = 3/9/67
+
+V7 = OR V7
+----------
+V7 (HIER TYP=1 CFG=3 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/9/67  MALLOC = 84/84/84  OPS COMPLETE = 19 OF 65  ELAPSED TIME = 2
+
+Original Layer V7 DELETED -- LVHEAP = 3/9/67
+
+M8 = OR M8
+----------
+M8 (HIER TYP=1 CFG=3 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/9/67  MALLOC = 84/84/84  OPS COMPLETE = 20 OF 65  ELAPSED TIME = 2
+
+Original Layer M8 DELETED -- LVHEAP = 3/9/67
+
+V8 = OR V8
+----------
+V8 (HIER TYP=1 CFG=3 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/9/67  MALLOC = 84/84/84  OPS COMPLETE = 21 OF 65  ELAPSED TIME = 2
+
+Original Layer V8 DELETED -- LVHEAP = 3/9/67
+
+M9 = OR M9
+----------
+M9 (HIER TYP=1 CFG=3 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/9/67  MALLOC = 84/84/84  OPS COMPLETE = 22 OF 65  ELAPSED TIME = 2
+
+Original Layer M9 DELETED -- LVHEAP = 3/9/67
+
+V9 = OR V9
+----------
+V9 (HIER TYP=1 CFG=3 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/9/67  MALLOC = 84/84/84  OPS COMPLETE = 23 OF 65  ELAPSED TIME = 2
+
+Original Layer V9 DELETED -- LVHEAP = 3/9/67
+
+pad = OR pad
+------------
+pad (HIER TYP=1 CFG=3 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/9/67  MALLOC = 84/84/84  OPS COMPLETE = 24 OF 65  ELAPSED TIME = 2
+
+Original Layer pad DELETED -- LVHEAP = 3/9/67
+
+SDT = OR SDT
+------------
+SDT (HIER TYP=1 CFG=3 HGC=281571 FGC=281571 HEC=1126284 FEC=1126284 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/9/67  MALLOC = 84/84/84  OPS COMPLETE = 25 OF 65  ELAPSED TIME = 2
+
+Original Layer SDT DELETED -- LVHEAP = 3/9/67
+
+Active = OR Active
+------------------
+Active (HIER TYP=1 CFG=1 HGC=43186 FGC=43186 HEC=172976 FEC=172976 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/9/67  MALLOC = 84/84/84  OPS COMPLETE = 26 OF 65  ELAPSED TIME = 2
+
+Original Layer Active DELETED -- LVHEAP = 3/9/67
+
+Nselect = OR Nselect
+--------------------
+Nselect (HIER TYP=1 CFG=1 HGC=1103 FGC=1103 HEC=6596 FEC=6596 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/9/67  MALLOC = 84/84/84  OPS COMPLETE = 27 OF 65  ELAPSED TIME = 2
+
+Original Layer Nselect DELETED -- LVHEAP = 3/9/67
+
+N_DIF = Active AND Nselect
+--------------------------
+N_DIF (HIER TYP=1 CFG=0 HGC=5207 FGC=5207 HEC=20882 FEC=20882 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/9/67  MALLOC = 84/84/84  OPS COMPLETE = 28 OF 65  ELAPSED TIME = 2
+
+Gate = OR Gate
+--------------
+Gate (HIER TYP=1 CFG=1 HGC=572 FGC=572 HEC=2288 FEC=2288 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/9/67  MALLOC = 84/84/84  OPS COMPLETE = 29 OF 65  ELAPSED TIME = 2
+
+Original Layer Gate DELETED -- LVHEAP = 3/9/67
+
+Gcut = OR Gcut
+--------------
+Gcut (HIER TYP=1 CFG=0 HGC=53230 FGC=53230 HEC=213184 FEC=213184 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/9/67  MALLOC = 84/84/84  OPS COMPLETE = 30 OF 65  ELAPSED TIME = 2
+
+Original Layer Gcut DELETED -- LVHEAP = 3/9/67
+
+Gate_1 = Gate NOT Gcut
+----------------------
+Gate_1 (HIER TYP=1 CFG=3 HGC=156599 FGC=156599 HEC=626396 FEC=626396 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/11/67  MALLOC = 86/86/86  OPS COMPLETE = 31 OF 65  ELAPSED TIME = 2
+
+Layer Gate DELETED -- LVHEAP = 3/11/67
+
+Layer Gcut DELETED -- LVHEAP = 3/11/67
+
+N_GATE_1 = Gate_1 AND N_DIF
+---------------------------
+N_GATE_1 (HIER TYP=1 CFG=0 HGC=152381 FGC=152381 HEC=609524 FEC=609524 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/11/67  MALLOC = 86/86/86  OPS COMPLETE = 32 OF 65  ELAPSED TIME = 2
+
+Dummy = OR Dummy
+----------------
+Dummy (HIER TYP=1 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/11/67  MALLOC = 86/86/86  OPS COMPLETE = 33 OF 65  ELAPSED TIME = 2
+
+Original Layer Dummy DELETED -- LVHEAP = 3/11/67
+
+N_GATE_2 = N_GATE_1 NOT Dummy
+-----------------------------
+N_GATE_2 (HIER TYP=1 CFG=1 HGC=152381 FGC=152381 HEC=609524 FEC=609524 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/11/67  MALLOC = 86/86/86  OPS COMPLETE = 34 OF 65  ELAPSED TIME = 2
+
+Layer N_GATE_1 DELETED -- LVHEAP = 3/11/67
+
+N_src_drn = N_DIF NOT N_GATE_2
+------------------------------
+N_src_drn (HIER TYP=1 CFG=3 HGC=157588 FGC=157588 HEC=630406 FEC=630406 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/11/67  MALLOC = 86/86/86  OPS COMPLETE = 35 OF 65  ELAPSED TIME = 2
+
+Layer N_DIF DELETED -- LVHEAP = 3/11/67
+
+Pselect = OR Pselect
+--------------------
+Pselect (HIER TYP=1 CFG=1 HGC=967 FGC=967 HEC=6608 FEC=6608 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/11/67  MALLOC = 86/86/86  OPS COMPLETE = 36 OF 65  ELAPSED TIME = 2
+
+Original Layer Pselect DELETED -- LVHEAP = 3/11/67
+
+P_DIF = Active AND Pselect
+--------------------------
+P_DIF (HIER TYP=1 CFG=0 HGC=37979 FGC=37979 HEC=152094 FEC=152094 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/11/67  MALLOC = 86/86/86  OPS COMPLETE = 37 OF 65  ELAPSED TIME = 2
+
+P_GATE_1 = Gate_1 AND P_DIF
+---------------------------
+P_GATE_1 (HIER TYP=1 CFG=0 HGC=86513 FGC=86513 HEC=346052 FEC=346052 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/11/67  MALLOC = 86/86/86  OPS COMPLETE = 38 OF 65  ELAPSED TIME = 2
+
+P_GATE_2 = P_GATE_1 NOT Dummy
+-----------------------------
+P_GATE_2 (HIER TYP=1 CFG=1 HGC=86513 FGC=86513 HEC=346052 FEC=346052 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/11/67  MALLOC = 86/86/86  OPS COMPLETE = 39 OF 65  ELAPSED TIME = 2
+
+Layer P_GATE_1 DELETED -- LVHEAP = 3/11/67
+
+Layer Dummy DELETED -- LVHEAP = 3/11/67
+
+P_src_drn = P_DIF NOT P_GATE_2
+------------------------------
+P_src_drn (HIER TYP=1 CFG=3 HGC=124492 FGC=124492 HEC=498146 FEC=498146 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/11/67  MALLOC = 86/86/86  OPS COMPLETE = 40 OF 65  ELAPSED TIME = 2
+
+Layer P_DIF DELETED -- LVHEAP = 3/11/67
+
+bulk = EXTENT
+-------------
+bulk (HIER-LSL TYP=1 CFG=0 HGC=1 FGC=1 HEC=4 FEC=4 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/11/67  MALLOC = 86/86/86  OPS COMPLETE = 41 OF 65  ELAPSED TIME = 2
+
+well = OR well
+--------------
+well (HIER TYP=1 CFG=0 HGC=112 FGC=112 HEC=1660 FEC=1660 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/11/67  MALLOC = 86/86/86  OPS COMPLETE = 42 OF 65  ELAPSED TIME = 2
+
+Original Layer well DELETED -- LVHEAP = 3/11/67
+
+psub = bulk NOT well
+--------------------
+psub (HIER TYP=1 CFG=3 HGC=1 FGC=1 HEC=1776 FEC=1776 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/11/67  MALLOC = 86/86/86  OPS COMPLETE = 43 OF 65  ELAPSED TIME = 2
+
+mp_cont = P_src_drn AND psub
+----------------------------
+mp_cont (HIER TYP=1 CFG=3 HGC=1700 FGC=1700 HEC=6800 FEC=6800 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/11/67  MALLOC = 86/86/86  OPS COMPLETE = 44 OF 65  ELAPSED TIME = 2
+
+nsub = bulk AND well
+--------------------
+nsub (HIER TYP=1 CFG=3 HGC=112 FGC=112 HEC=1660 FEC=1660 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/11/67  MALLOC = 86/86/86  OPS COMPLETE = 45 OF 65  ELAPSED TIME = 2
+
+Layer bulk DELETED -- LVHEAP = 3/11/67
+
+Layer well DELETED -- LVHEAP = 3/11/67
+
+mn_cont = N_src_drn AND nsub
+----------------------------
+mn_cont (HIER TYP=1 CFG=3 HGC=1440 FGC=1440 HEC=5760 FEC=5760 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/11/67  MALLOC = 86/86/86  OPS COMPLETE = 46 OF 65  ELAPSED TIME = 2
+
+n_cont = Active NOT INTERACT Pselect
+------------------------------------
+n_cont (HIER TYP=1 CFG=0 HGC=5199 FGC=5199 HEC=20850 FEC=20850 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/11/67  MALLOC = 87/87/87  OPS COMPLETE = 47 OF 65  ELAPSED TIME = 2
+
+Layer Pselect DELETED -- LVHEAP = 3/11/67
+
+n_cont_1 = n_cont AND nsub
+--------------------------
+n_cont_1 (HIER TYP=1 CFG=3 HGC=1440 FGC=1440 HEC=5760 FEC=5760 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/11/67  MALLOC = 87/87/87  OPS COMPLETE = 48 OF 65  ELAPSED TIME = 2
+
+Layer n_cont DELETED -- LVHEAP = 3/11/67
+
+p_cont = Active NOT INTERACT Nselect
+------------------------------------
+p_cont (HIER TYP=1 CFG=0 HGC=37975 FGC=37975 HEC=152078 FEC=152078 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/11/67  MALLOC = 87/87/87  OPS COMPLETE = 49 OF 65  ELAPSED TIME = 2
+
+Layer Active DELETED -- LVHEAP = 3/11/67
+
+Layer Nselect DELETED -- LVHEAP = 3/11/67
+
+p_cont_1 = p_cont AND psub
+--------------------------
+p_cont_1 (HIER TYP=1 CFG=3 HGC=1700 FGC=1700 HEC=6800 FEC=6800 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/11/67  MALLOC = 87/87/87  OPS COMPLETE = 50 OF 65  ELAPSED TIME = 2
+
+Layer p_cont DELETED -- LVHEAP = 3/11/67
+
+CONNECTIVITY EXTRACTION TOTAL LAYER PREPARATION TIME:  CPU TIME = 1  REAL TIME = 1  LVHEAP = 3/11/67  MALLOC = 87/87/87 ELAPSED TIME = 2
+
+CONNECTIVITY EXTRACTION
+-----------------------
+NC = Net Count  IPC = Internal Pin Count
+CEC = Cell Edge Count  PEC = Promoted Edge Count
+LVHEAP = Geometry heap memory allocation.
+MALLOC = Total heap memory allocation.
+
+CELL sram_x256x32x1
+     sram_x256x32x1 (NC=91352 IPC=0 CEC=3187786 PEC=0 CFGC=1552224 TID=0)
+     sram_x256x32x1  CPU TIME = 1  REAL TIME = 1  LVHEAP = 7/22/67  MALLOC = 98/98/98 ELAPSED TIME = 3
+
+CONNECT Per Cell completed.  CPU TIME = 1  REAL TIME = 1  LVHEAP = 7/22/67  MALLOC = 98/98/98 ELAPSED TIME = 3
+
+POST-PROCESSING CONNECTIVITY DATA STRUCTURE...
+TOTAL CEC=3187786 PEC=0
+    MARKING TRUE NETS AND EXTERNAL PINS...
+        CPU TIME = 0  REAL TIME = 0  LVHEAP = 6/22/67  MALLOC = 98/98/98
+    DISCARDING FALSE VIRTUAL NETS, RESOLVING DEEP SHORTS AND PERFORMING VIRTUAL CONNECTIONS...
+        CPU TIME = 0  REAL TIME = 0  LVHEAP = 6/22/67  MALLOC = 98/98/98
+    CREATING COMPACT PIN DATA STRUCTURE...
+        CPU TIME = 0  REAL TIME = 0  LVHEAP = 6/22/67  MALLOC = 98/98/98
+    RESOLVING SHORT CIRCUIT TEXT...
+        CPU TIME = 0  REAL TIME = 0  LVHEAP = 6/22/67  MALLOC = 98/98/98
+    PROCESSING HIGH SHORTS...
+        CPU TIME = 0  REAL TIME = 0  LVHEAP = 6/22/67  MALLOC = 98/98/98
+    COMPUTING FINAL NET NAMES AND REPORTING TEXT WARNINGS...
+        CPU TIME = 0  REAL TIME = 0  LVHEAP = 7/22/67  MALLOC = 98/98/98
+POST-PROCESSING completed.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 7/22/67  MALLOC = 98/98/98  ELAPSED TIME = 3
+
+CONNECTIVITY EXTRACTION completed.  CPU TIME = 1  REAL TIME = 1  LVHEAP = 6/22/67  MALLOC = 98/98/98 ELAPSED TIME = 3
+
+NODE UPDATE: V0LIG
+NODE UPDATE: LIG
+NODE UPDATE: M1
+NODE UPDATE: V0LISD
+NODE UPDATE: LISD
+NODE UPDATE: V1
+NODE UPDATE: M2
+NODE UPDATE: V2
+NODE UPDATE: M3
+NODE UPDATE: V3
+NODE UPDATE: M4
+NODE UPDATE: V4
+NODE UPDATE: M5
+NODE UPDATE: V5
+NODE UPDATE: M6
+NODE UPDATE: V6
+NODE UPDATE: M7
+NODE UPDATE: V7
+NODE UPDATE: M8
+NODE UPDATE: V8
+NODE UPDATE: M9
+NODE UPDATE: V9
+NODE UPDATE: pad
+NODE UPDATE: SDT
+NODE UPDATE: N_src_drn
+NODE UPDATE: P_src_drn
+NODE UPDATE: Gate_1
+NODE UPDATE: mp_cont
+NODE UPDATE: psub
+NODE UPDATE: mn_cont
+NODE UPDATE: nsub
+NODE UPDATE: n_cont_1
+NODE UPDATE: p_cont_1
+
+NODE UPDATE completed. CPU TIME = 0  REAL TIME = 0  LVHEAP = 5/22/67
+
+WRITING CELL INFORMATION to PHDB svdb
+PHDB CELL DATA WRITE completed.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 5/22/67  MALLOC = 98/98/98  ELAPSED TIME = 3
+
+WRITING CONNECT INFORMATION to PHDB svdb
+
+Saved layer LIG (HIER TYP=1 CFG=3 HGC=106871 FGC=106871 HEC=427484 FEC=427484 IGC=0 VHC=T VPC=F) to DFMDB.  CPU TIME = 0  REAL TIME = 0  ELAPSED TIME = 3
+
+Saved layer V0LIG (HIER TYP=1 CFG=3 HGC=84751 FGC=84751 HEC=339004 FEC=339004 IGC=0 VHC=T VPC=F) to DFMDB.  CPU TIME = 0  REAL TIME = 0  ELAPSED TIME = 3
+
+Saved layer LISD (HIER TYP=1 CFG=3 HGC=192802 FGC=192802 HEC=772304 FEC=772304 IGC=0 VHC=T VPC=F) to DFMDB.  CPU TIME = 0  REAL TIME = 0  ELAPSED TIME = 3
+
+Saved layer V0LISD (HIER TYP=1 CFG=3 HGC=126569 FGC=126569 HEC=506276 FEC=506276 IGC=0 VHC=T VPC=F) to DFMDB.  CPU TIME = 0  REAL TIME = 0  ELAPSED TIME = 3
+
+Saved layer SDT (HIER TYP=1 CFG=3 HGC=281571 FGC=281571 HEC=1126284 FEC=1126284 IGC=0 VHC=T VPC=F) to DFMDB.  CPU TIME = 0  REAL TIME = 0  ELAPSED TIME = 3
+
+Saved layer Gate_1 (HIER TYP=1 CFG=3 HGC=156599 FGC=156599 HEC=626396 FEC=626396 IGC=0 VHC=T VPC=F) to DFMDB.  CPU TIME = 0  REAL TIME = 0  ELAPSED TIME = 3
+
+Saved layer N_src_drn (HIER TYP=1 CFG=3 HGC=157588 FGC=157588 HEC=630406 FEC=630406 IGC=0 VHC=T VPC=F) to DFMDB.  CPU TIME = 0  REAL TIME = 0  ELAPSED TIME = 3
+
+Saved layer P_src_drn (HIER TYP=1 CFG=3 HGC=124492 FGC=124492 HEC=498146 FEC=498146 IGC=0 VHC=T VPC=F) to DFMDB.  CPU TIME = 0  REAL TIME = 0  ELAPSED TIME = 3
+
+Saved layer nsub (HIER TYP=1 CFG=3 HGC=112 FGC=112 HEC=1660 FEC=1660 IGC=0 VHC=T VPC=F) to DFMDB.  CPU TIME = 0  REAL TIME = 0  ELAPSED TIME = 3
+
+Saved layer psub (HIER TYP=1 CFG=3 HGC=1 FGC=1 HEC=1776 FEC=1776 IGC=0 VHC=T VPC=F) to DFMDB.  CPU TIME = 0  REAL TIME = 0  ELAPSED TIME = 3
+
+Saved layer mp_cont (HIER TYP=1 CFG=3 HGC=1700 FGC=1700 HEC=6800 FEC=6800 IGC=0 VHC=T VPC=F) to DFMDB.  CPU TIME = 0  REAL TIME = 0  ELAPSED TIME = 3
+
+Saved layer mn_cont (HIER TYP=1 CFG=3 HGC=1440 FGC=1440 HEC=5760 FEC=5760 IGC=0 VHC=T VPC=F) to DFMDB.  CPU TIME = 0  REAL TIME = 0  ELAPSED TIME = 3
+
+Saved layer n_cont_1 (HIER TYP=1 CFG=3 HGC=1440 FGC=1440 HEC=5760 FEC=5760 IGC=0 VHC=T VPC=F) to DFMDB.  CPU TIME = 0  REAL TIME = 0  ELAPSED TIME = 3
+
+Saved layer p_cont_1 (HIER TYP=1 CFG=3 HGC=1700 FGC=1700 HEC=6800 FEC=6800 IGC=0 VHC=T VPC=F) to DFMDB.  CPU TIME = 0  REAL TIME = 0  ELAPSED TIME = 3
+
+Saved layer M1 (HIER TYP=1 CFG=3 HGC=93575 FGC=93575 HEC=536776 FEC=536776 IGC=0 VHC=T VPC=F) to DFMDB.  CPU TIME = 0  REAL TIME = 0  ELAPSED TIME = 3
+
+Saved layer M2 (HIER TYP=1 CFG=3 HGC=39456 FGC=39456 HEC=157824 FEC=157824 IGC=0 VHC=T VPC=F) to DFMDB.  CPU TIME = 0  REAL TIME = 0  ELAPSED TIME = 3
+
+Saved layer M3 (HIER TYP=1 CFG=3 HGC=1298 FGC=1298 HEC=5192 FEC=5192 IGC=0 VHC=T VPC=F) to DFMDB.  CPU TIME = 0  REAL TIME = 0  ELAPSED TIME = 3
+
+Saved layer M4 (HIER TYP=1 CFG=3 HGC=240 FGC=240 HEC=960 FEC=960 IGC=0 VHC=T VPC=F) to DFMDB.  CPU TIME = 0  REAL TIME = 0  ELAPSED TIME = 3
+
+Saved layer M5 (HIER TYP=1 CFG=3 HGC=26 FGC=26 HEC=104 FEC=104 IGC=0 VHC=T VPC=F) to DFMDB.  CPU TIME = 0  REAL TIME = 0  ELAPSED TIME = 3
+
+Saved layer M6 (HIER TYP=1 CFG=3 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=T VPC=F) to DFMDB.  CPU TIME = 0  REAL TIME = 0  ELAPSED TIME = 3
+
+Saved layer M7 (HIER TYP=1 CFG=3 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=T VPC=F) to DFMDB.  CPU TIME = 0  REAL TIME = 0  ELAPSED TIME = 3
+
+Saved layer M8 (HIER TYP=1 CFG=3 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=T VPC=F) to DFMDB.  CPU TIME = 0  REAL TIME = 0  ELAPSED TIME = 3
+
+Saved layer M9 (HIER TYP=1 CFG=3 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=T VPC=F) to DFMDB.  CPU TIME = 0  REAL TIME = 0  ELAPSED TIME = 3
+
+Saved layer pad (HIER TYP=1 CFG=3 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=T VPC=F) to DFMDB.  CPU TIME = 0  REAL TIME = 0  ELAPSED TIME = 3
+
+Saved layer V1 (HIER TYP=1 CFG=3 HGC=139853 FGC=139853 HEC=559412 FEC=559412 IGC=0 VHC=T VPC=F) to DFMDB.  CPU TIME = 0  REAL TIME = 0  ELAPSED TIME = 3
+
+Saved layer V2 (HIER TYP=1 CFG=3 HGC=39413 FGC=39413 HEC=157652 FEC=157652 IGC=0 VHC=T VPC=F) to DFMDB.  CPU TIME = 0  REAL TIME = 0  ELAPSED TIME = 3
+
+Saved layer V3 (HIER TYP=1 CFG=3 HGC=693 FGC=693 HEC=2772 FEC=2772 IGC=0 VHC=T VPC=F) to DFMDB.  CPU TIME = 0  REAL TIME = 0  ELAPSED TIME = 3
+
+Saved layer V4 (HIER TYP=1 CFG=3 HGC=34 FGC=34 HEC=136 FEC=136 IGC=0 VHC=T VPC=F) to DFMDB.  CPU TIME = 0  REAL TIME = 0  ELAPSED TIME = 3
+
+Saved layer V5 (HIER TYP=1 CFG=3 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=T VPC=F) to DFMDB.  CPU TIME = 0  REAL TIME = 0  ELAPSED TIME = 3
+
+Saved layer V6 (HIER TYP=1 CFG=3 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=T VPC=F) to DFMDB.  CPU TIME = 0  REAL TIME = 0  ELAPSED TIME = 3
+
+Saved layer V7 (HIER TYP=1 CFG=3 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=T VPC=F) to DFMDB.  CPU TIME = 0  REAL TIME = 0  ELAPSED TIME = 3
+
+Saved layer V8 (HIER TYP=1 CFG=3 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=T VPC=F) to DFMDB.  CPU TIME = 0  REAL TIME = 0  ELAPSED TIME = 3
+
+Saved layer V9 (HIER TYP=1 CFG=3 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=T VPC=F) to DFMDB.  CPU TIME = 0  REAL TIME = 0  ELAPSED TIME = 3
+PHDB CONNECT INFORMATION written. CPU TIME = 0  REAL TIME = 0  LVHEAP = 5/22/67  MALLOC = 100/100/100  ELAPSED TIME = 3
+
+Layer V0LIG DELETED -- LVHEAP = 5/22/67
+
+Layer V0LISD DELETED -- LVHEAP = 5/22/67
+
+Layer V1 DELETED -- LVHEAP = 5/22/67
+
+Layer M1 DELETED -- LVHEAP = 5/22/67
+
+Layer V2 DELETED -- LVHEAP = 5/22/67
+
+Layer M2 DELETED -- LVHEAP = 5/22/67
+
+Layer V3 DELETED -- LVHEAP = 5/22/67
+
+Layer M3 DELETED -- LVHEAP = 5/22/67
+
+Layer V4 DELETED -- LVHEAP = 5/22/67
+
+Layer M4 DELETED -- LVHEAP = 5/22/67
+
+Layer V5 DELETED -- LVHEAP = 5/22/67
+
+Layer M5 DELETED -- LVHEAP = 5/22/67
+
+Layer V6 DELETED -- LVHEAP = 5/22/67
+
+Layer M6 DELETED -- LVHEAP = 5/22/67
+
+Layer V7 DELETED -- LVHEAP = 5/22/67
+
+Layer M7 DELETED -- LVHEAP = 5/22/67
+
+Layer V8 DELETED -- LVHEAP = 5/22/67
+
+Layer M8 DELETED -- LVHEAP = 5/22/67
+
+Layer V9 DELETED -- LVHEAP = 5/22/67
+
+Layer M9 DELETED -- LVHEAP = 5/22/67
+
+Layer pad DELETED -- LVHEAP = 5/22/67
+
+Layer LIG DELETED -- LVHEAP = 5/22/67
+
+Layer mp_cont DELETED -- LVHEAP = 5/22/67
+
+Layer mn_cont DELETED -- LVHEAP = 5/22/67
+
+Layer SDT DELETED -- LVHEAP = 4/22/67
+
+Layer LISD DELETED -- LVHEAP = 4/22/67
+
+Layer n_cont_1 DELETED -- LVHEAP = 4/22/67
+
+Layer p_cont_1 DELETED -- LVHEAP = 4/22/67
+
+DEVICE RECOGNITION
+------------------
+LVS PUSH DEVICES enabled.
+
+LVT = OR LVT
+------------
+LVT (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/22/67  MALLOC = 100/100/100  OPS COMPLETE = 51 OF 65  ELAPSED TIME = 3
+
+Original Layer LVT DELETED -- LVHEAP = 4/22/67
+
+N_GATE_DEV1 = N_GATE_2 NOT INTERACT LVT
+---------------------------------------
+N_GATE_DEV1 (HIER TYP=1 CFG=1 HGC=152381 FGC=152381 HEC=609524 FEC=609524 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/22/67  MALLOC = 100/100/100  OPS COMPLETE = 52 OF 65  ELAPSED TIME = 3
+
+SLVT = OR SLVT
+--------------
+SLVT (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/22/67  MALLOC = 100/100/100  OPS COMPLETE = 53 OF 65  ELAPSED TIME = 3
+
+Original Layer SLVT DELETED -- LVHEAP = 4/22/67
+
+N_GATE_DEV2 = N_GATE_DEV1 NOT INTERACT SLVT
+-------------------------------------------
+N_GATE_DEV2 (HIER TYP=1 CFG=1 HGC=152381 FGC=152381 HEC=609524 FEC=609524 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/22/67  MALLOC = 100/100/100  OPS COMPLETE = 54 OF 65  ELAPSED TIME = 3
+
+Layer N_GATE_DEV1 DELETED -- LVHEAP = 4/22/67
+
+SRAMVT = OR SRAMVT
+------------------
+SRAMVT (HIER TYP=1 CFG=1 HGC=4 FGC=4 HEC=16 FEC=16 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/22/67  MALLOC = 100/100/100  OPS COMPLETE = 55 OF 65  ELAPSED TIME = 3
+
+Original Layer SRAMVT DELETED -- LVHEAP = 4/22/67
+
+N_GATE = N_GATE_DEV2 NOT INTERACT SRAMVT
+----------------------------------------
+N_GATE (HIER TYP=1 CFG=1 HGC=21309 FGC=21309 HEC=85236 FEC=85236 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/22/67  MALLOC = 100/100/100  OPS COMPLETE = 56 OF 65  ELAPSED TIME = 3
+
+Layer N_GATE_DEV2 DELETED -- LVHEAP = 4/22/67
+
+P_GATE_DEV1 = P_GATE_2 NOT INTERACT LVT
+---------------------------------------
+P_GATE_DEV1 (HIER TYP=1 CFG=1 HGC=86513 FGC=86513 HEC=346052 FEC=346052 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 5/22/67  MALLOC = 100/100/100  OPS COMPLETE = 57 OF 65  ELAPSED TIME = 3
+
+P_GATE_DEV2 = P_GATE_DEV1 NOT INTERACT SLVT
+-------------------------------------------
+P_GATE_DEV2 (HIER TYP=1 CFG=1 HGC=86513 FGC=86513 HEC=346052 FEC=346052 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 5/22/67  MALLOC = 100/100/100  OPS COMPLETE = 58 OF 65  ELAPSED TIME = 3
+
+Layer P_GATE_DEV1 DELETED -- LVHEAP = 5/22/67
+
+P_GATE = P_GATE_DEV2 NOT INTERACT SRAMVT
+----------------------------------------
+P_GATE (HIER TYP=1 CFG=1 HGC=20977 FGC=20977 HEC=83908 FEC=83908 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 5/22/67  MALLOC = 100/100/100  OPS COMPLETE = 59 OF 65  ELAPSED TIME = 3
+
+Layer P_GATE_DEV2 DELETED -- LVHEAP = 5/22/67
+
+N_GATE_sram = N_GATE_2 AND SRAMVT
+---------------------------------
+N_GATE_sram (HIER TYP=1 CFG=1 HGC=131072 FGC=131072 HEC=524288 FEC=524288 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 5/22/67  MALLOC = 100/100/100  OPS COMPLETE = 60 OF 65  ELAPSED TIME = 3
+
+P_GATE_sram = P_GATE_2 AND SRAMVT
+---------------------------------
+P_GATE_sram (HIER TYP=1 CFG=1 HGC=65536 FGC=65536 HEC=262144 FEC=262144 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 5/22/67  MALLOC = 100/100/100  OPS COMPLETE = 61 OF 65  ELAPSED TIME = 3
+
+Layer SRAMVT DELETED -- LVHEAP = 5/22/67
+
+N_GATE_lvt = N_GATE_2 AND LVT
+-----------------------------
+N_GATE_lvt (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 5/22/67  MALLOC = 100/100/100  OPS COMPLETE = 62 OF 65  ELAPSED TIME = 3
+
+P_GATE_lvt = P_GATE_2 AND LVT
+-----------------------------
+P_GATE_lvt (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 5/22/67  MALLOC = 100/100/100  OPS COMPLETE = 63 OF 65  ELAPSED TIME = 3
+
+Layer LVT DELETED -- LVHEAP = 5/22/67
+
+N_GATE_slvt = N_GATE_2 AND SLVT
+-------------------------------
+N_GATE_slvt (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 5/22/67  MALLOC = 100/100/100  OPS COMPLETE = 64 OF 65  ELAPSED TIME = 3
+
+Layer N_GATE_2 DELETED -- LVHEAP = 5/22/67
+
+P_GATE_slvt = P_GATE_2 AND SLVT
+-------------------------------
+P_GATE_slvt (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/22/67  MALLOC = 100/100/100  OPS COMPLETE = 65 OF 65  ELAPSED TIME = 3
+
+Layer P_GATE_2 DELETED -- LVHEAP = 4/22/67
+
+Layer SLVT DELETED -- LVHEAP = 4/22/67
+
+DEVICE RECOGNITION TOTAL LAYER PREPARATION TIME:  CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/22/67 ELAPSED TIME = 3
+
+DEVICE RECOGNITION INITIALIZATION: CPU TIME = 0  REAL TIME = 0  LVHEAP = 5/22/67 ELAPSED TIME = 3
+
+DEVICE RECOGNITION PRECISE INTERACTION BEGINS.
+
+DEVICE RECOGNITION PRECISE INTERACTION:  CPU TIME = 0  REAL TIME = 0  LVHEAP = 5/22/67 ELAPSED TIME = 3
+
+DEVICE PUSHDOWN RECOGNIZER DATA INITIALIZATION FOR PER CELL completed. CPU TIME = 0  REAL TIME = 0  LVHEAP = 6/22/67 ELAPSED TIME = 3
+
+TENTATIVE SEED PROMOTIONS:   seed layer  seeds  cell : layers touched
+TENTATIVE SEED PROMOTIONS: ------------  -----  -----------------------------------------
+
+
+DEVICE RECOGNITION PER CELL completed.  CPU TIME = 1  REAL TIME = 1  LVHEAP = 32/62/67  MALLOC = 141/141/141 ELAPSED TIME = 4
+DEVICE PUSHDOWN FLAG DEVICES: CPU TIME = 0  REAL TIME = 0  LVHEAP = 32/62/67  MALLOC = 141/141/141 ELAPSED TIME = 4
+
+SEED PROMOTIONS: 
+SEED PROMOTIONS: ==============================================================
+SEED PROMOTIONS: 
+SEED PROMOTIONS:   seed layer  seeds  cell : layers touched
+SEED PROMOTIONS: ------------  -----  -----------------------------------------
+SEED PROMOTIONS: 
+SEED PROMOTIONS:       TOTAL:      0
+
+DEVICE PUSHDOWN PUSH DEVICES: CPU TIME = 0  REAL TIME = 0  LVHEAP = 32/62/67  MALLOC = 141/141/141 ELAPSED TIME = 4
+DEVICE PROCESS FILTERED ICV DEVICES: CPU TIME = 0  REAL TIME = 0  LVHEAP = 32/62/67  MALLOC = 141/141/141 ELAPSED TIME = 4
+DEVICE SEED TRACKING LINKAGES CLEANUP: CPU TIME = 0  REAL TIME = 0  LVHEAP = 29/62/67  MALLOC = 141/141/141 ELAPSED TIME = 4
+DEVICE CLEAR LAYER MAPS: CPU TIME = 0  REAL TIME = 0  LVHEAP = 29/62/67  MALLOC = 141/141/141 ELAPSED TIME = 4
+DEVICE DELETE PROM TEMP LAYERS: CPU TIME = 0  REAL TIME = 0  LVHEAP = 29/62/67  MALLOC = 141/141/141 ELAPSED TIME = 4
+DEVICE TRIVIAL PIN REMOVAL: CPU TIME = 0  REAL TIME = 0  LVHEAP = 29/62/67  MALLOC = 141/141/141 ELAPSED TIME = 4
+
+DEVICE RECOGNITION SUMMARY                   CPU TIME  REAL TIME
+    INITIALIZATION:                                 0          0
+    PRECISE INTERACTION:                            0          0
+    DATA INITIALIZATION FOR PER CELL:               0          0
+    RECOGNITION PER CELL:                           0          1
+    DEVICE PUSHDOWN
+        FLAG DEVICES:                               0          0
+        PUSH DEVICES:                               0          0
+    PROCESS FILTERED ICV DEVICES:                   0          0
+    SEED TRACKING LINKAGES CLEANUP:                 0          0
+    CLEAR LAYER MAPS:                               0          0
+    DELETE PROM TEMP LAYERS:                        0          0
+    TRIVIAL PIN REMOVAL:                            0          0
+
+DEVICE POST-PROCESSING completed.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 29/62/67  MALLOC = 141/141/141 ELAPSED TIME = 4
+
+DEVICE RECOGNITION completed.  CPU TIME = 1  REAL TIME = 1  LVHEAP = 29/62/67  MALLOC = 141/141/141 ELAPSED TIME = 4
+
+NODE UPDATE completed. CPU TIME = 0  REAL TIME = 0  LVHEAP = 28/62/67
+
+
+HIERARCHICAL SPICE NETLISTER
+----------------------------
+HIERARCHICAL SPICE NETLISTER completed.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 28/62/67  MALLOC = 141/141/141 ELAPSED TIME = 4
+
+WRITING DEVICE INFORMATION to PHDB svdb
+
+Saved layer N_GATE (HIER TYP=1 CFG=1 HGC=21309 FGC=21309 HEC=85236 FEC=85236 IGC=0 VHC=F VPC=F) to DFMDB.  CPU TIME = 0  REAL TIME = 0  ELAPSED TIME = 4
+
+Saved layer P_GATE (HIER TYP=1 CFG=1 HGC=20977 FGC=20977 HEC=83908 FEC=83908 IGC=0 VHC=F VPC=F) to DFMDB.  CPU TIME = 0  REAL TIME = 0  ELAPSED TIME = 4
+
+Saved layer N_GATE_sram (HIER TYP=1 CFG=1 HGC=131072 FGC=131072 HEC=524288 FEC=524288 IGC=0 VHC=F VPC=F) to DFMDB.  CPU TIME = 0  REAL TIME = 0  ELAPSED TIME = 4
+
+Saved layer P_GATE_sram (HIER TYP=1 CFG=1 HGC=65536 FGC=65536 HEC=262144 FEC=262144 IGC=0 VHC=F VPC=F) to DFMDB.  CPU TIME = 0  REAL TIME = 0  ELAPSED TIME = 4
+
+Saved layer N_GATE_lvt (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F) to DFMDB.  CPU TIME = 0  REAL TIME = 0  ELAPSED TIME = 4
+
+Saved layer P_GATE_lvt (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F) to DFMDB.  CPU TIME = 0  REAL TIME = 0  ELAPSED TIME = 4
+
+Saved layer N_GATE_slvt (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F) to DFMDB.  CPU TIME = 0  REAL TIME = 0  ELAPSED TIME = 4
+
+Saved layer P_GATE_slvt (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F) to DFMDB.  CPU TIME = 0  REAL TIME = 0  ELAPSED TIME = 4
+PHDB DEVICE INFORMATION written. CPU TIME = 0  REAL TIME = 0  LVHEAP = 28/62/67  MALLOC = 141/141/141  ELAPSED TIME = 4
+
+Layer P_GATE DELETED -- LVHEAP = 28/62/67
+
+Layer N_GATE DELETED -- LVHEAP = 28/62/67
+
+Layer P_GATE_sram DELETED -- LVHEAP = 28/62/67
+
+Layer N_GATE_sram DELETED -- LVHEAP = 28/62/67
+
+Layer P_GATE_lvt DELETED -- LVHEAP = 28/62/67
+
+Layer N_GATE_lvt DELETED -- LVHEAP = 28/62/67
+
+Layer P_GATE_slvt DELETED -- LVHEAP = 28/62/67
+
+Layer P_src_drn DELETED -- LVHEAP = 28/62/67
+
+Layer nsub DELETED -- LVHEAP = 28/62/67
+
+Layer N_GATE_slvt DELETED -- LVHEAP = 28/62/67
+
+Layer Gate_1 DELETED -- LVHEAP = 28/62/67
+
+Layer N_src_drn DELETED -- LVHEAP = 28/62/67
+
+Layer psub DELETED -- LVHEAP = 28/62/67
+
+WRITING PHDB to directory svdb
+Saving revision "master" (0)
+
+Saved layer cell_extent_layer (HIER TYP=1 CFG=1 HGC=1 FGC=1 HEC=4 FEC=4 IGC=1 VHC=F VPC=F) to DFMDB.  CPU TIME = 0  REAL TIME = 0  ELAPSED TIME = 4
+
+Saved revision "master" (0).  CPU TIME = 2  REAL TIME = 2  LVHEAP = 28/62/67  MALLOC = 142/142/142  ELAPSED TIME = 6
+
+PHDB WRITE completed.  CPU TIME = 0  REAL TIME = 2  LVHEAP = 27/61/67  MALLOC = 142/142/142  ELAPSED TIME = 6
+
+--- CALIBRE::HIERARCHICAL CIRCUIT EXTRACTOR COMPLETED - Tue Dec  8 13:34:19 2026
+--- TOTAL CPU TIME = 3  REAL TIME = 4  LVHEAP = 27/61/67  MALLOC = 142/142/142  ELAPSED TIME = 6
+--- PROCESSOR COUNT = 1
+
+--- SPICE NETLIST FILE = svdb/sram_x256x32x1.sp
+--- CIRCUIT EXTRACTION REPORT FILE = sram_x256x32x1.lvs.report.ext
+--- PERSISTENT HIERARCHICAL DATABASE(PHDB) = svdb/sram_x256x32x1.phdb
+--- QUERY DATABASE = svdb  TOP CELL = sram_x256x32x1
+
+
+
+
+
+                         ###################
+                         ###################
+                         ###################
+                         ###################
+                         ###################
+                         ###################
+                         ###################
+
+
+
+
+
+
+--- CALIBRE::LVS-H - Tue Dec  8 13:34:19 2026
+
+//  Compiling rules for LVS Comparison...
+//  LVS Comparison Rulefile Compilation completed. CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/4/67  MALLOC = 84/84/143  ELAPSED TIME = 6
+
+
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+-----               CALIBRE::LVS/xRC - INITIALIZATION MODULE               -----
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+
+Performing global initialization ... 
+
+Initializing LVS ... 
+
+--- CALIBRE::LVS/xRC INITIALIZATION MODULE COMPLETED.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 67/68/68  MALLOC = 87/87/143  ELAPSED TIME = 6
+
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+-----                 CALIBRE::LVS/xRC - EXECUTIVE MODULE                  -----
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+
+--- CALIBRE::LVS LICENSING MODULE COMPLETED.  CPU TIME = 0  REAL TIME = 0  ELAPSED TIME = 6
+
+
+LVS started ... 
+
+READING layout ...
+     10000  instances, 3213 nets read.  Name Buffer Sizes = 158881, 15896
+     20000  instances, 5903 nets read.  Name Buffer Sizes = 328881, 30033
+     30000  instances, 6341 nets read.  Name Buffer Sizes = 498881, 32495
+     40000  instances, 6590 nets read.  Name Buffer Sizes = 668881, 33989
+     50000  instances, 10480 nets read.  Name Buffer Sizes = 838881, 53455
+     60000  instances, 15568 nets read.  Name Buffer Sizes = 1008881, 82330
+     70000  instances, 20497 nets read.  Name Buffer Sizes = 1178881, 111904
+     80000  instances, 25552 nets read.  Name Buffer Sizes = 1348881, 142234
+     90000  instances, 30514 nets read.  Name Buffer Sizes = 1518881, 172006
+    100000  instances, 35536 nets read.  Name Buffer Sizes = 1688881, 202138
+    200000  instances, 72146 nets read.  Name Buffer Sizes = 3488881, 421798
+    238894  instances, 72146 nets read.  Name Buffer Sizes = 4188983, 421798
+Layout READ.  CPU TIME = 1  REAL TIME = 1  LVHEAP = 80/89/89  MALLOC = 164/164/169  ELAPSED TIME = 6
+
+READING source ...
+     Total number of .SUBCKT: 37; Total number of pass-through cells: 0 (0%); Total number of flattened pass-through cells: 0 (0%)
+Source READ.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 82/89/89  MALLOC = 166/166/169  ELAPSED TIME = 6
+
+Identifying CORRESPONDING cells ...
+CORRESPONDING Cells Identified.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 82/89/89  MALLOC = 166/166/169  ELAPSED TIME = 6
+
+Reallocating Instance Pins...
+Instance Pins Reallocated.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 82/89/89  MALLOC = 166/166/188
+
+Writing XDB Placement Hierarchy ...
+XDB Placement Hierarchy Written.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 74/103/103  MALLOC = 180/180/190
+
+Adding GLOBAL elements ...
+GLOBAL elements added.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 74/103/103  MALLOC = 180/180/190  ELAPSED TIME = 6
+
+Resolving DEEP SHORTS ...
+DEEP SHORTS resolved.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 74/103/103  MALLOC = 180/180/190  ELAPSED TIME = 6
+
+EXPANDING unbalanced cells ...
+Unbalanced cells EXPANDED.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 74/103/103  MALLOC = 180/180/190
+
+Resolving HIGH SHORTS ...
+HIGH SHORTS resolved.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 74/103/103  MALLOC = 181/181/190  ELAPSED TIME = 6
+
+Deleting TRIVIAL PINS ...
+TRIVIAL PINS deleted.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 74/103/103  MALLOC = 181/181/190  ELAPSED TIME = 6
+
+FLATTENING and TRANSFORMING cells to comparison ready form ...
+
+Computing OPTIMAL TEMPLATE ORDER ...
+OPTIMAL TEMPLATE ORDER computed.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 79/103/104  MALLOC = 181/181/190  ELAPSED TIME = 6
+
+FLATTENING and TRANSFORMING to comparison ready form layout and source top level cells ...
+
+Reduce Parallel Mosfets.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 85/103/105
+
+Reduce Split Gates.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 85/103/105
+
+Logic Injection.    CPU TIME = 0  REAL TIME = 0  LVHEAP = 91/103/105
+
+Reduce Parallel Mosfets.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 91/103/106
+
+Reduce Split Gates.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 91/103/106
+
+======================================================================================================================================================
+                              LVS HIERARCHICAL INJECTION STATISTICS
+===============================================================================================================================================================
+                Name  |   Found  | Inject |   Rej  |   Rej  |   Rej  |   Rej  |   Rej  |   Rej  |  Types |   Sub- |  Same  |    Properties 
+                      |          |        |  #pins |  suppl |  subst |  names |  ambig |  ident |        |  types |  path  |   unique/total 
+===============================================================================================================================================================
+            _bitcorev |       68 |     68 |      0 |      0 |      0 |      0 |      0 |      0 |      1 |      3 |     32 |        2/      68 
+          _bitrow127v |        4 |      4 |      0 |      0 |      0 |      0 |      0 |      0 |      1 |      1 |      0 |        1/       4 
+          _bitrow128v |      508 |    508 |      0 |      0 |      0 |      0 |      0 |      0 |      1 |      2 |      0 |        1/     508 
+                _bitv |    65532 |  65532 |      0 |      0 |      0 |      0 |      0 |      0 |      1 |      2 |  32768 |        1/   65532 
+                _invb |      132 |     68 |      0 |      0 |      0 |      0 |     64 |      0 |      1 |      2 |     34 |        3/      68 
+                _invv |     1184 |   1184 |      0 |      0 |      0 |      0 |      0 |      0 |      1 |      2 |    592 |        5/    1184 
+             _invx24v |        6 |      6 |      0 |      0 |      0 |      0 |      0 |      0 |      1 |      2 |      3 |        1/       6 
+              _invx2v |        4 |      4 |      0 |      0 |      0 |      0 |      0 |      0 |      1 |      2 |      2 |        2/       4 
+              _invx5v |        2 |      2 |      0 |      0 |      0 |      0 |      0 |      0 |      1 |      2 |      1 |        1/       2 
+              _invx8v |        8 |      8 |      0 |      0 |      0 |      0 |      0 |      0 |      1 |      2 |      4 |        1/       8 
+              _mpar3v |      128 |    128 |      0 |      0 |      0 |      0 |      0 |      0 |      1 |      2 |     64 |        1/     128 
+              _mser2b |      196 |    196 |      0 |      0 |      0 |      0 |      0 |      0 |      2 |      4 |     96 |        3/     196 
+              _mser2v |      342 |    342 |      0 |      0 |      0 |      0 |      0 |      0 |      2 |      4 |    171 |        5/     342 
+              _nand2b |        6 |      6 |      0 |      0 |      0 |      0 |      0 |      0 |      1 |      2 |      3 |        1/       6 
+              _nand2v |      260 |    260 |      0 |      0 |      0 |      0 |      0 |      0 |      1 |      2 |    130 |        3/     260 
+               _nor2v |      568 |    568 |      0 |      0 |      0 |      0 |      0 |      0 |      1 |      2 |    286 |        2/     568 
+               _nor3v |        2 |      2 |      0 |      0 |      0 |      0 |      0 |      0 |      1 |      2 |      1 |        1/       2 
+===============================================================================================================================================================
+Totals:
+Instances Injected 68886
+Rejected as rare   11
+Instances Deleted  468894
+Nets Deleted       132646
+===============================================================================================================================================================
+
+Logic Injection.    CPU TIME = 0  REAL TIME = 0  LVHEAP = 92/103/106
+
+Cells FLATTENED and TRANSFORMED.  CPU TIME = 1  REAL TIME = 1  LVHEAP = 92/103/106
+
+All cells FLATTENED and TRANSFORMED.  CPU TIME = 1  REAL TIME = 1  LVHEAP = 88/103/106  MALLOC = 223/223/223  ELAPSED TIME = 7
+
+COMPARING corresponding cells ...
+
+COMPARING layout and source top levels ...
+
+Assign Initial Net Ids.  CPU TIME = 0  REAL TIME = 0
+
+Assign Initial Net Ids.  CPU TIME = 0  REAL TIME = 0
+
+Initialization.  CPU TIME = 0  REAL TIME = 0
+
+ANCHOR Points.  0 instances, 84 nets matched.  CPU TIME = 0  REAL TIME = 0
+
+Begin NBD ...
+NBD 2.  3070 instances, 1161 nets matched.  CPU TIME = 0  REAL TIME = 0
+
+      TOTAL:  3070 instances,  1245 nets  matched.  CPU TIME = 0  REAL TIME = 0
+
+Begin TPL ...
+TPL.  0 instances, 0 nets matched.  CPU TIME = 0  REAL TIME = 0
+
+      TOTAL:  3070 instances,  1245 nets  matched.  CPU TIME = 0  REAL TIME = 0
+
+Begin BIN ...
+BIN.  0 instances, 0 nets matched.  CPU TIME = 0  REAL TIME = 0
+
+      TOTAL:  3070 instances,  1245 nets  matched.  CPU TIME = 0  REAL TIME = 0
+
+Begin BIN ...
+BIN.  0 instances, 0 nets matched.  CPU TIME = 0  REAL TIME = 0
+
+      TOTAL:  3070 instances,  1245 nets  matched.  CPU TIME = 0  REAL TIME = 0
+
+Begin PRP ...
+PRP.  0 instances, 0 nets matched.  CPU TIME = 0  REAL TIME = 0
+
+      TOTAL:  3070 instances,  1245 nets  matched.  CPU TIME = 0  REAL TIME = 0
+
+Resolve AMBIGUITY.  4304 instances, 4304 nets matched.  CPU TIME = 0  REAL TIME = 0
+
+      TOTAL:  7374 instances,  5549 nets  matched.  CPU TIME = 0  REAL TIME = 0
+
+Begin BIN ...
+BIN.  0 instances, 0 nets matched.  CPU TIME = 0  REAL TIME = 0
+
+      TOTAL:  7374 instances,  5549 nets  matched.  CPU TIME = 0  REAL TIME = 0
+
+Begin BIN ...
+BIN.  0 instances, 0 nets matched.  CPU TIME = 0  REAL TIME = 0
+
+      TOTAL:  7374 instances,  5549 nets  matched.  CPU TIME = 0  REAL TIME = 0
+
+Begin PRP ...
+PRP.  0 instances, 0 nets matched.  CPU TIME = 0  REAL TIME = 0
+
+      TOTAL:  7374 instances,  5549 nets  matched.  CPU TIME = 0  REAL TIME = 0
+
+Resolve AMBIGUITY.  0 instances, 0 nets matched.  CPU TIME = 0  REAL TIME = 0
+
+      TOTAL:  7374 instances,  5549 nets  matched.  CPU TIME = 0  REAL TIME = 0
+
+Begin REPAIR ...
+REPAIR.  36 instances, 262 nets matched.  CPU TIME = 0  REAL TIME = 0
+
+      TOTAL:  7410 instances,  5811 nets  matched.  CPU TIME = 0  REAL TIME = 0
+
+STATUSES.  CPU TIME = 0  REAL TIME = 0
+
+COMPARISON completed.  CPU TIME = 0  REAL TIME = 0
+
+All corresponding cells COMPARED.  CPU TIME = 0  REAL TIME = 0
+
+Corresponding cells TRANSFORMED and COMPARED.  CPU TIME = 1  REAL TIME = 1  ELAPSED TIME = 7
+
+Writing REPORT ...
+Writing CROSS REFERENCE files for layout cell sram_x256x32x1 and source cell sram_x256x32x1 ...
+CROSS REFERENCE files completed.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 92/111/111 MALLOC = 232/232/234
+REPORT written.  CPU TIME = 1  REAL TIME = 1  ELAPSED TIME = 8
+
+Cumulative NETLIST PREPROCESSOR MODULE Time:             CPU =       0,     REAL =       0
+Cumulative READING INPUTS Time:                          CPU =       1,     REAL =       1
+Cumulative IDENTIFYING CORRESPONDING CELLS Time:         CPU =       0,     REAL =       0
+    Cumulative CHECKING PORTS Time:                      CPU =       0,     REAL =       0
+Cumulative REALLOCATING PINS Time:                       CPU =       0,     REAL =       0
+Cumulative WRITING XDB HIERARCHY Time:                   CPU =       0,     REAL =       0
+Cumulative ADDING GLOBALS Time:                          CPU =       0,     REAL =       0
+Cumulative RESOLVING DEEP SHORTS Time:                   CPU =       0,     REAL =       0
+Cumulative RESOLVING HIGH SHORTS Time:                   CPU =       0,     REAL =       0
+Cumulative DELETING TRIVIAL PINS Time:                   CPU =       0,     REAL =       0
+Cumulative EXPANDING UNBALANCED CELLS Time:              CPU =       0,     REAL =       0
+Cumulative TRANSFORMS AND FLATTENING Time:               CPU =       1,     REAL =       1
+    Cumulative FLATTENING Time:                          CPU =       0,     REAL =       0
+    Cumulative TRANSFORMS Time:                          CPU =       1,     REAL =       1
+        Cumulative INJECTION Time:                       CPU =       0,     REAL =       0
+            Cumulative COMPACTION Time:                  CPU =       0,     REAL =       0
+        Cumulative REDUCTION Time:                       CPU =       0,     REAL =       0
+        Cumulative GATES Time:                           CPU =       0,     REAL =       0
+        Cumulative UNUSED Time:                          CPU =       0,     REAL =       0
+Cumulative COMPARISON Time:                              CPU =       0,     REAL =       0
+    Cumulative MERGE PRIMITIVE TEMPLATES Time:           CPU =       0,     REAL =       0
+    Cumulative MERGE SUBGRAPH TEMPLATES Time:            CPU =       0,     REAL =       0
+    Cumulative NBD AND AMBIGUITY Time:                   CPU =       0,     REAL =       0
+        Cumulative INITIAL NBD IDS Time:                 CPU =       0,     REAL =       0
+        Cumulative NBD Time:                             CPU =       0,     REAL =       0
+        Cumulative TPL Time:                             CPU =       0,     REAL =       0
+        Cumulative BIN Time:                             CPU =       0,     REAL =       0
+        Cumulative PRP Time:                             CPU =       0,     REAL =       0
+        Cumulative AMBIGUITY Time:                       CPU =       0,     REAL =       0
+            Cumulative AMBIGUITY BY PROPERTIES Time:     CPU =       0,     REAL =       0
+            Cumulative AMBIGUITY BY SUBTYPES Time:       CPU =       0,     REAL =       0
+            Cumulative AMBIGUITY HIERARCHICAL Time:      CPU =       0,     REAL =       0
+            Cumulative AMBIGUITY ARBITRARY Time:         CPU =       0,     REAL =       0
+    Cumulative REWIRE Time:                              CPU =       0,     REAL =       0
+    Cumulative REPAIR Time:                              CPU =       0,     REAL =       0
+    Cumulative STATUS Time:                              CPU =       0,     REAL =       0
+Cumulative REPORT Time:                                  CPU =       1,     REAL =       1
+
+
+LVS completed. INCORRECT. See report file: sram_x256x32x1.lvs.report
+
+LVS completed.  CPU TIME = 3  REAL TIME = 3  LVHEAP = 92/111/111  MALLOC = 232/232/234  ELAPSED TIME = 8
+
+--- LVS REPORT FILE = sram_x256x32x1.lvs.report
+--- CALIBRE::LVS COMPARISON MODULE COMPLETED. TOTAL CPU TIME = 3  REAL TIME = 3  LVHEAP = 4/47/111  MALLOC = 135/135/234  ELAPSED TIME = 8
+
+--- CALIBRE::LVS/xRC COMPLETED - Tue Dec  8 13:34:21 2026
+--- XDB CROSS REFERENCE DATABASE = svdb/sram_x256x32x1.xdb
+
+--- SPICE NETLIST FILE = svdb/sram_x256x32x1.sp
+--- CIRCUIT EXTRACTION REPORT FILE = sram_x256x32x1.lvs.report.ext
+--- PERSISTENT HIERARCHICAL DATABASE(PHDB) = svdb/sram_x256x32x1.phdb
+--- QUERY DATABASE = svdb  TOP CELL = sram_x256x32x1
+--- GRAND TOTAL CPU TIME = 6  REAL TIME = 8  LVHEAP = 3/3/111  MALLOC = 99/99/234  ELAPSED TIME = 8
+
+
