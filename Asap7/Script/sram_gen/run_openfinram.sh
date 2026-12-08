@@ -40,6 +40,20 @@ if grep -q "/home/s1111534/asap7/asap7sc7p5t_28/CDL/LVS/asap7sc7p5t_28_R.cdl" in
   rm -f build/OpenFinRAM
   echo "== Da sua duong dan CDL mac dinh -> $CDL_ABS (build lai)"
 fi
+# Ban va generator trong patches/ (xem dau moi file).  ofr_no_ctrl_dummy_rows:
+# 2 hang dummy_vertical_6t122 quanh ctrl_decode lam chap vdd/vss/D[i] va sinh
+# gate la (BAD DEVICE) -> LVS macro va LVS chip mcu_v2 INCORRECT (2026-12-07).
+for p in "$SHIM_DIR"/patches/*.patch; do
+  [ -f "$p" ] || continue
+  if sed 's/\r$//' "$p" | git apply --reverse --check - 2>/dev/null; then
+    echo "== Ban va da co: $(basename "$p")"
+  elif sed 's/\r$//' "$p" | git apply - ; then
+    rm -f build/OpenFinRAM
+    echo "== Da ap ban va: $(basename "$p") (build lai)"
+  else
+    echo "LOI: khong ap duoc $(basename "$p") vao $OFR_DIR (src da bi sua tay?)"; exit 1
+  fi
+done
 mkdir -p build && cd build || exit 1
 [ -d tech ] || cp -r ../tech .
 if [ ! -x ./OpenFinRAM ]; then

@@ -41,6 +41,14 @@ for m in $MASTERS; do
   python3 "$HERE/spice/annotate_lib.py" "$DEST/$m.lib" \
     || echo "CANH BAO: $m.lib van la uoc luong (chua co run Spectre PASS: bash spice/run_spice.sh $m)"
   cp "$d/$m.gds" "$DEST/$m.gds"
+  # Chap chan trong GDS macro (vd vdd/vss/D[i] chung net 2026-12-07) lan ra ca
+  # chip qua LVS BOX -> chan ngay o day.  Can: pip install --user klayout
+  python3 "$HERE/check_macro_short.py" "$DEST/$m.gds" --low
+  case $? in
+    0) ;;
+    1) echo "LOI: $m.gds co chan bi chap - KHONG dung macro nay cho mcu_v2"; missing="$missing $m(chap)" ;;
+    *) echo "CANH BAO: khong kiem tra duoc chap cho $m.gds (thieu klayout?)" ;;
+  esac
   {
     echo "source: $d"; ls -la "$d"
     python3 "$PREP" "$DEST/$m.raw.lef" "$DEST/$m.lef" --grid 0.001
