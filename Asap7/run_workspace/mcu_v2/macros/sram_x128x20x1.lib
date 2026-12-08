@@ -1,0 +1,351 @@
+library (sram_x128x20x1_estimated) {
+  technology (cmos);
+  delay_model : table_lookup;
+  revision : "OpenFinRAM estimated-1 + SPECTRE-ANNOTATED sram_x128x20x1_TT_20261204_233540";
+  comment : "SPECTRE-ANNOTATED from Spectre run sram_x128x20x1_TT_20261204_233540 (pre-layout, TT corner, Cload 2 fF): leakage, internal_power on clk (read/write/idle energy per cycle), Q clk->Q scaled to measured max. Setup/hold and slews still ESTIMATED.";
+  time_unit : "1ns";
+  voltage_unit : "1V";
+  current_unit : "1uA";
+  leakage_power_unit : "1uW";
+  capacitive_load_unit (1, pf);
+  nom_process : 1;
+  nom_temperature : 25;
+  nom_voltage : 0.7;
+  default_cell_leakage_power : 0;
+  default_input_pin_cap : 0.005;
+  default_output_pin_cap : 0.0;
+  default_inout_pin_cap : 0.0;
+  default_max_transition : 0.227;
+  input_threshold_pct_fall : 50;
+  input_threshold_pct_rise : 50;
+  output_threshold_pct_fall : 50;
+  output_threshold_pct_rise : 50;
+  slew_lower_threshold_pct_fall : 20;
+  slew_upper_threshold_pct_fall : 80;
+  slew_lower_threshold_pct_rise : 20;
+  slew_upper_threshold_pct_rise : 80;
+  operating_conditions (PVT_0P7V_25C) {
+    process : 1;
+    temperature : 25;
+    voltage : 0.7;
+    tree_type : balanced_tree;
+  }
+  default_operating_conditions : PVT_0P7V_25C;
+
+  lu_table_template (sram_x128x20x1_estimated_delay) {
+    variable_1 : input_net_transition;
+    variable_2 : total_output_net_capacitance;
+    index_1 ("0.009, 0.227");
+    index_2 ("0.005, 0.500");
+  }
+  lu_table_template (sram_x128x20x1_estimated_slew) {
+    variable_1 : total_output_net_capacitance;
+    index_1 ("0.005, 0.500");
+  }
+  lu_table_template (sram_x128x20x1_estimated_constraint) {
+    variable_1 : related_pin_transition;
+    variable_2 : constrained_pin_transition;
+    index_1 ("0.009, 0.227");
+    index_2 ("0.009, 0.227");
+  }
+
+  type (sram_x128x20x1_DATA) {
+    base_type : array;
+    data_type : bit;
+    bit_width : 20;
+    bit_from : 19;
+    bit_to : 0;
+    downto : true;
+  }
+  type (sram_x128x20x1_ADDRESS) {
+    base_type : array;
+    data_type : bit;
+    bit_width : 9;
+    bit_from : 8;
+    bit_to : 0;
+    downto : true;
+  }
+  type (sram_x128x20x1_SDEL) {
+    base_type : array;
+    data_type : bit;
+    bit_width : 4;
+    bit_from : 3;
+    bit_to : 0;
+    downto : true;
+  }
+
+  cell (sram_x128x20x1) {
+    area : 786.002;
+    interface_timing : true;
+    cell_leakage_power : 0.51693;
+    memory () {
+      type : ram;
+      address_width : 9;
+      word_width : 20;
+    }
+    pg_pin (vdd) {
+      direction : inout;
+      pg_type : primary_power;
+      voltage_name : "VDD";
+    }
+    pg_pin (vss) {
+      direction : inout;
+      pg_type : primary_ground;
+      voltage_name : "VSS";
+    }
+    pin (clk) {
+      direction : input;
+      capacitance : 0.025;
+      clock : true;
+      min_period : 0.157;
+      internal_power () {  /* read: 1107.5 fJ per cycle */
+        when : "!ce_n & we_n";
+        related_pg_pin : vdd;
+        rise_power (scalar) { values ("1.10748"); }
+        fall_power (scalar) { values ("0"); }
+      }
+      internal_power () {  /* write: 456.6 fJ per cycle */
+        when : "!ce_n & !we_n";
+        related_pg_pin : vdd;
+        rise_power (scalar) { values ("0.45662"); }
+        fall_power (scalar) { values ("0"); }
+      }
+      internal_power () {  /* idle: 41.0 fJ per cycle */
+        when : "ce_n";
+        related_pg_pin : vdd;
+        rise_power (scalar) { values ("0.041041"); }
+        fall_power (scalar) { values ("0"); }
+      }
+    }
+    pin (ce_n) {
+      direction : input;
+      capacitance : 0.005;
+      timing () {
+        related_pin : "clk";
+        timing_type : setup_rising;
+        rise_constraint (sram_x128x20x1_estimated_constraint) {
+          index_1 ("0.009, 0.227");
+          index_2 ("0.009, 0.227");
+          values ("0.05, 0.05", "0.05, 0.05");
+        }
+        fall_constraint (sram_x128x20x1_estimated_constraint) {
+          index_1 ("0.009, 0.227");
+          index_2 ("0.009, 0.227");
+          values ("0.05, 0.05", "0.05, 0.05");
+        }
+      }
+      timing () {
+        related_pin : "clk";
+        timing_type : hold_rising;
+        rise_constraint (sram_x128x20x1_estimated_constraint) {
+          index_1 ("0.009, 0.227");
+          index_2 ("0.009, 0.227");
+          values ("0.05, 0.05", "0.05, 0.05");
+        }
+        fall_constraint (sram_x128x20x1_estimated_constraint) {
+          index_1 ("0.009, 0.227");
+          index_2 ("0.009, 0.227");
+          values ("0.05, 0.05", "0.05, 0.05");
+        }
+      }
+    }
+    pin (oe_n) {
+      direction : input;
+      capacitance : 0.005;
+      timing () {
+        related_pin : "clk";
+        timing_type : setup_rising;
+        rise_constraint (sram_x128x20x1_estimated_constraint) {
+          index_1 ("0.009, 0.227");
+          index_2 ("0.009, 0.227");
+          values ("0.05, 0.05", "0.05, 0.05");
+        }
+        fall_constraint (sram_x128x20x1_estimated_constraint) {
+          index_1 ("0.009, 0.227");
+          index_2 ("0.009, 0.227");
+          values ("0.05, 0.05", "0.05, 0.05");
+        }
+      }
+      timing () {
+        related_pin : "clk";
+        timing_type : hold_rising;
+        rise_constraint (sram_x128x20x1_estimated_constraint) {
+          index_1 ("0.009, 0.227");
+          index_2 ("0.009, 0.227");
+          values ("0.05, 0.05", "0.05, 0.05");
+        }
+        fall_constraint (sram_x128x20x1_estimated_constraint) {
+          index_1 ("0.009, 0.227");
+          index_2 ("0.009, 0.227");
+          values ("0.05, 0.05", "0.05, 0.05");
+        }
+      }
+    }
+    pin (we_n) {
+      direction : input;
+      capacitance : 0.005;
+      timing () {
+        related_pin : "clk";
+        timing_type : setup_rising;
+        rise_constraint (sram_x128x20x1_estimated_constraint) {
+          index_1 ("0.009, 0.227");
+          index_2 ("0.009, 0.227");
+          values ("0.05, 0.05", "0.05, 0.05");
+        }
+        fall_constraint (sram_x128x20x1_estimated_constraint) {
+          index_1 ("0.009, 0.227");
+          index_2 ("0.009, 0.227");
+          values ("0.05, 0.05", "0.05, 0.05");
+        }
+      }
+      timing () {
+        related_pin : "clk";
+        timing_type : hold_rising;
+        rise_constraint (sram_x128x20x1_estimated_constraint) {
+          index_1 ("0.009, 0.227");
+          index_2 ("0.009, 0.227");
+          values ("0.05, 0.05", "0.05, 0.05");
+        }
+        fall_constraint (sram_x128x20x1_estimated_constraint) {
+          index_1 ("0.009, 0.227");
+          index_2 ("0.009, 0.227");
+          values ("0.05, 0.05", "0.05, 0.05");
+        }
+      }
+    }
+    bus (sdel) {
+      bus_type : sram_x128x20x1_SDEL;
+      direction : input;
+      capacitance : 0.005;
+      timing () {
+        related_pin : "clk";
+        timing_type : setup_rising;
+        rise_constraint (sram_x128x20x1_estimated_constraint) {
+          index_1 ("0.009, 0.227");
+          index_2 ("0.009, 0.227");
+          values ("0.05, 0.05", "0.05, 0.05");
+        }
+        fall_constraint (sram_x128x20x1_estimated_constraint) {
+          index_1 ("0.009, 0.227");
+          index_2 ("0.009, 0.227");
+          values ("0.05, 0.05", "0.05, 0.05");
+        }
+      }
+      timing () {
+        related_pin : "clk";
+        timing_type : hold_rising;
+        rise_constraint (sram_x128x20x1_estimated_constraint) {
+          index_1 ("0.009, 0.227");
+          index_2 ("0.009, 0.227");
+          values ("0.05, 0.05", "0.05, 0.05");
+        }
+        fall_constraint (sram_x128x20x1_estimated_constraint) {
+          index_1 ("0.009, 0.227");
+          index_2 ("0.009, 0.227");
+          values ("0.05, 0.05", "0.05, 0.05");
+        }
+      }
+    }
+    bus (A) {
+      bus_type : sram_x128x20x1_ADDRESS;
+      direction : input;
+      capacitance : 0.005;
+      timing () {
+        related_pin : "clk";
+        timing_type : setup_rising;
+        rise_constraint (sram_x128x20x1_estimated_constraint) {
+          index_1 ("0.009, 0.227");
+          index_2 ("0.009, 0.227");
+          values ("0.05, 0.05", "0.05, 0.05");
+        }
+        fall_constraint (sram_x128x20x1_estimated_constraint) {
+          index_1 ("0.009, 0.227");
+          index_2 ("0.009, 0.227");
+          values ("0.05, 0.05", "0.05, 0.05");
+        }
+      }
+      timing () {
+        related_pin : "clk";
+        timing_type : hold_rising;
+        rise_constraint (sram_x128x20x1_estimated_constraint) {
+          index_1 ("0.009, 0.227");
+          index_2 ("0.009, 0.227");
+          values ("0.05, 0.05", "0.05, 0.05");
+        }
+        fall_constraint (sram_x128x20x1_estimated_constraint) {
+          index_1 ("0.009, 0.227");
+          index_2 ("0.009, 0.227");
+          values ("0.05, 0.05", "0.05, 0.05");
+        }
+      }
+    }
+    bus (D) {
+      bus_type : sram_x128x20x1_DATA;
+      direction : input;
+      capacitance : 0.005;
+      memory_write () {
+        address : A;
+        clocked_on : "clk";
+      }
+      timing () {
+        related_pin : "clk";
+        timing_type : setup_rising;
+        rise_constraint (sram_x128x20x1_estimated_constraint) {
+          index_1 ("0.009, 0.227");
+          index_2 ("0.009, 0.227");
+          values ("0.05, 0.05", "0.05, 0.05");
+        }
+        fall_constraint (sram_x128x20x1_estimated_constraint) {
+          index_1 ("0.009, 0.227");
+          index_2 ("0.009, 0.227");
+          values ("0.05, 0.05", "0.05, 0.05");
+        }
+      }
+      timing () {
+        related_pin : "clk";
+        timing_type : hold_rising;
+        rise_constraint (sram_x128x20x1_estimated_constraint) {
+          index_1 ("0.009, 0.227");
+          index_2 ("0.009, 0.227");
+          values ("0.05, 0.05", "0.05, 0.05");
+        }
+        fall_constraint (sram_x128x20x1_estimated_constraint) {
+          index_1 ("0.009, 0.227");
+          index_2 ("0.009, 0.227");
+          values ("0.05, 0.05", "0.05, 0.05");
+        }
+      }
+    }
+    bus (Q) {
+      bus_type : sram_x128x20x1_DATA;
+      direction : output;
+      max_capacitance : 0.5;
+      memory_read () {
+        address : A;
+      }
+      timing () {
+        related_pin : "clk";
+        timing_type : rising_edge;
+        timing_sense : non_unate;
+        cell_rise (sram_x128x20x1_estimated_delay) {
+          index_1 ("0.009, 0.227");
+          index_2 ("0.005, 0.5");
+          values ("0.7671, 0.7671", "0.7671, 0.7671");
+        }
+        cell_fall (sram_x128x20x1_estimated_delay) {
+          index_1 ("0.009, 0.227");
+          index_2 ("0.005, 0.5");
+          values ("0.5573, 0.5573", "0.5573, 0.5573");
+        }
+        rise_transition (sram_x128x20x1_estimated_slew) {
+          index_1 ("0.005, 0.5");
+          values ("0.009, 0.227");
+        }
+        fall_transition (sram_x128x20x1_estimated_slew) {
+          index_1 ("0.005, 0.5");
+          values ("0.009, 0.227");
+        }
+      }
+    }
+  }
+}
