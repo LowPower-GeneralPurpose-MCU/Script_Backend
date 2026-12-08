@@ -1,8 +1,8 @@
 library (sram_x256x32x1_estimated) {
   technology (cmos);
   delay_model : table_lookup;
-  revision : "OpenFinRAM estimated-1 + SPECTRE-ANNOTATED sram_x256x32x1_TT_20261204_213229";
-  comment : "SPECTRE-ANNOTATED from Spectre run sram_x256x32x1_TT_20261204_213229 (pre-layout, TT corner, Cload 2 fF): leakage, internal_power on clk (read/write/idle energy per cycle), Q clk->Q scaled to measured max. Setup/hold and slews still ESTIMATED.";
+  revision : "OpenFinRAM estimated-1 + SPECTRE-ANNOTATED sram_x256x32x1_TT_20261208_193829";
+  comment : "SPECTRE-ANNOTATED from Spectre run sram_x256x32x1_TT_20261208_193829 (pre-layout, TT corner, Cload 2 fF): leakage, internal_power on clk (read/write/idle energy per cycle), Q clk->Q scaled to measured max. Setup/hold and slews still ESTIMATED.";
   time_unit : "1ns";
   voltage_unit : "1V";
   current_unit : "1uA";

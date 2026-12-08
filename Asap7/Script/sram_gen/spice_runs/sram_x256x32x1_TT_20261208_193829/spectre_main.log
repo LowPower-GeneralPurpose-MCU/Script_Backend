@@ -1,0 +1,513 @@
+
+Spectre (R) Circuit Simulator
+Version 21.1.0.854.isr22 64bit -- 15 Sep 2023
+Copyright (C) 1989-2023 Cadence Design Systems, Inc. All rights reserved worldwide. Cadence and Spectre are registered trademarks of Cadence Design Systems, Inc. All others are the property of their respective holders.
+
+Includes RSA BSAFE(R) Cryptographic or Security Protocol Software from RSA Security, Inc.
+
+User: user1   Host: user1-EliteMini   HostID: 7F0101   PID: 3262700
+Memory  available: 11.4211 GB  physical: 13.8819 GB
+Linux   : Ubuntu 26.04.1 LTS release 26.04
+CPU Type: AMD Ryzen 5 7545U
+        Socket: Processors [Frequency] (Hyperthreaded Processor)
+        0:       0 [4935.9] (),  1 [2817.7] (),  2 [2818.8] (),  3 [2799.1] (),  4 [4703.3] ()
+                 5 [2807.4] (),  6 [4937.7] (),  7 [2818.2] (),  8 [3297.7] (),  9 [2818.3] ()
+                10 [2819.0] (), 11 [2814.8] ()
+        
+System load averages (1min, 5min, 15min) : 4.9 %, 5.2 %, 6.2 %
+Hyperthreading is enabled
+HPC is enabled
+
+
+Simulating `tb_sram.scs' on user1-EliteMini at 7:38:32 PM, Tue Dec 8, 2026 (process id: 3262700).
+Current working directory: /home/user1/Desktop/OpenFinRAM/build/spice/sram_x256x32x1_TT_20261208_193829
+Command line:
+    /Cadence/LIBERATE/tools.lnx86/bin/spectre -64 +aps +mt=4 -format  \
+        psfascii -raw raw_main +log spectre_main.log tb_sram.scs
+
+Licensing Information:
+[19:38:32.207826] Configured Lic search path (21.01-s002): 5280@192.168.32.10:1700@192.168.32.10
+
+Licensing Information:
+[19:38:37.107361] Periodic Lic check successful
+
+Loading /Cadence/LIBERATE/tools.lnx86/cmi/lib/64bit/5.0/libinfineon_sh.so ...
+Loading /Cadence/LIBERATE/tools.lnx86/cmi/lib/64bit/5.0/libphilips_o_sh.so ...
+Loading /Cadence/LIBERATE/tools.lnx86/cmi/lib/64bit/5.0/libphilips_sh.so ...
+Loading /Cadence/LIBERATE/tools.lnx86/cmi/lib/64bit/5.0/libsparam_sh.so ...
+Loading /Cadence/LIBERATE/tools.lnx86/cmi/lib/64bit/5.0/libstmodels_sh.so ...
+Reading file:  /home/user1/Desktop/OpenFinRAM/build/spice/sram_x256x32x1_TT_20261208_193829/tb_sram.scs
+Reading file:  /Cadence/LIBERATE/tools.lnx86/spectre/etc/configs/spectre.cfg
+Reading file:  /home/user1/Desktop/OpenFinRAM/build/spice/sram_x256x32x1_TT_20261208_193829/models.sp
+Reading file:  /home/user1/Desktop/OpenFinRAM/build/spice/sram_x256x32x1_TT_20261208_193829/netlist.sp
+Reading file:  /home/user1/Desktop/OpenFinRAM/build/spice/sram_x256x32x1_TT_20261208_193829/stim.scs
+Time for NDB Parsing: CPU = 129.117 ms, elapsed = 6.81957 s.
+Time accumulated: CPU = 177.063 ms, elapsed = 6.81957 s.
+Peak resident memory used = 135 Mbytes.
+
+
+Warning from spectre during circuit read-in.
+    WARNING (SFE-2649): Terminals of top-level instance `m2', in file`netlist.sp', at line 5330, are connected. Remove the instance and rerun the simulation.
+    WARNING (SFE-2649): Terminals of top-level instance `m2', in file`netlist.sp', at line 5325, are connected. Remove the instance and rerun the simulation.
+
+Time for Elaboration: CPU = 622.062 ms, elapsed = 756.889 ms.
+Time accumulated: CPU = 799.291 ms, elapsed = 7.57662 s.
+Peak resident memory used = 342 Mbytes.
+
+
+Time for EDB Visiting: CPU = 2.25786 s, elapsed = 2.31655 s.
+Time accumulated: CPU = 3.05729 s, elapsed = 9.89331 s.
+Peak resident memory used = 736 Mbytes.
+
+
+Notice from spectre during topology check.
+    Only one connection to the following 512 nodes:
+        xsram.xdata_top.x0_0.x0.x0.6
+        xsram.xdata_top.x0_0.x0.x1.6
+        xsram.xdata_top.x0_0.x0.x2.6
+        xsram.xdata_top.x0_0.x0.x3.6
+        xsram.xdata_top.x0_0.x0.x4.x128.qb
+        Further occurrences of this notice will be suppressed.
+
+
+Global user options:
+               temp = 25
+            vabstol = 1e-06
+            iabstol = 1e-12
+               gmin = 1e-12
+           homotopy = 5
+             rawfmt = psfascii
+               save = selected
+               tnom = 25
+             reltol = 0.001
+
+Scoped user options:
+
+Circuit inventory:
+              nodes 72146
+            bsimcmg 206922
+          capacitor 32    
+           resistor 32    
+            vsource 52    
+
+Analysis and control statement inventory:
+               tran 1     
+
+Output statements:
+             .probe 0     
+           .measure 0     
+               save 1     
+
+
+Notice from spectre during initial setup.
+    1 vsources are shorted because their absolute value is less than or equal to 'vabsshort'.
+    APS enabled.
+    1 notice suppressed.
+
+Licensing Information:
+[19:38:49.148473] Periodic Lic check successful
+
+
+Notice from spectre.
+    Multithreading enabled: 4 threads in the system with 12 available processors.
+
+Time for parsing: CPU = 6.51538 s, elapsed = 7.46801 s.
+Time accumulated: CPU = 9.57281 s, elapsed = 17.3614 s.
+Peak resident memory used = 911 Mbytes.
+
+~~~~~~~~~~~~~~~~~~~~~~
+Pre-Simulation Summary
+~~~~~~~~~~~~~~~~~~~~~~
+   -   (APS) Multi-threading. The recommended number of threads is 16, consider adding +mt=16 on command line.
+~~~~~~~~~~~~~~~~~~~~~~
+
+************************************************
+Transient Analysis `tr': time = (0 s -> 73.2 ns)
+************************************************
+Finding DC approximate solution failed with try_fast_op=yes, continue running with try_fast_op=no.
+Trying `homotopy = gmin' for initial conditions.
+
+Notice from spectre during IC analysis, during transient analysis `tr'.
+    GminDC = 1 pS is large enough to noticeably affect the DC solution.
+        dV(xsram.xdata_bottom.x0_1.x2.sa) = -2.49959 mV
+        Use the `gmin_check' option to eliminate or expand this report.
+    Bad pivoting is found during DC analysis. Option dc_pivot_check=yes is recommended for possible improvement of convergence.
+
+DC simulation time: CPU = 152.985 s, elapsed = 47.6299 s.
+
+Opening the PSFASCII file raw_main/tr.tran.tran ...
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 73.2 ns
+    step = 73.2 ps
+    maxstep = 1.464 ns
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 25 C
+    tnom = 25 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+    rabsshort = 1 mOhm
+
+
+Output and IC/nodeset summary:
+                 save   1       (current)
+                 save   48      (voltage)
+
+    tr: time = 1.031 ns    (1.41 %), step = 439.6 fs     (601 u%)
+    tr: time = 1.116 ns    (1.52 %), step = 253.8 fs     (347 u%)
+    tr: time = 1.141 ns    (1.56 %), step = 483.7 fs     (661 u%)
+    tr: time = 1.153 ns    (1.57 %), step = 430.3 fs     (588 u%)
+    tr: time = 1.161 ns    (1.59 %), step = 173.3 fs     (237 u%)
+    tr: time = 1.17 ns      (1.6 %), step = 1.199 ps    (1.64 m%)
+    tr: time = 1.176 ns    (1.61 %), step = 798.5 fs    (1.09 m%)
+    tr: time = 1.182 ns    (1.61 %), step = 511.1 fs     (698 u%)
+    tr: time = 1.186 ns    (1.62 %), step = 408.9 fs     (559 u%)
+    tr: time = 1.192 ns    (1.63 %), step = 498.8 fs     (681 u%)
+    tr: time = 1.199 ns    (1.64 %), step = 421.9 fs     (576 u%)
+    tr: time = 1.209 ns    (1.65 %), step = 516 fs       (705 u%)
+    tr: time = 1.223 ns    (1.67 %), step = 487.2 fs     (666 u%)
+    tr: time = 1.248 ns    (1.71 %), step = 488.7 fs     (668 u%)
+    tr: time = 1.34 ns     (1.83 %), step = 19.78 ps      (27 m%)
+    tr: time = 2.017 ns    (2.76 %), step = 208 ps       (284 m%)
+    tr: time = 3.083 ns    (4.21 %), step = 434.7 fs     (594 u%)
+    tr: time = 3.173 ns    (4.34 %), step = 1.233 ps    (1.68 m%)
+    tr: time = 3.263 ns    (4.46 %), step = 350.2 fs     (478 u%)
+    tr: time = 5.057 ns    (6.91 %), step = 480 fs       (656 u%)
+    tr: time = 5.15 ns     (7.04 %), step = 464 fs       (634 u%)
+    tr: time = 5.239 ns    (7.16 %), step = 433.8 fs     (593 u%)
+    tr: time = 5.632 ns    (7.69 %), step = 166 ps       (227 m%)
+    tr: time = 7.04 ns     (9.62 %), step = 458.7 fs     (627 u%)
+    tr: time = 7.13 ns     (9.74 %), step = 430 fs       (587 u%)
+    tr: time = 7.224 ns    (9.87 %), step = 491.4 fs     (671 u%)
+    tr: time = 9.026 ns    (12.3 %), step = 459.3 fs     (627 u%)
+    tr: time = 9.094 ns    (12.4 %), step = 1.223 ps    (1.67 m%)
+    tr: time = 9.125 ns    (12.5 %), step = 532 fs       (727 u%)
+    tr: time = 9.15 ns     (12.5 %), step = 456.9 fs     (624 u%)
+    tr: time = 9.191 ns    (12.6 %), step = 605.6 fs     (827 u%)
+    tr: time = 9.208 ns    (12.6 %), step = 500 fs       (683 u%)
+    tr: time = 9.223 ns    (12.6 %), step = 451.2 fs     (616 u%)
+    tr: time = 9.243 ns    (12.6 %), step = 332.8 fs     (455 u%)
+    tr: time = 9.266 ns    (12.7 %), step = 459.6 fs     (628 u%)
+    tr: time = 9.287 ns    (12.7 %), step = 528.6 fs     (722 u%)
+    tr: time = 9.623 ns    (13.1 %), step = 875.8 fs     (1.2 m%)
+    tr: time = 11.03 ns    (15.1 %), step = 462 fs       (631 u%)
+    tr: time = 11.1 ns     (15.2 %), step = 449.8 fs     (614 u%)
+    tr: time = 11.13 ns    (15.2 %), step = 504.5 fs     (689 u%)
+    tr: time = 11.15 ns    (15.2 %), step = 450.1 fs     (615 u%)
+    tr: time = 11.18 ns    (15.3 %), step = 1.384 ps    (1.89 m%)
+    tr: time = 11.2 ns     (15.3 %), step = 417.9 fs     (571 u%)
+    tr: time = 11.21 ns    (15.3 %), step = 431.9 fs     (590 u%)
+    tr: time = 11.23 ns    (15.3 %), step = 479.3 fs     (655 u%)
+    tr: time = 11.26 ns    (15.4 %), step = 393.6 fs     (538 u%)
+    tr: time = 11.32 ns    (15.5 %), step = 10.51 ps    (14.4 m%)
+    tr: time = 12.94 ns    (17.7 %), step = 429.6 ps     (587 m%)
+
+Notice from spectre at time = 12.99 ns during transient analysis `tr'.
+    Found trapezoidal ringing on node xsram.xdata_bottom.x0_8.x2.xwd.51.
+
+    tr: time = 13.05 ns    (17.8 %), step = 418.4 fs     (572 u%)
+    tr: time = 13.07 ns    (17.9 %), step = 415.7 fs     (568 u%)
+    tr: time = 13.11 ns    (17.9 %), step = 394.6 fs     (539 u%)
+    tr: time = 13.14 ns    (17.9 %), step = 396.5 fs     (542 u%)
+    tr: time = 13.17 ns      (18 %), step = 1.4 ps      (1.91 m%)
+    tr: time = 13.2 ns       (18 %), step = 463.4 fs     (633 u%)
+    tr: time = 13.21 ns      (18 %), step = 464.9 fs     (635 u%)
+    tr: time = 13.23 ns    (18.1 %), step = 508.2 fs     (694 u%)
+    tr: time = 13.25 ns    (18.1 %), step = 513 fs       (701 u%)
+    tr: time = 13.27 ns    (18.1 %), step = 517.5 fs     (707 u%)
+    tr: time = 13.3 ns     (18.2 %), step = 2.409 ps    (3.29 m%)
+    tr: time = 13.62 ns    (18.6 %), step = 1.004 ps    (1.37 m%)
+    tr: time = 15.02 ns    (20.5 %), step = 307.1 fs     (419 u%)
+    tr: time = 15.1 ns     (20.6 %), step = 426.7 fs     (583 u%)
+    tr: time = 15.13 ns    (20.7 %), step = 496 fs       (678 u%)
+    tr: time = 15.15 ns    (20.7 %), step = 423 fs       (578 u%)
+    tr: time = 15.18 ns    (20.7 %), step = 434.6 fs     (594 u%)
+    tr: time = 15.2 ns     (20.8 %), step = 419.7 fs     (573 u%)
+    tr: time = 15.22 ns    (20.8 %), step = 503.7 fs     (688 u%)
+    tr: time = 15.23 ns    (20.8 %), step = 528.2 fs     (722 u%)
+    tr: time = 15.26 ns    (20.8 %), step = 513.2 fs     (701 u%)
+    tr: time = 15.31 ns    (20.9 %), step = 5.283 ps    (7.22 m%)
+    tr: time = 16.49 ns    (22.5 %), step = 253.8 ps     (347 m%)
+    tr: time = 17.06 ns    (23.3 %), step = 261.5 fs     (357 u%)
+    tr: time = 17.08 ns    (23.3 %), step = 537.1 fs     (734 u%)
+    tr: time = 17.11 ns    (23.4 %), step = 449.1 fs     (614 u%)
+    tr: time = 17.13 ns    (23.4 %), step = 460 fs       (628 u%)
+    tr: time = 17.16 ns    (23.4 %), step = 250.3 fs     (342 u%)
+    tr: time = 17.2 ns     (23.5 %), step = 506.6 fs     (692 u%)
+    tr: time = 17.21 ns    (23.5 %), step = 469 fs       (641 u%)
+    tr: time = 17.23 ns    (23.5 %), step = 391.5 fs     (535 u%)
+    tr: time = 17.24 ns    (23.6 %), step = 342.7 fs     (468 u%)
+    tr: time = 17.26 ns    (23.6 %), step = 589 fs       (805 u%)
+    tr: time = 17.28 ns    (23.6 %), step = 324.3 fs     (443 u%)
+    tr: time = 17.6 ns       (24 %), step = 8.581 ps    (11.7 m%)
+    tr: time = 19.01 ns      (26 %), step = 1.118 ps    (1.53 m%)
+    tr: time = 19.05 ns      (26 %), step = 480.9 fs     (657 u%)
+    tr: time = 19.11 ns    (26.1 %), step = 512.1 fs     (700 u%)
+    tr: time = 19.13 ns    (26.1 %), step = 502.7 fs     (687 u%)
+    tr: time = 19.15 ns    (26.2 %), step = 506.6 fs     (692 u%)
+    tr: time = 19.19 ns    (26.2 %), step = 445 fs       (608 u%)
+    tr: time = 19.2 ns     (26.2 %), step = 473.4 fs     (647 u%)
+    tr: time = 19.22 ns    (26.3 %), step = 468.5 fs     (640 u%)
+    tr: time = 19.23 ns    (26.3 %), step = 527.9 fs     (721 u%)
+    tr: time = 19.26 ns    (26.3 %), step = 513.1 fs     (701 u%)
+    tr: time = 19.3 ns     (26.4 %), step = 2.807 ps    (3.83 m%)
+    tr: time = 20.23 ns    (27.6 %), step = 177.9 ps     (243 m%)
+    tr: time = 21.05 ns    (28.8 %), step = 198.2 fs     (271 u%)
+    tr: time = 21.07 ns    (28.8 %), step = 457.1 fs     (625 u%)
+    tr: time = 21.1 ns     (28.8 %), step = 515.7 fs     (705 u%)
+    tr: time = 21.12 ns    (28.9 %), step = 523.3 fs     (715 u%)
+    tr: time = 21.15 ns    (28.9 %), step = 414.5 fs     (566 u%)
+    tr: time = 21.19 ns    (28.9 %), step = 483.1 fs     (660 u%)
+    tr: time = 21.2 ns       (29 %), step = 370.8 fs     (507 u%)
+    tr: time = 21.22 ns      (29 %), step = 418.6 fs     (572 u%)
+    tr: time = 21.23 ns      (29 %), step = 426.2 fs     (582 u%)
+    tr: time = 21.25 ns      (29 %), step = 838.3 fs    (1.15 m%)
+    tr: time = 21.27 ns    (29.1 %), step = 517.9 fs     (708 u%)
+    tr: time = 21.29 ns    (29.1 %), step = 1.956 ps    (2.67 m%)
+    tr: time = 21.62 ns    (29.5 %), step = 1.644 ps    (2.25 m%)
+    tr: time = 23.03 ns    (31.5 %), step = 320 fs       (437 u%)
+    tr: time = 23.1 ns     (31.6 %), step = 469.2 fs     (641 u%)
+    tr: time = 23.13 ns    (31.6 %), step = 695.5 fs     (950 u%)
+    tr: time = 23.15 ns    (31.6 %), step = 471.7 fs     (644 u%)
+    tr: time = 23.18 ns    (31.7 %), step = 618.8 fs     (845 u%)
+    tr: time = 23.2 ns     (31.7 %), step = 409.5 fs     (559 u%)
+    tr: time = 23.21 ns    (31.7 %), step = 422 fs       (576 u%)
+    tr: time = 23.23 ns    (31.7 %), step = 438.5 fs     (599 u%)
+    tr: time = 23.25 ns    (31.8 %), step = 1.22 ps     (1.67 m%)
+    tr: time = 23.28 ns    (31.8 %), step = 307.5 fs     (420 u%)
+    tr: time = 23.84 ns    (32.6 %), step = 73.49 ps     (100 m%)
+    tr: time = 25.05 ns    (34.2 %), step = 450.2 fs     (615 u%)
+    tr: time = 25.08 ns    (34.3 %), step = 463 fs       (633 u%)
+    tr: time = 25.11 ns    (34.3 %), step = 625.4 fs     (854 u%)
+    tr: time = 25.14 ns    (34.3 %), step = 451.5 fs     (617 u%)
+    tr: time = 25.18 ns    (34.4 %), step = 589.3 fs     (805 u%)
+    tr: time = 25.21 ns    (34.4 %), step = 395.2 fs     (540 u%)
+    tr: time = 25.25 ns    (34.5 %), step = 456.5 fs     (624 u%)
+    tr: time = 25.28 ns    (34.5 %), step = 322.4 fs     (440 u%)
+    tr: time = 25.52 ns    (34.9 %), step = 1.065 ps    (1.46 m%)
+    tr: time = 26.03 ns    (35.6 %), step = 1.057 ps    (1.44 m%)
+    tr: time = 27.05 ns      (37 %), step = 463.5 fs     (633 u%)
+    tr: time = 27.12 ns      (37 %), step = 432.6 fs     (591 u%)
+    tr: time = 27.14 ns    (37.1 %), step = 474.8 fs     (649 u%)
+    tr: time = 27.16 ns    (37.1 %), step = 430.9 fs     (589 u%)
+    tr: time = 27.19 ns    (37.1 %), step = 463.8 fs     (634 u%)
+    tr: time = 27.21 ns    (37.2 %), step = 394.7 fs     (539 u%)
+    tr: time = 27.23 ns    (37.2 %), step = 484.2 fs     (661 u%)
+    tr: time = 27.25 ns    (37.2 %), step = 1.276 ps    (1.74 m%)
+    tr: time = 27.28 ns    (37.3 %), step = 636.2 fs     (869 u%)
+    tr: time = 27.43 ns    (37.5 %), step = 6.461 ps    (8.83 m%)
+    tr: time = 27.46 ns    (37.5 %), step = 17.15 ps    (23.4 m%)
+    tr: time = 29.05 ns    (39.7 %), step = 237.5 fs     (324 u%)
+    tr: time = 29.07 ns    (39.7 %), step = 498.3 fs     (681 u%)
+    tr: time = 29.11 ns    (39.8 %), step = 395.2 fs     (540 u%)
+    tr: time = 29.14 ns    (39.8 %), step = 514.6 fs     (703 u%)
+    tr: time = 29.18 ns    (39.9 %), step = 1.513 ps    (2.07 m%)
+    tr: time = 29.21 ns    (39.9 %), step = 487.4 fs     (666 u%)
+    tr: time = 29.24 ns    (39.9 %), step = 460.9 fs     (630 u%)
+    tr: time = 29.27 ns      (40 %), step = 468.5 fs     (640 u%)
+    tr: time = 29.32 ns    (40.1 %), step = 3.097 ps    (4.23 m%)
+    tr: time = 29.44 ns    (40.2 %), step = 492.3 fs     (673 u%)
+    tr: time = 29.58 ns    (40.4 %), step = 21.62 ps    (29.5 m%)
+    tr: time = 31.05 ns    (42.4 %), step = 597.8 fs     (817 u%)
+    tr: time = 31.11 ns    (42.5 %), step = 508.8 fs     (695 u%)
+    tr: time = 31.13 ns    (42.5 %), step = 476 fs       (650 u%)
+    tr: time = 31.15 ns    (42.6 %), step = 463.5 fs     (633 u%)
+    tr: time = 31.18 ns    (42.6 %), step = 460.7 fs     (629 u%)
+    tr: time = 31.2 ns     (42.6 %), step = 539 fs       (736 u%)
+    tr: time = 31.23 ns    (42.7 %), step = 395 fs       (540 u%)
+    tr: time = 31.26 ns    (42.7 %), step = 757 fs      (1.03 m%)
+    tr: time = 31.28 ns    (42.7 %), step = 604.2 fs     (825 u%)
+    tr: time = 31.4 ns     (42.9 %), step = 3.126 ps    (4.27 m%)
+    tr: time = 33.05 ns    (45.2 %), step = 423.9 fs     (579 u%)
+    tr: time = 33.07 ns    (45.2 %), step = 239.2 fs     (327 u%)
+    tr: time = 33.1 ns     (45.2 %), step = 514.3 fs     (703 u%)
+    tr: time = 33.12 ns    (45.2 %), step = 436.9 fs     (597 u%)
+    tr: time = 33.15 ns    (45.3 %), step = 429.7 fs     (587 u%)
+    tr: time = 33.19 ns    (45.3 %), step = 510.4 fs     (697 u%)
+    tr: time = 33.22 ns    (45.4 %), step = 493.1 fs     (674 u%)
+    tr: time = 33.26 ns    (45.4 %), step = 1.173 ps     (1.6 m%)
+    tr: time = 33.28 ns    (45.5 %), step = 506.8 fs     (692 u%)
+    tr: time = 33.41 ns    (45.6 %), step = 10.7 ps     (14.6 m%)
+    tr: time = 33.46 ns    (45.7 %), step = 1.102 ps     (1.5 m%)
+    tr: time = 34.81 ns    (47.5 %), step = 243 ps       (332 m%)
+    tr: time = 35.09 ns    (47.9 %), step = 1.187 ps    (1.62 m%)
+    tr: time = 35.12 ns      (48 %), step = 498.7 fs     (681 u%)
+    tr: time = 35.14 ns      (48 %), step = 501.5 fs     (685 u%)
+    tr: time = 35.17 ns      (48 %), step = 1.178 ps    (1.61 m%)
+    tr: time = 35.2 ns     (48.1 %), step = 525 fs       (717 u%)
+    tr: time = 35.22 ns    (48.1 %), step = 450.3 fs     (615 u%)
+    tr: time = 35.24 ns    (48.1 %), step = 449.7 fs     (614 u%)
+    tr: time = 35.27 ns    (48.2 %), step = 427.8 fs     (584 u%)
+    tr: time = 35.39 ns    (48.3 %), step = 3.48 ps     (4.75 m%)
+    tr: time = 37.04 ns    (50.6 %), step = 329.4 fs     (450 u%)
+    tr: time = 37.06 ns    (50.6 %), step = 317.1 fs     (433 u%)
+    tr: time = 37.1 ns     (50.7 %), step = 632 fs       (863 u%)
+    tr: time = 37.13 ns    (50.7 %), step = 543.3 fs     (742 u%)
+    tr: time = 37.16 ns    (50.8 %), step = 488.2 fs     (667 u%)
+    tr: time = 37.2 ns     (50.8 %), step = 405.9 fs     (554 u%)
+    tr: time = 37.23 ns    (50.9 %), step = 496 fs       (678 u%)
+    tr: time = 37.27 ns    (50.9 %), step = 331.8 fs     (453 u%)
+    tr: time = 37.31 ns      (51 %), step = 4.784 ps    (6.54 m%)
+    tr: time = 37.44 ns    (51.1 %), step = 386.4 fs     (528 u%)
+    tr: time = 37.57 ns    (51.3 %), step = 13.5 ps     (18.4 m%)
+    tr: time = 38.46 ns    (52.5 %), step = 97.91 ps     (134 m%)
+    tr: time = 39.05 ns    (53.3 %), step = 498.8 fs     (681 u%)
+    tr: time = 39.11 ns    (53.4 %), step = 502.1 fs     (686 u%)
+    tr: time = 39.14 ns    (53.5 %), step = 502.7 fs     (687 u%)
+    tr: time = 39.15 ns    (53.5 %), step = 720.3 fs     (984 u%)
+    tr: time = 39.19 ns    (53.5 %), step = 726.1 fs     (992 u%)
+    tr: time = 39.21 ns    (53.6 %), step = 446.9 fs     (611 u%)
+    tr: time = 39.23 ns    (53.6 %), step = 494 fs       (675 u%)
+    tr: time = 39.26 ns    (53.6 %), step = 438.1 fs     (598 u%)
+    tr: time = 39.29 ns    (53.7 %), step = 420.1 fs     (574 u%)
+    tr: time = 41 ns         (56 %), step = 1.633 ps    (2.23 m%)
+    tr: time = 41.06 ns    (56.1 %), step = 500 fs       (683 u%)
+    tr: time = 41.1 ns     (56.1 %), step = 764.4 fs    (1.04 m%)
+    tr: time = 41.13 ns    (56.2 %), step = 523.6 fs     (715 u%)
+    tr: time = 41.16 ns    (56.2 %), step = 145.7 fs     (199 u%)
+    tr: time = 41.2 ns     (56.3 %), step = 393.6 fs     (538 u%)
+    tr: time = 41.22 ns    (56.3 %), step = 450.2 fs     (615 u%)
+    tr: time = 41.23 ns    (56.3 %), step = 493.9 fs     (675 u%)
+    tr: time = 41.26 ns    (56.4 %), step = 862.1 fs    (1.18 m%)
+    tr: time = 41.28 ns    (56.4 %), step = 346.1 fs     (473 u%)
+    tr: time = 41.37 ns    (56.5 %), step = 18.1 ps     (24.7 m%)
+    tr: time = 41.62 ns    (56.9 %), step = 1.387 ps     (1.9 m%)
+    tr: time = 42.14 ns    (57.6 %), step = 122.4 ps     (167 m%)
+    tr: time = 43.1 ns     (58.9 %), step = 925.7 fs    (1.26 m%)
+    tr: time = 43.13 ns    (58.9 %), step = 561.5 fs     (767 u%)
+    tr: time = 43.15 ns    (58.9 %), step = 505.3 fs     (690 u%)
+    tr: time = 43.18 ns      (59 %), step = 613.9 fs     (839 u%)
+    tr: time = 43.2 ns       (59 %), step = 445.6 fs     (609 u%)
+    tr: time = 43.22 ns      (59 %), step = 501.5 fs     (685 u%)
+    tr: time = 43.24 ns    (59.1 %), step = 489.1 fs     (668 u%)
+    tr: time = 43.27 ns    (59.1 %), step = 382.8 fs     (523 u%)
+    tr: time = 43.57 ns    (59.5 %), step = 40.17 ps    (54.9 m%)
+    tr: time = 45.09 ns    (61.6 %), step = 1.061 ps    (1.45 m%)
+    tr: time = 45.14 ns    (61.7 %), step = 486.3 fs     (664 u%)
+    tr: time = 45.19 ns    (61.7 %), step = 434.2 fs     (593 u%)
+    tr: time = 45.22 ns    (61.8 %), step = 450.8 fs     (616 u%)
+    tr: time = 45.26 ns    (61.8 %), step = 493.9 fs     (675 u%)
+    tr: time = 45.47 ns    (62.1 %), step = 13.57 ps    (18.5 m%)
+    tr: time = 45.77 ns    (62.5 %), step = 48.4 ps     (66.1 m%)
+    tr: time = 47.01 ns    (64.2 %), step = 498.8 fs     (681 u%)
+    tr: time = 47.05 ns    (64.3 %), step = 534.3 fs     (730 u%)
+    tr: time = 47.12 ns    (64.4 %), step = 452.9 fs     (619 u%)
+    tr: time = 47.14 ns    (64.4 %), step = 657.5 fs     (898 u%)
+    tr: time = 47.16 ns    (64.4 %), step = 492.5 fs     (673 u%)
+    tr: time = 47.19 ns    (64.5 %), step = 448.1 fs     (612 u%)
+    tr: time = 47.21 ns    (64.5 %), step = 498.1 fs     (681 u%)
+    tr: time = 47.23 ns    (64.5 %), step = 501.7 fs     (685 u%)
+    tr: time = 47.26 ns    (64.6 %), step = 502.6 fs     (687 u%)
+    tr: time = 47.3 ns     (64.6 %), step = 2.42 ps     (3.31 m%)
+    tr: time = 49 ns       (66.9 %), step = 1.633 ps    (2.23 m%)
+    tr: time = 49.05 ns      (67 %), step = 362.6 fs     (495 u%)
+    tr: time = 49.08 ns      (67 %), step = 447.3 fs     (611 u%)
+    tr: time = 49.11 ns    (67.1 %), step = 418.8 fs     (572 u%)
+    tr: time = 49.14 ns    (67.1 %), step = 486 fs       (664 u%)
+    tr: time = 49.19 ns    (67.2 %), step = 428.7 fs     (586 u%)
+    tr: time = 49.2 ns     (67.2 %), step = 495.6 fs     (677 u%)
+    tr: time = 49.22 ns    (67.2 %), step = 456.2 fs     (623 u%)
+    tr: time = 49.24 ns    (67.3 %), step = 450.5 fs     (615 u%)
+    tr: time = 49.27 ns    (67.3 %), step = 439 fs       (600 u%)
+    tr: time = 49.28 ns    (67.3 %), step = 491.5 fs     (671 u%)
+    tr: time = 49.42 ns    (67.5 %), step = 28.78 ps    (39.3 m%)
+    tr: time = 49.63 ns    (67.8 %), step = 2.513 ps    (3.43 m%)
+    tr: time = 51.07 ns    (69.8 %), step = 521.5 fs     (712 u%)
+    tr: time = 51.12 ns    (69.8 %), step = 491.6 fs     (672 u%)
+    tr: time = 51.14 ns    (69.9 %), step = 501.4 fs     (685 u%)
+    tr: time = 51.17 ns    (69.9 %), step = 1.707 ps    (2.33 m%)
+    tr: time = 51.2 ns     (69.9 %), step = 475.2 fs     (649 u%)
+    tr: time = 51.21 ns      (70 %), step = 444.6 fs     (607 u%)
+    tr: time = 51.23 ns      (70 %), step = 489.4 fs     (669 u%)
+    tr: time = 51.26 ns      (70 %), step = 583.3 fs     (797 u%)
+    tr: time = 51.3 ns     (70.1 %), step = 4.207 ps    (5.75 m%)
+    tr: time = 53.06 ns    (72.5 %), step = 525.1 fs     (717 u%)
+    tr: time = 53.07 ns    (72.5 %), step = 489.1 fs     (668 u%)
+    tr: time = 53.13 ns    (72.6 %), step = 522.5 fs     (714 u%)
+    tr: time = 53.18 ns    (72.7 %), step = 908.9 fs    (1.24 m%)
+    tr: time = 53.21 ns    (72.7 %), step = 467.8 fs     (639 u%)
+    tr: time = 53.25 ns    (72.7 %), step = 554 fs       (757 u%)
+    tr: time = 53.34 ns    (72.9 %), step = 19.12 ps    (26.1 m%)
+    tr: time = 53.58 ns    (73.2 %), step = 25.23 ps    (34.5 m%)
+    tr: time = 54.85 ns    (74.9 %), step = 64.19 ps    (87.7 m%)
+    tr: time = 55.1 ns     (75.3 %), step = 580.5 fs     (793 u%)
+    tr: time = 55.13 ns    (75.3 %), step = 531.8 fs     (726 u%)
+    tr: time = 55.14 ns    (75.3 %), step = 530.4 fs     (725 u%)
+    tr: time = 55.18 ns    (75.4 %), step = 1.329 ps    (1.82 m%)
+    tr: time = 55.2 ns     (75.4 %), step = 528.6 fs     (722 u%)
+    tr: time = 55.22 ns    (75.4 %), step = 493.9 fs     (675 u%)
+    tr: time = 55.24 ns    (75.5 %), step = 563.5 fs     (770 u%)
+    tr: time = 55.28 ns    (75.5 %), step = 390.5 fs     (533 u%)
+    tr: time = 55.4 ns     (75.7 %), step = 1.662 ps    (2.27 m%)
+    tr: time = 56.99 ns    (77.9 %), step = 401.7 ps     (549 m%)
+    tr: time = 57.07 ns      (78 %), step = 427.1 fs     (584 u%)
+    tr: time = 57.12 ns      (78 %), step = 470 fs       (642 u%)
+    tr: time = 57.18 ns    (78.1 %), step = 697.9 fs     (953 u%)
+    tr: time = 57.25 ns    (78.2 %), step = 675.4 fs     (923 u%)
+    tr: time = 59.02 ns    (80.6 %), step = 445.4 fs     (608 u%)
+    tr: time = 59.12 ns    (80.8 %), step = 502.8 fs     (687 u%)
+    tr: time = 59.22 ns    (80.9 %), step = 521 fs       (712 u%)
+    tr: time = 60.72 ns    (82.9 %), step = 432.4 ps     (591 m%)
+    tr: time = 61.1 ns     (83.5 %), step = 654.5 fs     (894 u%)
+    tr: time = 61.2 ns     (83.6 %), step = 461.5 fs     (630 u%)
+    tr: time = 61.31 ns    (83.8 %), step = 8.131 ps    (11.1 m%)
+    tr: time = 63.1 ns     (86.2 %), step = 590 fs       (806 u%)
+    tr: time = 63.2 ns     (86.3 %), step = 471.6 fs     (644 u%)
+    tr: time = 64.28 ns    (87.8 %), step = 312.8 ps     (427 m%)
+    tr: time = 68.9 ns     (94.1 %), step = 1.464 ns        (2 %)
+    tr: time = 71.83 ns    (98.1 %), step = 1.464 ns        (2 %)
+Number of accepted tran steps =             19338
+
+Notice from spectre during transient analysis `tr'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+
+Maximum value achieved for any signal of each quantity: 
+V: V(xsram.oe_out_0_) = 1.143 V
+I: I(vvdd:p) = 179.4 mA
+If your circuit contains signals of the same quantity that are vastly different in size (such as high voltage circuitry combined with low voltage control circuitry), you should consider specifying global option `bin_relref=yes'.
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Post-Transient Simulation Summary
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   -   To further speed up simulation, consider
+          add ++aps on command line
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+During simulation, the CPU load for active processors is :
+         0 (34.9 %)      1 (29.6 %)      2 (30.6 %)      3 (34.8 %)
+         4 (35.0 %)      5 (35.7 %)      6 (63.3 %)      7 (23.6 %)
+         8 (35.9 %)      9 (29.2 %)     10 (62.8 %)     11 (19.3 %)
+        Total: 434.8%
+Initial condition solution time: CPU = 152.985 s, elapsed = 47.6301 s.
+Intrinsic tran analysis time:    CPU = 2.9333 ks, elapsed = 771.857 s.
+Total time required for tran analysis `tr': CPU = 3.08725 ks (51m  27.2s), elapsed = 820.068 s (13m  40.1s), util. = 376%.
+Time accumulated: CPU = 3.09739 ks (51m  37.4s), elapsed = 837.644 s (13m  57.6s).
+Peak resident memory used = 1.66 Gbytes.
+
+Licensing Information:
+Lic Summary:
+[19:52:30.347619] Cdslmd servers:5280@192.168.32.10:1700@192.168.32.10
+[19:52:30.347633] Feature usage summary:
+[19:52:30.347633] Virtuoso_Multi_mode_Simulation
+
+
+Aggregate audit (7:52:30 PM, Tue Dec 8, 2026):
+Time used: CPU = 3.1 ks (51m  37.9s), elapsed = 838 s (13m  58.0s), util. = 370%.
+Time spent in licensing: elapsed = 5.93 s.
+Peak memory used = 1.66 Gbytes.
+Simulation started at: 7:38:32 PM, Tue Dec 8, 2026, ended at: 7:52:30 PM, Tue Dec 8, 2026, with elapsed time (wall clock): 838 s (13m  58.0s).
+spectre completes with 0 errors, 2 warnings, and 9 notices.
