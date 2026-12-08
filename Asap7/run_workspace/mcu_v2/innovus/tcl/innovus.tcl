@@ -266,6 +266,10 @@ soc_block "KHOI 5: luoi nguon M4/M5 cho tung cum SRAM" {
         soc_island_pg $island $SOC_SRAM_BOXES
     }
     editTrim -nets {VSS VDD}
+    # SOC_BODY_TAPS 0 (mac dinh 2026-12-08): khong cap M5 tren than SRAM, noi
+    # rail M4 cua chan PG SRAM ra cap M5 mep cum (sroute blockPin).
+    editDelete -shape BLOCKWIRE
+    soc_sram_pg_blockpin
 }
 
 # --------------------------------------------------------------------------

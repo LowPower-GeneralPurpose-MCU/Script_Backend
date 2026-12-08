@@ -971,6 +971,10 @@ proc soc_body_tap_layout {kind w m5} {
 # soc_body_tap_layout voi be rong va cac khoang M5 doc tu LEF that; nho ket
 # qua theo cau hinh (soc_island_pg goi mot lan moi SRAM).
 proc soc_body_tap_zones {kind} {
+    # SOC_BODY_TAPS 0: khong co kim loai PG nao tren than SRAM (kieu slide)
+    if {[info exists ::SOC_BODY_TAPS] && !$::SOC_BODY_TAPS} {
+        return {}
+    }
     set key [list $kind $::SOC_BODY_TAP_X($kind) $::SOC_BODY_TAP_HALF $::SOC_BODY_TAP_GUARD]
     if {[info exists ::SOC_BODY_TAP_CACHE($key)]} {
         return $::SOC_BODY_TAP_CACHE($key)
@@ -983,6 +987,31 @@ proc soc_body_tap_zones {kind} {
     foreach z $zones { lappend txt [format "%.3f..%.3f" {*}$z] }
     puts "Cap M5 tren than SRAM ($kind, rong $w): [llength $zones] kenh: [join $txt {, }]"
     return $zones
+}
+
+# SOC_BODY_TAPS 0: noi chan PG cua SRAM ra luoi cum o mep (kieu slide "block
+# ring"): moi rail M4 vdd/vss trong .abs.lef cham mep trai/phai than macro,
+# sroute keo doan M4 ngan ra cap M5 doc gan nhat trong kenh mep cum (KHOI 5).
+# sram_axi tung bao nearestTarget "noi bua" khi target gom ca M4 - o day target
+# chi la M5 (-targetViaLayerRange M4 M5, -blockPinLayerRange M4 M4).
+# Kiem: so doan BLOCKWIRE moi net >= so SRAM (it nhat 1 rail noi moi macro);
+# so thuc phai gan 2 x so rail x so SRAM - in ra de doi chieu.  CHUA chay.
+proc soc_sram_pg_blockpin {} {
+    if {![info exists ::SOC_BODY_TAPS] || $::SOC_BODY_TAPS} {
+        return
+    }
+    set nsram [llength [soc_sram_boxes]]
+    sroute -connect {blockPin} -nets {VDD VSS} \
+        -blockPin useLef -blockPinTarget {nearestTarget} \
+        -blockPinLayerRange {M4 M4} -layerChangeRange {M4 M5} \
+        -targetViaLayerRange {M4 M5} -allowJogging 0 -allowLayerChange 1
+    foreach net {VDD VSS} {
+        set n [llength [lsearch -all -exact [dbGet -e [dbGet -p top.nets.name $net].sWires.shape] blockwire]]
+        puts "SRAM PG blockPin $net: $n doan M4 noi chan SRAM ra mep cum ($nsram SRAM)"
+        if {$n < $nsram} {
+            error "sroute blockPin $net chi tao $n doan cho $nsram SRAM - SRAM chua noi nguon, xem sroute trong innovus.log"
+        }
+    }
 }
 
 # Luoi nguon rieng cho MOT cum (tu soc_sram_islands).  Cum khong can deu:

@@ -189,6 +189,12 @@ array set SOC_PG_OFFSET [list M4 [soc_len 0.003] M5 0.0]
 # ngoai chan PG M4 rong 0.216 giua than (x 10.476..19.872 / 3.564..12.960).
 # Vi sao 7 cap: M5 0.024 la 19 ohm/um, luoi M6 cat no moi 8.64 um; 1.4 mA chia
 # 7 cap thi sut tren M5 + V5 + V4 ~1.3 mV, 1 cap la ~9 mV.
+# 2026-12-08: TAT cap M5 tren than SRAM theo yeu cau (kieu slide: khong kim
+# loai PG nao tren than macro).  Chan PG cua OpenFinRAM (.abs.lef) la 32 rail M4
+# chay het be ngang than + 1 doan M3 o mep trai; KHOI 5 noi cac rail M4 do ra
+# cap M5 mep cum bang 'sroute -connect blockPin' (soc_sram_pg_blockpin).
+# 1 = kieu cu (7 cap M5 tren than, via V4 xuong moi rail).
+set SOC_BODY_TAPS 0
 set SOC_BODY_TAP_HALF  [soc_len 0.246]
 set SOC_BODY_TAP_TOP   [soc_len 0.108]   ;# dau tren cach mep tren SRAM
 set SOC_BODY_TAP_GUARD [soc_len 0.500]   ;# cach cot giua (OBS/chan M5) toi thieu
