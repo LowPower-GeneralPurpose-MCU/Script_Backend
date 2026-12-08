@@ -1,0 +1,30 @@
+source: /home/user1/Desktop/OpenFinRAM/build/results/sram_x128x20x1_20261208_192238
+total 1284
+drwxr-xr-x  2 user1 user1    4096 Dec  8 19:25 .
+drwxr-xr-x 19 user1 user1    4096 Dec  8 19:25 ..
+-rw-rw-r--  1 user1 user1 1271006 Dec  8 19:25 sram_x128x20x1.gds
+-rw-rw-r--  1 user1 user1    9326 Dec  8 19:25 sram_x128x20x1.lef
+-rw-rw-r--  1 user1 user1    9942 Dec  8 19:25 sram_x128x20x1.lib
+-rw-rw-r--  1 user1 user1    5465 Dec  8 19:25 sram_x128x20x1.sp
+== /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/macros/sram_x128x20x1.raw.lef -> /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/macros/sram_x128x20x1.lef
+MACRO sram_x128x20x1  SIZE (17.064, 46.062)
+RECT da snap ve luoi 0.001: 0
+PG pin USE: {'vdd': 'POWER', 'vss': 'GROUND'}
+chan tren M3  :  42  D[*] Q[*] vdd vss
+chan tren M5  :  17  A[*] ce_n clk oe_n sdel[*] we_n
+OBS layer: M1 M2 M3 M4 M5
+x-range M1  : 0 .. 17.064
+x-range M2  : 0 .. 17.064
+x-range M3  : 0 .. 17.064
+x-range M4  : 0 .. 17.064
+x-range M5  : 0 .. 17.064
+== /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/macros/sram_x128x20x1.raw.lef -> /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/macros/sram_x128x20x1.4x.lef
+MACRO sram_x128x20x1  SIZE (68.256, 184.248)
+RECT da snap ve luoi 0.004: 0
+Traceback (most recent call last):
+  File "/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/scripts/ofr_lef_abstract.py", line 26, in <module>
+    import gdstk
+ModuleNotFoundError: No module named 'gdstk'
+KHONG sinh duoc sram_x128x20x1.abs.lef (pip install --user gdstk)
+== GDS
+(khong co module gdstk - bo qua liet ke cell)

@@ -1,0 +1,499 @@
+# Generated directly from GDS by OpenFinRAM (gdstk)
+VERSION 5.8 ;
+BUSBITCHARS "[]" ;
+DIVIDERCHAR "/" ;
+
+MACRO sram_x128x20x1
+  CLASS BLOCK ;
+  ORIGIN 0 0 ;
+  FOREIGN sram_x128x20x1 0.054000 0.000000 ;
+  SIZE 17.064 BY 46.062 ;
+  SYMMETRY X Y ;
+  SYMMETRY X Y ;
+  PIN vdd
+    DIRECTION INOUT ;
+    USE POWER ;
+    PORT
+      LAYER M3 ;
+        RECT 0.117 10.731 0.135 35.331 ;
+    END
+  END vdd
+  PIN vss
+    DIRECTION INOUT ;
+    USE GROUND ;
+    PORT
+      LAYER M3 ;
+        RECT 0.153 10.731 0.171 35.331 ;
+    END
+  END vss
+  PIN clk
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M5 ;
+        RECT 7.896 22.881 7.92 23.181 ;
+    END
+  END clk
+  PIN ce_n
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M5 ;
+        RECT 7.992 22.881 8.016 23.181 ;
+    END
+  END ce_n
+  PIN oe_n
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M5 ;
+        RECT 8.184 22.881 8.208 23.181 ;
+    END
+  END oe_n
+  PIN we_n
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M5 ;
+        RECT 8.088 22.881 8.112 23.181 ;
+    END
+  END we_n
+  PIN sdel[0]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M5 ;
+        RECT 8.568 22.881 8.592 23.181 ;
+    END
+  END sdel[0]
+  PIN sdel[1]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M5 ;
+        RECT 8.472 22.881 8.496 23.181 ;
+    END
+  END sdel[1]
+  PIN sdel[2]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M5 ;
+        RECT 8.376 22.881 8.4 23.181 ;
+    END
+  END sdel[2]
+  PIN sdel[3]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M5 ;
+        RECT 8.28 22.881 8.304 23.181 ;
+    END
+  END sdel[3]
+  PIN A[0]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M5 ;
+        RECT 8.664 22.881 8.688 23.181 ;
+    END
+  END A[0]
+  PIN A[1]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M5 ;
+        RECT 8.76 22.881 8.784 23.181 ;
+    END
+  END A[1]
+  PIN A[2]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M5 ;
+        RECT 8.856 22.881 8.88 23.181 ;
+    END
+  END A[2]
+  PIN A[3]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M5 ;
+        RECT 8.952 22.881 8.976 23.181 ;
+    END
+  END A[3]
+  PIN A[4]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M5 ;
+        RECT 9.048 22.881 9.072 23.181 ;
+    END
+  END A[4]
+  PIN A[5]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M5 ;
+        RECT 9.144 22.881 9.168 23.181 ;
+    END
+  END A[5]
+  PIN A[6]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M5 ;
+        RECT 9.24 22.881 9.264 23.181 ;
+    END
+  END A[6]
+  PIN A[7]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M5 ;
+        RECT 9.336 22.881 9.36 23.181 ;
+    END
+  END A[7]
+  PIN A[8]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M5 ;
+        RECT 9.432 22.881 9.456 23.181 ;
+    END
+  END A[8]
+  PIN D[0]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M3 ;
+        RECT 8.307 10.395 8.325 10.8 ;
+    END
+  END D[0]
+  PIN D[1]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M3 ;
+        RECT 8.307 9.315 8.325 9.72 ;
+    END
+  END D[1]
+  PIN D[2]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M3 ;
+        RECT 8.307 8.235 8.325 8.64 ;
+    END
+  END D[2]
+  PIN D[3]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M3 ;
+        RECT 8.307 7.155 8.325 7.56 ;
+    END
+  END D[3]
+  PIN D[4]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M3 ;
+        RECT 8.307 6.075 8.325 6.48 ;
+    END
+  END D[4]
+  PIN D[5]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M3 ;
+        RECT 8.307 4.995 8.325 5.4 ;
+    END
+  END D[5]
+  PIN D[6]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M3 ;
+        RECT 8.307 3.915 8.325 4.32 ;
+    END
+  END D[6]
+  PIN D[7]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M3 ;
+        RECT 8.307 2.835 8.325 3.24 ;
+    END
+  END D[7]
+  PIN D[8]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M3 ;
+        RECT 8.307 1.755 8.325 2.16 ;
+    END
+  END D[8]
+  PIN D[9]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M3 ;
+        RECT 8.307 0.675 8.325 1.08 ;
+    END
+  END D[9]
+  PIN D[10]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M3 ;
+        RECT 8.307 35.262 8.325 35.667 ;
+    END
+  END D[10]
+  PIN D[11]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M3 ;
+        RECT 8.307 36.342 8.325 36.747 ;
+    END
+  END D[11]
+  PIN D[12]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M3 ;
+        RECT 8.307 37.422 8.325 37.827 ;
+    END
+  END D[12]
+  PIN D[13]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M3 ;
+        RECT 8.307 38.502 8.325 38.907 ;
+    END
+  END D[13]
+  PIN D[14]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M3 ;
+        RECT 8.307 39.582 8.325 39.987 ;
+    END
+  END D[14]
+  PIN D[15]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M3 ;
+        RECT 8.307 40.662 8.325 41.067 ;
+    END
+  END D[15]
+  PIN D[16]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M3 ;
+        RECT 8.307 41.742 8.325 42.147 ;
+    END
+  END D[16]
+  PIN D[17]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M3 ;
+        RECT 8.307 42.822 8.325 43.227 ;
+    END
+  END D[17]
+  PIN D[18]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M3 ;
+        RECT 8.307 43.902 8.325 44.307 ;
+    END
+  END D[18]
+  PIN D[19]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M3 ;
+        RECT 8.307 44.982 8.325 45.387 ;
+    END
+  END D[19]
+  PIN Q[0]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M3 ;
+        RECT 8.89 9.841 8.908 10.459 ;
+    END
+  END Q[0]
+  PIN Q[1]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M3 ;
+        RECT 8.89 8.761 8.908 9.379 ;
+    END
+  END Q[1]
+  PIN Q[2]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M3 ;
+        RECT 8.89 7.681 8.908 8.299 ;
+    END
+  END Q[2]
+  PIN Q[3]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M3 ;
+        RECT 8.89 6.601 8.908 7.219 ;
+    END
+  END Q[3]
+  PIN Q[4]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M3 ;
+        RECT 8.89 5.521 8.908 6.139 ;
+    END
+  END Q[4]
+  PIN Q[5]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M3 ;
+        RECT 8.89 4.441 8.908 5.059 ;
+    END
+  END Q[5]
+  PIN Q[6]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M3 ;
+        RECT 8.89 3.361 8.908 3.979 ;
+    END
+  END Q[6]
+  PIN Q[7]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M3 ;
+        RECT 8.89 2.281 8.908 2.899 ;
+    END
+  END Q[7]
+  PIN Q[8]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M3 ;
+        RECT 8.89 1.201 8.908 1.819 ;
+    END
+  END Q[8]
+  PIN Q[9]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M3 ;
+        RECT 8.89 0.121 8.908 0.739 ;
+    END
+  END Q[9]
+  PIN Q[10]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M3 ;
+        RECT 8.89 35.603 8.908 36.221 ;
+    END
+  END Q[10]
+  PIN Q[11]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M3 ;
+        RECT 8.89 36.683 8.908 37.301 ;
+    END
+  END Q[11]
+  PIN Q[12]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M3 ;
+        RECT 8.89 37.763 8.908 38.381 ;
+    END
+  END Q[12]
+  PIN Q[13]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M3 ;
+        RECT 8.89 38.843 8.908 39.461 ;
+    END
+  END Q[13]
+  PIN Q[14]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M3 ;
+        RECT 8.89 39.923 8.908 40.541 ;
+    END
+  END Q[14]
+  PIN Q[15]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M3 ;
+        RECT 8.89 41.003 8.908 41.621 ;
+    END
+  END Q[15]
+  PIN Q[16]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M3 ;
+        RECT 8.89 42.083 8.908 42.701 ;
+    END
+  END Q[16]
+  PIN Q[17]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M3 ;
+        RECT 8.89 43.163 8.908 43.781 ;
+    END
+  END Q[17]
+  PIN Q[18]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M3 ;
+        RECT 8.89 44.243 8.908 44.861 ;
+    END
+  END Q[18]
+  PIN Q[19]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M3 ;
+        RECT 8.89 45.323 8.908 45.941 ;
+    END
+  END Q[19]
+  OBS
+    LAYER M1 ;
+      RECT 0 0 17.064 46.062 ;
+    LAYER M2 ;
+      RECT 0 0 17.064 46.062 ;
+    LAYER M3 ;
+      RECT 0 0 17.064 46.062 ;
+    LAYER M4 ;
+      RECT 0 0 17.064 46.062 ;
+    LAYER M5 ;
+      RECT 0 0 17.064 46.062 ;
+  END
+END sram_x128x20x1
+
+END LIBRARY
