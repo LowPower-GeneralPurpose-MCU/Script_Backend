@@ -32,7 +32,10 @@ def main():
     ap.add_argument("gds")
     ap.add_argument("-x", action="append", default=[], help="bo cell nay (thu nghiem)")
     ap.add_argument("--low", action="store_true", help="them LISD/LIG/V0")
+    ap.add_argument("--diff", action="store_true", help="them active S/D (can --low)")
     a = ap.parse_args()
+    if a.diff:
+        a.low = True
 
     ly = db.Layout()
     ly.read(a.gds)
@@ -92,6 +95,16 @@ def main():
         l2n.connect(v0, lisd)
         l2n.connect(v0, lig)
         l2n.connect(lig, lisd)
+        if a.diff:
+            # source/drain = Active - Gate, noi voi LISD (Calibre noi nhu vay;
+            # active lien mach khong co gate cat = chap vdd/vss duoi M1)
+            act = db.Region(top.begin_shapes_rec(merged(11)))
+            gate = db.Region(top.begin_shapes_rec(merged(7)))
+            sdl = ly.layer(11, 1001)
+            top.shapes(sdl).insert(act - gate)
+            sd = l2n.make_layer(sdl, "sd")
+            l2n.connect(sd)
+            l2n.connect(sd, lisd)
     l2n.extract_netlist()
 
     bynet = collections.defaultdict(list)
