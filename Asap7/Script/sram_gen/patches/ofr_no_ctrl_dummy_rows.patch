@@ -1,0 +1,41 @@
+Ban va OpenFinRAM @751afff (src/layout_generator.cpp), run_openfinram.sh tu ap.
+
+Tat 2 hang dummy_vertical_6t122 ma add_ctrl_decode_gate_fin_wrappers() dat sat
+tren/duoi ctrl_decode (commit upstream b066925).  Do bang KLayout tren GDS
+2026-12-03 (Script/sram_gen/macros): chi can bo cell nay la het chap
+  sram_x128x20x1: vdd + vss + D[10] chung net
+  sram_x256x32x1: vdd + vss + D[16] chung net (Calibre chip: D[0], D[16])
+va het 2560 / 4736 vung gate lech luoi poly chong len stacked_colgrp
+(BAD DEVICE).  Bat lai de thu: OFR_CTRL_DUMMY_ROWS=1.
+
+diff --git a/src/layout_generator.cpp b/src/layout_generator.cpp
+index 6774182..cae4e7e 100644
+--- a/src/layout_generator.cpp
++++ b/src/layout_generator.cpp
+@@ -2,6 +2,7 @@
+ 
+ #include <algorithm>
+ #include <cfloat>
++#include <cstdlib>
+ #include <fstream>
+ 
+ #include "plog/Log.h"
+@@ -1911,7 +1912,17 @@ bool LayoutGenerator::add_ctrl_decode_gate_fin_wrappers() {
+         // Mirrors the academic ctrl_decode_32's dummy_vertical rows. Tiled at
+         // the array column pitch (2 * bitcell_width); alignment to the array
+         // column grid should be spot-checked in KLayout (offset via the row y).
+-        if (sram_cells_.dummy_vertical != nullptr) {
++        //
++        // [Script_Backend] TAT mac dinh. Hai hang nay dat theo prBoundary cua
++        // ctrl_decode nhung day Innovus cua ctrl_decode vuot bien ~0.15 um:
++        //  - day M3 WL doc (x 0.072-0.090) cua dummy cham soc M3 VDD (x 0.063-0.081)
++        //    va day M3 cua D[i]; ray M2 vdd!/vss! cua dummy noi cac thu do lai
++        //    -> vdd, vss, D[i] chung mot net (LVS "Different names on one net");
++        //  - hang dummy chong 0.35 um len stacked_colgrp, lech luoi poly
++        //    -> gate la tren active cua colgrp (BAD DEVICE P_GATE/N_GATE).
++        // Hang gate filler o tren van giu tinh lien tuc poly (trung luoi colgrp).
++        // Bat lai (chi de thu): OFR_CTRL_DUMMY_ROWS=1
++        if (sram_cells_.dummy_vertical != nullptr && std::getenv("OFR_CTRL_DUMMY_ROWS") != nullptr) {
+             add_cell_with_deps(ctrl_decode_gds, sram_cells_.dummy_vertical);
+             gdstk::Vec2 dmin, dmax;
+             sram_cells_.dummy_vertical->bounding_box(dmin, dmax);
