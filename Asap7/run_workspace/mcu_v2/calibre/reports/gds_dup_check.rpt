@@ -1,0 +1,38 @@
+lib   /home/user1/Desktop/asap7/asap7sc7p5t_28/GDS/asap7sc7p5t_28_R_220121a.gds: 4000 dbu/um, 212 cau truc
+lib   /home/user1/Desktop/asap7/asap7sc7p5t_28/GDS/asap7sc7p5t_28_L_220121a.gds: 4000 dbu/um, 212 cau truc
+macro /home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x256x32x1/sram_x256x32x1.gds: 4000 dbu/um, 66 cau truc, 21 ten std cell
+macro /home/user1/Desktop/Script_Backend/Asap7/Script/sram_gen/macros/sram_x128x20x1/sram_x128x20x1.gds: 4000 dbu/um, 66 cau truc, 21 ten std cell
+
+== 1. Ten trung giua macro va lib: 21 (khac hinh hoc: 0)
+  AND2x2_ASAP7_75t_R               giong (element macro 79 / lib 79)
+  AOI21xp33_ASAP7_75t_R            giong (element macro 74 / lib 74)
+  BUFx12f_ASAP7_75t_R              giong (element macro 173 / lib 173)
+  BUFx2_ASAP7_75t_R                giong (element macro 72 / lib 72)
+  DECAPx10_ASAP7_75t_R             giong (element macro 154 / lib 154)
+  DECAPx4_ASAP7_75t_R              giong (element macro 88 / lib 88)
+  DECAPx6_ASAP7_75t_R              giong (element macro 110 / lib 110)
+  DFFHQNx1_ASAP7_75t_R             giong (element macro 225 / lib 225)
+  FILLER_ASAP7_75t_R               giong (element macro 29 / lib 29)
+  FILLERxp5_ASAP7_75t_R            giong (element macro 26 / lib 26)
+  HB1xp67_ASAP7_75t_R              giong (element macro 63 / lib 63)
+  INVx1_ASAP7_75t_R                giong (element macro 51 / lib 51)
+  INVxp33_ASAP7_75t_R              giong (element macro 51 / lib 51)
+  INVxp67_ASAP7_75t_R              giong (element macro 51 / lib 51)
+  NAND2xp33_ASAP7_75t_R            giong (element macro 60 / lib 60)
+  NAND2xp5_ASAP7_75t_R             giong (element macro 60 / lib 60)
+  NAND3xp33_ASAP7_75t_R            giong (element macro 70 / lib 70)
+  NOR2xp33_ASAP7_75t_R             giong (element macro 60 / lib 60)
+  NOR2xp67_ASAP7_75t_R             giong (element macro 78 / lib 78)
+  NOR3xp33_ASAP7_75t_R             giong (element macro 70 / lib 70)
+  TAPCELL_ASAP7_75t_R              giong (element macro 33 / lib 33)
+
+top   ../innovus/outputs/top_soc.gds: 20000 dbu/um, 303 cau truc
+== 2. Std cell trong top_soc.gds la ban nao
+  lib 234, macro 0, KHAC CA HAI 0, khong co trong lib 1
+  INVx1_ASAP7_75t_R_asap7sc7p5t_18_R_old khong co trong lib  (trung ten macro)
+
+== 3. Doi chieu voi LVS (reports/lvs_summary.rpt: 30 cell khong CORRECT duoc liet ke)
+  INCORRECT     ban=lib                  -            28 cell
+  NOT COMPARED  ban=lib                  trung-macro  2 cell
+
+KET LUAN: co trung ten nhung hinh hoc giong lib -> trung ten KHONG phai nguyen nhan LVS.

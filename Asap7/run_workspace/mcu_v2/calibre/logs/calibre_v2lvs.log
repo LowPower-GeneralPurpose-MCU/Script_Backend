@@ -34,52 +34,52 @@ V2LVS_CMD is: /usr/bin/bash /Mentor/Calibre/aok_cal_2025.2_38.18/bin/v2lvs -64 -
 //  Entries in /proc/meminfo:
 //
 //  MemTotal:       13556620 kB
-//  MemFree:          272480 kB
-//  MemAvailable:    7686544 kB
-//  Buffers:          433784 kB
-//  Cached:          7123328 kB
-//  SwapCached:       931832 kB
-//  Active:          5695880 kB
-//  Inactive:        6074004 kB
-//  Active(anon):    3581928 kB
-//  Inactive(anon):   674372 kB
-//  Active(file):    2113952 kB
-//  Inactive(file):  5399632 kB
+//  MemFree:         2234060 kB
+//  MemAvailable:   10384748 kB
+//  Buffers:          459512 kB
+//  Cached:          7832620 kB
+//  SwapCached:       990696 kB
+//  Active:          4120792 kB
+//  Inactive:        5671100 kB
+//  Active(anon):     878636 kB
+//  Inactive(anon):   664684 kB
+//  Active(file):    3242156 kB
+//  Inactive(file):  5006416 kB
 //  Unevictable:         172 kB
 //  Mlocked:             172 kB
 //  SwapTotal:      62499836 kB
-//  SwapFree:       60096808 kB
+//  SwapFree:       60098052 kB
 //  Zswap:                 0 kB
 //  Zswapped:              0 kB
-//  Dirty:              3804 kB
+//  Dirty:              9872 kB
 //  Writeback:             0 kB
-//  AnonPages:       4176240 kB
-//  Mapped:           674904 kB
-//  Shmem:             43556 kB
-//  KReclaimable:     232036 kB
-//  Slab:             535584 kB
-//  SReclaimable:     232036 kB
-//  SUnreclaim:       303548 kB
-//  KernelStack:       22896 kB
-//  PageTables:        89656 kB
+//  AnonPages:       1460476 kB
+//  Mapped:           644192 kB
+//  Shmem:             43700 kB
+//  KReclaimable:     233672 kB
+//  Slab:             536652 kB
+//  SReclaimable:     233672 kB
+//  SUnreclaim:       302980 kB
+//  KernelStack:       23036 kB
+//  PageTables:        83948 kB
 //  SecPageTables:      3744 kB
 //  NFS_Unstable:          0 kB
 //  Bounce:                0 kB
 //  WritebackTmp:          0 kB
 //  CommitLimit:    69278144 kB
-//  Committed_AS:   25244080 kB
+//  Committed_AS:   22245992 kB
 //  VmallocTotal:   34359738367 kB
-//  VmallocUsed:      158964 kB
+//  VmallocUsed:      159028 kB
 //  VmallocChunk:          0 kB
-//  Percpu:            20064 kB
+//  Percpu:            20016 kB
 //  HardwareCorrupted:     0 kB
 //  AnonHugePages:         0 kB
 //  ShmemHugePages:        0 kB
 //  ShmemPmdMapped:        0 kB
-//  FileHugePages:    468992 kB
+//  FileHugePages:    313344 kB
 //  FilePmdMapped:      2048 kB
 //  CmaTotal:              0 kB
-//  CmaFree:            4176 kB
+//  CmaFree:          594068 kB
 //  Unaccepted:            0 kB
 //  Balloon:               0 kB
 //  GPUActive:      30417628 kB
@@ -114,23 +114,23 @@ WARNING: Please increase descriptors limit for best performance (1024)
 //  Max file descriptors: 1024
 //  64 bit virtual addressing enabled
 //  Running aok_cal_2025.2_38.18/pkgs/icv/pvt/v2lvs -sn -s /home/user1/Desktop/asap7/asap7sc7p5t_28/CDL/LVS/asap7sc7p5t_28_R.cdl -s /home/user1/Desktop/asap7/asap7sc7p5t_28/CDL/LVS/asap7sc7p5t_28_L.cdl -s /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/calibre/run_lvs/top_soc.stub.cdl -o top_soc.v2lvs.net -v /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/outputs/top_soc_pnr_pg.v
-//  Process ID: 1664566
+//  Process ID: 2385772
 //
-//  Starting time: Mon Dec  7 23:00:38 2026
+//  Starting time: Tue Dec  8 01:32:41 2026
 //
 
 --- CALIBRE_* ENVIRONMENT VARIABLES:
 
-CALIBRE_ATOMIC_LVHEAP='0'
-CALIBRE_HOME='/Mentor/Calibre/aok_cal_2025.2_38.18'
-CALIBRE_READDB_LD_LIBRARY_PATH='/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/icv/julia/1.5/lib/julia:/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/icv/julia/1.5/lib:/Mentor/Calibre/aok_cal_2025.2_38.18/shared/pkgs/icv/tools/calibre_client/lib/64:/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/calibre_base/lib64:/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/icv_lib/lib64:/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/icv_qt5_comp/plugins:/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/icv_oa/22.41p004/lib/linux_rhel68_gcc44x_64/opt'
-CALIBRE_SKIP_DYNAMIC_LIBRARY_CHECK='1'
+CALIBRE_ATOMIC_LVHEAP=0
+CALIBRE_HOME=/Mentor/Calibre/aok_cal_2025.2_38.18
+CALIBRE_READDB_LD_LIBRARY_PATH=/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/icv/julia/1.5/lib/julia:/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/icv/julia/1.5/lib:/Mentor/Calibre/aok_cal_2025.2_38.18/shared/pkgs/icv/tools/calibre_client/lib/64:/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/calibre_base/lib64:/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/icv_lib/lib64:/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/icv_qt5_comp/plugins:/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/icv_oa/22.41p004/lib/linux_rhel68_gcc44x_64/opt
+CALIBRE_SKIP_DYNAMIC_LIBRARY_CHECK=1
 
 --- V2LVS_* ENVIRONMENT VARIABLES:
 
-V2LVS_OPTS=''
+V2LVS_OPTS=
 
---- Verilog-to-LVS - Mon Dec  7 23:00:38 2026
+--- Verilog-to-LVS - Tue Dec  8 01:32:41 2026
 
 //  Applying licensing policy...
 //  calibrelvs license acquired.
@@ -722,10 +722,10 @@ Warning: No module declaration for module FILLERxp5_ASAP7_75t_R first encountere
 Warning: No module declaration for module FILLER_ASAP7_75t_R first encountered in module top_soc
 Warning: No module declaration for module TAPCELL_ASAP7_75t_R first encountered in module top_soc
 Info: module top_soc contained 28 ports, 19391 nets, 2672266 instance calls with 5425089 pin connections
-Info: Design Conversion completed. CPU TIME = 6  REAL TIME = 3  LVHEAP = 0/0/0  MALLOC = 189/189/211  ELAPSED TIME = 6
+Info: Design Conversion completed. CPU TIME = 5  REAL TIME = 3  LVHEAP = 0/0/0  MALLOC = 189/189/211  ELAPSED TIME = 6
 
---- Verilog-to-LVS COMPLETED - Mon Dec  7 23:00:44 2026
---- TOTAL CPU TIME = 9  REAL TIME = 6  LVHEAP = 0/0/0  MALLOC = 189/189/211  ELAPSED TIME = 6
+--- Verilog-to-LVS COMPLETED - Tue Dec  8 01:32:47 2026
+--- TOTAL CPU TIME = 8  REAL TIME = 6  LVHEAP = 0/0/0  MALLOC = 189/189/211  ELAPSED TIME = 6
 --- LOG FILE = v2lvs.log
 
 INFO: v2lvs ket thuc sau 6 s
@@ -733,6 +733,6 @@ INFO: bo khoi source 2528358 instance FILLER_ASAP7_75t_R (layout khong co thiet 
 INFO: bo khoi source 86868 instance FILLERxp5_ASAP7_75t_R (layout khong co thiet bi)
 INFO: bo khoi source 35960 instance TAPCELL_ASAP7_75t_R (layout khong co thiet bi)
 INFO: port PG them vao .SUBCKT top_soc: VDD VSS
-INFO: ghi top_soc.v2lvs.lvs.net sau 13 s
+INFO: ghi top_soc.v2lvs.lvs.net sau 11 s
 INFO: v2lvs da ghi .INCLUDE: asap7sc7p5t_28_R.cdl asap7sc7p5t_28_L.cdl top_soc.stub.cdl
 INFO: ghi top_soc.source.net
