@@ -2670,23 +2670,88 @@ proc soc_sram_route_blk {} {
             }
         }
     }
-    if {[llength $used] > 0} {
-        puts "WARNING: chan SRAM chi-M3 co net ([lrange $used 0 4]) - KHONG chan M3"
-        return 0
-    }
     # Thu vao moi canh 4 x M3 min width (0.072 1x / 0.288 4x): route 2026-09-17
     # 23:55 blockage bang dung than SRAM -> 21 loi Metal Short M3 cao 0.056 (4x)
     # ngay mep duoi SRAM (dau day M3 qua via), NanoRoute khong go duoc.
     set d [soc_len 0.072]
+    # 2026-12-08 (OpenFinRAM): chan D/Q CHI tren M3, xep mot cot giua macro.  Ban
+    # cu gap chan chi-M3 co net thi bo han blockage -> run 2026-12-08 22:14
+    # NanoRoute luon day M3 qua khe OBS cua .abs.lef (39045 manh M3 nho) xuyen
+    # than SRAM ben canh: 3 loi EndOfLine M3 "Blockage of Cell" o KHOI 14,
+    # ecoRoute -fix_drc khong go.  Nay: van chan M3 ca than, chi chua mot cot
+    # quanh cac chan M3 (rong them SOC_SRAM_M3_PIN_PAD moi ben).
+    set cols [dict create]
+    if {[llength $used] > 0} {
+        foreach lef [list $::SRAM_LEF $::SRAM_TAG_LEF] master [list $::SRAM_MASTER $::SRAM_TAG_MASTER] {
+            dict set cols $master [soc_lef_m3_pin_xrange $lef]
+        }
+        puts "Chan SRAM chi-M3 co net ([lrange $used 0 1] ...) - chan M3 than SRAM, chua cot chan: $cols"
+    }
+    set pad [soc_len [expr {[info exists ::SOC_SRAM_M3_PIN_PAD] ? $::SOC_SRAM_M3_PIN_PAD : 0.144}]]
     set n 0
     foreach b [soc_sram_boxes] {
         lassign $b name group x0 y0 x1 y1
-        createRouteBlk -box [list [expr {$x0 + $d}] [expr {$y0 + $d}] \
-            [expr {$x1 - $d}] [expr {$y1 - $d}]] -layer M3 -name soc_sram_m3
+        set ptr [dbGet -p top.insts.name $name]
+        set master [dbGet $ptr.cell.name]
+        set ya [expr {$y0 + $d}]
+        set yb [expr {$y1 - $d}]
+        if {![dict exists $cols $master]} {
+            createRouteBlk -box [list [expr {$x0 + $d}] $ya [expr {$x1 - $d}] $yb] \
+                -layer M3 -name soc_sram_m3
+            incr n
+            continue
+        }
+        # Toa do LEF la cua macro R0; MY/R180 lat x quanh tam macro.
+        lassign [dict get $cols $master] lx0 lx1
+        set lx0 [soc_len $lx0]
+        set lx1 [soc_len $lx1]
+        if {[dbGet $ptr.orient] in {MY R180}} {
+            set w [expr {$x1 - $x0}]
+            lassign [list [expr {$w - $lx1}] [expr {$w - $lx0}]] lx0 lx1
+        }
+        set cx0 [expr {$x0 + $lx0 - $pad}]
+        set cx1 [expr {$x0 + $lx1 + $pad}]
+        if {$cx0 > $x0 + $d} {
+            createRouteBlk -box [list [expr {$x0 + $d}] $ya $cx0 $yb] -layer M3 -name soc_sram_m3
+        }
+        if {$cx1 < $x1 - $d} {
+            createRouteBlk -box [list $cx1 $ya [expr {$x1 - $d}] $yb] -layer M3 -name soc_sram_m3
+        }
         incr n
     }
     puts "Chan M3 tren $n SRAM"
     return $n
+}
+
+# Khoang x (micron LEF, macro R0) cua moi hinh M3 thuoc chan tin hieu (bo
+# vdd/vss) -> {xmin xmax}.  OpenFinRAM: 256x32 15.219..15.820, 128x20
+# 8.307..8.908 (D/Q/clk xep doc mot cot giua macro).
+proc soc_lef_m3_pin_xrange {lef} {
+    set fp [open $lef r]
+    set text [read $fp]
+    close $fp
+    set pin ""
+    set layer ""
+    set xs {}
+    foreach line [split $text \n] {
+        set w [regexp -inline -all {\S+} $line]
+        switch -- [lindex $w 0] {
+            PIN   { set pin [lindex $w 1] }
+            OBS   { set pin "" }
+            END   { if {[lindex $w 1] eq $pin} { set pin "" } }
+            LAYER { set layer [lindex $w 1] }
+            RECT  {
+                if {$pin ne "" && $layer eq "M3" && [string tolower $pin] ni {vdd vss}} {
+                    lappend xs [lindex $w 1] [lindex $w 3]
+                }
+            }
+        }
+    }
+    if {[llength $xs] == 0} {
+        error "soc_lef_m3_pin_xrange: $lef khong co chan tin hieu M3"
+    }
+    set xs [lsort -real $xs]
+    return [list [lindex $xs 0] [lindex $xs end]]
 }
 
 # Chan PG cua top (09_PnR tr.21): moi net MOT chan, hinh cua no la moi doan

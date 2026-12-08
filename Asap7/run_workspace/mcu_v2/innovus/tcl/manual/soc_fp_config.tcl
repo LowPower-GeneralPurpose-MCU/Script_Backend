@@ -195,6 +195,10 @@ array set SOC_PG_OFFSET [list M4 [soc_len 0.003] M5 0.0]
 # cap M5 mep cum bang 'sroute -connect blockPin' (soc_sram_pg_blockpin).
 # 1 = kieu cu (7 cap M5 tren than, via V4 xuong moi rail).
 set SOC_BODY_TAPS 0
+# 2026-12-08: KHOI 13 chan M3 tren than SRAM, chi chua cot chan D/Q (chan chi-M3
+# cua OpenFinRAM) rong them gia tri nay moi ben (um, 1x).  0.144 = 1 pitch M3.
+# Run 22:14 day M3 luon qua than SRAM cach cot chan 0.32 um -> 3 EndOfLine.
+set SOC_SRAM_M3_PIN_PAD 0.144
 set SOC_BODY_TAP_HALF  [soc_len 0.246]
 set SOC_BODY_TAP_TOP   [soc_len 0.108]   ;# dau tren cach mep tren SRAM
 set SOC_BODY_TAP_GUARD [soc_len 0.500]   ;# cach cot giua (OBS/chan M5) toi thieu
