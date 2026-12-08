@@ -666,3 +666,23 @@ Tiep theo: KHOI 16 (xuat file)
 12-04 02:25:00 Chan PG VDD trong top_soc.lef: 4 hinh (ring 4 doan)
 12-04 02:25:00 Chan PG VSS trong top_soc.lef: 4 hinh (ring 4 doan)
 12-04 02:25:00 >>> XONG: KHOI 16: xuat netlist, SDF, SPEF, DEF, SDC, GDS, LEF
+12-08 20:39:00 Std cell: 20728.2 um^2 (glue top-level 2529.8 um^2)
+12-08 20:39:00 ============================================================
+12-08 20:39:00 >>> KHOI 1: floorPlan
+12-08 20:39:00 ============================================================
+12-08 20:39:01 Cho danh cho SRAM RAM_LO   133.3 x 445.9   tai (2.5, 2.5)
+12-08 20:39:01 Cho danh cho SRAM RAM_HI   133.3 x 445.9   tai (440.6, 2.5)
+12-08 20:39:01 Cho danh cho SRAM CACHE    254.7 x 110.6   tai (140.8, 2.5)
+12-08 20:39:01 Cho danh cho SRAM TAG       35.2 x 93.3    tai (400.4, 2.5)
+12-08 20:39:01 >>> XONG: KHOI 1: floorPlan
+12-08 20:39:01 ============================================================
+12-08 20:39:01 >>> KHOI 2: core ring
+12-08 20:39:01 ============================================================
+12-08 20:39:01 Ring loi: le 2.484 | trong 0.200 | VSS 0.480 | trong 0.160 | VDD 0.480 | trong 1.164 -> loi
+12-08 20:39:02 Ring loi VDD: 2 doan M8, 2 doan M9
+12-08 20:39:02 Ring loi VSS: 2 doan M8, 2 doan M9
+12-08 20:39:02 >>> XONG: KHOI 2: core ring
+12-08 20:39:02 ============================================================
+12-08 20:39:02 >>> KHOI 3: dat mam 84 SRAM
+12-08 20:39:02 ============================================================
+12-08 20:39:02 >>> LOI: KHOI 3: dat mam 84 SRAM: Loi hien tai {2.484 2.484 573.912 448.524} khac loi luc luu {2.484 2.484 573.912 413.964} - xoa ./tcl/manual/soc_sram_place.tcl de xep mam lai
