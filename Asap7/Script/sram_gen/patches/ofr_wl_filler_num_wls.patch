@@ -1,0 +1,44 @@
+# [Script_Backend] hang FILLER top/bottom phu het num_wls cot WL (goc: num_data_bits/2).
+# dummy_corner_lr/tapcell_dummy roi vao WL[16],[17] (+2 ben phai), M3/M2 VSS cua chung
+# de len dau WL -> 4 WL dinh VSS (LVS 20261208_133133). Sua them side_width dem
+# dung so dummy_vertical thuc dat. Ap SAU ofr_no_ctrl_dummy_rows.patch.
+diff --git a/src/filler_generator.cpp b/src/filler_generator.cpp
+index 4663f7e..2d9e3a5 100644
+--- a/src/filler_generator.cpp
++++ b/src/filler_generator.cpp
+@@ -342,7 +342,7 @@ gdstk::Cell* create_filler_top(
+     // 2x FILLER_BLANK + 1x dummy_corner_v2_lr + test_num_bits*2 dummy_vertical + 1x dummy_corner_lr + 1x tapcell + 1x filler_blank_srambank
+     double side_width = 2 * filler_blank_bnd.width 
+                        + dummy_corner_bnd.width 
+-                       + config.test_num_bits * 2 * dummy_vertical_bnd.width
++                       + config.test_num_bits * dummy_vertical_bnd.width  // [Script_Backend] dat test_num_bits/2 cap = test_num_bits cell, khong phai *2
+                        + (lib.dummy_corner_lr ? dummy_corner_lr_bnd.width : 0.0)
+                        + tapcell_bnd.width
+                        + (lib.filler_blank_srambank ? filler_srambank_bnd.width : 0.0);
+@@ -729,7 +729,7 @@ gdstk::Cell* create_filler_bottom(
+     // 2x FILLER_BLANK + 1x dummy_corner_v2_lr + test_num_bits*2 dummy_vertical + 1x dummy_corner_lr + 1x tapcell + 1x filler_blank_srambank
+     double side_width = 2 * filler_blank_bnd.width 
+                        + dummy_corner_bnd.width 
+-                       + config.test_num_bits * 2 * dummy_vertical_bnd.width
++                       + config.test_num_bits * dummy_vertical_bnd.width  // [Script_Backend] dat test_num_bits/2 cap = test_num_bits cell, khong phai *2
+                        + (lib.dummy_corner_lr ? dummy_corner_lr_bnd.width : 0.0)
+                        + tapcell_bnd.width
+                        + (lib.filler_blank_srambank ? filler_srambank_bnd.width : 0.0);
+diff --git a/src/layout_generator.cpp b/src/layout_generator.cpp
+index cae4e7e..c9a04a2 100644
+--- a/src/layout_generator.cpp
++++ b/src/layout_generator.cpp
+@@ -1956,7 +1956,12 @@ bool LayoutGenerator::add_ctrl_decode_gate_fin_wrappers() {
+ }
+ 
+ bool LayoutGenerator::create_and_add_sram_filler_cells() {
+-    uint64_t test_num_bits = cli_options_.num_data_bits / 2;
++    // [Script_Backend] hang FILLER top/bottom phai phu het cac cot WL cua moi array
++    // (num_wls cot), neu khong dummy_corner_lr/tapcell_dummy roi vao giua array va
++    // M3/M2 VSS cua chung de len dau WL[16],[17] (+ 2 WL doi xung ben phai) ->
++    // 4 WL dinh VSS (LVS 20261208_133133: _bitrow127v x4, thieu 4 _nor2v).
++    // Goc: num_data_bits / 2 (=16 voi 32 bit, chi dung khi num_wls = 16).
++    uint64_t test_num_bits = cli_options_.num_wls;
+ 
+     LOGI << "========================================================================";
+     LOGI << "Creating SRAM Filler Cells (Top and Bottom)";
