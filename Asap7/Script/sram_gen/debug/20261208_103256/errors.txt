@@ -1,0 +1,26 @@
+== /home/user1/Desktop/OpenFinRAM/build/tmp/innovus_20261204_232737/innovus.log
+      2 ERROR     IMPTR-2101           1  Layer %s: Pitch=%dx%d is still less than...
+      2 **ERROR: (IMPTR-2101):	Layer M10: Pitch=720x9 is still less than min width=2000 + min spacing=40.
+== /home/user1/Desktop/OpenFinRAM/build/tmp/innovus_20261204_232737/innovus.log1
+      2 ERROR     IMPTR-2101           1  Layer %s: Pitch=%dx%d is still less than...
+      2 **ERROR: (IMPTR-2101):	Layer M10: Pitch=720x9 is still less than min width=2000 + min spacing=40.
+== /home/user1/Desktop/OpenFinRAM/build/tmp/innovus_20261204_232737/innovus.logv1
+      1 [12/04 23:30:11     65s] ERROR     IMPTR-2101           2  Layer %s: Pitch=%dx%d is still less than...
+      1 [12/04 23:29:25     40s] ERROR     IMPTR-2101           1  Layer %s: Pitch=%dx%d is still less than...
+      1 [12/04 23:29:24     39s] **ERROR: (IMPTR-2101):	Layer M10: Pitch=720x9 is still less than min width=2000 + min spacing=40.
+      1 [12/04 23:29:20     35s] ERROR     IMPTR-2101           1  Layer %s: Pitch=%dx%d is still less than...
+      1 [12/04 23:29:16     30s] **ERROR: (IMPTR-2101):	Layer M10: Pitch=720x9 is still less than min width=2000 + min spacing=40.
+== /home/user1/Desktop/OpenFinRAM/build/tmp/syn_20261208_103256/genus_shim.log
+== /home/user1/Desktop/OpenFinRAM/build/tmp/syn_20261208_103256/syn_auto.log
+== /home/user1/Desktop/OpenFinRAM/build/run_128x32.log
+      1 2026-12-08 10:36:57.104 ERROR [702054] [SynthesisManager::run_synthesis@233] Synthesis failed at Design Compiler execution step
+      1 2026-12-08 10:36:57.104 ERROR [702054] [SynthesisManager::run_design_compiler@168]     Check log file: /home/user1/Desktop/OpenFinRAM/build/tmp/syn_20261208_103256/syn_auto.log
+      1 2026-12-08 10:36:57.104 ERROR [702054] [SynthesisManager::run_design_compiler@167]   ✗ Design Compiler failed with exit code: 256
+      1 2026-12-08 10:36:57.104 ERROR [702054] [SpiceIntegrator::integrate_sram@622]   ✗ Error: Control netlist not found: /home/user1/Desktop/OpenFinRAM/build/tmp/innovus_20261208_103256/netlist_for_lvs.sp (also checked /home/user1/Desktop/OpenFinRAM/build/tmp/openroad_20261208_103256/netlist_for_lvs.sp)
+      1 2026-12-08 10:36:57.104 ERROR [702054] [OpenFinRAM::InnovusTclGenerator::parse_qor_report@132] Cannot open QoR report file: /home/user1/Desktop/OpenFinRAM/build/tmp/syn_20261208_103256/qor_report.txt
+      1 2026-12-08 10:36:57.104 ERROR [702054] [InnovusManager::run_innovus_flow@26] Failed to parse QoR report, cannot proceed with Innovus flow.
+== /home/user1/Desktop/OpenFinRAM/build/run_256x32.log
+      1 2026-12-03 19:27:05.791 ERROR [2193711] [SpiceIntegrator::integrate_sram@622]   ✗ Error: Control netlist not found: /home/user1/Desktop/OpenFinRAM/build/tmp/innovus_20261203_192358/netlist_for_lvs.sp (also checked /home/user1/Desktop/OpenFinRAM/build/tmp/openroad_20261203_192358/netlist_for_lvs.sp)
+      1 2026-12-03 19:27:05.790 ERROR [2193711] [OpenFinRAM::InnovusTclGenerator::run_v2lvs@925] v2lvs execution failed with exit code: 512
+      1 2026-12-03 19:27:05.790 ERROR [2193711] [InnovusManager::run_innovus_flow@84] v2lvs failed.
+== /home/user1/Desktop/OpenFinRAM/build/run_64x20.log
