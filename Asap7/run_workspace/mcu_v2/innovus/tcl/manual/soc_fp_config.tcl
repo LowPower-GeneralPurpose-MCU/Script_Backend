@@ -157,7 +157,11 @@ set SOC_TOP_MESH_OFFSET [soc_len 1.080]
 #     tren than).  CHUA chay: chong via tu dong tung hong 0/124 cho VDD
 #     (M7->M4, 2026-10-13) - xem dong "chong via M8->M5" cua KHOI 6.
 #     Mac dinh 1: che do 2 phu thuoc chuoi chong via 3 lop, CHUA kiem chung.
-set SOC_MESH_OVER_SRAM 1
+# 2026-12-08: doi sang 0 theo yeu cau (dung kieu slide PowerPlanning: luoi rieng
+# tung cum SRAM, stripe loi M6..M9 dung o mep cum, khong de len than SRAM; che
+# do 2 van de M8/M9 len SRAM).  Rui ro: dong ca cum di qua cap M4/M5 0.024 o
+# mep cum (ly do Voltus 2026-10-13 hong) -> PHAI chay Voltus sau run nay.
+set SOC_MESH_OVER_SRAM 0
 
 # Luoi nguon rieng cho tung cum SRAM (thay addRing -around shared_cluster, xem
 # soc_island_pg): 1 cap VSS/VDD o moi mep cum va moi khe 4 row giua SRAM.
