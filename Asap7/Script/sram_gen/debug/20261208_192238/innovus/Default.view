@@ -1,0 +1,13 @@
+# Version:1.0 MMMC View Definition File
+# Do Not Remove Above Line
+create_rc_corner -name typical_rc -T {25} -preRoute_res {1.0} -preRoute_cap {1.0} -preRoute_clkres {0.0} -preRoute_clkcap {0.0} -postRoute_res {1.0} -postRoute_cap {1.0} -postRoute_xcap {1.0} -postRoute_clkres {0.0} -postRoute_clkcap {0.0} -qx_tech_file {/home/user1/Desktop/OpenFinRAM/build/tech/qrc/qrcTechFile_typ03_unscaledV02}
+create_op_cond -name typical_opc -library_file {/home/user1/Desktop/OpenFinRAM/build/tech/lib/asap7sc7p5t_AO_RVT_TT.lib} -P {1} -V {0.7} -T {25}
+create_op_cond -name typical_opc -library_file {/home/user1/Desktop/OpenFinRAM/build/tech/lib/asap7sc7p5t_INVBUF_RVT_TT.lib} -P {1} -V {0.7} -T {25}
+create_op_cond -name typical_opc -library_file {/home/user1/Desktop/OpenFinRAM/build/tech/lib/asap7sc7p5t_OA_RVT_TT.lib} -P {1} -V {0.7} -T {25}
+create_op_cond -name typical_opc -library_file {/home/user1/Desktop/OpenFinRAM/build/tech/lib/asap7sc7p5t_SEQ_RVT_TT.lib} -P {1} -V {0.7} -T {25}
+create_op_cond -name typical_opc -library_file {/home/user1/Desktop/OpenFinRAM/build/tech/lib/asap7sc7p5t_SIMPLE_RVT_TT.lib} -P {1} -V {0.7} -T {25}
+create_library_set -name AllLib -timing {/home/user1/Desktop/OpenFinRAM/build/tech/lib/asap7sc7p5t_AO_RVT_TT.lib /home/user1/Desktop/OpenFinRAM/build/tech/lib/asap7sc7p5t_INVBUF_RVT_TT.lib /home/user1/Desktop/OpenFinRAM/build/tech/lib/asap7sc7p5t_OA_RVT_TT.lib /home/user1/Desktop/OpenFinRAM/build/tech/lib/asap7sc7p5t_SEQ_RVT_TT.lib /home/user1/Desktop/OpenFinRAM/build/tech/lib/asap7sc7p5t_SIMPLE_RVT_TT.lib}
+create_constraint_mode -name delay1ns2 -sdc_files {/home/user1/Desktop/OpenFinRAM/build/tmp/syn_20261208_192238/timing.sdc}
+create_delay_corner -name typical_dc -rc_corner {typical_rc} -early_library_set {AllLib} -late_library_set {AllLib}
+create_analysis_view -name typical_view -constraint_mode {delay1ns2} -delay_corner {typical_dc}
+set_analysis_view -setup {typical_view} -hold {typical_view}

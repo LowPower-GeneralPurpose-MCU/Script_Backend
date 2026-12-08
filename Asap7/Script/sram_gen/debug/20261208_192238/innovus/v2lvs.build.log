@@ -1,0 +1,165 @@
+v2lvs-shim: bash /Mentor/Calibre/aok_cal_2025.2_38.18/bin/v2lvs -v netlist_for_lvs.v -o netlist_for_lvs.sp -s /home/user1/Desktop/OpenFinRAM/build/tech/cdl/asap7sc7p5t_28_R.cdl
+//  v2lvs v2025.2_38.18    Mon Jun 2 16:41:30 PDT 2025
+//
+//  Copyright (c) 1992, 1993 Regents of the University of California
+//         All rights reserved.
+//
+//                   Copyright Siemens 1996-2025
+//                       All Rights Reserved.
+//   THIS WORK CONTAINS TRADE SECRET AND PROPRIETARY INFORMATION
+//      WHICH IS THE PROPERTY OF MENTOR GRAPHICS CORPORATION
+//        OR ITS LICENSORS AND IS SUBJECT TO LICENSE TERMS.
+//
+//  The registered trademark Linux is used pursuant to a sublicense from LMI, the
+//  exclusive licensee of Linus Torvalds, owner of the mark on a world-wide basis.
+//
+//  Mentor Graphics software executing under x86-64 Linux
+//
+//  Running on Linux user1-EliteMini (127.0.1.1) 7.0.0-44-generic #44-Ubuntu SMP PREEMPT_DYNAMIC Fri Nov  6 02:38:04 UTC 2026 x86_64 glibc 2.43/NPTL 2.43
+//  OS: Ubuntu 26.04.1 LTS[7.0.0-44-generic]
+//
+//  Entries in /proc/meminfo:
+//
+//  MemTotal:       13556620 kB
+//  MemFree:         9794476 kB
+//  MemAvailable:   10829148 kB
+//  Buffers:           27320 kB
+//  Cached:          1148968 kB
+//  SwapCached:       883192 kB
+//  Active:          1644116 kB
+//  Inactive:         559952 kB
+//  Active(anon):     793728 kB
+//  Inactive(anon):   235128 kB
+//  Active(file):     850388 kB
+//  Inactive(file):   324824 kB
+//  Unevictable:         172 kB
+//  Mlocked:             172 kB
+//  SwapTotal:      62499836 kB
+//  SwapFree:       57775952 kB
+//  Zswap:                 0 kB
+//  Zswapped:              0 kB
+//  Dirty:              5644 kB
+//  Writeback:             0 kB
+//  AnonPages:        539988 kB
+//  Mapped:           217804 kB
+//  Shmem:               996 kB
+//  KReclaimable:     191016 kB
+//  Slab:             497320 kB
+//  SReclaimable:     191016 kB
+//  SUnreclaim:       306304 kB
+//  KernelStack:       23728 kB
+//  PageTables:        96200 kB
+//  SecPageTables:      3744 kB
+//  NFS_Unstable:          0 kB
+//  Bounce:                0 kB
+//  WritebackTmp:          0 kB
+//  CommitLimit:    69278144 kB
+//  Committed_AS:   27527532 kB
+//  VmallocTotal:   34359738367 kB
+//  VmallocUsed:      159864 kB
+//  VmallocChunk:          0 kB
+//  Percpu:            19440 kB
+//  HardwareCorrupted:     0 kB
+//  AnonHugePages:         0 kB
+//  ShmemHugePages:        0 kB
+//  ShmemPmdMapped:        0 kB
+//  FileHugePages:     69632 kB
+//  FilePmdMapped:      2048 kB
+//  CmaTotal:              0 kB
+//  CmaFree:         2291580 kB
+//  Unaccepted:            0 kB
+//  Balloon:               0 kB
+//  GPUActive:      30494660 kB
+//  GPUReclaim:            0 kB
+//  HugePages_Total:       0
+//  HugePages_Free:        0
+//  HugePages_Rsvd:        0
+//  HugePages_Surp:        0
+//  Hugepagesize:       2048 kB
+//  Hugetlb:               0 kB
+//  DirectMap4k:    10677764 kB
+//  DirectMap2M:     2729984 kB
+//  DirectMap1G:     2097152 kB
+//
+//  User limits:
+//
+//  Data size: unlimited
+//  RSS: unlimited
+//  Stack size: 8192 kB
+//  Max user processes: 42600
+//  VM: unlimited
+//  Current active profile: Unknown
+//  net.netfilter.nf_conntrack_max: 262144
+//  vm.max_map_count: 1048576
+//  vm.overcommit_memory: 0
+//  kernel.pid_max: 4194304
+//
+WARNING: Please increase descriptors limit for best performance (1024)
+//
+//  Processor AMD Ryzen 5 7545U [251200] (4th generation)
+//  CPU Info: Cores = 6, SMT enabled with 6 additional virtual processors, affinity = (12/12/12)
+//  Max file descriptors: 1024
+//  64 bit virtual addressing enabled
+//  Running aok_cal_2025.2_38.18/pkgs/icv/pvt/v2lvs -v netlist_for_lvs.v -o netlist_for_lvs.sp -s /home/user1/Desktop/OpenFinRAM/build/tech/cdl/asap7sc7p5t_28_R.cdl
+//  Process ID: 3199926
+//
+//  Starting time: Tue Dec  8 19:25:17 2026
+//
+
+--- CALIBRE_* ENVIRONMENT VARIABLES:
+
+CALIBRE_ATOMIC_LVHEAP=0
+CALIBRE_HOME=/Mentor/Calibre/aok_cal_2025.2_38.18
+CALIBRE_READDB_LD_LIBRARY_PATH=/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/icv/julia/1.5/lib/julia:/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/icv/julia/1.5/lib:/Mentor/Calibre/aok_cal_2025.2_38.18/shared/pkgs/icv/tools/calibre_client/lib/64:/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/calibre_base/lib64:/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/icv_lib/lib64:/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/icv_qt5_comp/plugins:/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/icv_oa/22.41p004/lib/linux_rhel68_gcc44x_64/opt
+CALIBRE_SKIP_DYNAMIC_LIBRARY_CHECK=1
+
+--- V2LVS_* ENVIRONMENT VARIABLES:
+
+
+--- Verilog-to-LVS - Tue Dec  8 19:25:17 2026
+
+//  Applying licensing policy...
+//  calibrelvs license acquired.
+
+//  Licensed Products
+//  -----------------
+//  Other products:
+//  - v2lvs
+
+
+Info: Creating Verilog Library Database ...
+Info: Verilog Library Database Creation completed. CPU TIME = 0  REAL TIME = 0  LVHEAP = 0/0/0  MALLOC = 15/15/15  ELAPSED TIME = 0
+
+Info: Creating Design Database of Module Interfaces ...
+Info: Design Database of Module Interfaces Creation completed. CPU TIME = 0  REAL TIME = 0  LVHEAP = 0/0/0  MALLOC = 15/15/15  ELAPSED TIME = 0
+
+Info: Creating Design Database of Module Instantiations ...
+Info: Design Database of Module Instantiations Creation completed. CPU TIME = 0  REAL TIME = 0  LVHEAP = 0/0/0  MALLOC = 16/16/16  ELAPSED TIME = 0
+Info: 1 modules parsed, containing 1520 module instantiations and 0 gate instance calls 
+
+Info: Converting Design ...
+Warning: No module declaration for module HB1xp67_ASAP7_75t_R first encountered in module ctrl_decode
+Warning: No module declaration for module BUFx2_ASAP7_75t_R first encountered in module ctrl_decode
+Warning: No module declaration for module INVx1_ASAP7_75t_R first encountered in module ctrl_decode
+Warning: No module declaration for module INVxp33_ASAP7_75t_R first encountered in module ctrl_decode
+Warning: No module declaration for module DFFHQNx1_ASAP7_75t_R first encountered in module ctrl_decode
+Warning: No module declaration for module AO22x1_ASAP7_75t_R first encountered in module ctrl_decode
+Warning: No module declaration for module INVxp67_ASAP7_75t_R first encountered in module ctrl_decode
+Warning: No module declaration for module O2A1O1Ixp33_ASAP7_75t_R first encountered in module ctrl_decode
+Warning: No module declaration for module AND2x2_ASAP7_75t_R first encountered in module ctrl_decode
+Warning: No module declaration for module NAND2xp33_ASAP7_75t_R first encountered in module ctrl_decode
+Warning: No module declaration for module NOR2xp33_ASAP7_75t_R first encountered in module ctrl_decode
+Warning: No module declaration for module OR2x2_ASAP7_75t_R first encountered in module ctrl_decode
+Warning: No module declaration for module NOR3xp33_ASAP7_75t_R first encountered in module ctrl_decode
+Warning: No module declaration for module AND3x1_ASAP7_75t_R first encountered in module ctrl_decode
+Warning: No module declaration for module AOI21xp33_ASAP7_75t_R first encountered in module ctrl_decode
+Warning: No module declaration for module AOI22xp33_ASAP7_75t_R first encountered in module ctrl_decode
+Warning: No module declaration for module DECAPx4_ASAP7_75t_R first encountered in module ctrl_decode
+Warning: No module declaration for module DECAPx6_ASAP7_75t_R first encountered in module ctrl_decode
+Warning: No module declaration for module DECAPx10_ASAP7_75t_R first encountered in module ctrl_decode
+Info: Design Conversion completed. CPU TIME = 0  REAL TIME = 0  LVHEAP = 0/0/0  MALLOC = 16/16/16  ELAPSED TIME = 0
+
+--- Verilog-to-LVS COMPLETED - Tue Dec  8 19:25:17 2026
+--- TOTAL CPU TIME = 0  REAL TIME = 1  LVHEAP = 0/0/0  MALLOC = 16/16/16  ELAPSED TIME = 0
+--- LOG FILE = v2lvs.log
+

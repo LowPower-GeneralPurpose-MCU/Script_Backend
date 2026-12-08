@@ -1,0 +1,887 @@
+2026-12-08 19:22:38.695 INFO  [3183234] [main@52] Starting OpenFinRAM application
+2026-12-08 19:22:38.696 DEBUG [3183234] [parseMainCliOptions@162] Configuration: num_wls=64, num_data_bits=20, num_banks=1, single_port=1, skip_characterization=1, output_sp_name=sram.sp, output_gds_name=sram.gds, spice_only=0, use_yosys=0, use_openroad=0, openroad_path=openroad, platform_path=openroad/platform/asap7
+2026-12-08 19:22:38.696 INFO  [3183234] [main@58] === Generating SPICE Netlist ===
+2026-12-08 19:22:38.696 DEBUG [3183234] [OpenFinRAM::SpiceGenerator::generate_spice_content@439] Generating single-port SRAM SPICE netlist...
+2026-12-08 19:22:38.697 INFO  [3183234] [OpenFinRAM::SpiceGenerator::generate@520] ✓ Generated SPICE netlist: /home/user1/Desktop/OpenFinRAM/build/tmp/sram_colgrp_20261208_192238.sp
+2026-12-08 19:22:38.697 INFO  [3183234] [OpenFinRAM::SpiceGenerator::generate@521]   Number of wordlines: 64
+2026-12-08 19:22:38.697 INFO  [3183234] [OpenFinRAM::SpiceGenerator::generate@522]   Number of data bits: 10
+2026-12-08 19:22:38.697 INFO  [3183234] [OpenFinRAM::SpiceGenerator::generate@523]   Number of banks: 1
+2026-12-08 19:22:38.697 INFO  [3183234] [main@61] SPICE netlist generation completed successfully.
+2026-12-08 19:22:38.697 DEBUG [3183234] [SynthesisManager::SynthesisManager@36] Creating synthesis directory: /home/user1/Desktop/OpenFinRAM/build/tmp/syn_20261208_192238
+2026-12-08 19:22:38.697 DEBUG [3183234] [SynthesisManager::run_synthesis@218] ######################################################################
+2026-12-08 19:22:38.697 DEBUG [3183234] [SynthesisManager::run_synthesis@219] # Parameterized Design Synthesis Flow
+2026-12-08 19:22:38.697 DEBUG [3183234] [SynthesisManager::run_synthesis@220] ######################################################################
+2026-12-08 19:22:38.697 DEBUG [3183234] [SynthesisManager::predict_capacitance@255] ======================================================================
+2026-12-08 19:22:38.697 DEBUG [3183234] [SynthesisManager::predict_capacitance@256] Predicting Capacitance using Statistical Model
+2026-12-08 19:22:38.697 DEBUG [3183234] [SynthesisManager::predict_capacitance@257] ======================================================================
+2026-12-08 19:22:38.697 DEBUG [3183234] [SynthesisManager::predict_capacitance@259]   Configuration: num_wls * 2=128, num_data_bits=20
+2026-12-08 19:22:38.697 DEBUG [3183234] [SynthesisManager::predict_capacitance@281] 
+  Predicted Capacitances:
+2026-12-08 19:22:38.697 DEBUG [3183234] [SynthesisManager::predict_capacitance@291]     blprechtn           : 0.000813 pF
+2026-12-08 19:22:38.697 DEBUG [3183234] [SynthesisManager::predict_capacitance@291]     blprechbn           : 0.000813 pF
+2026-12-08 19:22:38.697 DEBUG [3183234] [SynthesisManager::predict_capacitance@291]     sae                 : 0.000685 pF
+2026-12-08 19:22:38.697 DEBUG [3183234] [SynthesisManager::predict_capacitance@291]     saprechn            : 0.000685 pF
+2026-12-08 19:22:38.697 DEBUG [3183234] [SynthesisManager::predict_capacitance@291]     oeb_out             : 0.000685 pF
+2026-12-08 19:22:38.697 DEBUG [3183234] [SynthesisManager::predict_capacitance@291]     oe_out              : 0.000685 pF
+2026-12-08 19:22:38.697 DEBUG [3183234] [SynthesisManager::predict_capacitance@291]     wlt                 : 0.000724 pF
+2026-12-08 19:22:38.697 DEBUG [3183234] [SynthesisManager::predict_capacitance@291]     wlb                 : 0.000724 pF
+2026-12-08 19:22:38.697 DEBUG [3183234] [SynthesisManager::predict_capacitance@291]     wrena               : 0.000666 pF
+2026-12-08 19:22:38.697 DEBUG [3183234] [SynthesisManager::predict_capacitance@291]     wrenan              : 0.000666 pF
+2026-12-08 19:22:38.697 DEBUG [3183234] [SynthesisManager::predict_capacitance@291]     yselt               : 0.000400 pF
+2026-12-08 19:22:38.697 DEBUG [3183234] [SynthesisManager::predict_capacitance@291]     yseltn              : 0.000400 pF
+2026-12-08 19:22:38.697 DEBUG [3183234] [SynthesisManager::predict_capacitance@291]     yselb               : 0.000400 pF
+2026-12-08 19:22:38.697 DEBUG [3183234] [SynthesisManager::predict_capacitance@291]     yselbn              : 0.000400 pF
+2026-12-08 19:22:38.697 DEBUG [3183234] [SynthesisManager::generate_synthesis_script@117] ======================================================================
+2026-12-08 19:22:38.697 DEBUG [3183234] [SynthesisManager::generate_synthesis_script@118] Generating Synthesis Script
+2026-12-08 19:22:38.697 DEBUG [3183234] [SynthesisManager::generate_synthesis_script@119] ======================================================================
+2026-12-08 19:22:38.697 DEBUG [3183234] [SynthesisManager::run_design_compiler@145] 
+======================================================================
+2026-12-08 19:22:38.697 DEBUG [3183234] [SynthesisManager::run_design_compiler@146] Running Design Compiler
+2026-12-08 19:22:38.697 DEBUG [3183234] [SynthesisManager::run_design_compiler@147] ======================================================================
+2026-12-08 19:22:38.697 DEBUG [3183234] [SynthesisManager::run_design_compiler@162]   ▶ Running: tcsh -c 'cd /home/user1/Desktop/OpenFinRAM/build/tmp/syn_20261208_192238 && dc_shell -f syn_auto.tcl -output_log_file syn_auto.log' > /dev/null 2>&1
+2026-12-08 19:23:05.252 DEBUG [3183234] [SynthesisManager::run_design_compiler@172]   ✓ Design Compiler completed successfully
+2026-12-08 19:23:05.252 DEBUG [3183234] [SynthesisManager::verify_synthesis_output@177] 
+======================================================================
+2026-12-08 19:23:05.252 DEBUG [3183234] [SynthesisManager::verify_synthesis_output@178] Verifying Synthesis Output
+2026-12-08 19:23:05.252 DEBUG [3183234] [SynthesisManager::verify_synthesis_output@179] ======================================================================
+2026-12-08 19:23:05.252 DEBUG [3183234] [SynthesisManager::verify_synthesis_output@207]   ✓ Netlist generated successfully
+2026-12-08 19:23:05.252 DEBUG [3183234] [SynthesisManager::verify_synthesis_output@208]   → /home/user1/Desktop/OpenFinRAM/build/tmp/syn_20261208_192238/netlist.v
+2026-12-08 19:23:05.252 DEBUG [3183234] [SynthesisManager::verify_synthesis_output@209]   File size: 40542 bytes
+2026-12-08 19:23:05.252 DEBUG [3183234] [SynthesisManager::fix_assign_statements@308] 
+======================================================================
+2026-12-08 19:23:05.252 DEBUG [3183234] [SynthesisManager::fix_assign_statements@309] Checking and Fixing Assign Statements
+2026-12-08 19:23:05.252 DEBUG [3183234] [SynthesisManager::fix_assign_statements@310] ======================================================================
+2026-12-08 19:23:05.252 DEBUG [3183234] [SynthesisManager::fix_assign_statements@352]   ✓ No assign statements found - netlist is clean
+2026-12-08 19:23:05.252 DEBUG [3183234] [SynthesisManager::run_synthesis@247] ======================================================================
+2026-12-08 19:23:05.252 DEBUG [3183234] [SynthesisManager::run_synthesis@248] ✓ Synthesis Complete
+2026-12-08 19:23:05.252 DEBUG [3183234] [SynthesisManager::run_synthesis@249] ======================================================================
+2026-12-08 19:23:05.252 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::parse_qor_report@157] Parsed QoR report successfully:
+2026-12-08 19:23:05.252 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::parse_qor_report@158]   Cell Area: 364 um^2
+2026-12-08 19:23:05.252 DEBUG [3183234] [InnovusManager::run_innovus_flow@32] Creating Innovus output directory: /home/user1/Desktop/OpenFinRAM/build/tmp/innovus_20261208_192238
+2026-12-08 19:23:05.252 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::calculate_floorplan_height@200] Initial utilization 99.3858% exceeds maximum 90%, increasing height...
+2026-12-08 19:23:05.252 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::calculate_floorplan_height@214] Calculated floorplan height:
+2026-12-08 19:23:05.252 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::calculate_floorplan_height@215]   Cell Area: 364 um^2
+2026-12-08 19:23:05.252 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::calculate_floorplan_height@216]   Width: 16.956 um
+2026-12-08 19:23:05.252 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::calculate_floorplan_height@217]   Min Height: 21.4673 um
+2026-12-08 19:23:05.252 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::calculate_floorplan_height@218]   Aligned Height: 24.3 um (90 rows)
+2026-12-08 19:23:05.252 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::calculate_floorplan_height@220]   Utilization: 88.3429 %
+2026-12-08 19:23:05.253 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::generate_run_tcl@296] Output directory ready: /home/user1/Desktop/OpenFinRAM/build/tmp/innovus_20261208_192238
+2026-12-08 19:23:05.253 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::generate_run_tcl@537] Generated 64 WLT pins, 64 WLB pins, 4 ysel pins per group
+2026-12-08 19:23:05.253 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::generate_run_tcl@744] Generated run.tcl: /home/user1/Desktop/OpenFinRAM/build/tmp/innovus_20261208_192238/run.tcl
+2026-12-08 19:23:05.253 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::generate_run_tcl@745]   Design: ctrl_decode
+2026-12-08 19:23:05.253 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::generate_run_tcl@746]   Floorplan: 16.956 x 24.3 um
+2026-12-08 19:23:05.253 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::generate_run_tcl@747]   Site: asap7sc7p5t (height: 0.27 um)
+2026-12-08 19:23:05.253 INFO  [3183234] [InnovusManager::run_innovus_flow@62] run.tcl generated successfully at: /home/user1/Desktop/OpenFinRAM/build/tmp/innovus_20261208_192238/run.tcl
+2026-12-08 19:23:05.253 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::run_innovus@865] Running Innovus...
+2026-12-08 19:23:05.253 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::run_innovus@866]   TCL file: /home/user1/Desktop/OpenFinRAM/build/tmp/innovus_20261208_192238/run.tcl
+2026-12-08 19:23:05.253 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::run_innovus@867]   Work directory: /home/user1/Desktop/OpenFinRAM/build/tmp/innovus_20261208_192238
+2026-12-08 19:23:05.253 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::run_innovus@868]   Log file: /home/user1/Desktop/OpenFinRAM/build/tmp/innovus_20261208_192238/innovus.log
+2026-12-08 19:23:05.253 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::run_innovus@876] Executing command: tcsh -c 'cd /home/user1/Desktop/OpenFinRAM/build/tmp/innovus_20261208_192238 && innovus -no_gui -files run.tcl' > /home/user1/Desktop/OpenFinRAM/build/tmp/innovus_20261208_192238/innovus.log 2>&1
+2026-12-08 19:25:16.883 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::run_innovus@887] Innovus execution completed successfully
+2026-12-08 19:25:16.884 INFO  [3183234] [InnovusManager::run_innovus_flow@71] Innovus flow completed successfully.
+2026-12-08 19:25:16.885 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::run_v2lvs@906] Running v2lvs...
+2026-12-08 19:25:16.885 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::run_v2lvs@907]   Work directory: /home/user1/Desktop/OpenFinRAM/build/tmp/innovus_20261208_192238
+2026-12-08 19:25:16.885 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::run_v2lvs@908]   Input Verilog: netlist_for_lvs.v
+2026-12-08 19:25:16.886 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::run_v2lvs@909]   Output SPICE: netlist_for_lvs.sp
+2026-12-08 19:25:16.886 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::run_v2lvs@910]   CDL file: /home/user1/Desktop/OpenFinRAM/build/tech/cdl/asap7sc7p5t_28_R.cdl
+2026-12-08 19:25:16.886 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::run_v2lvs@919] Executing command: tcsh -c 'cd /home/user1/Desktop/OpenFinRAM/build/tmp/innovus_20261208_192238 && v2lvs -v netlist_for_lvs.v -o netlist_for_lvs.sp -s /home/user1/Desktop/OpenFinRAM/build/tech/cdl/asap7sc7p5t_28_R.cdl' > v2lvs.log 2>&1
+2026-12-08 19:25:17.787 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::run_v2lvs@929] v2lvs execution completed successfully
+2026-12-08 19:25:17.787 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::run_v2lvs@930]   Generated: /home/user1/Desktop/OpenFinRAM/build/tmp/innovus_20261208_192238/netlist_for_lvs.sp
+2026-12-08 19:25:17.787 INFO  [3183234] [InnovusManager::run_innovus_flow@82] v2lvs completed successfully.
+2026-12-08 19:25:17.787 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::post_process_netlist@1216] ========================================
+2026-12-08 19:25:17.787 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::post_process_netlist@1217] Post-processing SPICE Netlist
+2026-12-08 19:25:17.787 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::post_process_netlist@1218] ========================================
+2026-12-08 19:25:17.787 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::post_process_netlist@1229] Step 1: Reading netlist...
+2026-12-08 19:25:17.789 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::read_file@958] Read 1794 lines from /home/user1/Desktop/OpenFinRAM/build/tmp/innovus_20261208_192238/netlist_for_lvs.sp
+2026-12-08 19:25:17.789 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::post_process_netlist@1237] Step 2: Merging continuation lines...
+2026-12-08 19:25:17.790 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::merge_continuation_lines@998] After merging continuation lines: 1527 lines
+2026-12-08 19:25:17.790 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::post_process_netlist@1245] Step 4: Parsing CDL definitions...
+2026-12-08 19:25:17.790 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::parse_cdl_file@1038] Parsing CDL file: /home/user1/Desktop/OpenFinRAM/build/tech/cdl/asap7sc7p5t_28_R.cdl
+2026-12-08 19:25:17.792 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::read_file@958] Read 3419 lines from /home/user1/Desktop/OpenFinRAM/build/tech/cdl/asap7sc7p5t_28_R.cdl
+2026-12-08 19:25:17.794 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::parse_cdl_file@1066] Parsed 208 subcircuits from CDL
+2026-12-08 19:25:17.794 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::post_process_netlist@1249] Step 5: Parsing subcircuits from netlist...
+2026-12-08 19:25:17.795 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::parse_subckt_from_lines@1096] Parsed 1 additional subcircuits from netlist
+2026-12-08 19:25:17.795 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::parse_subckt_from_lines@1097] Total 209 subcircuits available
+2026-12-08 19:25:17.795 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::post_process_netlist@1253] Step 6: Expanding $PINS format...
+2026-12-08 19:25:17.805 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::expand_pins@1170] Expanded 1520 instances with $PINS
+2026-12-08 19:25:17.805 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::post_process_netlist@1257] Step 7: Processing .CONNECT directives...
+2026-12-08 19:25:17.806 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::post_process_netlist@1261] Step 8: Writing processed netlist...
+2026-12-08 19:25:17.806 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::write_file@976] Wrote 1527 lines to /home/user1/Desktop/OpenFinRAM/build/tmp/innovus_20261208_192238/netlist_for_lvs.sp
+2026-12-08 19:25:17.806 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::post_process_netlist@1267] ========================================
+2026-12-08 19:25:17.806 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::post_process_netlist@1268] Post-processing completed
+2026-12-08 19:25:17.806 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::post_process_netlist@1269] Output: /home/user1/Desktop/OpenFinRAM/build/tmp/innovus_20261208_192238/netlist_for_lvs.sp
+2026-12-08 19:25:17.806 INFO  [3183234] [OpenFinRAM::InnovusTclGenerator::post_process_netlist@1270] ========================================
+2026-12-08 19:25:17.806 INFO  [3183234] [InnovusManager::run_innovus_flow@89] Post-processing of SPICE netlist completed successfully.
+2026-12-08 19:25:17.807 DEBUG [3183234] [SpiceIntegrator::integrate_sram@597] 
+======================================================================
+2026-12-08 19:25:17.807 DEBUG [3183234] [SpiceIntegrator::integrate_sram@598] Integrating Control and Datapath
+2026-12-08 19:25:17.807 DEBUG [3183234] [SpiceIntegrator::integrate_sram@599] ======================================================================
+2026-12-08 19:25:17.807 DEBUG [3183234] [SpiceIntegrator::integrate_sram@634]   ▶ Merging netlists...
+2026-12-08 19:25:17.807 DEBUG [3183234] [SpiceIntegrator::integrate_sram@637]   ▶ Parsing control circuit ports...
+  ✓ Parsed 171 ports from ctrl_decode
+    First few ports: clk, ce_n, we_n, oe_n, sdel[3], ...
+2026-12-08 19:25:17.808 DEBUG [3183234] [SpiceIntegrator::integrate_sram@648] 
+  ▶ Generating integrated SPICE netlist...
+2026-12-08 19:25:17.808 DEBUG [3183234] [SpiceIntegrator::integrate_sram@671] ✓ Integration completed → /home/user1/Desktop/OpenFinRAM/build/results/sram_x128x20x1_20261208_192238/sram_x128x20x1.sp
+2026-12-08 19:25:17.808 DEBUG [3183234] [SpiceIntegrator::integrate_sram@674] 
+  ▶ Flattening netlist for LVS compatibility...
+2026-12-08 19:25:17.813 INFO  [3183234] [SiliconSmartManager::run_siliconsmart@443] SiliconSmart characterization skipped as per configuration.
+2026-12-08 19:25:17.813 INFO  [3183234] [main@110] Initializing ASAP7 layermap (hardcoded)...
+2026-12-08 19:25:17.813 INFO  [3183234] [OpenFinRAM::LayerMap::init_asap7_layermap@160] Initialized ASAP7 layermap with 96 layers
+2026-12-08 19:25:17.813 DEBUG [3183234] [LayoutGenerator::gen_layout@3499] Generating layout...
+2026-12-08 19:25:17.819 INFO  [3183234] [LayoutGenerator::load_sram_gds@31] Successfully read SRAM GDS file: /home/user1/Desktop/OpenFinRAM/build/tech/gds/srambank_32b_boundary_2.gds
+2026-12-08 19:25:17.819 INFO  [3183234] [LayoutGenerator::load_sram_gds@32] Number of cells in library: 83
+2026-12-08 19:25:17.819 INFO  [3183234] [LayoutGenerator::extract_required_cells@51] Found cell: FILLER_BLANK_6t122
+2026-12-08 19:25:17.819 INFO  [3183234] [LayoutGenerator::extract_required_cells@51] Found cell: sram_cell_6t_122
+2026-12-08 19:25:17.819 INFO  [3183234] [LayoutGenerator::extract_required_cells@51] Found cell: dummy_sram_6t122
+2026-12-08 19:25:17.819 INFO  [3183234] [LayoutGenerator::extract_required_cells@51] Found cell: tapcell_sram_6t122
+2026-12-08 19:25:17.819 INFO  [3183234] [LayoutGenerator::extract_required_cells@51] Found cell: dummy_topbot_v1
+2026-12-08 19:25:17.819 INFO  [3183234] [LayoutGenerator::extract_required_cells@51] Found cell: dummy_topbot_v2
+2026-12-08 19:25:17.819 INFO  [3183234] [LayoutGenerator::extract_required_cells@51] Found cell: FILLER_cgedge
+2026-12-08 19:25:17.819 INFO  [3183234] [LayoutGenerator::extract_required_cells@51] Found cell: iocolgrp_sram_6t122_v2
+2026-12-08 19:25:17.819 INFO  [3183234] [OpenFinRAM::get_cell_size_from_boundary@96] Found BOUNDARY layer for cell 'sram_cell_6t_122'
+2026-12-08 19:25:17.819 DEBUG [3183234] [LayoutGenerator::create_sram_column@96] 0.27
+2026-12-08 19:25:17.819 INFO  [3183234] [LayoutGenerator::create_sram_column@112] Creating SRAM column with 64 bits
+2026-12-08 19:25:17.819 INFO  [3183234] [LayoutGenerator::create_sram_column@113] SRAM cell size: 0.108 x 0.27
+2026-12-08 19:25:17.819 INFO  [3183234] [OpenFinRAM::get_cell_size_from_boundary@96] Found BOUNDARY layer for cell 'dummy_sram_6t122'
+2026-12-08 19:25:17.819 INFO  [3183234] [LayoutGenerator::create_sram_column@200]   Added dummy_cell at x = 6.912 (width: 0.108)
+2026-12-08 19:25:17.819 INFO  [3183234] [OpenFinRAM::get_cell_size_from_boundary@96] Found BOUNDARY layer for cell 'tapcell_sram_6t122'
+2026-12-08 19:25:17.819 INFO  [3183234] [LayoutGenerator::create_sram_column@226]   Added tapcell at x = 7.02 (width: 0.108)
+2026-12-08 19:25:17.819 INFO  [3183234] [LayoutGenerator::create_sram_column@256]   Adding 64 WL pins (WL[0] to WL[63])
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_sram_column@276]   Added 64 WL pins on M3 pin layer (30, 251)
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_sram_column@300]   Adding BL/BLN/VDD/VSS pins at dummy_sram position (x=6.912)
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_sram_column@330]   Added BL/BLN/VDD/VSS pins on M2 pin layer (20, 251)
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_sram_column@334] Created SRAM column 'sramcol_x64'
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_sram_column@335]   Normal cells: 32 (at x = 0, 2w, 4w, ...)
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_sram_column@336]   Flipped cells: 32 (at x = w, 3w, 5w, ...)
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_sram_column@337]   Dummy cell: dummy_sram_6t122
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_sram_column@338]   Tapcell: tapcell_sram_6t122
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_sram_column@339]   Total size: 7.128 x 0.27
+2026-12-08 19:25:17.820 INFO  [3183234] [OpenFinRAM::get_cell_size_from_boundary@96] Found BOUNDARY layer for cell 'sramcol_x64'
+2026-12-08 19:25:17.820 INFO  [3183234] [OpenFinRAM::get_cell_size_from_boundary@96] Found BOUNDARY layer for cell 'dummy_topbot_v1'
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_sram_array@385] dummy_topbot_v1 size: 0.108 x 0.27
+2026-12-08 19:25:17.820 INFO  [3183234] [OpenFinRAM::get_cell_size_from_boundary@96] Found BOUNDARY layer for cell 'dummy_topbot_v2'
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_sram_array@403] dummy_topbot_v2 size: 0.108 x 0.27
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_sram_array@409] Creating SRAM array with 4 rows
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_sram_array@410] SRAM column size: 7.128 x 0.27
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_sram_array@411] Max dummy width: 0.108
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_sram_array@449]   Row 0: sramcol normal at x=0.108, y=0
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_sram_array@461]   Row 0: dummy_topbot_v1 (Y-flipped) at x=0, y=0
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_sram_array@467]   Row 1: sramcol X-flipped at x=0.108, y=0.27
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_sram_array@481]   Row 1: dummy_topbot_v2 (180° rotated) at x=0, y=0.27
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_sram_array@449]   Row 2: sramcol normal at x=0.108, y=0.54
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_sram_array@461]   Row 2: dummy_topbot_v1 (Y-flipped) at x=0, y=0.54
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_sram_array@467]   Row 3: sramcol X-flipped at x=0.108, y=0.81
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_sram_array@481]   Row 3: dummy_topbot_v2 (180° rotated) at x=0, y=0.81
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_sram_array@520]   Adding 64 WL pins (WL[0] to WL[63]) at row 0
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_sram_array@544]   Added 64 WL pins on M3 pin layer
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_sram_array@549]   Adding 4 BL/BLN pin pairs (BL[0:3], BLN[0:3])
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_sram_array@584]   Row 0 (normal): BL at (0.238, 0.1885), BLN at (7.0375, 0.086)
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_sram_array@595]   Row 1 (X-flipped): BLN at (7.0375, 0.454), BL at (0.238, 0.3515)
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_sram_array@584]   Row 2 (normal): BL at (0.238, 0.7285), BLN at (7.0375, 0.626)
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_sram_array@595]   Row 3 (X-flipped): BLN at (7.0375, 0.994), BL at (0.238, 0.8915)
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_sram_array@622]   Added 8 BL/BLN pins on M2 pin layer
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_sram_array@655]   Added VDD and VSS pins on M2 pin layer
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_sram_array@660] Created SRAM array 'array_x4x64'
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_sram_array@661]   Rows: 4
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_sram_array@662]   Total size: 7.236 x 1.08
+2026-12-08 19:25:17.820 INFO  [3183234] [OpenFinRAM::get_cell_size_from_boundary@96] Found BOUNDARY layer for cell 'array_x4x64'
+2026-12-08 19:25:17.820 INFO  [3183234] [OpenFinRAM::get_cell_size_from_boundary@96] Found BOUNDARY layer for cell 'FILLER_cgedge'
+2026-12-08 19:25:17.820 INFO  [3183234] [OpenFinRAM::get_cell_size_from_boundary@96] Found BOUNDARY layer for cell 'iocolgrp_sram_6t122_v2'
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_colgrp@777] Creating column group with 20 bits per array
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_colgrp@778]   SRAM array size: 7.236 x 1.08
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_colgrp@779]   FILLER_cgedge size: 0.108 x 1.08
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_colgrp@780]   io_colgrp size: 2.376 x 1.08
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_colgrp@806]   Added left FILLER_cgedge at x=0
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_colgrp@819]   Added left SRAM array at x=0.108
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_colgrp@832]   Added io_colgrp at x=7.344
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_colgrp@849]   Added right SRAM array (Y-flipped) at x=9.72
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_colgrp@862]   Added right FILLER_cgedge at x=16.956
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_colgrp@884]   Adding WL pins for colgrp
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_colgrp@912]   Adding 64 WLT pins (WLT[0] to WLT[63])
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_colgrp@913]   Left sramcol starts at x=0.216
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_colgrp@919]     WLT[0] at x=0.27
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_colgrp@919]     WLT[19] at x=2.322
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_colgrp@936]   Adding 64 WLB pins (WLB[0] to WLB[63])
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_colgrp@937]   Right sramcol starts at x=9.936
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_colgrp@949]     WLB[0] at x=16.794
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_colgrp@949]     WLB[63] at x=9.99
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_colgrp@966]   Added 128 WL pins on M3 pin layer (30, 251)
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_colgrp@975]   Adding iocolgrp signal pins
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_colgrp@1044]     Added pin 'yselbn[0]' at (9.4935, 0.31)
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_colgrp@1044]     Added pin 'yselbn[1]' at (9.528, 0.31)
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_colgrp@1044]     Added pin 'yselbn[2]' at (9.5635, 0.31)
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_colgrp@1044]     Added pin 'yselbn[3]' at (9.599, 0.31)
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_colgrp@1044]     Added pin 'yselb[0]' at (9.3475, 0.304)
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_colgrp@1044]     Added pin 'yselb[1]' at (9.3845, 0.304)
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_colgrp@1044]     Added pin 'yselb[2]' at (9.4185, 0.304)
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_colgrp@1044]     Added pin 'yselb[3]' at (9.4565, 0.304)
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_colgrp@1044]     Added pin 'yseltn[3]' at (7.4665, 0.31)
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_colgrp@1044]     Added pin 'yseltn[2]' at (7.502, 0.31)
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_colgrp@1044]     Added pin 'yseltn[1]' at (7.5375, 0.31)
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_colgrp@1044]     Added pin 'yseltn[0]' at (7.572, 0.31)
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_colgrp@1044]     Added pin 'yselt[3]' at (7.609, 0.304)
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_colgrp@1044]     Added pin 'yselt[2]' at (7.647, 0.304)
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_colgrp@1044]     Added pin 'yselt[1]' at (7.681, 0.304)
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_colgrp@1044]     Added pin 'yselt[0]' at (7.718, 0.304)
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_colgrp@1044]     Added pin 'D' at (8.316, 0.0865)
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_colgrp@1044]     Added pin 'wrena' at (7.9905, 0.076)
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_colgrp@1044]     Added pin 'SAPRECHN' at (8.0635, 0.079)
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_colgrp@1044]     Added pin 'SAE' at (8.1005, 0.079)
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_colgrp@1044]     Added pin 'wrenan' at (8.1355, 0.079)
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_colgrp@1044]     Added pin 'Q' at (8.8965, 0.4325)
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_colgrp@1044]     Added pin 'BLPRECHTN' at (7.3945, 0.079)
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_colgrp@1044]     Added pin 'BLPRECHBN' at (9.6695, 0.079)
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_colgrp@1058]   Adding M3 metal rectangles in iocolgrp region
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_colgrp@1095]     Added M3 metal 1 at x=[7.875, 7.965], y=[-0.0035, 1.1105], width=0.09
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_colgrp@1095]     Added M3 metal 2 at x=[8.415, 8.441], y=[-0.0035, 1.1105], width=0.026
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_colgrp@1102] Created column group 'colgrp_x64x20'
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_colgrp@1103]   Total size: 17.064 x 1.08
+2026-12-08 19:25:17.820 INFO  [3183234] [OpenFinRAM::get_cell_size_from_boundary@96] Found BOUNDARY layer for cell 'colgrp_x64x20'
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_stacked_colgrp@1132] Creating stacked column group with 10 rows
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_stacked_colgrp@1133]   colgrp size: 17.064 x 1.08
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_stacked_colgrp@1173]   Added VDD pin at (0.125, 0) on M3 pin layer
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_stacked_colgrp@1184]   Added VSS pin at (0.162, 0) on M3 pin layer
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_stacked_colgrp@1190]   Adding WLT, WLB and signal pins from bottom colgrp
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_stacked_colgrp@1241]   Added 64 WLT pins, 64 WLB pins, and 22 signal pins on M3 pin layer
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_stacked_colgrp@1247]   Adding D[9:0] and Q[9:0] pins
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_stacked_colgrp@1300]   Added 10 D pins (D[0] to D[9]) and 10 Q pins (Q[0] to Q[9]) on M3 pin layer
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_stacked_colgrp@1318] Created stacked column group 'stacked_colgrp_x128x10'
+2026-12-08 19:25:17.820 INFO  [3183234] [LayoutGenerator::create_stacked_colgrp@1319]   Total size: 17.064 x 10.8
+2026-12-08 19:25:17.822 INFO  [3183234] [OpenFinRAM::get_cell_size_from_boundary@96] Found BOUNDARY layer for cell 'stacked_colgrp_x128x10'
+2026-12-08 19:25:17.822 INFO  [3183234] [LayoutGenerator::create_muxed_colgrp@1347] Creating muxed column group with 1 columns
+2026-12-08 19:25:17.822 INFO  [3183234] [LayoutGenerator::create_muxed_colgrp@1348]   stacked_colgrp size: 17.064 x 10.8135
+2026-12-08 19:25:17.822 INFO  [3183234] [LayoutGenerator::create_muxed_colgrp@1384] Created muxed column group 'stacked_colgrp_x128x10x1'
+2026-12-08 19:25:17.822 INFO  [3183234] [LayoutGenerator::create_muxed_colgrp@1385]   Total size: 17.064 x 10.8135
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::write_layout@1396] Writing SRAM library to: tmp/sram_array_test_20261208_192238.gds
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'FILLER_cgedge' depends on 'FILLER_BLANK_6t122'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'iocolgrp_sram_6t122_v2' depends on 'write_draslatch_02'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'iocolgrp_sram_6t122_v2' depends on 'srlatch_sram_6t122'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'iocolgrp_sram_6t122_v2' depends on 'wrasst_prech_ymux_x4_sram_6t122_v2'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'iocolgrp_sram_6t122_v2' depends on 'TBUF_0'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'iocolgrp_sram_6t122_v2' depends on 'INVx1_ASAP7_75t_R_asap7sc7p5t_18_R_old'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'iocolgrp_sram_6t122_v2' depends on 'sram_prech_ymux_6t112_v1'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'iocolgrp_sram_6t122_v2' depends on 'io_inv_3f'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'iocolgrp_sram_6t122_v2' depends on 'senseamp_sram_6t122'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'iocolgrp_sram_6t122_v2' depends on 'io_nand_3f_6f'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'iocolgrp_sram_6t122_v2' depends on 'sram_prech_ymux_6t112_v2'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'iocolgrp_sram_6t122_v2' depends on 'io_tapcell'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'sramcol_x64' depends on 'sram_cell_6t_122'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'sramcol_x64' depends on 'tapcell_sram_6t122'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'sramcol_x64' depends on 'dummy_sram_6t122'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'array_x4x64' depends on 'sram_cell_6t_122'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'array_x4x64' depends on 'dummy_topbot_v2'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'array_x4x64' depends on 'tapcell_sram_6t122'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'array_x4x64' depends on 'dummy_topbot_v1'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'array_x4x64' depends on 'dummy_sram_6t122'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'array_x4x64' depends on 'sramcol_x64'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'colgrp_x64x20' depends on 'sram_cell_6t_122'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'colgrp_x64x20' depends on 'wrasst_prech_ymux_x4_sram_6t122_v2'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'colgrp_x64x20' depends on 'tapcell_sram_6t122'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'colgrp_x64x20' depends on 'TBUF_0'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'colgrp_x64x20' depends on 'iocolgrp_sram_6t122_v2'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'colgrp_x64x20' depends on 'sram_prech_ymux_6t112_v1'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'colgrp_x64x20' depends on 'FILLER_BLANK_6t122'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'colgrp_x64x20' depends on 'dummy_topbot_v2'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'colgrp_x64x20' depends on 'senseamp_sram_6t122'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'colgrp_x64x20' depends on 'io_nand_3f_6f'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'colgrp_x64x20' depends on 'sram_prech_ymux_6t112_v2'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'colgrp_x64x20' depends on 'dummy_sram_6t122'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'colgrp_x64x20' depends on 'sramcol_x64'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'colgrp_x64x20' depends on 'array_x4x64'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'colgrp_x64x20' depends on 'write_draslatch_02'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'colgrp_x64x20' depends on 'srlatch_sram_6t122'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'colgrp_x64x20' depends on 'INVx1_ASAP7_75t_R_asap7sc7p5t_18_R_old'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'colgrp_x64x20' depends on 'io_inv_3f'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'colgrp_x64x20' depends on 'FILLER_cgedge'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'colgrp_x64x20' depends on 'dummy_topbot_v1'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'colgrp_x64x20' depends on 'io_tapcell'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'stacked_colgrp_x128x10' depends on 'sram_cell_6t_122'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'stacked_colgrp_x128x10' depends on 'wrasst_prech_ymux_x4_sram_6t122_v2'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'stacked_colgrp_x128x10' depends on 'tapcell_sram_6t122'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'stacked_colgrp_x128x10' depends on 'TBUF_0'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'stacked_colgrp_x128x10' depends on 'iocolgrp_sram_6t122_v2'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'stacked_colgrp_x128x10' depends on 'sram_prech_ymux_6t112_v1'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'stacked_colgrp_x128x10' depends on 'FILLER_BLANK_6t122'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'stacked_colgrp_x128x10' depends on 'dummy_topbot_v2'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'stacked_colgrp_x128x10' depends on 'senseamp_sram_6t122'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'stacked_colgrp_x128x10' depends on 'io_nand_3f_6f'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'stacked_colgrp_x128x10' depends on 'sram_prech_ymux_6t112_v2'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'stacked_colgrp_x128x10' depends on 'dummy_sram_6t122'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'stacked_colgrp_x128x10' depends on 'sramcol_x64'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'stacked_colgrp_x128x10' depends on 'array_x4x64'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'stacked_colgrp_x128x10' depends on 'write_draslatch_02'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'stacked_colgrp_x128x10' depends on 'srlatch_sram_6t122'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'stacked_colgrp_x128x10' depends on 'colgrp_x64x20'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'stacked_colgrp_x128x10' depends on 'INVx1_ASAP7_75t_R_asap7sc7p5t_18_R_old'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'stacked_colgrp_x128x10' depends on 'io_inv_3f'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'stacked_colgrp_x128x10' depends on 'FILLER_cgedge'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'stacked_colgrp_x128x10' depends on 'dummy_topbot_v1'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'stacked_colgrp_x128x10' depends on 'io_tapcell'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'stacked_colgrp_x128x10x1' depends on 'sram_cell_6t_122'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'stacked_colgrp_x128x10x1' depends on 'wrasst_prech_ymux_x4_sram_6t122_v2'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'stacked_colgrp_x128x10x1' depends on 'tapcell_sram_6t122'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'stacked_colgrp_x128x10x1' depends on 'TBUF_0'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'stacked_colgrp_x128x10x1' depends on 'iocolgrp_sram_6t122_v2'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'stacked_colgrp_x128x10x1' depends on 'sram_prech_ymux_6t112_v1'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'stacked_colgrp_x128x10x1' depends on 'FILLER_BLANK_6t122'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'stacked_colgrp_x128x10x1' depends on 'dummy_topbot_v2'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'stacked_colgrp_x128x10x1' depends on 'senseamp_sram_6t122'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'stacked_colgrp_x128x10x1' depends on 'io_nand_3f_6f'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'stacked_colgrp_x128x10x1' depends on 'sram_prech_ymux_6t112_v2'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'stacked_colgrp_x128x10x1' depends on 'dummy_sram_6t122'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'stacked_colgrp_x128x10x1' depends on 'sramcol_x64'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'stacked_colgrp_x128x10x1' depends on 'array_x4x64'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'stacked_colgrp_x128x10x1' depends on 'stacked_colgrp_x128x10'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'stacked_colgrp_x128x10x1' depends on 'write_draslatch_02'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'stacked_colgrp_x128x10x1' depends on 'srlatch_sram_6t122'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'stacked_colgrp_x128x10x1' depends on 'colgrp_x64x20'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'stacked_colgrp_x128x10x1' depends on 'INVx1_ASAP7_75t_R_asap7sc7p5t_18_R_old'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'stacked_colgrp_x128x10x1' depends on 'io_inv_3f'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'stacked_colgrp_x128x10x1' depends on 'FILLER_cgedge'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'stacked_colgrp_x128x10x1' depends on 'dummy_topbot_v1'
+2026-12-08 19:25:17.822 DEBUG [3183234] [LayoutGenerator::add_cell_with_deps@1441]   Cell 'stacked_colgrp_x128x10x1' depends on 'io_tapcell'
+2026-12-08 19:25:17.823 INFO  [3183234] [LayoutGenerator::write_layout@1420] Successfully created SRAM library: tmp/sram_array_test_20261208_192238.gds
+2026-12-08 19:25:17.823 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1481] Reading GDS file: /home/user1/Desktop/OpenFinRAM/build/tmp/innovus_20261208_192238/ctrl_decode.gds
+2026-12-08 19:25:17.828 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1526] Successfully read/created GDS library
+2026-12-08 19:25:17.828 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1527] Number of cells in library: 33
+2026-12-08 19:25:17.828 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1575] Working with cell: ctrl_decode
+2026-12-08 19:25:17.829 INFO  [3183234] [OpenFinRAM::get_cell_size_from_boundary@96] Found BOUNDARY layer for cell 'ctrl_decode'
+2026-12-08 19:25:17.829 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1596] ========================================================================
+2026-12-08 19:25:17.829 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1597] Core Boundary Information:
+2026-12-08 19:25:17.829 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1598]   Lower-left corner (min):  (0, 0)
+2026-12-08 19:25:17.829 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1599]   Upper-right corner (max): (16.956, 24.3)
+2026-12-08 19:25:17.829 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1600]   Width:  16.956
+2026-12-08 19:25:17.829 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1601]   Height: 24.3
+2026-12-08 19:25:17.829 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1602] ========================================================================
+2026-12-08 19:25:17.829 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1604] ========================================================================
+2026-12-08 19:25:17.829 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1605] Creating parameterized Gate polygons on left and right sides
+2026-12-08 19:25:17.829 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1606] ========================================================================
+2026-12-08 19:25:17.829 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1614] Found Gate layer: layer=7, datatype=0
+2026-12-08 19:25:17.829 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1630] Creating new cell: ctrl_decode_with_filler
+2026-12-08 19:25:17.829 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1634] Adding reference to original ctrl_decode cell...
+2026-12-08 19:25:17.829 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1644] Gate polygon parameters:
+2026-12-08 19:25:17.829 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1645]   Spacing from core: 0.017 um
+2026-12-08 19:25:17.829 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1646]   Gate width: 0.02 um
+2026-12-08 19:25:17.829 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1647]   Gate height: 24.3 um (matches core height)
+2026-12-08 19:25:17.829 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1649] Creating left Gate polygon...
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1663]   Left gate position: x=[-0.037, -0.017]
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1667] Creating right Gate polygon...
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1681]   Right gate position: x=[16.973, 16.993]
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1685] ========================================================================
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1686] Adding Fin polygons on left and right sides
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1687] ========================================================================
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1695] Found fin layer: layer=2, datatype=0
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1706] Fin polygon parameters:
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1707]   Start Y position: 0.01 um
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1708]   Fin spacing: 0.027 um
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1709]   Fin height: 0.007 um
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1710]   Fin width: 0.054 um
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1711]   Number of fins: 900
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1713] Creating left fin polygons...
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1736]   Created 900 left fin polygons
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1738] Creating right fin polygons...
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1761]   Created 900 right fin polygons
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1762] Fin polygons created successfully
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1765] ========================================================================
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1766] Adding Gate filler rows on top and bottom
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1767] ========================================================================
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1780] Gate filler parameters:
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1781]   Gate height: 0.8 um
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1782]   Gate width: 0.02 um
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1783]   Gate spacing: 0.034 um
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1784]   Row start X: -0.037 um (left gate)
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1785]   Row end X: 16.993 um (right gate)
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1786]   Number of gates per row: 316
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1788] Creating bottom gate row...
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1814]   Created 316 bottom gate polygons
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1816] Creating top gate row...
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1842]   Created 316 top gate polygons
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1843] Gate filler rows created successfully
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1845] ========================================================================
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1846] Adding Fin rows on top and bottom
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1847] ========================================================================
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1858] Fin row parameters:
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1859]   Fin row width: 17.064 um
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1860]   Fin row X range: [-0.054, 17.01]
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1861]   Fin height: 0.007 um
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1862]   Fin spacing: 0.02 um
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1864] Creating bottom fin rows...
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1884]   Created 3 bottom fin rows
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1886] Creating top fin rows...
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1906]   Created 3 top fin rows
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1907] Top and bottom fin rows created successfully
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1951] Added new cell to library: ctrl_decode_with_filler
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::add_ctrl_decode_gate_fin_wrappers@1952] Gate and Fin polygons created successfully
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::create_and_add_sram_filler_cells@1966] ========================================================================
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::create_and_add_sram_filler_cells@1967] Creating SRAM Filler Cells (Top and Bottom)
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::create_and_add_sram_filler_cells@1968] ========================================================================
+2026-12-08 19:25:17.830 INFO  [3183234] [OpenFinRAM::load_filler_cells_from_library@964] Loading filler cells from library...
+2026-12-08 19:25:17.830 INFO  [3183234] [OpenFinRAM::load_filler_cells_from_library@1005]   dummy_corner_lr: cat 3 polygon ACTIVE vao x=[0, 0.135] (SELECT)
+2026-12-08 19:25:17.830 INFO  [3183234] [OpenFinRAM::load_filler_cells_from_library@1010]   Found: FILLER_BLANK_6t122
+2026-12-08 19:25:17.830 INFO  [3183234] [OpenFinRAM::load_filler_cells_from_library@1013]   Found: dummy_corner_v2_lr
+2026-12-08 19:25:17.830 INFO  [3183234] [OpenFinRAM::load_filler_cells_from_library@1016]   Found: dummy_vertical_6t122_lr
+2026-12-08 19:25:17.830 INFO  [3183234] [OpenFinRAM::load_filler_cells_from_library@1019]   Found: dummy_corner_lr
+2026-12-08 19:25:17.830 INFO  [3183234] [OpenFinRAM::load_filler_cells_from_library@1022]   Found: tapcell_dummy_6t122_lr
+2026-12-08 19:25:17.830 INFO  [3183234] [OpenFinRAM::load_filler_cells_from_library@1025]   Found: FILLER_BLANK_COLGRP_TOPnBOT
+2026-12-08 19:25:17.830 INFO  [3183234] [LayoutGenerator::create_and_add_sram_filler_cells@1972] Successfully loaded filler cells from library
+2026-12-08 19:25:17.831 INFO  [3183234] [OpenFinRAM::get_cell_size_from_boundary@96] Found BOUNDARY layer for cell 'ctrl_decode'
+2026-12-08 19:25:17.831 INFO  [3183234] [LayoutGenerator::create_and_add_sram_filler_cells@1991] Filler configuration:
+2026-12-08 19:25:17.831 INFO  [3183234] [LayoutGenerator::create_and_add_sram_filler_cells@1992]   test_num_bits: 64
+2026-12-08 19:25:17.831 INFO  [3183234] [LayoutGenerator::create_and_add_sram_filler_cells@1993]   ctrl_decode width: 16.956
+2026-12-08 19:25:17.831 INFO  [3183234] [LayoutGenerator::create_and_add_sram_filler_cells@1994]   ctrl_decode height: 24.3
+2026-12-08 19:25:17.831 INFO  [3183234] [OpenFinRAM::create_filler_top@193] Creating FILLER_TOP cell
+2026-12-08 19:25:17.831 INFO  [3183234] [OpenFinRAM::create_filler_top@194]   test_num_bits: 64
+2026-12-08 19:25:17.831 INFO  [3183234] [OpenFinRAM::create_filler_top@195]   ctrl_decode_width: 17.064
+2026-12-08 19:25:17.831 INFO  [3183234] [OpenFinRAM::get_cell_size_from_boundary@96] Found BOUNDARY layer for cell 'FILLER_BLANK_6t122'
+2026-12-08 19:25:17.831 INFO  [3183234] [OpenFinRAM::get_cell_size_from_boundary@96] Found BOUNDARY layer for cell 'dummy_corner_v2_lr'
+2026-12-08 19:25:17.831 INFO  [3183234] [OpenFinRAM::get_cell_size_from_boundary@96] Found BOUNDARY layer for cell 'dummy_vertical_6t122_lr'
+2026-12-08 19:25:17.831 INFO  [3183234] [OpenFinRAM::get_cell_size_from_boundary@96] Found BOUNDARY layer for cell 'tapcell_dummy_6t122_lr'
+2026-12-08 19:25:17.831 INFO  [3183234] [OpenFinRAM::get_cell_size_from_boundary@96] Found BOUNDARY layer for cell 'dummy_corner_lr'
+2026-12-08 19:25:17.831 INFO  [3183234] [OpenFinRAM::get_cell_size_from_boundary@96] Found BOUNDARY layer for cell 'FILLER_BLANK_srambank_32_v4_221104'
+2026-12-08 19:25:17.831 INFO  [3183234] [OpenFinRAM::create_filler_top@211]   FILLER_BLANK_6t122 BOUNDARY: min=(0,0), size=0.054x0.27
+2026-12-08 19:25:17.831 INFO  [3183234] [OpenFinRAM::create_filler_top@213]   dummy_corner_v2_lr BOUNDARY: min=(0,0), size=0.108x0.2565
+2026-12-08 19:25:17.832 INFO  [3183234] [OpenFinRAM::create_filler_top@215]   dummy_vertical_6t122_lr BOUNDARY: min=(0.027,0.0135), size=0.108x0.2565
+2026-12-08 19:25:17.832 INFO  [3183234] [OpenFinRAM::create_filler_top@217]   tapcell_dummy_6t122_lr BOUNDARY: min=(0.054,0.0135), size=0.108x0.2565
+2026-12-08 19:25:17.832 INFO  [3183234] [OpenFinRAM::create_filler_top@229] Creating cell: FILLER_128x2_top
+2026-12-08 19:25:17.832 INFO  [3183234] [OpenFinRAM::create_filler_top@259]   Added 2x FILLER_BLANK_6t122 (left), next_x=0.108
+2026-12-08 19:25:17.832 INFO  [3183234] [OpenFinRAM::create_filler_top@278]   Added left dummy_corner_v2_lr, next_x=0.216
+2026-12-08 19:25:17.832 INFO  [3183234] [OpenFinRAM::create_filler_top@308]   Added 32 dummy_vertical pairs (left), next_x=7.128
+2026-12-08 19:25:17.832 INFO  [3183234] [OpenFinRAM::create_filler_top@321]   Added left dummy_corner_lr, next_x=7.236
+2026-12-08 19:25:17.832 INFO  [3183234] [OpenFinRAM::create_filler_top@336]   Added left tapcell, next_x=7.344
+2026-12-08 19:25:17.832 INFO  [3183234] [OpenFinRAM::create_filler_top@354]   Side components width: 7.398
+2026-12-08 19:25:17.832 INFO  [3183234] [OpenFinRAM::create_filler_top@355]   Center filler width: 2.268
+2026-12-08 19:25:17.832 INFO  [3183234] [OpenFinRAM::create_filler_top@380]   Added left filler_blank_srambank at x=7.344
+2026-12-08 19:25:17.832 INFO  [3183234] [OpenFinRAM::create_filler_top@391]   Added center filler at x=7.398
+2026-12-08 19:25:17.832 INFO  [3183234] [OpenFinRAM::create_filler_top@402]   Added right filler_blank_srambank at x=9.666
+2026-12-08 19:25:17.832 INFO  [3183234] [OpenFinRAM::create_filler_top@436]   Added 2x FILLER_BLANK_6t122 (right), right_x=16.956
+2026-12-08 19:25:17.832 INFO  [3183234] [OpenFinRAM::create_filler_top@453]   Added right dummy_corner_v2_lr, right_x=16.848
+2026-12-08 19:25:17.832 INFO  [3183234] [OpenFinRAM::create_filler_top@482]   Added 32 dummy_vertical pairs (right), right_x=9.936
+2026-12-08 19:25:17.832 INFO  [3183234] [OpenFinRAM::create_filler_top@497]   Added right dummy_corner_lr, right_x=9.828
+2026-12-08 19:25:17.832 INFO  [3183234] [OpenFinRAM::create_filler_top@514]   Added right tapcell, right_x=9.72
+2026-12-08 19:25:17.832 INFO  [3183234] [OpenFinRAM::create_filler_top@515]   Gap between center filler and right tapcell: -2.214
+2026-12-08 19:25:17.832 INFO  [3183234] [OpenFinRAM::create_filler_top@520]   Final width=17.064
+2026-12-08 19:25:17.832 INFO  [3183234] [OpenFinRAM::create_filler_top@521] Created FILLER_TOP with 141 references
+2026-12-08 19:25:17.832 INFO  [3183234] [OpenFinRAM::create_filler_top@547]   Added GCut polygon (full width)
+2026-12-08 19:25:17.832 INFO  [3183234] [OpenFinRAM::create_filler_top@569]   Added LIG polygon (full width)
+2026-12-08 19:25:17.832 INFO  [3183234] [OpenFinRAM::create_filler_bottom@598] Creating FILLER_BOTTOM cell
+2026-12-08 19:25:17.832 INFO  [3183234] [OpenFinRAM::create_filler_bottom@599]   test_num_bits: 64
+2026-12-08 19:25:17.832 INFO  [3183234] [OpenFinRAM::create_filler_bottom@600]   ctrl_decode_width: 17.064
+2026-12-08 19:25:17.832 INFO  [3183234] [OpenFinRAM::get_cell_size_from_boundary@96] Found BOUNDARY layer for cell 'FILLER_BLANK_6t122'
+2026-12-08 19:25:17.832 INFO  [3183234] [OpenFinRAM::get_cell_size_from_boundary@96] Found BOUNDARY layer for cell 'dummy_corner_v2_lr'
+2026-12-08 19:25:17.832 INFO  [3183234] [OpenFinRAM::get_cell_size_from_boundary@96] Found BOUNDARY layer for cell 'dummy_vertical_6t122_lr'
+2026-12-08 19:25:17.832 INFO  [3183234] [OpenFinRAM::get_cell_size_from_boundary@96] Found BOUNDARY layer for cell 'tapcell_dummy_6t122_lr'
+2026-12-08 19:25:17.832 INFO  [3183234] [OpenFinRAM::get_cell_size_from_boundary@96] Found BOUNDARY layer for cell 'dummy_corner_lr'
+2026-12-08 19:25:17.832 INFO  [3183234] [OpenFinRAM::get_cell_size_from_boundary@96] Found BOUNDARY layer for cell 'FILLER_BLANK_srambank_32_v4_221104'
+2026-12-08 19:25:17.832 INFO  [3183234] [OpenFinRAM::create_filler_bottom@625] Creating cell: FILLER_128x2_bottom
+2026-12-08 19:25:17.832 INFO  [3183234] [OpenFinRAM::create_filler_bottom@656]   Added 2x FILLER_BLANK_6t122 (left), next_x=0.108
+2026-12-08 19:25:17.832 INFO  [3183234] [OpenFinRAM::create_filler_bottom@763]   Added left filler_blank_srambank at x=7.344
+2026-12-08 19:25:17.832 INFO  [3183234] [OpenFinRAM::create_filler_bottom@773]   Added center filler at x=7.398
+2026-12-08 19:25:17.832 INFO  [3183234] [OpenFinRAM::create_filler_bottom@784]   Added right filler_blank_srambank at x=9.666
+2026-12-08 19:25:17.832 INFO  [3183234] [OpenFinRAM::create_filler_bottom@814]   Added 2x FILLER_BLANK_6t122 (right), right_x=16.956
+2026-12-08 19:25:17.832 INFO  [3183234] [OpenFinRAM::create_filler_bottom@828]   Added right dummy_corner_v2_lr, right_x=16.848
+2026-12-08 19:25:17.832 INFO  [3183234] [OpenFinRAM::create_filler_bottom@857]   Added 32 dummy_vertical pairs (right), right_x=9.936
+2026-12-08 19:25:17.832 INFO  [3183234] [OpenFinRAM::create_filler_bottom@871]   Added right dummy_corner_lr, right_x=9.828
+2026-12-08 19:25:17.832 INFO  [3183234] [OpenFinRAM::create_filler_bottom@887]   Added right tapcell, right_x=9.72
+2026-12-08 19:25:17.832 INFO  [3183234] [OpenFinRAM::create_filler_bottom@892] Created FILLER_BOTTOM with 141 references
+2026-12-08 19:25:17.832 INFO  [3183234] [OpenFinRAM::create_filler_bottom@893]   Final width: 17.064
+2026-12-08 19:25:17.832 INFO  [3183234] [OpenFinRAM::create_filler_bottom@919]   Added GCut polygon (full width)
+2026-12-08 19:25:17.832 INFO  [3183234] [OpenFinRAM::create_filler_bottom@941]   Added LIG polygon (full width)
+2026-12-08 19:25:17.832 INFO  [3183234] [OpenFinRAM::add_filler_cells_to_library@1040] Adding filler cells to output library...
+2026-12-08 19:25:17.832 INFO  [3183234] [OpenFinRAM::add_filler_cells_to_library@1077]   Added: FILLER_128x2_top
+2026-12-08 19:25:17.832 INFO  [3183234] [OpenFinRAM::add_filler_cells_to_library@1082]   Added: FILLER_128x2_bottom
+2026-12-08 19:25:17.832 INFO  [3183234] [LayoutGenerator::create_and_add_sram_filler_cells@2010] ========================================================================
+2026-12-08 19:25:17.832 INFO  [3183234] [LayoutGenerator::create_and_add_sram_filler_cells@2011] Filler cells created successfully!
+2026-12-08 19:25:17.832 INFO  [3183234] [LayoutGenerator::create_and_add_sram_filler_cells@2012]   - FILLER_128x2_top
+2026-12-08 19:25:17.832 INFO  [3183234] [LayoutGenerator::create_and_add_sram_filler_cells@2013]   - FILLER_128x2_bottom
+2026-12-08 19:25:17.832 INFO  [3183234] [LayoutGenerator::create_and_add_sram_filler_cells@2014] ========================================================================
+2026-12-08 19:25:17.832 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2035] ========================================================================
+2026-12-08 19:25:17.832 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2036] Creating integrated SRAM cell
+2026-12-08 19:25:17.832 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2037] ========================================================================
+2026-12-08 19:25:17.832 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2042] Reading SRAM array GDS file: tmp/sram_array_test_20261208_192238.gds
+2026-12-08 19:25:17.833 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2048] Successfully read SRAM array GDS file
+2026-12-08 19:25:17.833 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2056] Found stacked_colgrp cell: stacked_colgrp_x128x10x1
+2026-12-08 19:25:17.834 INFO  [3183234] [OpenFinRAM::get_cell_size_from_boundary@96] Found BOUNDARY layer for cell 'stacked_colgrp_x128x10x1'
+2026-12-08 19:25:17.836 INFO  [3183234] [OpenFinRAM::get_cell_size_from_boundary@96] Found BOUNDARY layer for cell 'ctrl_decode'
+2026-12-08 19:25:17.836 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2083] 24.3
+2026-12-08 19:25:17.836 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2108] Looking for filler cells:
+2026-12-08 19:25:17.836 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2109]   Top: FILLER_20x2_top
+2026-12-08 19:25:17.836 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2110]   Bottom: FILLER_20x2_bottom
+2026-12-08 19:25:17.836 WARN  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2130] filler_top cell not found
+2026-12-08 19:25:17.836 WARN  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2145] filler_bottom cell not found
+2026-12-08 19:25:17.836 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2148] Component dimensions:
+2026-12-08 19:25:17.836 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2149]   stacked_colgrp: 17.064 x 10.8135 um
+2026-12-08 19:25:17.836 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2150]   ctrl_decode_with_filler: 16.956 x 24.3 um
+2026-12-08 19:25:17.836 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2159] Getting dependencies of stacked_colgrp...
+2026-12-08 19:25:17.836 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2163] Found 64 dependent cells, copying to target library...
+2026-12-08 19:25:17.836 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2174]   Copied dependency: sram_cell_6t_122
+2026-12-08 19:25:17.836 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2174]   Copied dependency: wrasst_prech_ymux_x4_sram_6t122_v2
+2026-12-08 19:25:17.836 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2174]   Copied dependency: tapcell_sram_6t122
+2026-12-08 19:25:17.836 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2174]   Copied dependency: TBUF_0
+2026-12-08 19:25:17.836 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2174]   Copied dependency: iocolgrp_sram_6t122_v2
+2026-12-08 19:25:17.836 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2174]   Copied dependency: sram_prech_ymux_6t112_v1
+2026-12-08 19:25:17.836 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2174]   Copied dependency: dummy_topbot_v2
+2026-12-08 19:25:17.836 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2174]   Copied dependency: senseamp_sram_6t122
+2026-12-08 19:25:17.836 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2174]   Copied dependency: io_nand_3f_6f
+2026-12-08 19:25:17.836 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2174]   Copied dependency: sram_prech_ymux_6t112_v2
+2026-12-08 19:25:17.836 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2174]   Copied dependency: dummy_sram_6t122
+2026-12-08 19:25:17.836 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2174]   Copied dependency: sramcol_x64
+2026-12-08 19:25:17.836 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2174]   Copied dependency: array_x4x64
+2026-12-08 19:25:17.836 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2174]   Copied dependency: stacked_colgrp_x128x10
+2026-12-08 19:25:17.836 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2174]   Copied dependency: write_draslatch_02
+2026-12-08 19:25:17.836 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2174]   Copied dependency: srlatch_sram_6t122
+2026-12-08 19:25:17.836 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2174]   Copied dependency: colgrp_x64x20
+2026-12-08 19:25:17.836 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2174]   Copied dependency: INVx1_ASAP7_75t_R_asap7sc7p5t_18_R_old
+2026-12-08 19:25:17.836 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2174]   Copied dependency: io_inv_3f
+2026-12-08 19:25:17.836 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2174]   Copied dependency: FILLER_cgedge
+2026-12-08 19:25:17.836 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2174]   Copied dependency: dummy_topbot_v1
+2026-12-08 19:25:17.836 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2174]   Copied dependency: io_tapcell
+2026-12-08 19:25:17.836 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2184]   Copied main cell: stacked_colgrp_x128x10x1
+2026-12-08 19:25:17.836 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2195] Successfully copied stacked_colgrp and all dependencies
+2026-12-08 19:25:17.836 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2212] Creating integrated SRAM cell: sram_x128x20x1
+2026-12-08 19:25:17.836 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2234] Adding bottom stacked_colgrp at y=0
+2026-12-08 19:25:17.836 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2248] Adding ctrl_decode_with_filler at y=10.881
+2026-12-08 19:25:17.836 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2257] 24.3
+2026-12-08 19:25:17.836 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2261] Adding top stacked_colgrp at y=35.181
+2026-12-08 19:25:17.836 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2287] ========================================================================
+2026-12-08 19:25:17.836 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2288] Adding SRAM Top Level Pins
+2026-12-08 19:25:17.836 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2289]   addr_width = 9
+2026-12-08 19:25:17.836 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2290]   data_bits (num_data_bits) = 20
+2026-12-08 19:25:17.836 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2291] ========================================================================
+2026-12-08 19:25:18.207 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2310] Flattened SRAM cell, found 130157 labels
+2026-12-08 19:25:18.207 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2335]   Found VDD at (0.071, 10.8135)
+2026-12-08 19:25:18.207 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2340]   Found VSS at (0.108, 10.8135)
+2026-12-08 19:25:18.210 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2352]   Added vdd pin at (0.071, 10.8135)
+2026-12-08 19:25:18.210 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2372]   Added vss pin at (0.108, 10.8135)
+2026-12-08 19:25:18.217 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2417]   Found clk at (7.854, 23.031)
+2026-12-08 19:25:18.217 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2417]   Found ce_n at (7.95, 23.031)
+2026-12-08 19:25:18.217 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2417]   Found we_n at (8.046, 23.031)
+2026-12-08 19:25:18.217 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2417]   Found oe_n at (8.142, 23.031)
+2026-12-08 19:25:18.217 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2417]   Found sdel[3] at (8.238, 23.031)
+2026-12-08 19:25:18.217 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2417]   Found sdel[2] at (8.334, 23.031)
+2026-12-08 19:25:18.217 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2417]   Found sdel[1] at (8.43, 23.031)
+2026-12-08 19:25:18.217 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2417]   Found sdel[0] at (8.526, 23.031)
+2026-12-08 19:25:18.217 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2444]   Added clk pin at (7.854, 23.031)
+2026-12-08 19:25:18.217 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2444]   Added ce_n pin at (7.95, 23.031)
+2026-12-08 19:25:18.217 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2444]   Added oe_n pin at (8.142, 23.031)
+2026-12-08 19:25:18.217 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2444]   Added we_n pin at (8.046, 23.031)
+2026-12-08 19:25:18.217 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2444]   Added sdel[0] pin at (8.526, 23.031)
+2026-12-08 19:25:18.217 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2444]   Added sdel[1] pin at (8.43, 23.031)
+2026-12-08 19:25:18.217 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2444]   Added sdel[2] pin at (8.334, 23.031)
+2026-12-08 19:25:18.217 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2444]   Added sdel[3] pin at (8.238, 23.031)
+2026-12-08 19:25:18.217 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2450]   Adding Address pins A[0:8]
+2026-12-08 19:25:18.219 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2486]     Added A[0] at (8.622, 23.031) [from label]
+2026-12-08 19:25:18.220 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2486]     Added A[1] at (8.718, 23.031) [from label]
+2026-12-08 19:25:18.221 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2486]     Added A[2] at (8.814, 23.031) [from label]
+2026-12-08 19:25:18.222 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2486]     Added A[3] at (8.91, 23.031) [from label]
+2026-12-08 19:25:18.224 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2486]     Added A[4] at (9.006, 23.031) [from label]
+2026-12-08 19:25:18.225 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2486]     Added A[5] at (9.102, 23.031) [from label]
+2026-12-08 19:25:18.227 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2486]     Added A[6] at (9.198, 23.031) [from label]
+2026-12-08 19:25:18.229 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2486]     Added A[7] at (9.294, 23.031) [from label]
+2026-12-08 19:25:18.230 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2486]     Added A[8] at (9.39, 23.031) [from label]
+2026-12-08 19:25:18.230 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2505]   Adding Data pins: D[0:19] and Q[0:19]
+2026-12-08 19:25:18.230 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2506]     Bottom stacked_colgrp: D[0:9], Q[0:9]
+2026-12-08 19:25:18.230 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2507]     Top stacked_colgrp: D[10:19], Q[10:19]
+2026-12-08 19:25:18.230 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2518]     Y boundaries: bottom=[0,10.8135], ctrl=[10.881,35.181], top_start=35.2485
+2026-12-08 19:25:18.230 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2564]     Found D[0] at y=10.727 -> bottom -> D[0]
+2026-12-08 19:25:18.230 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2582]     Found Q[0] at y=10.381 -> bottom -> Q[0]
+2026-12-08 19:25:18.230 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2564]     Found D[1] at y=9.647 -> bottom -> D[1]
+2026-12-08 19:25:18.230 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2582]     Found Q[1] at y=9.301 -> bottom -> Q[1]
+2026-12-08 19:25:18.230 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2564]     Found D[2] at y=8.567 -> bottom -> D[2]
+2026-12-08 19:25:18.230 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2582]     Found Q[2] at y=8.221 -> bottom -> Q[2]
+2026-12-08 19:25:18.230 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2564]     Found D[3] at y=7.487 -> bottom -> D[3]
+2026-12-08 19:25:18.230 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2582]     Found Q[3] at y=7.141 -> bottom -> Q[3]
+2026-12-08 19:25:18.230 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2564]     Found D[4] at y=6.407 -> bottom -> D[4]
+2026-12-08 19:25:18.230 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2582]     Found Q[4] at y=6.061 -> bottom -> Q[4]
+2026-12-08 19:25:18.230 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2564]     Found D[5] at y=5.327 -> bottom -> D[5]
+2026-12-08 19:25:18.230 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2582]     Found Q[5] at y=4.981 -> bottom -> Q[5]
+2026-12-08 19:25:18.230 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2564]     Found D[6] at y=4.247 -> bottom -> D[6]
+2026-12-08 19:25:18.230 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2582]     Found Q[6] at y=3.901 -> bottom -> Q[6]
+2026-12-08 19:25:18.230 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2564]     Found D[7] at y=3.167 -> bottom -> D[7]
+2026-12-08 19:25:18.230 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2582]     Found Q[7] at y=2.821 -> bottom -> Q[7]
+2026-12-08 19:25:18.230 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2564]     Found D[8] at y=2.087 -> bottom -> D[8]
+2026-12-08 19:25:18.230 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2582]     Found Q[8] at y=1.741 -> bottom -> Q[8]
+2026-12-08 19:25:18.230 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2564]     Found D[9] at y=1.007 -> bottom -> D[9]
+2026-12-08 19:25:18.230 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2582]     Found Q[9] at y=0.661 -> bottom -> Q[9]
+2026-12-08 19:25:18.231 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2564]     Found D[0] at y=35.335 -> top -> D[10]
+2026-12-08 19:25:18.231 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2582]     Found Q[0] at y=35.681 -> top -> Q[10]
+2026-12-08 19:25:18.231 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2564]     Found D[1] at y=36.415 -> top -> D[11]
+2026-12-08 19:25:18.231 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2582]     Found Q[1] at y=36.761 -> top -> Q[11]
+2026-12-08 19:25:18.231 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2564]     Found D[2] at y=37.495 -> top -> D[12]
+2026-12-08 19:25:18.231 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2582]     Found Q[2] at y=37.841 -> top -> Q[12]
+2026-12-08 19:25:18.231 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2564]     Found D[3] at y=38.575 -> top -> D[13]
+2026-12-08 19:25:18.231 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2582]     Found Q[3] at y=38.921 -> top -> Q[13]
+2026-12-08 19:25:18.231 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2564]     Found D[4] at y=39.655 -> top -> D[14]
+2026-12-08 19:25:18.231 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2582]     Found Q[4] at y=40.001 -> top -> Q[14]
+2026-12-08 19:25:18.231 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2564]     Found D[5] at y=40.735 -> top -> D[15]
+2026-12-08 19:25:18.231 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2582]     Found Q[5] at y=41.081 -> top -> Q[15]
+2026-12-08 19:25:18.231 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2564]     Found D[6] at y=41.815 -> top -> D[16]
+2026-12-08 19:25:18.231 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2582]     Found Q[6] at y=42.161 -> top -> Q[16]
+2026-12-08 19:25:18.231 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2564]     Found D[7] at y=42.895 -> top -> D[17]
+2026-12-08 19:25:18.231 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2582]     Found Q[7] at y=43.241 -> top -> Q[17]
+2026-12-08 19:25:18.231 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2564]     Found D[8] at y=43.975 -> top -> D[18]
+2026-12-08 19:25:18.231 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2582]     Found Q[8] at y=44.321 -> top -> Q[18]
+2026-12-08 19:25:18.231 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2564]     Found D[9] at y=45.055 -> top -> D[19]
+2026-12-08 19:25:18.231 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2582]     Found Q[9] at y=45.401 -> top -> Q[19]
+2026-12-08 19:25:18.232 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2590]   Adding Data Input pins D[0:19]
+2026-12-08 19:25:18.232 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2608]     Added D[0] at (8.262, 10.727) [from label]
+2026-12-08 19:25:18.232 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2608]     Added D[1] at (8.262, 9.647) [from label]
+2026-12-08 19:25:18.232 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2608]     Added D[2] at (8.262, 8.567) [from label]
+2026-12-08 19:25:18.232 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2608]     Added D[3] at (8.262, 7.487) [from label]
+2026-12-08 19:25:18.232 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2608]     Added D[4] at (8.262, 6.407) [from label]
+2026-12-08 19:25:18.232 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2608]     Added D[5] at (8.262, 5.327) [from label]
+2026-12-08 19:25:18.232 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2608]     Added D[6] at (8.262, 4.247) [from label]
+2026-12-08 19:25:18.232 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2608]     Added D[7] at (8.262, 3.167) [from label]
+2026-12-08 19:25:18.232 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2608]     Added D[8] at (8.262, 2.087) [from label]
+2026-12-08 19:25:18.232 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2608]     Added D[9] at (8.262, 1.007) [from label]
+2026-12-08 19:25:18.232 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2608]     Added D[10] at (8.262, 35.335) [from label]
+2026-12-08 19:25:18.232 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2608]     Added D[11] at (8.262, 36.415) [from label]
+2026-12-08 19:25:18.232 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2608]     Added D[12] at (8.262, 37.495) [from label]
+2026-12-08 19:25:18.232 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2608]     Added D[13] at (8.262, 38.575) [from label]
+2026-12-08 19:25:18.232 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2608]     Added D[14] at (8.262, 39.655) [from label]
+2026-12-08 19:25:18.232 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2608]     Added D[15] at (8.262, 40.735) [from label]
+2026-12-08 19:25:18.232 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2608]     Added D[16] at (8.262, 41.815) [from label]
+2026-12-08 19:25:18.232 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2608]     Added D[17] at (8.262, 42.895) [from label]
+2026-12-08 19:25:18.232 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2608]     Added D[18] at (8.262, 43.975) [from label]
+2026-12-08 19:25:18.232 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2608]     Added D[19] at (8.262, 45.055) [from label]
+2026-12-08 19:25:18.232 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2615]   Adding Data Output pins Q[0:19]
+2026-12-08 19:25:18.232 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2633]     Added Q[0] at (8.8425, 10.381) [from label]
+2026-12-08 19:25:18.232 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2633]     Added Q[1] at (8.8425, 9.301) [from label]
+2026-12-08 19:25:18.232 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2633]     Added Q[2] at (8.8425, 8.221) [from label]
+2026-12-08 19:25:18.232 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2633]     Added Q[3] at (8.8425, 7.141) [from label]
+2026-12-08 19:25:18.232 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2633]     Added Q[4] at (8.8425, 6.061) [from label]
+2026-12-08 19:25:18.232 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2633]     Added Q[5] at (8.8425, 4.981) [from label]
+2026-12-08 19:25:18.232 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2633]     Added Q[6] at (8.8425, 3.901) [from label]
+2026-12-08 19:25:18.232 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2633]     Added Q[7] at (8.8425, 2.821) [from label]
+2026-12-08 19:25:18.232 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2633]     Added Q[8] at (8.8425, 1.741) [from label]
+2026-12-08 19:25:18.232 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2633]     Added Q[9] at (8.8425, 0.661) [from label]
+2026-12-08 19:25:18.232 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2633]     Added Q[10] at (8.8425, 35.681) [from label]
+2026-12-08 19:25:18.232 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2633]     Added Q[11] at (8.8425, 36.761) [from label]
+2026-12-08 19:25:18.232 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2633]     Added Q[12] at (8.8425, 37.841) [from label]
+2026-12-08 19:25:18.232 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2633]     Added Q[13] at (8.8425, 38.921) [from label]
+2026-12-08 19:25:18.232 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2633]     Added Q[14] at (8.8425, 40.001) [from label]
+2026-12-08 19:25:18.232 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2633]     Added Q[15] at (8.8425, 41.081) [from label]
+2026-12-08 19:25:18.232 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2633]     Added Q[16] at (8.8425, 42.161) [from label]
+2026-12-08 19:25:18.232 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2633]     Added Q[17] at (8.8425, 43.241) [from label]
+2026-12-08 19:25:18.232 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2633]     Added Q[18] at (8.8425, 44.321) [from label]
+2026-12-08 19:25:18.232 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2633]     Added Q[19] at (8.8425, 45.401) [from label]
+2026-12-08 19:25:18.232 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2646]   Logging all M4 metal polygons (layer=40, datatype=0)
+2026-12-08 19:25:18.252 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #0 bbox=(8.023, 22.977)-(8.216, 23.001) size=(0.193 x 0.024) datatype=0
+2026-12-08 19:25:18.252 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #1 bbox=(8.191, 23.025)-(8.444, 23.049) size=(0.253 x 0.024) datatype=0
+2026-12-08 19:25:18.252 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #2 bbox=(8.273, 22.977)-(8.316, 23.001) size=(0.043 x 0.024) datatype=0
+2026-12-08 19:25:18.252 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #3 bbox=(8.36, 20.049)-(8.412, 20.073) size=(0.052 x 0.024) datatype=0
+2026-12-08 19:25:18.252 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #4 bbox=(8.495, 20.433)-(8.532, 20.457) size=(0.037 x 0.024) datatype=0
+2026-12-08 19:25:18.256 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #5 bbox=(9.16, 22.497)-(9.2, 22.521) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.256 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #6 bbox=(9.7, 22.497)-(9.74, 22.521) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.256 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #7 bbox=(7.252, 20.769)-(7.292, 20.793) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.256 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #8 bbox=(7.684, 20.769)-(7.724, 20.793) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.256 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #9 bbox=(7.684, 20.913)-(7.724, 20.937) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.256 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #10 bbox=(8.116, 20.913)-(8.156, 20.937) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.256 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #11 bbox=(8.548, 20.769)-(8.588, 20.793) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.256 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #12 bbox=(8.692, 20.193)-(8.732, 20.217) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.256 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #13 bbox=(8.692, 20.769)-(8.732, 20.793) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.256 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #14 bbox=(8.692, 20.913)-(8.732, 20.937) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.256 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #15 bbox=(9.664, 20.193)-(9.704, 20.217) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.256 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #16 bbox=(7.831, 22.929)-(7.877, 22.953) size=(0.046 x 0.024) datatype=0
+2026-12-08 19:25:18.256 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #17 bbox=(8.548, 22.785)-(8.588, 22.809) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.256 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #18 bbox=(8.548, 22.929)-(8.588, 22.953) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.256 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #19 bbox=(8.944, 22.785)-(8.984, 22.809) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.256 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #20 bbox=(7.756, 23.025)-(7.796, 23.049) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.256 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #21 bbox=(7.927, 23.025)-(7.973, 23.049) size=(0.046 x 0.024) datatype=0
+2026-12-08 19:25:18.256 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #22 bbox=(8.023, 22.977)-(8.069, 23.001) size=(0.046 x 0.024) datatype=0
+2026-12-08 19:25:18.256 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #23 bbox=(8.152, 22.977)-(8.192, 23.001) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.256 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #24 bbox=(8.119, 23.121)-(8.165, 23.145) size=(0.046 x 0.024) datatype=0
+2026-12-08 19:25:18.256 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #25 bbox=(8.224, 23.121)-(8.264, 23.145) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.256 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #26 bbox=(8.215, 23.025)-(8.261, 23.049) size=(0.046 x 0.024) datatype=0
+2026-12-08 19:25:18.256 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #27 bbox=(8.404, 23.025)-(8.444, 23.049) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.256 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #28 bbox=(8.296, 22.977)-(8.336, 23.001) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.256 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #29 bbox=(8.311, 22.977)-(8.357, 23.001) size=(0.046 x 0.024) datatype=0
+2026-12-08 19:25:18.256 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #30 bbox=(8.116, 23.073)-(8.156, 23.097) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.256 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #31 bbox=(8.407, 23.073)-(8.453, 23.097) size=(0.046 x 0.024) datatype=0
+2026-12-08 19:25:18.256 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #32 bbox=(8.503, 23.073)-(8.549, 23.097) size=(0.046 x 0.024) datatype=0
+2026-12-08 19:25:18.256 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #33 bbox=(8.584, 23.073)-(8.624, 23.097) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.256 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #34 bbox=(9.196, 21.633)-(9.236, 21.657) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.256 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #35 bbox=(9.367, 22.977)-(9.413, 23.001) size=(0.046 x 0.024) datatype=0
+2026-12-08 19:25:18.256 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #36 bbox=(9.541, 21.633)-(9.587, 21.657) size=(0.046 x 0.024) datatype=0
+2026-12-08 19:25:18.256 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #37 bbox=(9.541, 22.977)-(9.587, 23.001) size=(0.046 x 0.024) datatype=0
+2026-12-08 19:25:18.256 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #38 bbox=(9.016, 22.977)-(9.056, 23.001) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.256 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #39 bbox=(9.271, 22.977)-(9.317, 23.001) size=(0.046 x 0.024) datatype=0
+2026-12-08 19:25:18.256 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #40 bbox=(9.175, 22.929)-(9.221, 22.953) size=(0.046 x 0.024) datatype=0
+2026-12-08 19:25:18.256 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #41 bbox=(9.232, 21.825)-(9.272, 21.849) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.256 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #42 bbox=(9.445, 21.825)-(9.491, 21.849) size=(0.046 x 0.024) datatype=0
+2026-12-08 19:25:18.256 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #43 bbox=(9.445, 22.929)-(9.491, 22.953) size=(0.046 x 0.024) datatype=0
+2026-12-08 19:25:18.256 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #44 bbox=(9.079, 23.025)-(9.125, 23.049) size=(0.046 x 0.024) datatype=0
+2026-12-08 19:25:18.256 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #45 bbox=(9.952, 23.025)-(9.992, 23.049) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.256 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #46 bbox=(8.8, 23.121)-(8.84, 23.145) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.256 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #47 bbox=(8.983, 23.121)-(9.029, 23.145) size=(0.046 x 0.024) datatype=0
+2026-12-08 19:25:18.256 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #48 bbox=(8.887, 23.073)-(8.933, 23.097) size=(0.046 x 0.024) datatype=0
+2026-12-08 19:25:18.256 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #49 bbox=(9.664, 23.073)-(9.704, 23.097) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #50 bbox=(8.728, 22.929)-(8.768, 22.953) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #51 bbox=(8.791, 22.929)-(8.837, 22.953) size=(0.046 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #52 bbox=(8.656, 22.977)-(8.696, 23.001) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #53 bbox=(8.695, 22.977)-(8.741, 23.001) size=(0.046 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #54 bbox=(8.599, 23.025)-(8.645, 23.049) size=(0.046 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #55 bbox=(8.764, 23.025)-(8.804, 23.049) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #56 bbox=(3.004, 12.897)-(3.044, 12.921) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #57 bbox=(4.336, 12.897)-(4.376, 12.921) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #58 bbox=(2.788, 13.233)-(2.828, 13.257) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #59 bbox=(4.012, 13.233)-(4.052, 13.257) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #60 bbox=(2.14, 12.849)-(2.18, 12.873) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #61 bbox=(3.796, 12.849)-(3.836, 12.873) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #62 bbox=(1.924, 12.657)-(1.964, 12.681) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #63 bbox=(3.832, 12.657)-(3.872, 12.681) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #64 bbox=(1.816, 13.761)-(1.856, 13.785) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #65 bbox=(3.832, 13.761)-(3.872, 13.785) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #66 bbox=(1.708, 14.097)-(1.748, 14.121) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #67 bbox=(4.48, 14.097)-(4.52, 14.121) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #68 bbox=(1.6, 15.009)-(1.64, 15.033) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #69 bbox=(3.256, 15.009)-(3.296, 15.033) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #70 bbox=(0.952, 14.865)-(0.992, 14.889) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #71 bbox=(4.048, 14.865)-(4.088, 14.889) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #72 bbox=(0.844, 13.953)-(0.884, 13.977) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #73 bbox=(3.292, 13.953)-(3.332, 13.977) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #74 bbox=(0.628, 15.585)-(0.668, 15.609) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #75 bbox=(4.048, 15.585)-(4.088, 15.609) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #76 bbox=(7.609, 14.145)-(7.649, 14.169) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #77 bbox=(8.152, 14.145)-(8.192, 14.169) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #78 bbox=(9.016, 14.145)-(9.056, 14.169) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #79 bbox=(9.307, 14.145)-(9.347, 14.169) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #80 bbox=(8.116, 15.777)-(8.156, 15.801) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #81 bbox=(8.584, 19.809)-(8.624, 19.833) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #82 bbox=(8.629, 15.777)-(8.675, 15.801) size=(0.046 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #83 bbox=(8.629, 19.809)-(8.675, 19.833) size=(0.046 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #84 bbox=(8.152, 16.305)-(8.192, 16.329) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #85 bbox=(8.389, 16.305)-(8.435, 16.329) size=(0.046 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #86 bbox=(8.389, 20.049)-(8.435, 20.073) size=(0.046 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #87 bbox=(8.404, 20.049)-(8.444, 20.073) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #88 bbox=(6.964, 16.785)-(7.004, 16.809) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #89 bbox=(8.512, 20.433)-(8.552, 20.457) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #90 bbox=(8.533, 16.785)-(8.579, 16.809) size=(0.046 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #91 bbox=(8.533, 20.433)-(8.579, 20.457) size=(0.046 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #92 bbox=(6.964, 17.073)-(7.004, 17.097) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #93 bbox=(7.573, 17.073)-(7.619, 17.097) size=(0.046 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #94 bbox=(7.573, 21.153)-(7.619, 21.177) size=(0.046 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #95 bbox=(7.684, 21.153)-(7.724, 21.177) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #96 bbox=(4.984, 16.065)-(5.024, 16.089) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #97 bbox=(10.42, 16.065)-(10.46, 16.089) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #98 bbox=(6.964, 15.537)-(7.004, 15.561) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #99 bbox=(12.148, 15.537)-(12.188, 15.561) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #100 bbox=(5.776, 15.681)-(5.816, 15.705) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #101 bbox=(11.572, 15.681)-(11.612, 15.705) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #102 bbox=(5.524, 15.393)-(5.564, 15.417) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #103 bbox=(11.176, 15.393)-(11.216, 15.417) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #104 bbox=(6.964, 12.993)-(7.004, 13.017) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #105 bbox=(12.22, 12.993)-(12.26, 13.017) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #106 bbox=(5.668, 13.665)-(5.708, 13.689) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #107 bbox=(6.604, 13.665)-(6.644, 13.689) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #108 bbox=(11.788, 13.665)-(11.828, 13.689) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #109 bbox=(5.848, 13.137)-(5.888, 13.161) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #110 bbox=(12.004, 13.137)-(12.044, 13.161) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #111 bbox=(14.488, 13.137)-(14.528, 13.161) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #112 bbox=(6.28, 12.321)-(6.32, 12.345) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #113 bbox=(12.256, 12.321)-(12.296, 12.345) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #114 bbox=(13.12, 12.321)-(13.16, 12.345) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #115 bbox=(1.996, 11.793)-(2.036, 11.817) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #116 bbox=(2.104, 11.793)-(2.144, 11.817) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #117 bbox=(5.02, 11.793)-(5.06, 11.817) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #118 bbox=(6.82, 13.281)-(6.86, 13.305) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #119 bbox=(10.528, 13.281)-(10.568, 13.305) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #120 bbox=(6.496, 12.705)-(6.536, 12.729) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #121 bbox=(10.096, 12.705)-(10.136, 12.729) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #122 bbox=(2.32, 12.417)-(2.36, 12.441) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #123 bbox=(3.832, 12.417)-(3.872, 12.441) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #124 bbox=(2.5, 14.721)-(2.54, 14.745) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #125 bbox=(4.444, 14.721)-(4.484, 14.745) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #126 bbox=(14.416, 11.649)-(14.456, 11.673) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #127 bbox=(16.432, 11.649)-(16.472, 11.673) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #128 bbox=(13.336, 14.289)-(13.376, 14.313) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #129 bbox=(14.092, 11.841)-(14.132, 11.865) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #130 bbox=(14.092, 14.289)-(14.132, 14.313) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2666]     M4 metal #131 bbox=(15.604, 11.841)-(15.644, 11.865) size=(0.04 x 0.024) datatype=0
+2026-12-08 19:25:18.257 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2688]   Total M4 metal polygons found: 132
+2026-12-08 19:25:18.259 INFO  [3183234] [OpenFinRAM::get_cell_size_from_boundary@96] Found BOUNDARY layer for cell 'array_x4x64'
+2026-12-08 19:25:18.259 INFO  [3183234] [OpenFinRAM::get_cell_size_from_boundary@96] Found BOUNDARY layer for cell 'FILLER_cgedge'
+2026-12-08 19:25:18.259 INFO  [3183234] [OpenFinRAM::get_cell_size_from_boundary@96] Found BOUNDARY layer for cell 'iocolgrp_sram_6t122_v2'
+2026-12-08 19:25:18.262 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2984]   Adding VDD/VSS M4/V3 in bottom stacked_colgrp region y=[0, 10.8135]
+2026-12-08 19:25:18.262 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3022]     Added M4 (VDD) at y=[0.417, 0.441] x=[-0.054, 17.01]
+2026-12-08 19:25:18.262 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3022]     Added M4 (VSS) at y=[0.537, 0.561] x=[-0.054, 17.01]
+2026-12-08 19:25:18.262 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3022]     Added M4 (VDD) at y=[1.497, 1.521] x=[-0.054, 17.01]
+2026-12-08 19:25:18.262 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3022]     Added M4 (VSS) at y=[1.617, 1.641] x=[-0.054, 17.01]
+2026-12-08 19:25:18.263 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3022]     Added M4 (VDD) at y=[2.577, 2.601] x=[-0.054, 17.01]
+2026-12-08 19:25:18.263 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3022]     Added M4 (VSS) at y=[2.697, 2.721] x=[-0.054, 17.01]
+2026-12-08 19:25:18.263 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3022]     Added M4 (VDD) at y=[3.657, 3.681] x=[-0.054, 17.01]
+2026-12-08 19:25:18.263 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3022]     Added M4 (VSS) at y=[3.777, 3.801] x=[-0.054, 17.01]
+2026-12-08 19:25:18.263 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3022]     Added M4 (VDD) at y=[4.737, 4.761] x=[-0.054, 17.01]
+2026-12-08 19:25:18.263 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3022]     Added M4 (VSS) at y=[4.857, 4.881] x=[-0.054, 17.01]
+2026-12-08 19:25:18.263 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3022]     Added M4 (VDD) at y=[5.817, 5.841] x=[-0.054, 17.01]
+2026-12-08 19:25:18.263 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3022]     Added M4 (VSS) at y=[5.937, 5.961] x=[-0.054, 17.01]
+2026-12-08 19:25:18.263 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3022]     Added M4 (VDD) at y=[6.897, 6.921] x=[-0.054, 17.01]
+2026-12-08 19:25:18.263 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3022]     Added M4 (VSS) at y=[7.017, 7.041] x=[-0.054, 17.01]
+2026-12-08 19:25:18.263 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3022]     Added M4 (VDD) at y=[7.977, 8.001] x=[-0.054, 17.01]
+2026-12-08 19:25:18.263 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3022]     Added M4 (VSS) at y=[8.097, 8.121] x=[-0.054, 17.01]
+2026-12-08 19:25:18.263 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3022]     Added M4 (VDD) at y=[9.057, 9.081] x=[-0.054, 17.01]
+2026-12-08 19:25:18.263 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3022]     Added M4 (VSS) at y=[9.177, 9.201] x=[-0.054, 17.01]
+2026-12-08 19:25:18.264 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3022]     Added M4 (VDD) at y=[10.137, 10.161] x=[-0.054, 17.01]
+2026-12-08 19:25:18.264 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3022]     Added M4 (VSS) at y=[10.257, 10.281] x=[-0.054, 17.01]
+2026-12-08 19:25:18.264 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@2984]   Adding VDD/VSS M4/V3 in top stacked_colgrp region y=[35.2485, 46.062]
+2026-12-08 19:25:18.264 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3022]     Added M4 (VDD) at y=[35.913, 35.937] x=[-0.054, 17.01]
+2026-12-08 19:25:18.264 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3022]     Added M4 (VSS) at y=[35.793, 35.817] x=[-0.054, 17.01]
+2026-12-08 19:25:18.264 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3022]     Added M4 (VDD) at y=[36.993, 37.017] x=[-0.054, 17.01]
+2026-12-08 19:25:18.264 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3022]     Added M4 (VSS) at y=[36.873, 36.897] x=[-0.054, 17.01]
+2026-12-08 19:25:18.264 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3022]     Added M4 (VDD) at y=[38.073, 38.097] x=[-0.054, 17.01]
+2026-12-08 19:25:18.264 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3022]     Added M4 (VSS) at y=[37.953, 37.977] x=[-0.054, 17.01]
+2026-12-08 19:25:18.264 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3022]     Added M4 (VDD) at y=[39.153, 39.177] x=[-0.054, 17.01]
+2026-12-08 19:25:18.264 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3022]     Added M4 (VSS) at y=[39.033, 39.057] x=[-0.054, 17.01]
+2026-12-08 19:25:18.264 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3022]     Added M4 (VDD) at y=[40.233, 40.257] x=[-0.054, 17.01]
+2026-12-08 19:25:18.264 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3022]     Added M4 (VSS) at y=[40.113, 40.137] x=[-0.054, 17.01]
+2026-12-08 19:25:18.264 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3022]     Added M4 (VDD) at y=[41.313, 41.337] x=[-0.054, 17.01]
+2026-12-08 19:25:18.264 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3022]     Added M4 (VSS) at y=[41.193, 41.217] x=[-0.054, 17.01]
+2026-12-08 19:25:18.264 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3022]     Added M4 (VDD) at y=[42.393, 42.417] x=[-0.054, 17.01]
+2026-12-08 19:25:18.264 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3022]     Added M4 (VSS) at y=[42.273, 42.297] x=[-0.054, 17.01]
+2026-12-08 19:25:18.265 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3022]     Added M4 (VDD) at y=[43.473, 43.497] x=[-0.054, 17.01]
+2026-12-08 19:25:18.265 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3022]     Added M4 (VSS) at y=[43.353, 43.377] x=[-0.054, 17.01]
+2026-12-08 19:25:18.265 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3022]     Added M4 (VDD) at y=[44.553, 44.577] x=[-0.054, 17.01]
+2026-12-08 19:25:18.265 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3022]     Added M4 (VSS) at y=[44.433, 44.457] x=[-0.054, 17.01]
+2026-12-08 19:25:18.265 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3022]     Added M4 (VDD) at y=[45.633, 45.657] x=[-0.054, 17.01]
+2026-12-08 19:25:18.265 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3022]     Added M4 (VSS) at y=[45.513, 45.537] x=[-0.054, 17.01]
+2026-12-08 19:25:18.265 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3363] ========================================================================
+2026-12-08 19:25:18.265 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3364] Total pins added to SRAM top cell: 55
+2026-12-08 19:25:18.265 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3365]   Power: vdd, vss
+2026-12-08 19:25:18.265 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3366]   Control: clk, rst_n, ce_n, we_n
+2026-12-08 19:25:18.265 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3367]   Address: A[0:8] (9 bits)
+2026-12-08 19:25:18.265 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3368]   Data In: D[0:19] (20 bits)
+2026-12-08 19:25:18.265 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3369]   Data Out: Q[0:19] (20 bits)
+2026-12-08 19:25:18.265 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3370] ========================================================================
+2026-12-08 19:25:18.270 INFO  [3183234] [OpenFinRAM::get_cell_size_from_boundary@96] Found BOUNDARY layer for cell 'sram_x128x20x1'
+2026-12-08 19:25:18.270 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3434] ========================================================================
+2026-12-08 19:25:18.270 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3435] SRAM cell created successfully!
+2026-12-08 19:25:18.270 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3436]   Cell name: sram_x128x20x1
+2026-12-08 19:25:18.270 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3437]   Total height: 46.035 um
+2026-12-08 19:25:18.270 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3438]   Total width: 17.118 um
+2026-12-08 19:25:18.270 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3439]   Components:
+2026-12-08 19:25:18.270 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3443]     - Bottom: stacked_colgrp (10.8135 um)
+2026-12-08 19:25:18.270 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3444]     - Middle: ctrl_decode_with_filler (24.3 um)
+2026-12-08 19:25:18.270 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3445]     - Top: stacked_colgrp (10.8135 um)
+2026-12-08 19:25:18.270 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3449] ========================================================================
+2026-12-08 19:25:18.270 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3461] Writing modified GDS back to file...
+2026-12-08 19:25:18.270 DEBUG [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3463] Output GDS to: /home/user1/Desktop/OpenFinRAM/build/results/sram_x128x20x1_20261208_192238/sram_x128x20x1.gds
+2026-12-08 19:25:18.275 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3468] ========================================================================
+2026-12-08 19:25:18.275 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3469] Successfully updated: /home/user1/Desktop/OpenFinRAM/build/results/sram_x128x20x1_20261208_192238/sram_x128x20x1.gds
+2026-12-08 19:25:18.275 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3470]   New cells created:
+2026-12-08 19:25:18.275 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3471]     - ctrl_decode_with_filler (original ctrl_decode + fillers)
+2026-12-08 19:25:18.275 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3472]     - sram (integrated: stacked_colgrp + ctrl_decode_with_filler + stacked_colgrp)
+2026-12-08 19:25:18.275 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3473]     - FILLER_*_top (top filler row for SRAM array)
+2026-12-08 19:25:18.275 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3474]     - FILLER_*_bottom (bottom filler row for SRAM array)
+2026-12-08 19:25:18.275 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3475]   Original ctrl_decode cell preserved
+2026-12-08 19:25:18.275 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3476]   Added parameterized Gate polygons on left and right sides
+2026-12-08 19:25:18.275 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3477]   Added parameterized Fin polygons on left and right sides
+2026-12-08 19:25:18.275 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3478]   Added parameterized Gate filler rows on top and bottom
+2026-12-08 19:25:18.275 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3479]   Added parameterized Fin rows on top and bottom
+2026-12-08 19:25:18.275 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3480] ========================================================================
+2026-12-08 19:25:18.275 INFO  [3183234] [LayoutGenerator::run_sram_gds_integration_and_writeback@3489] Cleaning up SRAM array library...
+2026-12-08 19:25:18.275 INFO  [3183234] [LvsManager::run_lvs@16] Running LVS for cell: sram_x128x20x1
+2026-12-08 19:25:22.651 INFO  [3183234] [LvsManager::run_lvs@20] LVS completed. CORRECT.
+2026-12-08 19:25:22.651 INFO  [3183234] [LefManager::export_lef@16] Exporting LEF for cell: sram_x128x20x1
+2026-12-08 19:25:22.674 INFO  [3183234] [OpenFinRAM::export_lef@417] Native LEF export wrote 59 pins to ./sram_x128x20x1.lef (SIZE 17.064 x 46.062 um, 0 fallback pin rectangles)
+2026-12-08 19:25:22.676 INFO  [3183234] [LefManager::export_lef@20] LEF export completed: ./sram_x128x20x1.lef
+2026-12-08 19:25:22.677 INFO  [3183234] [OpenFinRAM::export_estimated_liberty@488] Liberty model written to ./results/sram_x128x20x1_20261208_192238/sram_x128x20x1.lib (area 786.002 um^2; timing is not characterized)
