@@ -21,10 +21,25 @@ x-range M5  : 0 .. 30.888
 == /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/macros/sram_x256x32x1.raw.lef -> /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/macros/sram_x256x32x1.4x.lef
 MACRO sram_x256x32x1  SIZE (123.552, 218.808)
 RECT da snap ve luoi 0.004: 0
-Traceback (most recent call last):
-  File "/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/scripts/ofr_lef_abstract.py", line 26, in <module>
-    import gdstk
-ModuleNotFoundError: No module named 'gdstk'
-KHONG sinh duoc sram_x256x32x1.abs.lef (pip install --user gdstk)
+sram_x256x32x1: SIZE 30.888 x 54.702, FOREIGN offset (0.054, 0.0), ctrl_decode y0 17.361
+  rail M4 -> vdd 32, vss 32
+  OBS M3   39045 rect
+  OBS V3     693 rect
+  OBS M4     418 rect
+  OBS V4      34 rect
+  OBS M5      16 rect
+  M5 (OBS+chan) x 14.694..18.846, y 17.590..27.572
 == GDS
-(khong co module gdstk - bo qua liet ke cell)
+unit 1e-06 m, precision 2.5e-10 m
+top cell: ['FILLER_256x2_top', 'FILLER_256x2_bottom', 'sram_x256x32x1']
+so cell: 67
+  sram_cell_6t_122         ['sram_cell_6t_122']
+  ctrl_decode              ['ctrl_decode', 'ctrl_decode_VIA0', 'ctrl_decode_VIA1', 'ctrl_decode_VIA2', 'ctrl_decode_VIA3', 'ctrl_decode_VIA4']
+  ctrl_decode_with_filler  ['ctrl_decode_with_filler']
+  stacked_colgrp           ['stacked_colgrp_x256x16', 'stacked_colgrp_x256x16x1']
+bbox FILLER_256x2_top: ((0.0, -0.052500000000000005), (30.888, 0.2785))
+so bitcell sram_cell_6t_122 trong FILLER_256x2_top: 0
+bbox FILLER_256x2_bottom: ((0.0, -0.022000000000000002), (30.888, 0.31300000000000006))
+so bitcell sram_cell_6t_122 trong FILLER_256x2_bottom: 0
+bbox sram_x256x32x1: ((-0.054000000000000034, -0.02650000000000219), (30.834000000000003, 54.72850000000001))
+so bitcell sram_cell_6t_122 trong sram_x256x32x1: 32768
