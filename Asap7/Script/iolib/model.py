@@ -44,11 +44,24 @@ class Device:
 
 @dataclass(frozen=True)
 class Inst:
+    """Instance cell con.  Phep bien doi giong GDS: lat MX (y -> -y quanh y = 0)
+    truoc, xoay `rot` do nguoc chieu kim dong ho (boi 90), roi dich (x, y).
+    Cell cao H lat MX phai dat o y = mep tren cua no (kieu std cell hang le)."""
     cell: str
     name: str
     x: int
     y: int
     nets: tuple  # ((port, net), ...)
+    mirror: bool = False
+    rot: int = 0
+
+    def __post_init__(self):
+        if self.rot not in (0, 90, 180, 270):
+            raise ValueError(f"rot phai la 0/90/180/270: {self.rot}")
+
+    def trans(self):
+        import klayout.db as db
+        return db.Trans(self.rot // 90, self.mirror, self.x, self.y)
 
     def net(self, port):
         for p, n in self.nets:

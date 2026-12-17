@@ -30,8 +30,7 @@ def write_gds(path, top, models, std_gds_path):
                 cell.shapes(li).insert(db.Text(t.text, db.Trans(t.x, t.y)))
             for i in m.insts:
                 child = make(i.cell)
-                cell.insert(db.CellInstArray(child.cell_index(),
-                                             db.Trans(i.x, i.y)))
+                cell.insert(db.CellInstArray(child.cell_index(), i.trans()))
             return cell
         if std is None or std.cell(name) is None:
             raise KeyError(f"cell {name} khong co trong models va GDS std cell")
