@@ -7,6 +7,8 @@ from .layers import DBU_UM, LAYERS
 
 
 def write_gds(path, top, models, std_gds_path):
+    """`top`: ten cell hoac danh sach ten (nhieu cell goc, khong co top chung).
+    Khong ghi dau thoi gian vao header (cung dau vao -> cung file, tung byte)."""
     ly = db.Layout()
     ly.dbu = DBU_UM
     std = None
@@ -39,5 +41,9 @@ def write_gds(path, top, models, std_gds_path):
         made[name] = cell
         return cell
 
-    make(top)
-    ly.write(str(path))
+    for t in ([top] if isinstance(top, str) else top):
+        make(t)
+    opts = db.SaveLayoutOptions()
+    opts.format = "GDS2"
+    opts.gds2_write_timestamps = False
+    ly.write(str(path), opts)
