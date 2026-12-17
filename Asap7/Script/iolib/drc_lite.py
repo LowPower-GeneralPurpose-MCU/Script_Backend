@@ -59,9 +59,10 @@ def check_region(r, layer):
     else:
         add(f"{layer}.S.1", r.space_check(rl["s_min"] * NM).count())
         if rl["tip_s"] > rl["s_min"]:
-            # tip-to-tip: chi cap canh ngan (huong vuong goc day)
+            # tip-to-tip: chi cap canh ngan (huong vuong goc day), theo metric
+            # Projection nhu deck (PROJECTING NOT CORNER): cap chi cham goc khong tinh
             n = 0
-            for ep in r.space_check(rl["tip_s"] * NM):
+            for ep in r.space_check(rl["tip_s"] * NM, False, db.Region.Projection):
                 if all((e.dx() == 0) if vert_tip else (e.dy() == 0)
                        for e in (ep.first, ep.second)):
                     n += 1
