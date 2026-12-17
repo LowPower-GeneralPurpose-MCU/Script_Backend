@@ -1,7 +1,7 @@
 import klayout.db as db
 
 from iolib.layers import DBU_UM, LAYERS, NM
-from iolib.pdk import std_gds
+from iolib.pdk import std_cdl, std_gds
 
 
 def test_std_gds_found_and_unit_matches():
@@ -26,3 +26,8 @@ def test_layer_numbers_match_invx1():
                  "PSELECT", "LIG", "LISD", "V0", "M1", "SDT", "BOUNDARY",
                  "M1_PIN"):
         assert LAYERS[name] in used, name
+
+
+def test_std_cdl_found_and_has_subckts():
+    text = std_cdl("R").read_text()
+    assert ".SUBCKT INVx1_ASAP7_75t_R A VDD VSS Y" in text

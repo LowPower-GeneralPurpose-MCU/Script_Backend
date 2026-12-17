@@ -1,10 +1,13 @@
 """Mo hinh -> CDL.  `stubs` = cell std khong co .SUBCKT trong CDL cua PDK
-(vd TAPCELL): sinh .SUBCKT rong de LVS khop, nhu v2lvs.tcl cua mcu_v2."""
+(vd TAPCELL): sinh .SUBCKT rong de LVS khop, nhu v2lvs.tcl cua mcu_v2.
+`extern` = {cell: [chan theo .SUBCKT]} cua cell nam trong CDL khac (std cell
+cua PDK): chi dung de sap thu tu chan, khong sinh .SUBCKT."""
 
 
-def cdl_text(models, top, stubs=None):
+def cdl_text(models, top, stubs=None, extern=None):
     stubs = stubs or {}
     ports_of = {name: m.ports for name, m in models.items()}
+    ports_of.update(extern or {})
     ports_of.update(stubs)
     order = []
 
@@ -39,6 +42,6 @@ def cdl_text(models, top, stubs=None):
     return "\n".join(out)
 
 
-def write_cdl(path, models, top, stubs=None):
+def write_cdl(path, models, top, stubs=None, extern=None):
     with open(path, "w", newline="\n") as f:
-        f.write(cdl_text(models, top, stubs))
+        f.write(cdl_text(models, top, stubs, extern))
