@@ -78,11 +78,18 @@ def _std_shapes(path, name):
     return boxes, texts
 
 
-def flatten(models, top, std_gds_path=None):
+def flatten(models, top, std_gds_path=None, *, std_labels=True, thin=None):
     """CellModel phang cua models[top]: moi hinh / nhan cua cell con duoc doi
     sang he toa do top (co lat / xoay), cell khong co trong `models` duoc lay
     tu GDS std cell.  Ten nhan cua cell con: chan duoc noi (Inst.nets) doi
-    thanh ten net cua cha, ten con lai them tien to `ten_inst/`."""
+    thanh ten net cua cha, ten con lai them tien to `ten_inst/`.
+
+    std_labels=False: bo nhan cua std cell / TAPCELL lay tu GDS PDK (chi con
+    nhan cua cell trong `models`), de tap nhan cua cell phang bang tap port.
+    thin: {lop: n}: chi giu hinh thu 0, n, 2n, ... cua lop do trong moi cell
+    (vd {"V9": 1000}: mang ~10k via V9 duoi moi soc bond pad con ~10 via, van
+    noi M9 voi Pad) de thu vong nhieu cell khong phai trai hang trieu hinh."""
+    thin = thin or {}
     t = models[top]
     out = CellModel(top, t.width, t.height, list(t.ports))
 
@@ -93,8 +100,11 @@ def flatten(models, top, std_gds_path=None):
     def walk(name, trans, mapping, prefix):
         if name in models:
             m = models[name]
+            seen = {}
             for b in m.boxes:
-                put(b.layer, b.x0, b.y0, b.x1, b.y1, trans)
+                n = seen[b.layer] = seen.get(b.layer, -1) + 1
+                if b.layer not in thin or n % thin[b.layer] == 0:
+                    put(b.layer, b.x0, b.y0, b.x1, b.y1, trans)
             for lb in m.labels:
                 p = trans * db.Point(lb.x, lb.y)
                 out.label(lb.layer, p.x, p.y, mapping.get(lb.text, prefix + lb.text))
@@ -108,7 +118,7 @@ def flatten(models, top, std_gds_path=None):
         for layer, rects in boxes.items():
             for r in rects:
                 put(layer, *r, trans)
-        for layer, x, y, text in texts:
+        for layer, x, y, text in (texts if std_labels else ()):
             p = trans * db.Point(x, y)
             out.label(layer, p.x, p.y, mapping.get(text, prefix + text))
 

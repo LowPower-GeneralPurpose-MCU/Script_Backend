@@ -4,21 +4,26 @@
 cua PDK): chi dung de sap thu tu chan, khong sinh .SUBCKT."""
 
 
-def cdl_text(models, top, stubs=None, extern=None):
+def cdl_text(models, top, stubs=None, extern=None, skip=()):
+    """`top`: ten cell hoac danh sach ten (nhieu cell goc, moi .SUBCKT mot lan).
+    `skip`: cell chi co hinh (vd bond pad): khong sinh .SUBCKT va bo cac dong X
+    tro toi no, LVS coi la hinh phang cua cell cha."""
     stubs = stubs or {}
+    skip = set(skip)
     ports_of = {name: m.ports for name, m in models.items()}
     ports_of.update(extern or {})
     ports_of.update(stubs)
     order = []
 
     def visit(name):
-        if name in order or name not in models:
+        if name in order or name not in models or name in skip:
             return
         for i in models[name].insts:
             visit(i.cell)
         order.append(name)
 
-    visit(top)
+    for t in ([top] if isinstance(top, str) else top):
+        visit(t)
     used_stubs = []
     for name in order:
         for i in models[name].insts:
@@ -34,6 +39,8 @@ def cdl_text(models, top, stubs=None, extern=None):
         for d in m.devices:
             out.append(d.cdl())
         for i in m.insts:
+            if i.cell in skip:
+                continue
             if i.cell not in ports_of:
                 raise KeyError(f"{i.name}: khong biet chan cua cell {i.cell}")
             nets = [i.net(p) for p in ports_of[i.cell]]
@@ -42,6 +49,6 @@ def cdl_text(models, top, stubs=None, extern=None):
     return "\n".join(out)
 
 
-def write_cdl(path, models, top, stubs=None, extern=None):
+def write_cdl(path, models, top, stubs=None, extern=None, skip=()):
     with open(path, "w", newline="\n") as f:
-        f.write(cdl_text(models, top, stubs, extern))
+        f.write(cdl_text(models, top, stubs, extern, skip))
