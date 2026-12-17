@@ -1,5 +1,7 @@
 # ASAP7 IO library — Phần 1b: các cell IO (GDS + CDL) — Implementation Plan
 
+> **Cập nhật 2026-12-17 (kích thước theo lưới 4.32 µm):** các kích thước trong plan này đã được đổi sau khi plan viết xong. Cell tín hiệu/nguồn là 60.48 × 120.96 µm, `IO_CORNER` 120.96 × 120.96 µm, filler `IO_FILL1/IO_FILL2/IO_FILL4` rộng 4.32/8.64/17.28 µm (thay `IO_FILL1/5/10`), vòng thử 501.12 µm. Lý do: track M4/M5 lặp 48 nm, M6/M7 64 nm, M8/M9 80 nm và lưới gate/std cell 54 nm có bội chung nhỏ nhất 4320 nm; khi cell xếp sát nhau (và ở các cạnh quay, nơi chiều cao cell thành khoảng cách tới mép die) mọi kích thước không là bội của 4.32 µm làm lệch track và bị luật track (AUX) của Calibre bắt. Bond pad (5..55 µm), vị trí ring và mảng MOS giữ nguyên; các số cũ (60, 120, 1/5/10 µm) bên dưới là số gốc của plan.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development. Steps use checkbox (`- [ ]`) syntax.
 > Plan này **không chép sẵn code**: mỗi task cho số liệu, giao diện hàm và các assertion test bắt buộc. Người làm viết test trước theo đúng các assertion đó (TDD), rồi viết code cho qua. Không được nới assertion; nếu một assertion có vẻ sai, dừng và báo.
 

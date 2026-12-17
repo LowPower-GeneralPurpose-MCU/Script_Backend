@@ -40,7 +40,7 @@ def _flat(name, std_labels=False, full=False):
 def test_build_all_returns_ten_cells_and_the_pad_subcell():
     models, names = _lib()
     assert names == ["IO_IN", "IO_OUT", "IO_BIDIR", "IO_VDD", "IO_VDDIO", "IO_VSS",
-                     "IO_CORNER", "IO_FILL1", "IO_FILL5", "IO_FILL10"]
+                     "IO_CORNER", "IO_FILL1", "IO_FILL2", "IO_FILL4"]
     assert set(models) == set(names) | {cells.PADCELL}
 
 
@@ -49,11 +49,25 @@ def test_ports_follow_the_table_and_size(name):
     models, _ = _lib()
     m = models[name]
     assert m.ports == cells.PORTS[name]
-    w, h = {"IO_CORNER": (120, 120), "IO_FILL1": (1, 120), "IO_FILL5": (5, 120),
-            "IO_FILL10": (10, 120)}.get(name, (60, 120))
-    assert (m.width, m.height) == (w * UM, h * UM)
+    w, h = {"IO_CORNER": (120.96, 120.96), "IO_FILL1": (4.32, 120.96),
+            "IO_FILL2": (8.64, 120.96),
+            "IO_FILL4": (17.28, 120.96)}.get(name, (60.48, 120.96))
+    w, h = round(w * UM), round(h * UM)
+    assert (m.width, m.height) == (w, h)
     b = m.on("BOUNDARY")
-    assert len(b) == 1 and (b[0].x0, b[0].y0, b[0].x1, b[0].y1) == (0, 0, w * UM, h * UM)
+    assert len(b) == 1 and (b[0].x0, b[0].y0, b[0].x1, b[0].y1) == (0, 0, w, h)
+
+
+@pytest.mark.parametrize("name", IO)
+def test_cell_width_and_height_are_multiples_of_4_32_um(name):
+    """4320 nm = BCNN(48, 54, 64, 80 nm): moi cell tren vong pad phai nam tron
+    tren luoi track M4..M9 va luoi gate / hang std cell."""
+    models, _ = _lib()
+    b = models[name].on("BOUNDARY")
+    assert len(b) == 1
+    w, h = b[0].x1 - b[0].x0, b[0].y1 - b[0].y0
+    assert (b[0].x0, b[0].y0) == (0, 0)
+    assert w % (4320 * NM) == 0 and h % (4320 * NM) == 0, (name, w / UM, h / UM)
 
 
 EXPECTED_PORTS = {
@@ -61,7 +75,7 @@ EXPECTED_PORTS = {
     "IO_BIDIR": "PAD A OE Y VDD VDDIO VSS", "IO_VDD": "VDD VDDIO VSS",
     "IO_VDDIO": "VDD VDDIO VSS", "IO_VSS": "VDD VDDIO VSS",
     "IO_CORNER": "VDD VDDIO VSS", "IO_FILL1": "VDD VDDIO VSS",
-    "IO_FILL5": "VDD VDDIO VSS", "IO_FILL10": "VDD VDDIO VSS",
+    "IO_FILL2": "VDD VDDIO VSS", "IO_FILL4": "VDD VDDIO VSS",
 }
 
 
@@ -241,12 +255,13 @@ def test_m4_to_m7_wires_are_on_tracks_and_widths_are_legal(name):
 # ---------------------------------------------------- ghep canh nhau ---------
 def test_bidir_fill_vss_side_by_side_keep_three_continuous_nets():
     models, _ = _lib()
-    top = CellModel("TOP", 125 * UM, 120 * UM, ports=["VDD", "VDDIO", "VSS"])
+    top = CellModel("TOP", 130 * UM, 121 * UM, ports=["VDD", "VDDIO", "VSS"])
     nm = tuple((n, n) for n in ("VDD", "VDDIO", "VSS"))
     top.insts.append(Inst("IO_BIDIR", "a", 0, 0, nm + (("PAD", "P0"), ("A", "A0"),
                                                        ("OE", "O0"), ("Y", "Y0"))))
-    top.insts.append(Inst("IO_FILL5", "f", 60 * UM, 0, nm))
-    top.insts.append(Inst("IO_VSS", "b", 65 * UM, 0, nm))
+    w_io, w_f = cells.SIZE["IO_BIDIR"][0], cells.SIZE["IO_FILL2"][0]
+    top.insts.append(Inst("IO_FILL2", "f", w_io, 0, nm))
+    top.insts.append(Inst("IO_VSS", "b", w_io + w_f, 0, nm))
     flat = flatten({**models, "TOP": top}, "TOP", std_gds("R"), std_labels=False,
                    thin={"V9": 1000})
     nets = nets_by_label(flat)
@@ -254,7 +269,7 @@ def test_bidir_fill_vss_side_by_side_keep_three_continuous_nets():
     assert len({nets[n] for n in ("VDD", "VDDIO", "VSS")}) == 3
     for net in ("VDDIO", "VSS", "VDD"):
         ys = [(y0 + y1) // 2 for y0, y1 in _ring_ranges(net)]
-        for x in (1 * UM, 59 * UM, 62 * UM, 66 * UM, 124 * UM):
+        for x in (1 * UM, 59 * UM, 61 * UM, 65 * UM, 69 * UM, 75 * UM, 129 * UM):
             for y in ys:
                 assert net_at(flat, "M8", x, y) == nets[net], (net, x, y)
     assert drc_lite.check_model(flat, ("M8", "M9")) == {}
@@ -276,7 +291,7 @@ def test_corner_rings_are_nested_l_shapes():
     for p in r8.each():
         assert p.num_points() == 6              # hinh chu L
         bb = p.bbox()
-        assert bb.right == 120 * UM and bb.top == 120 * UM
+        assert bb.right == cells.W_CORNER and bb.top == cells.W_CORNER
     assert drc_lite.check_model(m, ("M8", "M9")) == {}
 
 

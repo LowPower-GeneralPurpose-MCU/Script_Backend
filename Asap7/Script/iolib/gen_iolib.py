@@ -2,8 +2,8 @@
 Chay:  python -I Asap7/Script/iolib/gen_iolib.py [thu_muc_ra]
 Mac dinh ghi vao Asap7/asap7/iolib/:
   asap7_iolib.gds / .cdl            10 cell IO + cell con IO_BONDPAD (khong top chung)
-  test/iolib_ring_test.gds / .cdl   vong 490 x 490 um: 4 corner, moi canh
-                                    IO_BIDIR, IO_VDD, IO_VSS, IO_VDDIO + IO_FILL10
+  test/iolib_ring_test.gds / .cdl   vong 501.12 x 501.12 um: 4 corner, moi canh
+                                    IO_BIDIR, IO_VDD, IO_VSS, IO_VDDIO + IO_FILL4
 Dau ra tat dinh (GDS khong co dau thoi gian).
 """
 import sys
@@ -28,9 +28,9 @@ import klayout.db as db
 UM = 4000
 OUT = ASAP7 / "asap7" / "iolib"
 RING = "iolib_ring_test"
-DIE = 490 * UM                  # 2 x 120 (corner) + 250 (4 x 60 + 10)
-SIDE_CELLS = [("IO_BIDIR", 60), ("IO_VDD", 60), ("IO_VSS", 60), ("IO_VDDIO", 60),
-              ("IO_FILL10", 10)]
+DIE = 116 * 4320 * 4            # 501.12 um = 116 x 4.32 = 2 x 120.96 + 4 x 60.48 + 17.28
+SIDE_CELLS = [("IO_BIDIR", cells.W_IO), ("IO_VDD", cells.W_IO), ("IO_VSS", cells.W_IO),
+              ("IO_VDDIO", cells.W_IO), ("IO_FILL4", cells.SIZE["IO_FILL4"][0])]
 SUPPLY_NETS = (("VDD", "VDD"), ("VDDIO", "VDDIO"), ("VSS", "VSS"))
 
 
@@ -49,7 +49,7 @@ def _label_at(inst, label_model, layer, text):
 
 def ring_test_model(models):
     """CellModel `iolib_ring_test` (da them vao `models`): 4 corner, moi canh
-    IO_BIDIR | IO_VDD | IO_VSS | IO_VDDIO | IO_FILL10 bat dau tu s = 120 um.
+    IO_BIDIR | IO_VDD | IO_VSS | IO_VDDIO | IO_FILL4 bat dau tu s = 120.96 um.
     Canh duoi quay 0, phai 90, tren 180, trai 270.  IO_BIDIR thu i co cac net
     PAD<i>, A<i>, OE<i>, Y<i>; nhan o cell goc de LVS co ten port."""
     ports = ["VDD", "VDDIO", "VSS"] + [f"{p}{i}" for p in ("PAD", "A", "OE", "Y")
@@ -64,7 +64,7 @@ def ring_test_model(models):
     sides = [("b", 0, lambda s: (s, 0)), ("r", 90, lambda s: (DIE, s)),
              ("t", 180, lambda s: (DIE - s, DIE)), ("l", 270, lambda s: (0, DIE - s))]
     for k, (side, rot, pos) in enumerate(sides):
-        s = 120 * UM
+        s = cells.W_CORNER
         for cell, w in SIDE_CELLS:
             x, y = pos(s)
             nets = SUPPLY_NETS
@@ -80,7 +80,7 @@ def ring_test_model(models):
                                          "Y": ("M5_PIN", bidir)}.items():
                     px, py = _label_at(inst, host, layer, p)
                     m.label(layer, px, py, f"{p}{k}")
-            s += w * UM
+            s += w
     for net, _ in SUPPLY_NETS:           # nhan nguon o corner duoi-trai
         px, py = _label_at(m.insts[0], models["IO_CORNER"], "M8_PIN", net)
         m.label("M8_PIN", px, py, net)

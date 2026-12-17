@@ -1,9 +1,10 @@
-"""Lap 10 cell IO (60 x 120 um, bottom-side, y = 0 la mep die) tu cac khoi:
+"""Lap 10 cell IO (60.48 x 120.96 um, bottom-side, y = 0 la mep die) tu cac khoi:
 bond pad (bondpad.py), 3 ring M8 (rings.py), mang MOS (mosarray.py), hang std
 cell (stdrow.py) va via stack (vias.py).
 
 Mat bang (um):  B0 pad y 5..55 | B1 mang MOS y 58..72 | B2 ring M8 y 74..92 |
-B3 hang std cell y ~95 | B4 chan M5 phia core toi y = 120.
+B3 hang std cell y ~95 | B4 chan M5 phia core toi y = 120.96.
+Moi kich thuoc cell la boi cua 4.32 um (= BCNN cua luoi 48/54/64/80 nm).
 
 Cach noi (moi so toa do deu duoc kiem trong tests/test_cells.py):
   * PAD    soc M9 -> vias.stack xuong thanh M3 drain cua ESD_N/ESD_P/DRV_N/DRV_P
@@ -14,7 +15,7 @@ Cach noi (moi so toa do deu duoc kiem trong tests/test_cells.py):
            toi soc M8 gan nhat cua ring cung net (V7 chi tai soc do).
   * PG/NG  M5 doc thang tu chan Y cua NAND/NOR xuong thanh gate M3 cua DRV_P/DRV_N;
            cac mang va hang predriver duoc xep de hai cot M5 trung nhau.
-  * A/OE/Y M5 doc tu hang std cell toi y = 120 um, nhan M5_PIN (50/251).
+  * A/OE/Y M5 doc tu hang std cell toi y = 120.96 um, nhan M5_PIN (50/251).
   * nguon  bond pad VDD/VDDIO/VSS: keo mot so soc M9 qua dai ring toi soc M8 cua
            net do, V8 o giao diem; CLAMP noi rail vao ring bang riser M7.
 
@@ -30,7 +31,9 @@ from .model import CellModel, Inst
 from .stdrow import connect, assign
 
 UM = 4000                       # dbu / um
-W_IO, H_IO = 60 * UM, 120 * UM
+GRID = 4320 * NM                # 4.32 um = BCNN(48, 54, 64, 80 nm)
+W_IO, H_IO = 14 * GRID, 28 * GRID       # 60.48 x 120.96 um
+W_CORNER = 28 * GRID                    # 120.96 um
 TAP = mosarray.TAP
 INV = "INVx1_ASAP7_75t_R"
 NAND = "NAND2xp5_ASAP7_75t_R"
@@ -49,12 +52,12 @@ PORTS = {
     "IO_VSS": ["VDD", "VDDIO", "VSS"],
     "IO_CORNER": ["VDD", "VDDIO", "VSS"],
     "IO_FILL1": ["VDD", "VDDIO", "VSS"],
-    "IO_FILL5": ["VDD", "VDDIO", "VSS"],
-    "IO_FILL10": ["VDD", "VDDIO", "VSS"],
+    "IO_FILL2": ["VDD", "VDDIO", "VSS"],
+    "IO_FILL4": ["VDD", "VDDIO", "VSS"],
 }
 SIZE = {n: (W_IO, H_IO) for n in PORTS}
-SIZE.update({"IO_CORNER": (120 * UM, 120 * UM), "IO_FILL1": (1 * UM, H_IO),
-             "IO_FILL5": (5 * UM, H_IO), "IO_FILL10": (10 * UM, H_IO)})
+SIZE.update({"IO_CORNER": (W_CORNER, W_CORNER), "IO_FILL1": (1 * GRID, H_IO),
+             "IO_FILL2": (2 * GRID, H_IO), "IO_FILL4": (4 * GRID, H_IO)})
 STD_CELLS = [INV, NAND, NOR, BUF, TIEHI]
 
 # ---- vi tri (nm / dbu) ------------------------------------------------------
@@ -279,7 +282,7 @@ def _signal_cell(name):
     has_rx = name in ("IO_IN", "IO_BIDIR")
     has_drv = name in ("IO_OUT", "IO_BIDIR")
     m = _new(name)
-    res = rings.draw(m, 60)
+    res = rings.draw(m, W_IO / UM)
     stripes = _add_pad(m, "PAD")
     arrays = {}
     arrays["ESD_N"] = _array(m, "ESD_N", "n", 400, 2, "ESD_N", gate="VSS", drain="PAD",
@@ -340,10 +343,11 @@ def _signal_cell(name):
 def _power_cell(name, net):
     """IO_VDD / IO_VDDIO / IO_VSS: bond pad noi thang ring cua net."""
     m = _new(name)
-    res = rings.draw(m, 60)
+    res = rings.draw(m, W_IO / UM)
     stripes = _add_pad(m, net)
     # keo mot so soc M9 (cach xa cac dai M9 cua ring) len toi soc cao nhat cua ring
-    ties = [round(w * UM) for w in (7.5, 22.5, 37.5, 52.5)]
+    n_tie = max(1, round(W_IO / rings.TIE_EVERY))
+    ties = [(2 * j + 1) * W_IO // (2 * n_tie) for j in range(n_tie)]   # dai M9 cua ring
     y_top = res[net][-1][1]
     pick = [s for s in stripes
             if all(t - 100 * NM - s[2] >= UM or s[0] - (t + 100 * NM) >= UM
@@ -368,10 +372,10 @@ def _ring_cell(name, w_um):
 
 
 def _corner():
-    """Goc 120 x 120 um: moi ring thanh chu L long nhau (nhanh ngang ra phia +x,
+    """Goc 120.96 x 120.96 um: moi ring thanh chu L long nhau (nhanh ngang ra phia +x,
     nhanh doc ra phia +y, dinh L o (d, d)), moi nhanh co 2 dai M9 noi 3 soc."""
     m = _new("IO_CORNER")
-    size = 120 * UM
+    size = W_CORNER
     probes = PROBES.setdefault("IO_CORNER", [])
     half = rings.TIE_W // 2
     for k, net in enumerate(rings.NETS):
@@ -403,6 +407,6 @@ def build_all():
     for n, net in (("IO_VDD", "VDD"), ("IO_VDDIO", "VDDIO"), ("IO_VSS", "VSS")):
         models[n] = _power_cell(n, net)
     models["IO_CORNER"] = _corner()
-    for w in (1, 5, 10):
-        models[f"IO_FILL{w}"] = _ring_cell(f"IO_FILL{w}", w)
+    for k in (1, 2, 4):             # chieu rong = k x 4.32 um
+        models[f"IO_FILL{k}"] = _ring_cell(f"IO_FILL{k}", k * GRID / UM)
     return models, list(PORTS)

@@ -115,6 +115,13 @@ def test_generator_is_deterministic_byte_for_byte():
         assert (d1 / rel).read_bytes() == (d2 / rel).read_bytes(), rel
 
 
+def test_ring_test_side_is_a_multiple_of_4_32_um_and_cells_fill_it():
+    D = gen_iolib.DIE
+    assert D % (4320 * NM) == 0
+    side = sum(w for _, w in gen_iolib.SIDE_CELLS)
+    assert 2 * cells.W_CORNER + side == D
+
+
 def test_ring_test_cdl_has_one_instance_per_cell_and_bidir_nets():
     d, _ = _gen("a")
     lines = (d / "test" / "iolib_ring_test.cdl").read_text().splitlines()
