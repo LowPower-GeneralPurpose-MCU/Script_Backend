@@ -225,3 +225,17 @@ def test_rules_via_sizes_match_tech_lef():
         size = (round(cut[2] - cut[0]), round(cut[3] - cut[1]))
         assert size == rules.VIA[f"V{k}"]["size"], k
     assert rules.RULES["M8"]["dir"] == "H" and rules.RULES["M9"]["dir"] == "V"
+
+
+# ---- hinh cung lop cham / chong nhau la mot net -------------------------------
+def test_same_layer_touching_and_overlapping_shapes_connect():
+    m = CellModel("T", 10, 10, ports=[])
+    m.box("M8", 0, 0, 1000, 160)
+    m.box("M8", 1000, 0, 2000, 160)          # chi cham mep
+    m.box("M8", 1900, 0, 3000, 160)          # chong
+    m.box("M8", 3200, 0, 4000, 160)          # roi
+    for i, x in enumerate((10, 1990, 2990, 3990)):
+        m.label("M8_PIN", x, 80, f"L{i}")
+    n = nets_by_label(m)
+    assert n["L0"] == n["L1"] == n["L2"]
+    assert n["L3"] != n["L0"]

@@ -141,6 +141,8 @@ class _Extraction:
         gate = self.regions["GATE"] - self.regions["GCUT"]
         l2n.register(gate, "GATE_CUT")
         self.regions["GATE"] = gate
+        for layer in {la for pair in CONNECT for la in pair}:
+            l2n.connect(self.regions[layer])     # hinh cung lop cham nhau thi noi
         for a, b in CONNECT:
             l2n.connect(self.regions[a], self.regions[b])
         l2n.extract_netlist()
