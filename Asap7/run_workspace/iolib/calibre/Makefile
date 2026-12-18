@@ -3,11 +3,20 @@
 # thang CDL do generator sinh, khong qua v2lvs.
 #     cd Asap7/run_workspace/iolib/calibre && make drc CELL=ESD_N_TEST
 #     cd Asap7/run_workspace/iolib/calibre && make lvs_cell CELL=ESD_N_TEST
+#     make drc CELL=IO_BIDIR ; make lvs_cell CELL=IO_BIDIR   (cell thu vien)
 # Offset luat track M4-M7 = 0: cell dat goc (0,0), khong co DEF.
 
 CELL ?= ESD_N_TEST
 export IOLIB_CELL := $(CELL)
-export IOLIB_CDL  := $(abspath ../../../asap7/iolib/test/$(CELL).cdl)
+# Cell thu (ESD_*_TEST, iolib_ring_test) nam trong iolib/test/<cell>.gds/.cdl;
+# cell thu vien (IO_IN ... IO_FILL4) nam chung asap7_iolib.gds/.cdl (nhieu top,
+# LAYOUT/SOURCE PRIMARY chon cell).  project_setup.tcl chon GDS cung quy tac.
+IOLIB_DIR := $(abspath ../../../asap7/iolib)
+export IOLIB_CDL  := $(firstword $(wildcard $(IOLIB_DIR)/test/$(CELL).cdl) $(IOLIB_DIR)/asap7_iolib.cdl)
+# CDL std cell PDK: IO_IN/OUT/BIDIR (va ring test) goi BUFx4, INVx1, ...
+# (submodule nhu iolib/pdk.py; ASAP7_STDCELL_ROOT ghi de nhu mcu_v2).
+ASAP7_STDCELL_ROOT ?= $(abspath ../../../asap7/asap7sc7p5t_28)
+export IOLIB_STD_CDL ?= $(ASAP7_STDCELL_ROOT)/CDL/LVS/asap7sc7p5t_28_R.cdl
 export VAR_M4_YOFFSET ?= 0
 export VAR_M5_XOFFSET ?= 0
 export VAR_M6_YOFFSET ?= 0

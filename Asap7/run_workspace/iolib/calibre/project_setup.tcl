@@ -22,8 +22,12 @@ set HGVAR_V2LVS       [cal_env V2LVS v2lvs]
 set HGVAR_V2LVS_OPTS  [cal_env V2LVS_OPTS "-64 -sn"]
 
 set IOLIB_TEST_DIR [file join $ASAP7_DIR asap7 iolib test]
-set HGVAR_SIGNOFF_GDS \
-    [file normalize [cal_env CAL_GDS [file join $IOLIB_TEST_DIR ${TOP}.gds]]]
+# Cell thu: iolib/test/<cell>.gds; cell thu vien IO_*: asap7_iolib.gds (nhieu top).
+set IOLIB_GDS [file join $IOLIB_TEST_DIR ${TOP}.gds]
+if {![file exists $IOLIB_GDS]} {
+    set IOLIB_GDS [file join $ASAP7_DIR asap7 iolib asap7_iolib.gds]
+}
+set HGVAR_SIGNOFF_GDS [file normalize [cal_env CAL_GDS $IOLIB_GDS]]
 # lvs_cell doc CDL truc tiep, khong co netlist Verilog / DEF.
 set HGVAR_SIGNOFF_NETLIST_PWR ""
 set HGVAR_SIGNOFF_DEF         [cal_env CAL_DEF ""]

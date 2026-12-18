@@ -5,14 +5,28 @@
 source ../scripts/sourceme
 
 if [ ! -s "$IOLIB_CDL" ]; then
-    echo "ERROR: thieu CDL $IOLIB_CDL - chay python -I Asap7/Script/iolib/gen_esd_test.py"
+    echo "ERROR: thieu CDL $IOLIB_CDL - chay python -I Asap7/Script/iolib/gen_esd_test.py / gen_iolib.py"
     exit 1
 fi
 cp "$IOLIB_CDL" "$DESIGN.source.net"
 
-# hcell: moi .SUBCKT co transistor (MM...), tru cell top.
-awk -v top="$DESIGN" '/^\.SUBCKT/{n=$2} /^MM/{if (n != "" && n != top) print n" "n; n=""}' \
-    "$DESIGN.source.net" | sort -u > hcell.list
+# hcell = moi cell co transistor ma top goi toi (ca std cell PDK); extern =
+# master khong co .SUBCKT trong CDL iolib (std cell cua IO_IN/OUT/BIDIR).
+tclsh ../scripts/cell_hcells.tcl "$DESIGN.source.net" "$DESIGN" hcell.list extern.list || exit 1
+if [ -s extern.list ]; then
+    if [ ! -s "$IOLIB_STD_CDL" ]; then
+        echo "ERROR: $DESIGN goi std cell ($(tr '\n' ' ' < extern.list)) nhung thieu CDL PDK $IOLIB_STD_CDL"
+        exit 1
+    fi
+    while read -r m; do
+        if ! grep -qE "^\.SUBCKT[[:space:]]+$m[[:space:]]" "$IOLIB_STD_CDL"; then
+            echo "ERROR: master $m khong co trong $IOLIB_CDL lan $IOLIB_STD_CDL"
+            exit 1
+        fi
+    done < extern.list
+    echo ".INCLUDE \"$IOLIB_STD_CDL\"" >> "$DESIGN.source.net"
+fi
+echo "INFO: hcell: $(wc -l < hcell.list), std cell ngoai: $(wc -l < extern.list)"
 
 # Deck ASAP7 tu khai LVS REPORT / POWER NAME / GROUND NAME / RECOGNIZE GATES:
 # comment 4 lenh do roi khai lai o header (giong mcu_v2/calibre/scripts/run_lvs.sh).
