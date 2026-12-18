@@ -1,0 +1,11 @@
+# CALIBRE-LVS DISCREPANCY VIEWER TCL FILE 
+# FILE: svdb/ESD_N_TEST.dv
+dv_start unmatched                                
+dv_cell {ESD_N8} {ESD_N8} matched
+dv_obj_count -transformed_nets {2 2} -transformed_inst {1 1} -transformed_port {2 2}
+dv_cell {ESD_N_TEST} {ESD_N_TEST} unmatched
+dv_obj_count -transformed_nets {3 3} -transformed_inst {1 2} -transformed_port {3 3}
+dv_discrep 1 {Incorrect Instances}
+dv_discrep_line {** missing instance **                                    } -sinst {Xtap0} {  TAPCELL_ASAP7_75t_R}
+dv_discrep_line {}
+dv_end

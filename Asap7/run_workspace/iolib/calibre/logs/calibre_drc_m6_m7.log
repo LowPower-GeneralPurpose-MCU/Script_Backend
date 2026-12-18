@@ -1,0 +1,2781 @@
+//  Calibre v2025.2_38.18    Mon Jun 2 16:41:43 PDT 2025
+//  Calibre Utility Library   v0-10_13-2017-1    Wed Dec 11 07:38:03 PST 2024
+//  Litho Libraries v2025.2_38.18  Mon Jun 2 16:41:43 PDT 2025
+//
+//                   Copyright Siemens 1996-2025
+//                       All Rights Reserved.
+//   THIS WORK CONTAINS TRADE SECRET AND PROPRIETARY INFORMATION
+//      WHICH IS THE PROPERTY OF MENTOR GRAPHICS CORPORATION
+//        OR ITS LICENSORS AND IS SUBJECT TO LICENSE TERMS.
+//
+//  The registered trademark Linux is used pursuant to a sublicense from LMI, the
+//  exclusive licensee of Linus Torvalds, owner of the mark on a world-wide basis.
+//
+//  Mentor Graphics software executing under x86-64 Linux
+//
+//  Running on Linux user1-EliteMini (127.0.1.1) 7.0.0-48-generic #48-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 13:12:37 UTC 2026 x86_64 glibc 2.43/NPTL 2.43
+//  OS: Ubuntu 26.04.1 LTS[7.0.0-48-generic]
+//
+//  Entries in /proc/meminfo:
+//
+//  MemTotal:       13556592 kB
+//  MemFree:         2343440 kB
+//  MemAvailable:    9462028 kB
+//  Buffers:          898792 kB
+//  Cached:          6288140 kB
+//  SwapCached:            0 kB
+//  Active:          4800176 kB
+//  Inactive:        5065060 kB
+//  Active(anon):    2786764 kB
+//  Inactive(anon):        0 kB
+//  Active(file):    2013412 kB
+//  Inactive(file):  5065060 kB
+//  Unevictable:         172 kB
+//  Mlocked:             172 kB
+//  SwapTotal:      62499836 kB
+//  SwapFree:       62499836 kB
+//  Zswap:                 0 kB
+//  Zswapped:              0 kB
+//  Dirty:              7920 kB
+//  Writeback:             0 kB
+//  AnonPages:       2678272 kB
+//  Mapped:          1151468 kB
+//  Shmem:            108792 kB
+//  KReclaimable:     371672 kB
+//  Slab:             672136 kB
+//  SReclaimable:     371672 kB
+//  SUnreclaim:       300464 kB
+//  KernelStack:       20960 kB
+//  PageTables:        52036 kB
+//  SecPageTables:      3756 kB
+//  NFS_Unstable:          0 kB
+//  Bounce:                0 kB
+//  WritebackTmp:          0 kB
+//  CommitLimit:    69278132 kB
+//  Committed_AS:   15145524 kB
+//  VmallocTotal:   34359738367 kB
+//  VmallocUsed:      159796 kB
+//  VmallocChunk:          0 kB
+//  Percpu:            45936 kB
+//  HardwareCorrupted:     0 kB
+//  AnonHugePages:         0 kB
+//  ShmemHugePages:        0 kB
+//  ShmemPmdMapped:        0 kB
+//  FileHugePages:   1021952 kB
+//  FilePmdMapped:         0 kB
+//  CmaTotal:              0 kB
+//  CmaFree:         1496000 kB
+//  Unaccepted:            0 kB
+//  Balloon:               0 kB
+//  GPUActive:        190844 kB
+//  GPUReclaim:         8552 kB
+//  HugePages_Total:       0
+//  HugePages_Free:        0
+//  HugePages_Rsvd:        0
+//  HugePages_Surp:        0
+//  Hugepagesize:       2048 kB
+//  Hugetlb:               0 kB
+//  DirectMap4k:      577028 kB
+//  DirectMap2M:    12830720 kB
+//  DirectMap1G:     2097152 kB
+//
+//  User limits:
+//
+//  Data size: unlimited
+//  RSS: unlimited
+//  Stack size: 8192 kB
+//  Max user processes: 42589
+//  VM: unlimited
+//  Current active profile: Unknown
+//  net.netfilter.nf_conntrack_max: 262144
+//  vm.max_map_count: 1048576
+//  vm.overcommit_memory: 0
+//  kernel.pid_max: 4194304
+//
+WARNING: Please increase descriptors limit for best performance (1024)
+//
+//  Processor AMD Ryzen 5 7545U [251200] (4th generation)
+//  CPU Info: Cores = 6, SMT enabled with 6 additional virtual processors, affinity = (12/12/12)
+//  Max file descriptors: 1024
+//  64 bit virtual addressing enabled
+//  Running aok_cal_2025.2_38.18/pkgs/icv/pvt/calibre -drc -hier -turbo 4 -hyper run.drc.m6_m7.cal
+//  Process ID: 1869202
+//
+//  Starting time: Fri Dec 18 17:27:00 2026
+//
+
+--- CALIBRE_* ENVIRONMENT VARIABLES:
+
+CALIBRE_ATOMIC_LVHEAP=0
+CALIBRE_CMD_LINE='/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/icv/pvt/calibre  -drc -hier -turbo 4 -hyper run.drc.m6_m7.cal'
+CALIBRE_HOME=/Mentor/Calibre/aok_cal_2025.2_38.18
+CALIBRE_INITIAL_CMD_LINE='/Mentor/Calibre/aok_cal_2025.2_38.18/bin/calibre -64 -drc -hier -turbo 4 -hyper run.drc.m6_m7.cal'
+CALIBRE_READDB_LD_LIBRARY_PATH=/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/icv/julia/1.5/lib/julia:/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/icv/julia/1.5/lib:/Mentor/Calibre/aok_cal_2025.2_38.18/shared/pkgs/icv/tools/calibre_client/lib/64:/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/calibre_base/lib64:/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/icv_lib/lib64:/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/icv_qt5_comp/plugins:/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/icv_oa/22.41p004/lib/linux_rhel68_gcc44x_64/opt:/lib:/lib32:/usr/lib:/usr/lib32:/usr/local/lib
+CALIBRE_SKIP_OS_CHECKS=
+//  Calibre Controller logfile = /tmp/CalibreControllerLog.user1-EliteMini.1869202.2026_1218_1727
+//  Calibre Controller Connection user1-EliteMini:49543
+//  Running on 4 CPUs (pending licensing) 
+//
+//  LITHO operations available for use on 4 CPUs (pending licensing)
+//
+
+//  HYPERSCALING ENABLED with 4 pseudo HDBs
+
+//  Created Core System logfile = /tmp/CalibreRRLog.user1-EliteMini.1869202.2026_1218_1727
+//  Initializing MT on HDB 0: 
+//  Creating log for pseudo HDB 1 on user1-EliteMini(pid=1869376), logfile = /home/user1/Desktop/Script_Backend/Asap7/run_workspace/iolib/calibre/run_drc/CalibreHDBLog.user1-EliteMini.1869202.2026_1218_1727.1
+//  Creating log for pseudo HDB 2 on user1-EliteMini(pid=1869377), logfile = /home/user1/Desktop/Script_Backend/Asap7/run_workspace/iolib/calibre/run_drc/CalibreHDBLog.user1-EliteMini.1869202.2026_1218_1727.2
+//  Creating log for pseudo HDB 3 on user1-EliteMini(pid=1869375), logfile = /home/user1/Desktop/Script_Backend/Asap7/run_workspace/iolib/calibre/run_drc/CalibreHDBLog.user1-EliteMini.1869202.2026_1218_1727.3
+//  Creating log for pseudo HDB 4 on user1-EliteMini(pid=1869378), logfile = /home/user1/Desktop/Script_Backend/Asap7/run_workspace/iolib/calibre/run_drc/CalibreHDBLog.user1-EliteMini.1869202.2026_1218_1727.4
+//  Assigning threads to Pseudo HDBs, threads allocated per PHDB = 4
+//  Initializing MT on pseudo HDB 1
+//  Initializing MT on pseudo HDB 2
+//  Initializing MT on pseudo HDB 3
+//  Initializing MT on pseudo HDB 4
+//  SMT utilized, running on maximum 4 additional virtual processors
+
+--- CALIBRE::DRC-H - Fri Dec 18 17:27:00 2026
+
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+-----          STANDARD VERIFICATION RULE FILE COMPILATION MODULE          -----
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+
+--- RULE FILE = run.drc.m6_m7.cal
+
+LAYOUT PRIMARY "ESD_N_TEST"
+LAYOUT PATH "/home/user1/Desktop/Script_Backend/Asap7/asap7/iolib/test/ESD_N_TEST.gds"
+LAYOUT SYSTEM GDSII
+LAYOUT PRECISION 4000
+DRC RESULTS DATABASE "ESD_N_TEST.m6_m7.drc.db" ASCII
+DRC SUMMARY REPORT "ESD_N_TEST.m6_m7.drc.sum" HIER
+DRC MAXIMUM RESULTS 1000
+DRC SELECT CHECK M6.W.1
+DRC SELECT CHECK M6.W.2
+DRC SELECT CHECK M6.W.3
+DRC SELECT CHECK M6.W.4
+DRC SELECT CHECK M6.W.5
+DRC SELECT CHECK M6.S.1
+DRC SELECT CHECK M6.S.2
+DRC SELECT CHECK M6.S.3
+DRC SELECT CHECK M6.S.4
+DRC SELECT CHECK M6.S.5
+DRC SELECT CHECK M6.AUX.1
+DRC SELECT CHECK M6.AUX.2
+DRC SELECT CHECK M6.AUX.3
+DRC SELECT CHECK M7.W.1
+DRC SELECT CHECK M7.W.2
+DRC SELECT CHECK M7.W.3
+DRC SELECT CHECK M7.W.4
+DRC SELECT CHECK M7.W.5
+DRC SELECT CHECK M7.S.1
+DRC SELECT CHECK M7.S.2
+DRC SELECT CHECK M7.S.3
+DRC SELECT CHECK M7.S.4
+DRC SELECT CHECK M7.S.5
+DRC SELECT CHECK M7.AUX.1
+DRC SELECT CHECK M7.AUX.2
+DRC SELECT CHECK M7.AUX.3
+DRC SELECT CHECK V5.W.1
+DRC SELECT CHECK V5.S.1
+DRC SELECT CHECK V5.S.2
+DRC SELECT CHECK V5.S.3
+DRC SELECT CHECK V5.M5.EN.1
+DRC SELECT CHECK V5.M6.EN.2
+DRC SELECT CHECK V5.AUX.1
+DRC SELECT CHECK V5.M6.AUX.2
+DRC SELECT CHECK V6.W.1
+DRC SELECT CHECK V6.S.1
+DRC SELECT CHECK V6.S.2
+DRC SELECT CHECK V6.S.3
+DRC SELECT CHECK V6.M6.EN.1
+DRC SELECT CHECK V6.M7.EN.2
+DRC SELECT CHECK V6.AUX.1
+DRC SELECT CHECK V6.M7.AUX.2
+INCLUDE "/home/user1/Desktop/Script_Backend/Asap7/run_workspace/iolib/calibre/run_drc/asap7_drc.rul"
+
+
+--- STANDARD VERIFICATION RULE FILE COMPILATION MODULE COMPLETED.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 2/3/5
+
+--- CALIBRE_* ENVIRONMENT VARIABLES:
+
+CALIBRE_ATOMIC_LVHEAP=0
+CALIBRE_CMD_LINE='/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/icv/pvt/calibre  -drc -hier -turbo 4 -hyper run.drc.m6_m7.cal'
+CALIBRE_HOME=/Mentor/Calibre/aok_cal_2025.2_38.18
+CALIBRE_INITIAL_CMD_LINE='/Mentor/Calibre/aok_cal_2025.2_38.18/bin/calibre -64 -drc -hier -turbo 4 -hyper run.drc.m6_m7.cal'
+CALIBRE_READDB_LD_LIBRARY_PATH=/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/icv/julia/1.5/lib/julia:/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/icv/julia/1.5/lib:/Mentor/Calibre/aok_cal_2025.2_38.18/shared/pkgs/icv/tools/calibre_client/lib/64:/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/calibre_base/lib64:/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/icv_lib/lib64:/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/icv_qt5_comp/plugins:/Mentor/Calibre/aok_cal_2025.2_38.18/pkgs/icv_oa/22.41p004/lib/linux_rhel68_gcc44x_64/opt:/lib:/lib32:/usr/lib:/usr/lib32:/usr/local/lib
+CALIBRE_SKIP_OS_CHECKS=
+
+
+--- VARIABLES:
+    VAR_OPT_MEEF_MIN 2.5
+    VAR_OPT_MEEF_MAX 4
+    VAR_OPT_CDU 0.001
+    VAR_OPT_ERR 0.002
+    VAR_EUV_MISALI 0.004
+    VAR_EUV_MISALI_GRDBND 0.005
+    VAR_OPT_MISALI 0.007
+    VAR_OPT_EUV_MISALI 0.005
+    VAR_OPT_EUV_MISALI_GRDBND 0.007
+    VAR_OPT_RES 0.04
+    VAR_BLOCK_MASK_W 0.04
+    VAR_BLOCK_MASK_T2T 0.044
+    VAR_M4_YOFFSET 0
+    VAR_M4_1X_DBU 240
+    VAR_M4_1X 0.024
+    VAR_M4_1X_DECOMP_GRID 960
+    VAR_M4_1X_OFFSET_GRIDA 120
+    VAR_M4_1X_OFFSET_GRIDB 600
+    VAR_M4_1X_OFFSET_GRIDA_TOT 120
+    VAR_M4_1X_OFFSET_GRIDB_TOT 600
+    VAR_M5_XOFFSET 0
+    VAR_M5_1X_DBU 240
+    VAR_M5_1X 0.024
+    VAR_M5_1X_DECOMP_GRID 960
+    VAR_M5_1X_OFFSET_GRIDA 120
+    VAR_M5_1X_OFFSET_GRIDB 600
+    VAR_M5_1X_OFFSET_GRIDA_TOT 120
+    VAR_M5_1X_OFFSET_GRIDB_TOT 600
+    VAR_M6_YOFFSET 0
+    VAR_M6_1X_DBU 320
+    VAR_M6_1X 0.032
+    VAR_M6_1X_DECOMP_GRID 1280
+    VAR_M6_1X_OFFSET_GRIDA 160
+    VAR_M6_1X_OFFSET_GRIDB 800
+    VAR_M6_1X_OFFSET_GRIDA_TOT 160
+    VAR_M6_1X_OFFSET_GRIDB_TOT 800
+    VAR_M7_XOFFSET 0
+    VAR_M7_1X_DBU 320
+    VAR_M7_1X 0.032
+    VAR_M7_1X_DECOMP_GRID 1280
+    VAR_M7_1X_OFFSET_GRIDA 160
+    VAR_M7_1X_OFFSET_GRIDB 800
+    VAR_M7_1X_OFFSET_GRIDA_TOT 160
+    VAR_M7_1X_OFFSET_GRIDB_TOT 800
+
+--- DEFINES:
+
+--- SELECTED RULE CHECKS:
+    M6.W.1
+    M6.W.2
+    M6.W.3
+    M6.W.4
+    M6.W.5
+    M6.S.1
+    M6.S.2
+    M6.S.3
+    M6.S.4
+    M6.S.5
+    M6.AUX.1
+    M6.AUX.2
+    M6.AUX.3
+    M7.W.1
+    M7.W.2
+    M7.W.3
+    M7.W.4
+    M7.W.5
+    M7.S.1
+    M7.S.2
+    M7.S.3
+    M7.S.4
+    M7.S.5
+    M7.AUX.1
+    M7.AUX.2
+    M7.AUX.3
+    V5.W.1
+    V5.S.1
+    V5.S.2
+    V5.S.3
+    V5.M5.EN.1
+    V5.M6.EN.2
+    V5.AUX.1
+    V5.M6.AUX.2
+    V6.W.1
+    V6.S.1
+    V6.S.2
+    V6.S.3
+    V6.M6.EN.1
+    V6.M7.EN.2
+    V6.AUX.1
+    V6.M7.AUX.2
+
+--- UNSELECTED RULE CHECKS (IMPLICIT):
+    GEOMETRY.NONORTHOGONAL
+    WELL.W.1
+    WELL.W.2
+    WELL.S.1
+    WELL.S.2
+    WELL.A.1A
+    WELL.A.1B
+    WELL.GATE.EX.1
+    WELL.GATE.EX.2
+    FIN.W.1
+    FIN.W.2
+    FIN.S.1
+    FIN.AUX.1
+    GATE.W.1
+    GATE.W.2
+    GATE.S.1
+    GATE.S.2
+    GATE.S.3
+    GATE.AUX.1
+    GATE.AUX.2
+    GATE.ACTIVE.AUX.3
+    GATE.ACTIVE.EX.1
+    GATE.ACTIVE.EX.2
+    GATE.LIG.EX.3
+    GATE.ACTIVE.S.4
+    ACTIVE.FIN.EX.1
+    ACTIVE.W.1
+    ACTIVE.W.2
+    ACTIVE.W.3
+    ACTIVE.S.1
+    ACTIVE.S.2A
+    ACTIVE.S.2B
+    ACTIVE.WELL.S.4
+    SRAM.ACTIVE.WELL.S.5
+    ACTIVE.WELL.EN.1
+    SRAM.ACTIVE.WELL.EN.2
+    ACTIVE.A.1A
+    ACTIVE.A.1B
+    SRAM.ACTIVE.A.2A
+    SRAM.ACTIVE.A.2B
+    ACTIVE.AUX.1
+    SRAM.ACTIVE.AUX.2
+    ACTIVE.AUX.3
+    ACTIVE.LUP.1
+    GCUT.W.1
+    GCUT.ACTIVE.S.1
+    GCUT.GATE.EX.1
+    GCUT.GATE.S.2
+    GCUT.S.3
+    GCUT.AUX.1
+    GCUT.AUX.2
+    GCUT.AUX.3
+    NSELECT.W.1
+    NSELECT.W.2
+    NSELECT.ACTIVE.EN.1
+    NSELECT.ACTIVE.EN.2
+    SRAM.NSELECT.ACTIVE.EN.3
+    SRAM.NSELECT.ACTIVE.EN.4
+    NSELECT.GATE.EX.1
+    NSELECT.GATE.EX.2
+    PSELECT.W.1
+    PSELECT.W.2
+    PSELECT.ACTIVE.EN.1
+    PSELECT.ACTIVE.EN.2
+    SRAM.PSELECT.ACTIVE.EN.3
+    SRAM.PSELECT.ACTIVE.EN.4
+    PSELECT.GATE.EX.1
+    PSELECT.GATE.EX.2
+    NSELECT.PSELECT.AUX.1
+    SLVT.W.1
+    SLVT.W.2
+    SLVT.ACTIVE.EN.1
+    SLVT.ACTIVE.EN.2
+    SRAM.SLVT.ACTIVE.EN.3
+    SRAM.SLVT.ACTIVE.EN.4
+    SLVT.GATE.EX.1
+    SLVT.GATE.EX.2
+    LVT.W.1
+    LVT.W.2
+    LVT.ACTIVE.EN.1
+    LVT.ACTIVE.EN.2
+    SRAM.LVT.ACTIVE.EN.3
+    SRAM.LVT.ACTIVE.EN.4
+    LVT.GATE.EX.1
+    LVT.GATE.EX.2
+    SRAMVT.W.1
+    SRAMVT.W.2
+    SRAMVT.ACTIVE.EN.1
+    SRAMVT.ACTIVE.EN.2
+    SRAM.SRAMVT.ACTIVE.EN.3
+    SRAM.SRAMVT.ACTIVE.EN.4
+    SRAMVT.GATE.EX.1
+    SRAMVT.GATE.EX.2
+    VT.AUX.2
+    DUMMY.W.1
+    DUMMY.CHANNEL.S.1
+    DUMMY.CHANNEL.AUX.1
+    DUMMY.AUX.2
+    SDT.W.1
+    SDT.W.2
+    SDT.W.3
+    SRAM.SDT.W.4
+    SDT.S.1
+    SDT.GATE.S.2
+    SDT.ACTIVE.OV.1
+    SDT.LISD.OV.2
+    SRAM.SDT.ACTIVE.OV.3
+    SRAM.SDT.LISD.OV.4
+    SDT.GATE.AUX.1
+    SDT.ACTIVE.AUX.2
+    SDT.ACTIVE.AUX.3
+    SDT.LISD.AUX.4
+    LISD.W.1
+    LISD.S.1
+    LISD.S.2
+    LISD.S.3
+    SRAM.LISD.S.4
+    LISD.A.1
+    SRAM.LISD.AUX.1
+    LIG.W.1
+    LIG.S.1
+    LIG.S.2
+    LIG.S.3
+    LIG.S.4
+    LIG.S.5
+    LIG.LISD.S.6
+    LIG.LISD.S.7
+    LIG.SDT.S.8
+    LIG.GATE.S.9A
+    LIG.GATE.S.9B
+    LIG.GCUT.S.11
+    LIG.A.1
+    LIG.LISD.A.2
+    LIG.GATE.A.3
+    SRAM.LIG.GATE.A.4
+    LIG.GATE.AUX.1
+    SRAM.LIG.AUX.2
+    LIG.GATE.EX.1
+    LIG.LISD.OV.1
+    SRAM.LIG.GATE.OV.2
+    V0.W.1
+    V0.S.1
+    V0.S.2
+    V0.S.3
+    V0.S.4
+    V0.M1.EN.1
+    V0.LISD.EN.2
+    V0.LISD.EN.3
+    V0.LIG.EN.4
+    V0.LIG.A.1
+    V0.AUX.1
+    V0.LIG.AUX.2
+    V0.M1.AUX.3
+    M1.W.1
+    M1.S.1
+    M1.S.2
+    M1.S.3
+    M1.S.4
+    M1.S.5
+    M1.S.6
+    M1.A.1
+    M2.W.1
+    M2.S.1
+    M2.S.2
+    M2.S.3
+    M2.S.4
+    M2.S.5
+    M2.S.6
+    M2.A.1
+    M3.W.1
+    M3.S.1
+    M3.S.2
+    M3.S.3
+    M3.S.4
+    M3.S.5
+    M3.S.6
+    M3.A.1
+    V1.W.1
+    V1.S.1
+    V1.S.2
+    V1.S.3
+    V1.S.4
+    V1.M1.EN.1
+    V1.M2.EN.2
+    V1.AUX.1
+    V1.M2.AUX.2
+    V2.W.1
+    V2.S.1
+    V2.S.2
+    V2.S.3
+    V2.S.4
+    V2.M2.EN.1
+    V2.M3.EN.2
+    V2.AUX.1
+    V2.M3.AUX.2
+    V3.W.1
+    V3.S.1
+    V3.S.2
+    V3.S.3
+    V3.S.4
+    V3.M3.EN.1
+    V3.M4.EN.2
+    V3.AUX.1
+    V3.M4.AUX.2
+    M4.W.1
+    M4.W.2
+    M4.W.3
+    M4.W.4
+    M4.W.5
+    M4.S.1
+    M4.S.2
+    M4.S.3
+    M4.S.4
+    M4.S.5
+    M4.AUX.1
+    M4.AUX.2
+    M4.AUX.3
+    M4.AUX.4
+    M5.W.1
+    M5.W.2
+    M5.W.3
+    M5.W.4
+    M5.W.5
+    M5.S.1
+    M5.S.2
+    M5.S.3
+    M5.S.4
+    M5.S.5
+    M5.AUX.1
+    M5.AUX.2
+    M5.AUX.3
+    M5.AUX.4
+    M6.AUX.4
+    M7.AUX.4
+    V4.W.1
+    V4.S.1
+    V4.S.2
+    V4.S.3
+    V4.M4.EN.1
+    V4.M5.EN.2
+    V4.AUX.1
+    V4.M5.AUX.2
+    V7.W.1
+    V7.S.1
+    V7.S.2
+    V7.S.3
+    V7.M7.EN.1
+    V7.M8.EN.2
+    V7.AUX.1
+    V7.M8.AUX.2
+    M8.W.1
+    M8.W.2
+    M8.W.3
+    M8.W.4
+    M8.W.5
+    M8.S.1
+    M8.S.2
+    M8.S.3
+    M8.S.4
+    M8.S.5
+    M8.S.6
+    M8.S.7
+    M8.S.8
+    M8.A.1
+    M8.L.1
+    M9.W.1
+    M9.W.2
+    M9.W.3
+    M9.W.4
+    M9.W.5
+    M9.S.1
+    M9.S.2
+    M9.S.3
+    M9.S.4
+    M9.S.5
+    M9.S.6
+    M9.S.7
+    M9.S.8
+    M9.A.1
+    M9.L.1
+    V8.W.1
+    V8.S.1
+    V8.S.2
+    V8.M8.EN.1
+    V8.M9.EN.2
+    V8.AUX.1
+    V9.W.1
+    V9.S.1
+    V9.S.2
+    V9.M9.EN.1
+    V9.PAD.EN.2
+    V9.AUX.1
+
+--- UNSELECTED RULE CHECKS (EXPLICIT):
+//  Initializing RDS on pseudo HDB 1
+//  Initializing RDS on pseudo HDB 2
+//  Initializing RDS on pseudo HDB 3
+//  Initializing RDS on pseudo HDB 4
+
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+-----                  CALIBRE::DRC-H - LICENSING MODULE                   -----
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+
+
+//  Applying licensing policy...
+//  calibrehdrc license acquired.
+//  calibredrc license acquired.
+//  calibrehdrc license acquired.
+//  calibredrc license acquired.
+
+//  Licensed Products
+//  -----------------
+//  Base products running on 4 cores:
+//  - DRC (Hierarchical)
+//  - DFM COPY
+
+--- CALIBRE::DRC-H LICENSING MODULE COMPLETED.  CPU TIME = 0  REAL TIME = 1
+
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+-----                   CALIBRE LAYOUT DATA INPUT MODULE                   -----
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+
+--- LAYOUT SYSTEM = GDS
+--- LAYOUT MAGNIFICATION = AUTO
+
+--------------------------------------------------------------------------------
+-----                     GDS FILE SUMMARY INFORMATION                     -----
+--------------------------------------------------------------------------------
+
+GDS FILENAME:        /home/user1/Desktop/Script_Backend/Asap7/asap7/iolib/test/ESD_N_TEST.gds
+GDS VERSION:         600
+LIBRARY NAME:        LIB
+LAST MODIFIED:       ON 2026/12/17 AT 19:46:44
+LAST ACCESSED:       ON 2026/12/17 AT 19:46:44
+DATABASE PRECISION:  0.00025 user units per database unit
+PHYSICAL PRECISION:  2.5e-10 meters per database unit
+MAGNIFICATION:       2.5
+SIZE:                7244
+
+--------------------------------------------------------------------------------
+-----                 GDS INPUT DATA FOR INDIVIDUAL CELLS                  -----
+--------------------------------------------------------------------------------
+     CELL NAME                  PLACEMENTS   ARRAYS   POLYGONS    PATHS    TEXTS
+--------------------------------------------------------------------------------
+ESD_N8                                   0        0         72        0        3
+TAPCELL_ASAP7_75t_R                      0        0         31        0        2
+ESD_N_TEST                               2        0          0        0        3
+
+--------------------------------------------------------------------------------
+-----                LAYOUT DATABASE CONSTRUCTOR CONCLUSION                -----
+--------------------------------------------------------------------------------
+
+DATABASE PREP:                      CPU TIME = 0  REAL TIME = 0
+DATABASE READ:                      CPU TIME = 0  REAL TIME = 0
+TEXT UPDATE:                        CPU TIME = 0  REAL TIME = 0
+MISC:                               CPU TIME = 0  REAL TIME = 0
+RECURSIVE REFERENCE CHECK:          CPU TIME = 0  REAL TIME = 0
+EXTENT UPDATE:                      CPU TIME = 0  REAL TIME = 0
+
+NOTE: UNUSED geometric data is present on the following layer/datatype pairs:
+    LAYER = 1 DATATYPE = 0
+    LAYER = 2 DATATYPE = 0
+    LAYER = 12 DATATYPE = 0
+    LAYER = 13 DATATYPE = 0
+    LAYER = 100 DATATYPE = 0
+
+NOTE: USED geometric data is present on the following layer/datatype pairs:
+    SIMPLE LAYER = 7
+        LAYER = 7 DATATYPE = 0
+    SIMPLE LAYER = 10
+        LAYER = 10 DATATYPE = 0
+    SIMPLE LAYER = 11
+        LAYER = 11 DATATYPE = 0
+    SIMPLE LAYER = 16
+        LAYER = 16 DATATYPE = 0
+    SIMPLE LAYER = 17
+        LAYER = 17 DATATYPE = 0
+    SIMPLE LAYER = 18
+        LAYER = 18 DATATYPE = 0
+    SIMPLE LAYER = 19
+        LAYER = 19 DATATYPE = 0
+    SIMPLE LAYER = 20
+        LAYER = 20 DATATYPE = 0
+    SIMPLE LAYER = 21
+        LAYER = 21 DATATYPE = 0
+    SIMPLE LAYER = 88
+        LAYER = 88 DATATYPE = 0
+
+NOTE: The following required simple layers are EMPTY:
+    25
+    30
+    35
+    40
+    45
+    50
+    55
+    60
+    65
+    70
+    75
+    80
+    85
+    90
+
+WRAPUP:                             CPU TIME = 0  REAL TIME = 0
+
+--- LAYOUT DATABASE CONSTRUCTOR COMPLETED.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/4/5
+
+CONSTRUCTING HIERARCHICAL DATABASE
+    COPYING LAYOUT DATABASE
+    COPY COMPLETE. CPU TIME = 0  REAL TIME = 0  LVHEAP = 2/4/5
+    (P=2 A=0(0) AX=0(0) AY=0(0) AD=0(0) D=0)
+    RULE FILE INFO  A:0 C:0 F:0 L:0 M:0
+    CLONE STATE: LCTP(Y/N/U) = U LCRP(Y/N/U) = U LCXP(Y/N/U) = U LCYP(Y/N/U) = U LITHO(0/1/2) = 0 DFM(0/1/2) = 0 MAGXY(0/1) = 0
+    PROCESSING TEXT
+    ELIMINATING DUPLICATE TEXT
+    DUPLICATE TEXT ELIMINATION COMPLETE (0 -> 0 = 0). CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/4/5
+    ELIMINATING EMPTY CELLS
+    EMPTY CELL ELIMINATION COMPLETE CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/4/5
+    COMPUTING RECTANGULAR EXTENTS
+    RECTANGULAR EXTENTS COMPLETE. CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/6/6
+    IDENTIFYING TOP LAYER CELLS
+    TOP LAYER CELL IDENTIFICATION COMPLETE CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/6/6
+    IDENTIFYING VERY SMALL CELLS
+    VERY SMALL CELL IDENTIFICATION COMPLETE CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/6/6
+    DETECTING FILL PATTERNS
+    CHECKING ACUTE/SKEW/ANGLED/OFFGRID
+    ELIMINATING DUPLICATE PLACEMENTS
+    DUPLICATE PLACEMENT ELIMINATION COMPLETE (2 -> 2 = 0). CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/6/6
+    FLATTENING VERY SMALL CELL PLACEMENTS
+    FLATTENING SELECTED TOP LAYER CELL PLACEMENTS
+    PACKING GEOMETRY HEADERS
+    PACKING COMPLETE. CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/6/6
+    FLATTENING SELECTED LAYERS
+    EXPANDING UNIQUE ICV PLACEMENTS
+    MERGING TOP/MP LAYER CELLS
+    EXPANDING LARGE TOP LAYER CELL PLACEMENTS
+    MERGING CURVILINEAR GEOMETRY
+    CURVILINEAR MERGE COMPLETE CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/6/6
+    COMPUTING RECTILINEAR EXTENTS
+    RECTILINEAR EXTENTS COMPLETE. CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/6/6
+    SORTING PLACEMENTS VERTICALLY
+    SORT COMPLETE. CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/6/6
+    ELIMINATING DUPLICATE PLACEMENTS
+    DUPLICATE PLACEMENT ELIMINATION COMPLETE (2 -> 2 = 0). CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/6/6
+    PACKING PLACEMENTS
+    PACKING COMPLETE. CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/6/6
+    PACKING GEOMETRY HEADERS
+    PACKING COMPLETE. CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/6/6
+    EXPANDING UNIQUE TRANSPARENT CELL PLACEMENTS
+      PRE-EXPAND COMPLETE CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/6/6
+    EXPANDING UNIQUE LIGHT-WEIGHT CELL PLACEMENTS
+      PRE-EXPAND COMPLETE CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/6/6
+        ESD_N8 in ESD_N_TEST at (0.108,-0.022)
+        TAPCELL_ASAP7_75t_R in ESD_N_TEST at (0,-0.022)
+    EXPAND COMPLETE. CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/6/6
+    EXPANDING TRIVIAL CELL PLACEMENTS
+      PRE-EXPAND COMPLETE CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/6/6
+    EXPANDING VERY SPARSE ARRAY PLACEMENTS
+    EXPANDING LARGE CELL ARRAY PLACEMENTS
+    EXPANDING VERY SPARSE CELL PLACEMENTS
+      PRE-EXPAND COMPLETE CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/6/6
+    ELIMINATING DUPLICATE SUPER-HIERARCHICAL PLACEMENTS
+    DUPLICATE SUPER-HIERARCHICAL PLACEMENT ELIMINATION COMPLETE. CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/6/6
+    PROCESSING LAYOUT BLOAT LAYERS (auto-detected)
+    PROCESSING COMPLETE. CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/6/6
+    PACKING GEOMETRY HEADERS
+    PACKING COMPLETE. CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/6/6
+    PROCESSING LARGE CELL EXTENT-BLOATING LAYERS
+    PROCESSING COMPLETE. CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/6/6
+    EXPANDING DENSE OVERLAPS
+    EXPANDING UNIQUE META-CELL PLACEMENTS
+      PRE-EXPAND COMPLETE CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/6/6
+    EXPANDING DENSE OVERLAPS
+    ANALYZING HIERARCHY FOR AUTOMATIC TURBO FLEX
+    ANALYSIS COMPLETE (TA=0.2054). CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/6/6
+    IDENTIFYING MULTI-CORE CELLS
+    INJECTING HIERARCHY
+      INJECTION PREP COMPLETE CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/6/6
+      PRIORITY INJECTION COMPLETE CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/6/6
+      INJECTION POST COMPLETE (0 0). CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/6/6
+    INJECTION COMPLETE. CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/6/6
+    COMPUTING RECTANGULAR EXTENTS
+    RECTANGULAR EXTENTS COMPLETE. CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/6/6
+    SORTING PLACEMENTS VERTICALLY
+    SORT COMPLETE. CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/6/6
+    PUSHING VERY SMALL CELL PLACEMENTS
+    PUSHING TOP LAYER CELL PLACEMENTS
+    FLATTENING VERY SMALL CELL PLACEMENTS
+    FLATTENING SMALL TOP LAYER CELL PLACEMENTS
+    COMPUTING CELL-TO-WORLD TRANSFORMS
+    COMPUTE COMPLETE. CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/6/6
+    SORTING PLACEMENTS BY CELL
+    SORT COMPLETE. CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/6/6
+    PACKING HIERARCHY. (C=1 CN=1 P1=1 P2=0 P3=0 XF=0) LVHEAP = 3/6/6
+    PACKING COMPLETE. (C=1 CN=1 P=0 XF=0) CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/6/6
+    COMPUTING PLACEMENT OVERLAPS
+    COMPUTE COMPLETE (OC=0 V1=0 V2=0 SC=0 FC=0). CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/6/6
+    COMPUTING CELL OVERLAP AREAS
+    COMPUTE COMPLETE. CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/6/6
+    COMPUTING PLACEMENT / OVERLAP AREA INTERSECTIONS
+    COMPUTE COMPLETE. CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/6/6
+    PSEUDO HDB 3 CONSTRUCTED.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/1/1
+    PSEUDO HDB 4 CONSTRUCTED.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/1/1
+    PSEUDO HDB 2 CONSTRUCTED.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/1/1
+    PSEUDO HDB 1 CONSTRUCTED.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/1/1
+    PSEUDO HDB SYSTEM CONSTRUCTION COMPLETE: 10/40 CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/6/6
+HIERARCHICAL DATABASE CONSTRUCTOR COMPLETE. CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/6/6
+(C=1 CN=1 P=0 G=11 GH=1 D=0 TXT=0 XF=0 PO=0)
+
+--------------------------------------------------------------------------------
+-----                           VPC REQUIREMENTS                           -----
+--------------------------------------------------------------------------------
+M6
+M7
+M6_VE
+M6_HE
+M7_VE
+M7_HE
+V5 (alpha)
+V6 (alpha)
+V5SAV (alpha)
+V6SAV (alpha)
+V5SAVCIEM6 (alpha)
+V6SAVCIEM7 (alpha)
+V5SAVNCIEM6 (alpha)
+V6SAVNCIEM7 (alpha)
+V5SAVCIEM6B (alpha)
+V6SAVCIEM7B (alpha)
+M6.S.5::M6_PRLR
+M6.S.5::M6_PRLR_VE
+M7.S.5::M7_PRLR
+M7.S.5::M7_PRLR_HE
+
+--------------------------------------------------------------------------------
+-----               TEXT OBJECTS FOR CONNECTIVITY EXTRACTION               -----
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+-----                TEXT OBJECTS FOR WITH TEXT OPERATIONS                 -----
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+-----               TEXT OBJECTS FOR EXPAND TEXT OPERATIONS                -----
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+-----                  TEXT OBJECTS FOR CAPI OPERATIONS                    -----
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+-----             LAYER READ SUMMARY (SIMPLE LAYER GEOMETRIES)             -----
+--------------------------------------------------------------------------------
+SIMPLE LAYER      GEOMETRIES                                                    
+--------------------------------------------------------------------------------
+
+  7                     12
+  10                     7
+  11                     3
+  16                     5
+  17                    11
+  18                    12
+  19                     9
+  20                     1
+  21                     4
+  25                     0
+  30                     0
+  35                     0
+  40                     0
+  45                     0
+  50                     0
+  55                     0
+  60                     0
+  65                     0
+  70                     0
+  75                     0
+  80                     0
+  85                     0
+  88                    11
+  90                     0
+
+--------------------------------------------------------------------------------
+-----            LAYER READ SUMMARY (ORIGINAL LAYER GEOMETRIES)            -----
+--------------------------------------------------------------------------------
+ORIGINAL LAYER       INITIAL GEOMETRIES                 FINAL GEOMETRIES        
+--------------------------------------------------------------------------------
+
+GCUT                       7 (7)                            7 (7)               
+GATE                      12 (12)                          12 (12)              
+ACTIVE                     3 (3)                            3 (3)               
+SDT                       11 (11)                          11 (11)              
+LISD                      11 (11)                          11 (11)              
+LIG                        5 (5)                            5 (5)               
+V0                        12 (12)                          12 (12)              
+M1                         9 (9)                            9 (9)               
+M4                         0 (0)                            0 (0)               
+M5                         0 (0)                            0 (0)               
+M6                         0 (0)                            0 (0)               
+M7                         0 (0)                            0 (0)               
+M2                         1 (1)                            1 (1)               
+M3                         0 (0)                            0 (0)               
+M8                         0 (0)                            0 (0)               
+V1                         4 (4)                            4 (4)               
+V2                         0 (0)                            0 (0)               
+V3                         0 (0)                            0 (0)               
+V4                         0 (0)                            0 (0)               
+V5                         0 (0)                            0 (0)               
+V6                         0 (0)                            0 (0)               
+V7                         0 (0)                            0 (0)               
+M9                         0 (0)                            0 (0)               
+V8                         0 (0)                            0 (0)               
+
+--------------------------------------------------------------------------------
+-----         LAYER READ SUMMARY (TEXT FOR CONNECTIVITY EXTRACTION)        -----
+--------------------------------------------------------------------------------
+SIMPLE LAYER              TEXTS                                                 
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+-----          LAYER READ SUMMARY (TEXT FOR WITH TEXT OPERATIONS)          -----
+--------------------------------------------------------------------------------
+SIMPLE LAYER              TEXTS                                                 
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+-----         LAYER READ SUMMARY (TEXT FOR EXPAND TEXT OPERATIONS)         -----
+--------------------------------------------------------------------------------
+SIMPLE LAYER              TEXTS                                                 
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+-----            LAYER READ SUMMARY (TEXT FOR CAPI OPERATIONS)             -----
+--------------------------------------------------------------------------------
+SIMPLE LAYER              TEXTS                                                 
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+-----               LAYOUT INPUT EXCEPTION SEVERITY SUMMARY                -----
+--------------------------------------------------------------------------------
+EXCEPTION                           SEVERITY  DEFAULT  COUNT        RDB         
+--------------------------------------------------------------------------------
+
+AREF_ANGLED                            0         Y       0         
+AREF_DIAGONAL                          0         Y       0         
+AREF_PLACEMENT                         0         Y       0         
+AREF_UNPLACED                          0         Y       0         
+ARRAY_PITCH_ZERO                       0         Y       0         
+REPETITION_TYPE_8_9_10_11              0         Y       0         
+DUPLICATE_CELL                         2         Y       0         
+EXCLUDE_CELL_NAME                      1         Y       0         
+EXPAND_CELL                            1         Y       0         
+EXTENT_CELL                            1         Y       0         
+INSIDE_CELL                            1         Y       0         
+MISSING_REFERENCE                      2         Y       0         
+RENAME_CELL                            0         Y       0         
+TOP_CELL_CHOSEN                        1         Y       0         
+TOP_CELL_MULTIPLE                      0         Y       0         
+LAYER_DIRECTORY                        2         Y       0         
+DATATYPE_MAP_SOURCE                    1         Y       0         
+DATATYPE_MAP_TARGET                    1         Y       0         
+EMPTY_BASE_LAYER                       1         Y       0         
+EMPTY_LAYER                            1         Y       14        
+LAYER_OVER_BUMP                        1         Y       0         
+LAYER_BUMP_DUPLICATE                   0         Y       0         
+UNUSED_DATA                            1         Y       5         
+MAGNIFICATION_AUTO                     0         Y       0         
+BOX_RECORD                             0         Y       3         
+CIRCLE                                 2         Y       0         
+CIRCLE_RADIUS_ZERO                     1         Y       0         
+CTRAPEZOID_AREA_ZERO                   1         Y       0         
+CTRAPEZOID_DEGENERATE                  2         Y       0         
+TRAPEZOID_AREA_ZERO                    1         Y       0         
+TRAPEZOID_DEGENERATE                   2         Y       0         
+XGEOMETRY_UNSUPPORTED                  2         Y       0         
+NODE_RECORD                            0         Y       3         
+XELEMENT_UNSUPPORTED                   2         Y       0         
+XNAME_UNSUPPORTED                      2         Y       0         
+PATH_ACUTE                             1         Y       0         
+PATH_ANGLED                            1         Y       0         
+PATH_SKEW                              1         Y       0         
+PATH_BIG                               0         Y       0         
+PATH_CIRCULAR                          1         Y       0         
+PATH_COINCIDENT                        1         Y       0         
+PATH_DEGENERATE                        2         Y       0         
+PATH_ENDSEGMENT_SHORT                  1         Y       0         
+PATH_EXTENSION                         2         Y       0         
+PATH_EXTENSION_MULTIPLE                1         Y       0         
+PATH_NEGATIVE                          1         Y       0         
+PATH_NONORIENTABLE                     2         Y       0         
+PATH_NONSIMPLE                         0         Y       0         
+PATH_SPIKE                             2         Y       0         
+PATH_VARIABLE                          1         Y       0         
+PATH_WIDTH_ABSOLUTE                    2         Y       0         
+PATH_WIDTH_MULTIPLE                    1         Y       0         
+PATH_WIDTH_ODD                         0         Y       0         
+PATH_WIDTH_ZERO                        1         Y       0         
+LAYOUT_PATH_LAYER_GDS                  1         Y       0         
+PLACEMENT_ANGLE_ABSOLUTE               2         Y       0         
+PLACEMENT_MAGNIFICATION_ABSOLUTE       2         Y       0         
+PLACEMENT_MAGNIFICATION_NONPOSITIVE    2         Y       0         
+PLACEMENT_MAGNIFIED                    0         Y       0         
+PLACEMENT_MULTIPLE                     0         Y       0         
+LAYOUT_POLYGON                         1         Y       0         
+POLYGON_ACUTE                          0         Y       0         
+POLYGON_AREA_ZERO                      1         Y       0         
+POLYGON_DEGENERATE                     2         Y       0         
+POLYGON_IS_RECTANGLE                   0         Y       0         
+POLYGON_NONORIENTABLE                  2         Y       0         
+POLYGON_NONSIMPLE                      0         Y       0         
+POLYGON_NOT_CLOSED                     0         Y       0         
+POLYGON_SPIKE                          0         Y       0         
+RECTANGLE_SIDE_ZERO                    1         Y       0         
+CELLNAME_NSTRING                       2         Y       0         
+PROPNAME_NSTRING                       2         Y       0         
+TEXT_LENGTH                            1         Y       0         
+TEXTSTRING_ASTRING                     2         Y       0         
+LAYOUT_TEXT                            1         Y       0         
+TEXT_BIG                               2         Y       0         
+TEXT_DEGENERATE                        2         Y       0         
+METRIC_INPUT_FILE                      2         Y       0         
+METRIC_RULE_FILE                       1         Y       0         
+PRECISION_LAYOUT                       2         Y       0         
+PRECISION_INPUT_FILE                   2         Y       0         
+PRECISION_RULE_FILE                    2         Y       0         
+
+
+--------------------------------------------------------------------------------
+-----                      CELL AND PLACEMENT SUMMARY                      -----
+--------------------------------------------------------------------------------
+CELL TYPE                 CELLS           PLACEMENTS       FLAT PLACEMENTS      
+--------------------------------------------------------------------------------
+
+USER                          1                    0                     0
+ VERY SMALL                   0                    0                     0
+ TOP LAYER                    0                    0                     0
+  VERY SMALL                  0                    0                     0
+PSEUDO                        0                    0                     0
+TOTAL                         1                    0                     0
+
+--------------------------------------------------------------------------------
+-----                   LAYOUT DATA INPUT MODULE SUMMARY                   -----
+--------------------------------------------------------------------------------
+
+--- TOTAL GEOMETRIES READ FROM SIMPLE LAYERS = 75
+--- TOTAL GEOMETRIES READ FROM ORIGINAL LAYERS = 75 (75)
+--- TOTAL GEOMETRIES WRITTEN TO ORIGINAL LAYERS = 75 (75)
+--- LVHEAP = 3/6/6
+--- DATABASE EXTENT = [ 0 , -0.022 ] -> [ 0.648 , 0.292 ]
+--- GEOMETRIC DEPTH = ALL
+--- TEXT DEPTH FOR CONNECTIVITY EXTRACTION = PRIMARY
+--- TOTAL TEXT OBJECTS FOR CONNECTIVITY EXTRACTION = 0 (0)
+--- TOTAL TEXT OBJECTS FOR WITH TEXT OPERATIONS = 0 (0)
+--- TOTAL TEXT OBJECTS FOR EXPAND TEXT OPERATIONS = 0 (0)
+--- TOTAL TEXT OBJECTS FOR CAPI OPERATIONS = 0 (0)
+--- GEOMETRY FLAGGING = ACUTE (NO)  SKEW (NO)  ANGLED (NO)  OFFGRID (NO)
+                        NONSIMPLE POLYGON (NO)  NONSIMPLE PATH (NO)
+--- PRIMARY CELL = ESD_N_TEST
+--- EXCLUDED CELLS =
+--- LAYOUT BASE LAYER = (NOT SPECIFIED)
+--- LAYOUT TOP LAYER = (NOT SPECIFIED)
+--- LAYOUT IGNORE LAYER [INVERSE] = (NOT SPECIFIED)
+
+--- CALIBRE LAYOUT DATA INPUT MODULE COMPLETED.  CPU TIME = 0  REAL TIME = 0
+
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+-----        CALIBRE::DRC-H - RESULTS DATABASE INITIALIZATION MODULE       -----
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+
+--- GLOBAL DRC RESULTS DATABASE FILE = ESD_N_TEST.m6_m7.drc.db (ASCII)
+--- GLOBAL MAXIMUM RESULTS PER RULECHECK = 1000
+--- GLOBAL MAXIMUM VERTICES PER RESULT POLYGON = 4096
+--- CHECK TEXT MAPPING = COMMENTS + RULE FILE INFORMATION
+--- KEEP EMPTY RULE CHECKS = YES
+--- DRC RESULTS MAGNIFICATION = 1
+--- DRC RESULTS DATABASE PRECISION = 10000
+
+--------------------------------------------------------------------------------
+-----              DRC RULECHECK -> RESULTS DATABASE MAPPING               -----
+--------------------------------------------------------------------------------
+                                                          DATA        MAX    MAX
+RULECHECK            RESULTS DATABASE         TYPE LAYER  TYPE     RESULT VERTEX
+--------------------------------------------------------------------------------
+M6.W.1               ESD_N_TEST.m6_m7.drc.db ASCII   N/A   N/A       1000   4096
+M6.W.2               ESD_N_TEST.m6_m7.drc.db ASCII   N/A   N/A       1000   4096
+M6.W.3               ESD_N_TEST.m6_m7.drc.db ASCII   N/A   N/A       1000   4096
+M6.W.4               ESD_N_TEST.m6_m7.drc.db ASCII   N/A   N/A       1000   4096
+M6.W.5               ESD_N_TEST.m6_m7.drc.db ASCII   N/A   N/A       1000   4096
+M6.S.1               ESD_N_TEST.m6_m7.drc.db ASCII   N/A   N/A       1000   4096
+M6.S.2               ESD_N_TEST.m6_m7.drc.db ASCII   N/A   N/A       1000   4096
+M6.S.3               ESD_N_TEST.m6_m7.drc.db ASCII   N/A   N/A       1000   4096
+M6.S.4               ESD_N_TEST.m6_m7.drc.db ASCII   N/A   N/A       1000   4096
+M6.S.5               ESD_N_TEST.m6_m7.drc.db ASCII   N/A   N/A       1000   4096
+M6.AUX.1             ESD_N_TEST.m6_m7.drc.db ASCII   N/A   N/A       1000   4096
+M6.AUX.2             ESD_N_TEST.m6_m7.drc.db ASCII   N/A   N/A       1000   4096
+M6.AUX.3             ESD_N_TEST.m6_m7.drc.db ASCII   N/A   N/A       1000   4096
+M7.W.1               ESD_N_TEST.m6_m7.drc.db ASCII   N/A   N/A       1000   4096
+M7.W.2               ESD_N_TEST.m6_m7.drc.db ASCII   N/A   N/A       1000   4096
+M7.W.3               ESD_N_TEST.m6_m7.drc.db ASCII   N/A   N/A       1000   4096
+M7.W.4               ESD_N_TEST.m6_m7.drc.db ASCII   N/A   N/A       1000   4096
+M7.W.5               ESD_N_TEST.m6_m7.drc.db ASCII   N/A   N/A       1000   4096
+M7.S.1               ESD_N_TEST.m6_m7.drc.db ASCII   N/A   N/A       1000   4096
+M7.S.2               ESD_N_TEST.m6_m7.drc.db ASCII   N/A   N/A       1000   4096
+M7.S.3               ESD_N_TEST.m6_m7.drc.db ASCII   N/A   N/A       1000   4096
+M7.S.4               ESD_N_TEST.m6_m7.drc.db ASCII   N/A   N/A       1000   4096
+M7.S.5               ESD_N_TEST.m6_m7.drc.db ASCII   N/A   N/A       1000   4096
+M7.AUX.1             ESD_N_TEST.m6_m7.drc.db ASCII   N/A   N/A       1000   4096
+M7.AUX.2             ESD_N_TEST.m6_m7.drc.db ASCII   N/A   N/A       1000   4096
+M7.AUX.3             ESD_N_TEST.m6_m7.drc.db ASCII   N/A   N/A       1000   4096
+V5.W.1               ESD_N_TEST.m6_m7.drc.db ASCII   N/A   N/A       1000   4096
+V5.S.1               ESD_N_TEST.m6_m7.drc.db ASCII   N/A   N/A       1000   4096
+V5.S.2               ESD_N_TEST.m6_m7.drc.db ASCII   N/A   N/A       1000   4096
+V5.S.3               ESD_N_TEST.m6_m7.drc.db ASCII   N/A   N/A       1000   4096
+V5.M5.EN.1           ESD_N_TEST.m6_m7.drc.db ASCII   N/A   N/A       1000   4096
+V5.M6.EN.2           ESD_N_TEST.m6_m7.drc.db ASCII   N/A   N/A       1000   4096
+V5.AUX.1             ESD_N_TEST.m6_m7.drc.db ASCII   N/A   N/A       1000   4096
+V5.M6.AUX.2          ESD_N_TEST.m6_m7.drc.db ASCII   N/A   N/A       1000   4096
+V6.W.1               ESD_N_TEST.m6_m7.drc.db ASCII   N/A   N/A       1000   4096
+V6.S.1               ESD_N_TEST.m6_m7.drc.db ASCII   N/A   N/A       1000   4096
+V6.S.2               ESD_N_TEST.m6_m7.drc.db ASCII   N/A   N/A       1000   4096
+V6.S.3               ESD_N_TEST.m6_m7.drc.db ASCII   N/A   N/A       1000   4096
+V6.M6.EN.1           ESD_N_TEST.m6_m7.drc.db ASCII   N/A   N/A       1000   4096
+V6.M7.EN.2           ESD_N_TEST.m6_m7.drc.db ASCII   N/A   N/A       1000   4096
+V6.AUX.1             ESD_N_TEST.m6_m7.drc.db ASCII   N/A   N/A       1000   4096
+V6.M7.AUX.2          ESD_N_TEST.m6_m7.drc.db ASCII   N/A   N/A       1000   4096
+
+--- CALIBRE::DRC-H RESULTS DATABASE INITIALIZATION MODULE COMPLETED.  CPU TIME = 0  REAL TIME = 0
+
+--- CALIBRE::DRC-H LAYER READ SUMMARY SETUP COMPLETED.  CPU TIME = 0  REAL TIME = 0
+
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+-----                   CALIBRE::DRC-H - EXECUTIVE MODULE                  -----
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+
+SDT = OR SDT
+------------
+Operation EXECUTING on HDB 1 (T1 S1 E14:14 H0:0 A9:10 C1 F01 X01 I0 M0)
+
+ACTIVE = OR ACTIVE
+------------------
+Operation EXECUTING on HDB 2 (T1 S1 E14:14 H0:0 A8:10 C2 F01 X01 I1 M0)
+
+GATE = OR GATE
+--------------
+Operation EXECUTING on HDB 3 (T1 S1 E13:14 H0:0 A6:10 C3 F01 X01 I2 M0)
+
+GCUT = OR GCUT
+--------------
+Operation EXECUTING on HDB 4 (T1 S1 E13:14 H0:0 A6:10 C4 F01 X01 I3 M0)
+
+V2 = OR V2
+----------
+Operation EXECUTING on HDB 0 (T1 S0 E13:14 H0:0 A6:10 C5 F01 X10 I13 M0)
+
+Original Layer V2 DELETED -- LVHEAP = 4/6/6
+
+V2 = OR V2
+----------
+V2 (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 1 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+M3 = OR M3
+----------
+Operation EXECUTING on HDB 0 (T1 S0 E12:14 H0:0 A6:10 C5 F01 X10 I14 M0)
+
+Original Layer M3 DELETED -- LVHEAP = 4/6/6
+
+M3 = OR M3
+----------
+M3 (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 2 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+V3 = OR V3
+----------
+Operation EXECUTING on HDB 0 (T1 S0 E11:14 H0:0 A6:10 C5 F01 X10 I15 M0)
+
+Original Layer V3 DELETED -- LVHEAP = 4/6/6
+
+V3 = OR V3
+----------
+V3 (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 3 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+M4 = OR M4
+----------
+Operation EXECUTING on HDB 0 (T1 S0 E10:14 H0:0 A6:10 C5 F01 X10 I16 M0)
+
+Original Layer M4 DELETED -- LVHEAP = 4/6/6
+
+M4 = OR M4
+----------
+M4 (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 4 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+V4 = OR V4
+----------
+Operation EXECUTING on HDB 0 (T1 S0 E9:14 H0:0 A6:10 C5 F01 X10 I17 M0)
+
+Original Layer V4 DELETED -- LVHEAP = 4/6/6
+
+Original Layer ACTIVE DELETED -- LVHEAP = 4/6/6
+
+ACTIVE = OR ACTIVE
+------------------
+ACTIVE (HIER TYP=1 CFG=1 HGC=3 FGC=3 HEC=12 FEC=12 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 5 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 2  LVHEAP = 1/3/3
+
+Original Layer SDT DELETED -- LVHEAP = 4/6/6
+
+SDT = OR SDT
+------------
+SDT (HIER TYP=1 CFG=1 HGC=11 FGC=11 HEC=44 FEC=44 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 6 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 1  LVHEAP = 1/3/3
+
+Original Layer GATE DELETED -- LVHEAP = 4/6/6
+
+GATE = OR GATE
+--------------
+GATE (HIER TYP=1 CFG=1 HGC=12 FGC=12 HEC=48 FEC=48 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 7 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 3  LVHEAP = 1/3/3
+
+V4 = OR V4
+----------
+V4 (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 8 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+M5 = OR M5
+----------
+Operation EXECUTING on HDB 0 (T1 S0 E8:14 H0:0 A3:10 C2 F01 X10 I18 M0)
+
+Original Layer M5 DELETED -- LVHEAP = 4/6/6
+
+M5 = OR M5
+----------
+M5 (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 9 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 3/6/6
+
+V5 = OR V5
+----------
+Operation EXECUTING on HDB 0 (T1 S0 E7:14 H0:0 A3:10 C2 F01 X10 I19 M0)
+
+Original Layer V5 DELETED -- LVHEAP = 4/6/6
+
+V5 = OR V5
+----------
+V5 (HIER TYP=1 CFG=3 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 10 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 3/6/6
+
+M6 = OR M6
+----------
+Operation EXECUTING on HDB 0 (T1 S0 E6:14 H0:0 A3:10 C2 F01 X10 I20 M0)
+
+Original Layer M6 DELETED -- LVHEAP = 4/6/6
+
+M6 = OR M6
+----------
+M6 (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 11 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 3/6/6
+
+V6 = OR V6
+----------
+Operation EXECUTING on HDB 0 (T1 S0 E5:14 H0:0 A3:10 C2 F01 X10 I21 M0)
+
+Original Layer V6 DELETED -- LVHEAP = 4/6/6
+
+V6 = OR V6
+----------
+V6 (HIER TYP=1 CFG=3 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 12 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 3/6/6
+
+M7 = OR M7
+----------
+Operation EXECUTING on HDB 0 (T1 S0 E4:14 H0:0 A3:10 C2 F01 X10 I22 M0)
+
+Original Layer M7 DELETED -- LVHEAP = 4/6/6
+
+M7 = OR M7
+----------
+M7 (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 13 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 3/6/6
+
+V7 = OR V7
+----------
+Operation EXECUTING on HDB 0 (T1 S0 E3:14 H0:0 A3:10 C2 F01 X10 I23 M0)
+
+Original Layer V7 DELETED -- LVHEAP = 4/6/6
+
+V7 = OR V7
+----------
+V7 (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 14 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 3/6/6
+
+M8 = OR M8
+----------
+Operation EXECUTING on HDB 0 (T1 S0 E2:14 H0:0 A3:10 C2 F01 X10 I24 M0)
+
+Original Layer M8 DELETED -- LVHEAP = 4/6/6
+
+M8 = OR M8
+----------
+M8 (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 15 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 3/6/6
+
+V8 = OR V8
+----------
+Operation EXECUTING on HDB 0 (T1 S0 E1:14 H0:0 A3:10 C2 F01 X10 I25 M0)
+
+Original Layer V8 DELETED -- LVHEAP = 4/6/6
+
+V8 = OR V8
+----------
+V8 (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 16 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 3/6/6
+
+M9 = OR M9
+----------
+Operation EXECUTING on HDB 0 (T1 S0 E0:14 H0:0 A3:10 C2 F01 X10 I26 M0)
+
+V0 = OR V0
+----------
+Operation EXECUTING on HDB 3 (T1 S1 E0:14 H0:0 A3:10 C3 F01 X01 I9 M0)
+
+LIG = OR LIG
+------------
+Operation EXECUTING on HDB 1 (T1 S1 E0:14 H0:0 A3:10 C4 F01 X01 I8 M0)
+
+LISD = OR LISD
+--------------
+Operation EXECUTING on HDB 2 (T1 S1 E5:19 H0:0 A3:10 C5 F01 X01 I7 M0)
+
+Original Layer M9 DELETED -- LVHEAP = 4/6/6
+
+M9 = OR M9
+----------
+M9 (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 17 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+M6_HE = ANGLE M6 == 0
+M6_VE = ANGLE M6 == 90
+----------------------
+Operation EXECUTING on HDB 0 (T1 S0 E19:34 H0:0 A3:10 C5 F00 X10 I29 M0)
+
+M6_HE = ANGLE M6 == 0
+M6_VE = ANGLE M6 == 90
+----------------------
+M6_HE (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+M6_VE (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 19 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+M6.S.1::<2> = EXT M6 < 0.001 SINGULAR
+-------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E18:34 H0:0 A3:10 C5 F00 X10 I38 M0)
+
+M6.S.1::<2> = EXT M6 < 0.001 SINGULAR
+-------------------------------------
+M6.S.1::<2> (HIER TYP=3 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 20 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+M6.AUX.1::<1> = OFFGRID M6 1 320 HINT
+                        OFFSET 0 0
+-------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E17:34 H0:0 A3:10 C5 F00 X10 I52 M0)
+
+M6.AUX.1::<1> = OFFGRID M6 1 320 HINT
+                        OFFSET 0 0
+-------------------------------------
+M6.AUX.1::<1> (HIER TYP=3 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 21 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+M6_OFFGRID = OFFGRID M6 1 320
+                     OFFSET 0 0
+-------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E16:34 H0:0 A3:10 C5 F00 X10 I55 M0)
+
+M6_OFFGRID = OFFGRID M6 1 320
+                     OFFSET 0 0
+-------------------------------
+M6_OFFGRID (HIER TYP=3 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 22 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+M6.AUX.3::<1> = CONVEX EDGE M6 ANGLE1 > 90 ANGLE2 > 0
+-----------------------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E15:34 H0:0 A3:10 C5 F00 X10 I60 M0)
+
+M6.AUX.3::<1> = CONVEX EDGE M6 ANGLE1 > 90 ANGLE2 > 0
+-----------------------------------------------------
+M6.AUX.3::<1> (HIER-PMF TYP=2 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 23 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+M7_VE = ANGLE M7 == 90
+M7_HE = ANGLE M7 == 0
+----------------------
+Operation EXECUTING on HDB 0 (T1 S0 E14:34 H0:0 A3:10 C5 F00 X10 I62 M0)
+
+M7_VE = ANGLE M7 == 90
+M7_HE = ANGLE M7 == 0
+----------------------
+M7_VE (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+M7_HE (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 25 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+M7.S.1::<2> = EXT M7 < 0.001 SINGULAR
+-------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E13:34 H0:0 A3:10 C5 F00 X10 I71 M0)
+
+M7.S.1::<2> = EXT M7 < 0.001 SINGULAR
+-------------------------------------
+M7.S.1::<2> (HIER TYP=3 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 26 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+M7.AUX.1::<1> = OFFGRID M7 320 1 HINT
+                        OFFSET 0 0
+-------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E12:34 H0:0 A3:10 C5 F00 X10 I85 M0)
+
+M7.AUX.1::<1> = OFFGRID M7 320 1 HINT
+                        OFFSET 0 0
+-------------------------------------
+M7.AUX.1::<1> (HIER TYP=3 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 27 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+M7_OFFGRID = OFFGRID M7 320 1
+                     OFFSET 0 0
+-------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E11:34 H0:0 A3:10 C5 F00 X10 I88 M0)
+
+M7_OFFGRID = OFFGRID M7 320 1
+                     OFFSET 0 0
+-------------------------------
+M7_OFFGRID (HIER TYP=3 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 28 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+M7.AUX.3::<1> = CONVEX EDGE M7 ANGLE1 > 90 ANGLE2 > 0
+-----------------------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E10:34 H0:0 A3:10 C5 F00 X10 I93 M0)
+
+M7.AUX.3::<1> = CONVEX EDGE M7 ANGLE1 > 90 ANGLE2 > 0
+-----------------------------------------------------
+M7.AUX.3::<1> (HIER-PMF TYP=2 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 29 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+V5.S.3::<1> = EXT V5 < 0.033 SINGULAR CORNER TO CORNER
+V5.W.1::<1> = INT V5 < 0.024 OPPOSITE
+------------------------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E9:34 H0:0 A3:10 C5 F00 X10 I95 M0)
+
+V5.S.3::<1> = EXT V5 < 0.033 SINGULAR CORNER TO CORNER
+V5.W.1::<1> = INT V5 < 0.024 OPPOSITE
+------------------------------------------------------
+V5.S.3::<1> (HIER TYP=3 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0)
+V5.W.1::<1> (HIER TYP=3 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 31 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+V5NCIEM6 = V5 NOT COINCIDENT INSIDE EDGE M6
+-------------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E8:34 H0:0 A3:10 C5 F00 X10 I96 M0)
+
+V5NCIEM6 = V5 NOT COINCIDENT INSIDE EDGE M6
+-------------------------------------------
+V5NCIEM6 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 32 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+V5.M5.EN.1::<1> = RECTANGLE ENCLOSURE V5 M5 ABUT > 0 < 90 SINGULAR ORTHOGONAL ONLY
+                                      GOOD 0.011 0 0.011 0
+                                      GOOD 0 0.011 0 0.011
+----------------------------------------------------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E7:34 H0:0 A3:10 C5 F00 X10 I110 M0)
+
+V5.M5.EN.1::<1> = RECTANGLE ENCLOSURE V5 M5 ABUT > 0 < 90 SINGULAR ORTHOGONAL ONLY
+                                      GOOD 0.011 0 0.011 0
+                                      GOOD 0 0.011 0 0.011
+----------------------------------------------------------------------------------
+V5.M5.EN.1::<1> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 33 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+V5.M6.EN.2::<1> = RECTANGLE ENCLOSURE V5 M6 ABUT > 0 < 90 SINGULAR ORTHOGONAL ONLY
+                                      GOOD 0.011 0 0.011 0
+                                      GOOD 0 0.011 0 0.011
+----------------------------------------------------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E6:34 H0:0 A3:10 C5 F00 X10 I112 M0)
+
+V5.M6.EN.2::<1> = RECTANGLE ENCLOSURE V5 M6 ABUT > 0 < 90 SINGULAR ORTHOGONAL ONLY
+                                      GOOD 0.011 0 0.011 0
+                                      GOOD 0 0.011 0 0.011
+----------------------------------------------------------------------------------
+V5.M6.EN.2::<1> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 34 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+V5.AUX.1::TMP<40> = M5 AND M6
+-----------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E5:34 H0:0 A3:10 C5 F00 X10 I114 M0)
+
+V5.AUX.1::TMP<40> = M5 AND M6
+-----------------------------
+V5.AUX.1::TMP<40> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 35 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+V6.S.3::<1> = EXT V6 < 0.045 SINGULAR CORNER TO CORNER
+V6.W.1::<1> = INT V6 < 0.032 OPPOSITE
+------------------------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E4:34 H0:0 A3:10 C5 F00 X10 I118 M0)
+
+V6.S.3::<1> = EXT V6 < 0.045 SINGULAR CORNER TO CORNER
+V6.W.1::<1> = INT V6 < 0.032 OPPOSITE
+------------------------------------------------------
+V6.S.3::<1> (HIER TYP=3 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0)
+V6.W.1::<1> (HIER TYP=3 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 37 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+V6NCIEM7 = V6 NOT COINCIDENT INSIDE EDGE M7
+-------------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E3:34 H0:0 A3:10 C5 F00 X10 I119 M0)
+
+V6NCIEM7 = V6 NOT COINCIDENT INSIDE EDGE M7
+-------------------------------------------
+V6NCIEM7 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 38 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+V6.M6.EN.1::<1> = RECTANGLE ENCLOSURE V6 M6 ABUT > 0 < 90 SINGULAR ORTHOGONAL ONLY
+                                      GOOD 0.011 0 0.011 0
+                                      GOOD 0 0.011 0 0.011
+----------------------------------------------------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E2:34 H0:0 A3:10 C5 F00 X10 I133 M0)
+
+V6.M6.EN.1::<1> = RECTANGLE ENCLOSURE V6 M6 ABUT > 0 < 90 SINGULAR ORTHOGONAL ONLY
+                                      GOOD 0.011 0 0.011 0
+                                      GOOD 0 0.011 0 0.011
+----------------------------------------------------------------------------------
+V6.M6.EN.1::<1> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 39 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+V6.M7.EN.2::<1> = RECTANGLE ENCLOSURE V6 M7 ABUT > 0 < 90 SINGULAR ORTHOGONAL ONLY
+                                      GOOD 0.011 0 0.011 0
+                                      GOOD 0 0.011 0 0.011
+----------------------------------------------------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E1:34 H0:0 A3:10 C5 F00 X10 I135 M0)
+
+V6.M7.EN.2::<1> = RECTANGLE ENCLOSURE V6 M7 ABUT > 0 < 90 SINGULAR ORTHOGONAL ONLY
+                                      GOOD 0.011 0 0.011 0
+                                      GOOD 0 0.011 0 0.011
+----------------------------------------------------------------------------------
+V6.M7.EN.2::<1> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 40 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+V6.AUX.1::TMP<41> = M6 AND M7
+-----------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E0:34 H0:0 A3:10 C5 F00 X10 I137 M0)
+
+V6.AUX.1::TMP<41> = M6 AND M7
+-----------------------------
+V6.AUX.1::TMP<41> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 41 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+Original Layer LISD DELETED -- LVHEAP = 4/6/6
+
+LISD = OR LISD
+--------------
+LISD (HIER TYP=1 CFG=1 HGC=11 FGC=11 HEC=44 FEC=44 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 42 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 2  LVHEAP = 1/3/3
+
+Original Layer V0 DELETED -- LVHEAP = 4/6/6
+
+V0 = OR V0
+----------
+V0 (HIER TYP=1 CFG=1 HGC=12 FGC=12 HEC=48 FEC=48 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 43 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 3  LVHEAP = 1/3/3
+
+M6.S.1::<1> = EXT M6_HE < 0.032 ABUT < 90
+M6.W.1::<1> = INT M6_HE < 0.032
+-----------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E15:50 H9:10 A1:10 C3 F00 X10 I30 M0)
+
+M6.S.1::<1> = EXT M6_HE < 0.032 ABUT < 90
+M6.W.1::<1> = INT M6_HE < 0.032
+-----------------------------------------
+M6.S.1::<1> (HIER TYP=3 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0)
+M6.W.1::<1> (HIER TYP=3 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 45 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+M6.W.2::<1> = INT M6_HE > 0.64 < 320 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M6.W.3::<1> = INT M6_HE == 0.064 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M6.W.3::<2> = INT M6_HE == 0.128 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M6.W.3::<3> = INT M6_HE == 0.192 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M6.W.3::<4> = INT M6_HE == 0.256 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M6.W.3::<5> = INT M6_HE == 0.32 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M6.W.3::<6> = INT M6_HE == 0.384 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M6.W.3::<7> = INT M6_HE == 0.448 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M6.W.3::<8> = INT M6_HE == 0.512 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M6.W.3::<9> = INT M6_HE == 0.576 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M6.W.3::<10> = INT M6_HE == 0.64 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M6.W.4::<1> = INT M6_HE == 0.096 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M6.W.4::<2> = INT M6_HE == 0.224 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M6.W.4::<3> = INT M6_HE == 0.352 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M6.W.4::<4> = INT M6_HE == 0.48 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M6.W.4::<5> = INT M6_HE == 0.608 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M6_1X_E = INT M6_HE == 0.032 OPPOSITE PROJECTING > 0 PARALLEL ONLY
+---------------------------------------------------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E14:50 H9:10 A1:10 C3 F00 X10 I32 M0)
+
+M6.W.2::<1> = INT M6_HE > 0.64 < 320 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M6.W.3::<1> = INT M6_HE == 0.064 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M6.W.3::<2> = INT M6_HE == 0.128 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M6.W.3::<3> = INT M6_HE == 0.192 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M6.W.3::<4> = INT M6_HE == 0.256 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M6.W.3::<5> = INT M6_HE == 0.32 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M6.W.3::<6> = INT M6_HE == 0.384 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M6.W.3::<7> = INT M6_HE == 0.448 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M6.W.3::<8> = INT M6_HE == 0.512 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M6.W.3::<9> = INT M6_HE == 0.576 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M6.W.3::<10> = INT M6_HE == 0.64 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M6.W.4::<1> = INT M6_HE == 0.096 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M6.W.4::<2> = INT M6_HE == 0.224 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M6.W.4::<3> = INT M6_HE == 0.352 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M6.W.4::<4> = INT M6_HE == 0.48 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M6.W.4::<5> = INT M6_HE == 0.608 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M6_1X_E = INT M6_HE == 0.032 OPPOSITE PROJECTING > 0 PARALLEL ONLY
+---------------------------------------------------------------------------------
+M6.W.2::<1> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+M6.W.3::<1> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+M6.W.3::<2> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+M6.W.3::<3> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+M6.W.3::<4> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+M6.W.3::<5> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+M6.W.3::<6> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+M6.W.3::<7> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+M6.W.3::<8> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+M6.W.3::<9> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+M6.W.3::<10> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+M6.W.4::<1> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+M6.W.4::<2> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+M6.W.4::<3> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+M6.W.4::<4> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+M6.W.4::<5> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+M6_1X_E (HIER TYP=3 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 62 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+M6.S.2::<1> = EXT M6_VE < 0.04 ABUT < 90
+M6.W.5::<1> = INT M6_VE < 0.044
+----------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E13:50 H9:10 A1:10 C3 F00 X10 I36 M0)
+
+M6.S.2::<1> = EXT M6_VE < 0.04 ABUT < 90
+M6.W.5::<1> = INT M6_VE < 0.044
+----------------------------------------
+M6.S.2::<1> (HIER TYP=3 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0)
+M6.W.5::<1> (HIER TYP=3 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 64 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+M6.S.3::M6_LE_EXTE = EXPAND EDGE M6_VE INSIDE BY 0.0001 EXTEND BY 0.04
+----------------------------------------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E12:50 H9:10 A1:10 C3 F00 X10 I41 M0)
+
+M6.S.3::M6_LE_EXTE = EXPAND EDGE M6_VE INSIDE BY 0.0001 EXTEND BY 0.04
+----------------------------------------------------------------------
+M6.S.3::M6_LE_EXTE (HIER TYP=1 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 65 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+M6.S.5::M6_PRLR = EXT M6_HE == 0.032 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY EXCLUDE SHIELDED 4
+----------------------------------------------------------------------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E11:50 H9:10 A1:10 C3 F00 X10 I48 M0)
+
+Layer M6_HE DELETED -- LVHEAP = 4/6/6
+
+M6.S.5::M6_PRLR = EXT M6_HE == 0.032 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY EXCLUDE SHIELDED 4
+----------------------------------------------------------------------------------------------------
+M6.S.5::M6_PRLR (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 66 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+M6_OFFGRIDR = DFM COPY M6_OFFGRID REGION
+----------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E10:50 H9:10 A1:10 C3 F00 X10 I56 M0)
+
+Layer M6_OFFGRID DELETED -- LVHEAP = 4/6/6
+
+M6_OFFGRIDR = DFM COPY M6_OFFGRID REGION
+----------------------------------------
+M6_OFFGRIDR (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 67 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+M7.S.1::<1> = EXT M7_VE < 0.032 ABUT < 90
+M7.W.1::<1> = INT M7_VE < 0.032
+-----------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E9:50 H9:10 A1:10 C3 F00 X10 I63 M0)
+
+M7.S.1::<1> = EXT M7_VE < 0.032 ABUT < 90
+M7.W.1::<1> = INT M7_VE < 0.032
+-----------------------------------------
+M7.S.1::<1> (HIER TYP=3 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0)
+M7.W.1::<1> (HIER TYP=3 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 69 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+M7.W.2::<1> = INT M7_VE > 0.64 < 320 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M7.W.3::<1> = INT M7_VE == 0.064 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M7.W.3::<2> = INT M7_VE == 0.128 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M7.W.3::<3> = INT M7_VE == 0.192 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M7.W.3::<4> = INT M7_VE == 0.256 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M7.W.3::<5> = INT M7_VE == 0.32 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M7.W.3::<6> = INT M7_VE == 0.384 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M7.W.3::<7> = INT M7_VE == 0.448 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M7.W.3::<8> = INT M7_VE == 0.512 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M7.W.3::<9> = INT M7_VE == 0.576 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M7.W.3::<10> = INT M7_VE == 0.64 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M7.W.4::<1> = INT M7_VE == 0.096 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M7.W.4::<2> = INT M7_VE == 0.224 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M7.W.4::<3> = INT M7_VE == 0.352 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M7.W.4::<4> = INT M7_VE == 0.48 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M7.W.4::<5> = INT M7_VE == 0.608 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M7_1X_E = INT M7_VE == 0.032 OPPOSITE PROJECTING > 0 PARALLEL ONLY
+---------------------------------------------------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E8:50 H9:10 A1:10 C3 F00 X10 I65 M0)
+
+M7.W.2::<1> = INT M7_VE > 0.64 < 320 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M7.W.3::<1> = INT M7_VE == 0.064 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M7.W.3::<2> = INT M7_VE == 0.128 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M7.W.3::<3> = INT M7_VE == 0.192 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M7.W.3::<4> = INT M7_VE == 0.256 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M7.W.3::<5> = INT M7_VE == 0.32 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M7.W.3::<6> = INT M7_VE == 0.384 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M7.W.3::<7> = INT M7_VE == 0.448 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M7.W.3::<8> = INT M7_VE == 0.512 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M7.W.3::<9> = INT M7_VE == 0.576 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M7.W.3::<10> = INT M7_VE == 0.64 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M7.W.4::<1> = INT M7_VE == 0.096 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M7.W.4::<2> = INT M7_VE == 0.224 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M7.W.4::<3> = INT M7_VE == 0.352 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M7.W.4::<4> = INT M7_VE == 0.48 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M7.W.4::<5> = INT M7_VE == 0.608 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY
+M7_1X_E = INT M7_VE == 0.032 OPPOSITE PROJECTING > 0 PARALLEL ONLY
+---------------------------------------------------------------------------------
+M7.W.2::<1> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+M7.W.3::<1> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+M7.W.3::<2> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+M7.W.3::<3> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+M7.W.3::<4> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+M7.W.3::<5> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+M7.W.3::<6> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+M7.W.3::<7> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+M7.W.3::<8> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+M7.W.3::<9> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+M7.W.3::<10> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+M7.W.4::<1> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+M7.W.4::<2> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+M7.W.4::<3> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+M7.W.4::<4> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+M7.W.4::<5> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+M7_1X_E (HIER TYP=3 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 86 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+M7.S.2::<1> = EXT M7_HE < 0.04 ABUT < 90
+M7.W.5::<1> = INT M7_HE < 0.044
+----------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E7:50 H9:10 A1:10 C3 F00 X10 I69 M0)
+
+M7.S.2::<1> = EXT M7_HE < 0.04 ABUT < 90
+M7.W.5::<1> = INT M7_HE < 0.044
+----------------------------------------
+M7.S.2::<1> (HIER TYP=3 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0)
+M7.W.5::<1> (HIER TYP=3 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 88 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+M7.S.3::M7_LE_EXTE = EXPAND EDGE M7_HE INSIDE BY 0.0001 EXTEND BY 0.04
+----------------------------------------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E6:50 H9:10 A1:10 C3 F00 X10 I74 M0)
+
+M7.S.3::M7_LE_EXTE = EXPAND EDGE M7_HE INSIDE BY 0.0001 EXTEND BY 0.04
+----------------------------------------------------------------------
+M7.S.3::M7_LE_EXTE (HIER TYP=1 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 89 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+M7.S.5::M7_PRLR = EXT M7_VE == 0.032 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY EXCLUDE SHIELDED 4
+----------------------------------------------------------------------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E5:50 H9:10 A1:10 C3 F00 X10 I81 M0)
+
+Layer M7_VE DELETED -- LVHEAP = 4/6/6
+
+M7.S.5::M7_PRLR = EXT M7_VE == 0.032 REGION OPPOSITE PROJECTING > 0 PARALLEL ONLY EXCLUDE SHIELDED 4
+----------------------------------------------------------------------------------------------------
+M7.S.5::M7_PRLR (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 90 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+M7_OFFGRIDR = DFM COPY M7_OFFGRID REGION
+----------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E4:50 H9:10 A1:10 C3 F00 X10 I89 M0)
+
+Layer M7_OFFGRID DELETED -- LVHEAP = 4/6/6
+
+M7_OFFGRIDR = DFM COPY M7_OFFGRID REGION
+----------------------------------------
+M7_OFFGRIDR (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 91 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+V5NCIEM6B = CONVEX EDGE V5NCIEM6 > 0
+------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E3:50 H9:10 A1:10 C3 F00 X10 I97 M0)
+
+Layer V5NCIEM6 DELETED -- LVHEAP = 4/6/6
+
+V5NCIEM6B = CONVEX EDGE V5NCIEM6 > 0
+------------------------------------
+V5NCIEM6B (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 92 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+V5.AUX.1::<1> = V5 NOT INSIDE V5.AUX.1::TMP<40>
+-----------------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E2:50 H9:10 A1:10 C3 F00 X10 I115 M0)
+
+Layer V5.AUX.1::TMP<40> DELETED -- LVHEAP = 4/6/6
+
+V5.AUX.1::<1> = V5 NOT INSIDE V5.AUX.1::TMP<40>
+-----------------------------------------------
+V5.AUX.1::<1> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 93 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+V6NCIEM7B = CONVEX EDGE V6NCIEM7 > 0
+------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E1:50 H9:10 A1:10 C3 F00 X10 I120 M0)
+
+Layer V6NCIEM7 DELETED -- LVHEAP = 4/6/6
+
+V6NCIEM7B = CONVEX EDGE V6NCIEM7 > 0
+------------------------------------
+V6NCIEM7B (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 94 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+V6.AUX.1::<1> = V6 NOT INSIDE V6.AUX.1::TMP<41>
+-----------------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E0:50 H9:10 A1:10 C3 F00 X10 I138 M0)
+
+Layer V6.AUX.1::TMP<41> DELETED -- LVHEAP = 4/6/6
+
+V6.AUX.1::<1> = V6 NOT INSIDE V6.AUX.1::TMP<41>
+-----------------------------------------------
+V6.AUX.1::<1> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 95 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+M1 = OR M1
+----------
+Operation EXECUTING on HDB 2 (T1 S1 E0:50 H9:10 A1:10 C3 F01 X01 I10 M0)
+
+Original Layer LIG DELETED -- LVHEAP = 4/6/6
+
+LIG = OR LIG
+------------
+LIG (HIER TYP=1 CFG=1 HGC=3 FGC=3 HEC=12 FEC=12 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 96 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 1  LVHEAP = 1/3/3
+
+Original Layer GCUT DELETED -- LVHEAP = 4/6/6
+
+GCUT = OR GCUT
+--------------
+GCUT (HIER TYP=1 CFG=0 HGC=4 FGC=4 HEC=16 FEC=16 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 97 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 4  LVHEAP = 1/3/3
+
+DRC RuleCheck M6.AUX.1 COMPLETED. Number of Results = 0 (0)
+
+M2 = OR M2
+----------
+Operation EXECUTING on HDB 1 (T1 S1 E7:58 H25:26 A0:10 C2 F01 X01 I12 M0)
+
+M6.S.3::M6_LE_EXTENM = M6.S.3::M6_LE_EXTE NOT M6
+------------------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E7:58 H25:26 A0:10 C3 F00 X10 I42 M0)
+
+Layer M6.S.3::M6_LE_EXTE DELETED -- LVHEAP = 4/6/6
+
+M6.S.3::M6_LE_EXTENM = M6.S.3::M6_LE_EXTE NOT M6
+------------------------------------------------
+M6.S.3::M6_LE_EXTENM (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 98 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+M6.S.5::M6_PRLR_VE = ANGLE M6.S.5::M6_PRLR == 90
+------------------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E6:58 H25:26 A0:10 C3 F00 X10 I49 M0)
+
+Layer M6.S.5::M6_PRLR DELETED -- LVHEAP = 4/6/6
+
+M6.S.5::M6_PRLR_VE = ANGLE M6.S.5::M6_PRLR == 90
+------------------------------------------------
+M6.S.5::M6_PRLR_VE (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 99 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+M6_1X_CL = DFM COPY M6_1X_E CENTERLINE
+--------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E5:58 H25:26 A0:10 C3 F00 X10 I54 M0)
+
+Layer M6_1X_E DELETED -- LVHEAP = 4/6/6
+
+M6_1X_CL = DFM COPY M6_1X_E CENTERLINE
+--------------------------------------
+M6_1X_CL (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 100 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+M7.S.3::M7_LE_EXTENM = M7.S.3::M7_LE_EXTE NOT M7
+------------------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E4:58 H25:26 A0:10 C3 F00 X10 I75 M0)
+
+Layer M7.S.3::M7_LE_EXTE DELETED -- LVHEAP = 4/6/6
+
+M7.S.3::M7_LE_EXTENM = M7.S.3::M7_LE_EXTE NOT M7
+------------------------------------------------
+M7.S.3::M7_LE_EXTENM (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 101 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+M7.S.5::M7_PRLR_HE = ANGLE M7.S.5::M7_PRLR == 0
+-----------------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E3:58 H25:26 A0:10 C3 F00 X10 I82 M0)
+
+Layer M7.S.5::M7_PRLR DELETED -- LVHEAP = 4/6/6
+
+M7.S.5::M7_PRLR_HE = ANGLE M7.S.5::M7_PRLR == 0
+-----------------------------------------------
+M7.S.5::M7_PRLR_HE (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 102 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+M7_1X_CL = DFM COPY M7_1X_E CENTERLINE
+--------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E2:58 H25:26 A0:10 C3 F00 X10 I87 M0)
+
+Layer M7_1X_E DELETED -- LVHEAP = 4/6/6
+
+M7_1X_CL = DFM COPY M7_1X_E CENTERLINE
+--------------------------------------
+M7_1X_CL (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 103 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+V5.M6.AUX.2::<1> = V5 WITH EDGE V5NCIEM6B
+V5SAV = V5 NOT WITH EDGE V5NCIEM6B
+-----------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E1:58 H25:26 A0:10 C3 F00 X10 I98 M0)
+
+Layer V5NCIEM6B DELETED -- LVHEAP = 4/6/6
+
+V5.M6.AUX.2::<1> = V5 WITH EDGE V5NCIEM6B
+V5SAV = V5 NOT WITH EDGE V5NCIEM6B
+-----------------------------------------
+V5.M6.AUX.2::<1> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+V5SAV (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 105 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+V6.M7.AUX.2::<1> = V6 WITH EDGE V6NCIEM7B
+V6SAV = V6 NOT WITH EDGE V6NCIEM7B
+-----------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E0:58 H25:26 A0:10 C3 F00 X10 I121 M0)
+
+Layer V6NCIEM7B DELETED -- LVHEAP = 4/6/6
+
+V6.M7.AUX.2::<1> = V6 WITH EDGE V6NCIEM7B
+V6SAV = V6 NOT WITH EDGE V6NCIEM7B
+-----------------------------------------
+V6.M7.AUX.2::<1> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+V6SAV (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 107 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+V1 = OR V1
+----------
+Operation EXECUTING on HDB 3 (T1 S1 E0:58 H25:26 A0:10 C3 F01 X01 I11 M0)
+
+Original Layer M2 DELETED -- LVHEAP = 4/6/6
+
+M2 = OR M2
+----------
+M2 (HIER TYP=1 CFG=1 HGC=1 FGC=1 HEC=4 FEC=4 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 108 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 1  LVHEAP = 1/3/3
+
+Original Layer M1 DELETED -- LVHEAP = 4/6/6
+
+M1 = OR M1
+----------
+M1 (HIER TYP=1 CFG=1 HGC=6 FGC=6 HEC=28 FEC=28 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 109 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 2  LVHEAP = 1/3/3
+
+GATE_NGC = GATE NOT GCUT
+------------------------
+Operation EXECUTING on HDB 1 (T1 S1 E9:68 H27:28 A0:11 C2 F01 X01 I4 M0)
+
+M6.S.3::<1> = CONVEX EDGE M6.S.3::M6_LE_EXTENM ANGLE1 < 180 ANGLE2 > 180
+------------------------------------------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E9:68 H27:28 A0:11 C3 F00 X10 I43 M0)
+
+M6.S.3::<1> = CONVEX EDGE M6.S.3::M6_LE_EXTENM ANGLE1 < 180 ANGLE2 > 180
+------------------------------------------------------------------------
+M6.S.3::<1> (HIER-PMF TYP=2 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 110 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+M6.S.3::M6_LE_EXTETIEM = M6.S.3::M6_LE_EXTENM TOUCH EDGE M6 ENDPOINT ONLY
+-------------------------------------------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E8:68 H27:28 A0:11 C3 F00 X10 I44 M0)
+
+Layer M6.S.3::M6_LE_EXTENM DELETED -- LVHEAP = 4/6/6
+
+M6.S.3::M6_LE_EXTETIEM = M6.S.3::M6_LE_EXTENM TOUCH EDGE M6 ENDPOINT ONLY
+-------------------------------------------------------------------------
+M6.S.3::M6_LE_EXTETIEM (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 111 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+M6.S.5::<1> = INT M6.S.5::M6_PRLR_VE < 0.044 OPPOSITE PROJECTING > 0 PARALLEL ONLY EXCLUDE SHIELDED 4
+-----------------------------------------------------------------------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E7:68 H27:28 A0:11 C3 F00 X10 I50 M0)
+
+Layer M6.S.5::M6_PRLR_VE DELETED -- LVHEAP = 4/6/6
+
+M6.S.5::<1> = INT M6.S.5::M6_PRLR_VE < 0.044 OPPOSITE PROJECTING > 0 PARALLEL ONLY EXCLUDE SHIELDED 4
+-----------------------------------------------------------------------------------------------------
+M6.S.5::<1> (HIER TYP=3 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 112 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+TMP<12> = M6_1X_CL NOT INSIDE EDGE M6_OFFGRIDR
+----------------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E6:68 H27:28 A0:11 C3 F00 X10 I57 M0)
+
+Layer M6_1X_CL DELETED -- LVHEAP = 4/6/6
+
+Layer M6_OFFGRIDR DELETED -- LVHEAP = 4/6/6
+
+TMP<12> = M6_1X_CL NOT INSIDE EDGE M6_OFFGRIDR
+----------------------------------------------
+TMP<12> (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 113 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+M7.S.3::<1> = CONVEX EDGE M7.S.3::M7_LE_EXTENM ANGLE1 < 180 ANGLE2 > 180
+------------------------------------------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E5:68 H27:28 A0:11 C3 F00 X10 I76 M0)
+
+M7.S.3::<1> = CONVEX EDGE M7.S.3::M7_LE_EXTENM ANGLE1 < 180 ANGLE2 > 180
+------------------------------------------------------------------------
+M7.S.3::<1> (HIER-PMF TYP=2 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 114 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+M7.S.3::M7_LE_EXTETIEM = M7.S.3::M7_LE_EXTENM TOUCH EDGE M7 ENDPOINT ONLY
+-------------------------------------------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E4:68 H27:28 A0:11 C3 F00 X10 I77 M0)
+
+Layer M7.S.3::M7_LE_EXTENM DELETED -- LVHEAP = 4/6/6
+
+M7.S.3::M7_LE_EXTETIEM = M7.S.3::M7_LE_EXTENM TOUCH EDGE M7 ENDPOINT ONLY
+-------------------------------------------------------------------------
+M7.S.3::M7_LE_EXTETIEM (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 115 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+M7.S.5::<1> = INT M7.S.5::M7_PRLR_HE < 0.044 OPPOSITE PROJECTING > 0 PARALLEL ONLY EXCLUDE SHIELDED 4
+-----------------------------------------------------------------------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E3:68 H27:28 A0:11 C3 F00 X10 I83 M0)
+
+Layer M7.S.5::M7_PRLR_HE DELETED -- LVHEAP = 4/6/6
+
+M7.S.5::<1> = INT M7.S.5::M7_PRLR_HE < 0.044 OPPOSITE PROJECTING > 0 PARALLEL ONLY EXCLUDE SHIELDED 4
+-----------------------------------------------------------------------------------------------------
+M7.S.5::<1> (HIER TYP=3 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 116 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+TMP<17> = M7_1X_CL NOT INSIDE EDGE M7_OFFGRIDR
+----------------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E2:68 H27:28 A0:11 C3 F00 X10 I90 M0)
+
+Layer M7_1X_CL DELETED -- LVHEAP = 4/6/6
+
+Layer M7_OFFGRIDR DELETED -- LVHEAP = 4/6/6
+
+TMP<17> = M7_1X_CL NOT INSIDE EDGE M7_OFFGRIDR
+----------------------------------------------
+TMP<17> (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 117 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+V5SAVCIEM6 = V5SAV COINCIDENT INSIDE EDGE M6
+V5SAVNCIEM6 = V5SAV NOT COINCIDENT INSIDE EDGE M6
+-------------------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E1:68 H27:28 A0:11 C3 F00 X10 I99 M0)
+
+Layer V5SAV DELETED -- LVHEAP = 4/6/6
+
+V5SAVCIEM6 = V5SAV COINCIDENT INSIDE EDGE M6
+V5SAVNCIEM6 = V5SAV NOT COINCIDENT INSIDE EDGE M6
+-------------------------------------------------
+V5SAVCIEM6 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+V5SAVNCIEM6 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 119 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+V6SAVCIEM7 = V6SAV COINCIDENT INSIDE EDGE M7
+V6SAVNCIEM7 = V6SAV NOT COINCIDENT INSIDE EDGE M7
+-------------------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E0:68 H27:28 A0:11 C3 F00 X10 I122 M0)
+
+Layer V6SAV DELETED -- LVHEAP = 4/6/6
+
+V6SAVCIEM7 = V6SAV COINCIDENT INSIDE EDGE M7
+V6SAVNCIEM7 = V6SAV NOT COINCIDENT INSIDE EDGE M7
+-------------------------------------------------
+V6SAVCIEM7 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+V6SAVNCIEM7 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 121 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+Layer M6.AUX.1::<1> DELETED -- LVHEAP = 4/6/6
+
+Layer GATE DELETED -- LVHEAP = 4/6/6
+
+Layer GCUT DELETED -- LVHEAP = 4/6/6
+
+GATE_NGC = GATE NOT GCUT
+------------------------
+GATE_NGC (HIER TYP=1 CFG=1 HGC=16 FGC=16 HEC=64 FEC=64 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 122 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 1  LVHEAP = 1/3/3
+
+Original Layer V1 DELETED -- LVHEAP = 3/6/6
+
+V1 = OR V1
+----------
+V1 (HIER TYP=1 CFG=1 HGC=4 FGC=4 HEC=16 FEC=16 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 123 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 3  LVHEAP = 1/3/3
+
+ACTIVE_IGNGC = ACTIVE INTERACT GATE_NGC
+---------------------------------------
+Operation EXECUTING on HDB 1 (T1 S1 E7:76 H28:30 A0:12 C1 F01 X01 I5 M0)
+
+M6.S.3::<2> = EXT M6.S.3::M6_LE_EXTETIEM M6_VE < 0.04 OPPOSITE PROJECTING > 0 PARALLEL ONLY EXCLUDE SHIELDED 4 BY LAYER M6_VE
+M6.S.4::<1> = ENC M6_VE M6.S.3::M6_LE_EXTETIEM < 0.04 OPPOSITE PROJECTING > 0 PARALLEL ONLY EXCLUDE SHIELDED 4 BY LAYER M6_VE
+-----------------------------------------------------------------------------------------------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E7:76 H28:30 A0:12 C2 F00 X10 I45 M0)
+
+Layer M6.S.3::M6_LE_EXTETIEM DELETED -- LVHEAP = 4/6/6
+
+Layer M6_VE DELETED -- LVHEAP = 4/6/6
+
+M6.S.3::<2> = EXT M6.S.3::M6_LE_EXTETIEM M6_VE < 0.04 OPPOSITE PROJECTING > 0 PARALLEL ONLY EXCLUDE SHIELDED 4 BY LAYER M6_VE
+M6.S.4::<1> = ENC M6_VE M6.S.3::M6_LE_EXTETIEM < 0.04 OPPOSITE PROJECTING > 0 PARALLEL ONLY EXCLUDE SHIELDED 4 BY LAYER M6_VE
+-----------------------------------------------------------------------------------------------------------------------------
+M6.S.3::<2> (HIER TYP=3 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0)
+M6.S.4::<1> (HIER TYP=3 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 125 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+M6.AUX.2::<1> = OFFGRID TMP<12> 1 640 HINT
+                        OFFSET 0 -160
+------------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E6:76 H28:30 A0:12 C2 F00 X10 I58 M0)
+
+Layer TMP<12> DELETED -- LVHEAP = 4/6/6
+
+M6.AUX.2::<1> = OFFGRID TMP<12> 1 640 HINT
+                        OFFSET 0 -160
+------------------------------------------
+M6.AUX.2::<1> (HIER TYP=3 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 126 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+M7.S.3::<2> = EXT M7.S.3::M7_LE_EXTETIEM M7_HE < 0.04 OPPOSITE PROJECTING > 0 PARALLEL ONLY EXCLUDE SHIELDED 4 BY LAYER M7_HE
+M7.S.4::<1> = ENC M7_HE M7.S.3::M7_LE_EXTETIEM < 0.04 OPPOSITE PROJECTING > 0 PARALLEL ONLY EXCLUDE SHIELDED 4 BY LAYER M7_HE
+-----------------------------------------------------------------------------------------------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E5:76 H28:30 A0:12 C2 F00 X10 I78 M0)
+
+Layer M7.S.3::M7_LE_EXTETIEM DELETED -- LVHEAP = 4/6/6
+
+Layer M7_HE DELETED -- LVHEAP = 4/6/6
+
+M7.S.3::<2> = EXT M7.S.3::M7_LE_EXTETIEM M7_HE < 0.04 OPPOSITE PROJECTING > 0 PARALLEL ONLY EXCLUDE SHIELDED 4 BY LAYER M7_HE
+M7.S.4::<1> = ENC M7_HE M7.S.3::M7_LE_EXTETIEM < 0.04 OPPOSITE PROJECTING > 0 PARALLEL ONLY EXCLUDE SHIELDED 4 BY LAYER M7_HE
+-----------------------------------------------------------------------------------------------------------------------------
+M7.S.3::<2> (HIER TYP=3 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0)
+M7.S.4::<1> (HIER TYP=3 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 128 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+M7.AUX.2::<1> = OFFGRID TMP<17> 640 1 HINT
+                        OFFSET -160 0
+------------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E4:76 H28:30 A0:12 C2 F00 X10 I91 M0)
+
+Layer TMP<17> DELETED -- LVHEAP = 4/6/6
+
+M7.AUX.2::<1> = OFFGRID TMP<17> 640 1 HINT
+                        OFFSET -160 0
+------------------------------------------
+M7.AUX.2::<1> (HIER TYP=3 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 129 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+V5SAVCIEM6B = CONVEX EDGE V5SAVCIEM6 == 2
+-----------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E3:76 H28:30 A0:12 C2 F00 X10 I100 M0)
+
+Layer V5SAVCIEM6 DELETED -- LVHEAP = 4/6/6
+
+V5SAVCIEM6B = CONVEX EDGE V5SAVCIEM6 == 2
+-----------------------------------------
+V5SAVCIEM6B (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 130 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+V5SAVWEC_NARROW_ERR = INT V5SAVNCIEM6 < 0.024 OPPOSITE
+------------------------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E2:76 H28:30 A0:12 C2 F00 X10 I103 M0)
+
+V5SAVWEC_NARROW_ERR = INT V5SAVNCIEM6 < 0.024 OPPOSITE
+------------------------------------------------------
+V5SAVWEC_NARROW_ERR (HIER TYP=3 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 131 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+V6SAVCIEM7B = CONVEX EDGE V6SAVCIEM7 == 2
+-----------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E1:76 H28:30 A0:12 C2 F00 X10 I123 M0)
+
+Layer V6SAVCIEM7 DELETED -- LVHEAP = 4/6/6
+
+V6SAVCIEM7B = CONVEX EDGE V6SAVCIEM7 == 2
+-----------------------------------------
+V6SAVCIEM7B (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 132 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+V6SAVWEC_NARROW_ERR = INT V6SAVNCIEM7 < 0.032 OPPOSITE
+------------------------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E0:76 H28:30 A0:12 C2 F00 X10 I126 M0)
+
+V6SAVWEC_NARROW_ERR = INT V6SAVNCIEM7 < 0.032 OPPOSITE
+------------------------------------------------------
+V6SAVWEC_NARROW_ERR (HIER TYP=3 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 133 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+Layer ACTIVE DELETED -- LVHEAP = 4/6/6
+
+ACTIVE_IGNGC = ACTIVE INTERACT GATE_NGC
+---------------------------------------
+ACTIVE_IGNGC (HIER TYP=1 CFG=0 HGC=1 FGC=1 HEC=4 FEC=4 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 134 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 1  LVHEAP = 1/3/3
+
+V5SAVNEC_NARROW_ERR = INT V5SAVNCIEM6 V5SAVCIEM6B < 0.024 OPPOSITE
+------------------------------------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E3:80 H34:36 A0:13 C1 F00 X10 I101 M0)
+
+Layer V5SAVNCIEM6 DELETED -- LVHEAP = 4/6/6
+
+Layer V5SAVCIEM6B DELETED -- LVHEAP = 4/6/6
+
+V5SAVNEC_NARROW_ERR = INT V5SAVNCIEM6 V5SAVCIEM6B < 0.024 OPPOSITE
+------------------------------------------------------------------
+V5SAVNEC_NARROW_ERR (HIER TYP=3 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 135 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 3/6/6
+
+V5SAVWEC_NARROW_ED = DFM COPY V5SAVWEC_NARROW_ERR EDGE
+------------------------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E2:80 H34:36 A0:13 C1 F00 X10 I104 M0)
+
+Layer V5SAVWEC_NARROW_ERR DELETED -- LVHEAP = 4/6/6
+
+V5SAVWEC_NARROW_ED = DFM COPY V5SAVWEC_NARROW_ERR EDGE
+------------------------------------------------------
+V5SAVWEC_NARROW_ED (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 136 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 3/6/6
+
+V6SAVNEC_NARROW_ERR = INT V6SAVNCIEM7 V6SAVCIEM7B < 0.032 OPPOSITE
+------------------------------------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E1:80 H34:36 A0:13 C1 F00 X10 I124 M0)
+
+Layer V6SAVNCIEM7 DELETED -- LVHEAP = 4/6/6
+
+Layer V6SAVCIEM7B DELETED -- LVHEAP = 4/6/6
+
+V6SAVNEC_NARROW_ERR = INT V6SAVNCIEM7 V6SAVCIEM7B < 0.032 OPPOSITE
+------------------------------------------------------------------
+V6SAVNEC_NARROW_ERR (HIER TYP=3 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 137 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 3/6/6
+
+V6SAVWEC_NARROW_ED = DFM COPY V6SAVWEC_NARROW_ERR EDGE
+------------------------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E0:80 H34:36 A0:13 C1 F00 X10 I127 M0)
+
+Layer V6SAVWEC_NARROW_ERR DELETED -- LVHEAP = 4/6/6
+
+V6SAVWEC_NARROW_ED = DFM COPY V6SAVWEC_NARROW_ERR EDGE
+------------------------------------------------------
+V6SAVWEC_NARROW_ED (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 138 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 3/6/6
+
+ACTIVE_SD = ACTIVE_IGNGC NOT GATE_NGC
+-------------------------------------
+Operation EXECUTING on HDB 1 (T1 S1 E1:82 H34:36 A0:13 C1 F01 X01 I6 M0)
+
+V5SAVNEC_NARROW_ED = DFM COPY V5SAVNEC_NARROW_ERR EDGE
+------------------------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E1:82 H34:36 A0:13 C2 F00 X10 I102 M0)
+
+Layer V5SAVNEC_NARROW_ERR DELETED -- LVHEAP = 4/6/6
+
+V5SAVNEC_NARROW_ED = DFM COPY V5SAVNEC_NARROW_ERR EDGE
+------------------------------------------------------
+V5SAVNEC_NARROW_ED (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 139 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+DRC RuleCheck M6.W.1 COMPLETED. Number of Results = 0 (0)
+
+V6SAVNEC_NARROW_ED = DFM COPY V6SAVNEC_NARROW_ERR EDGE
+------------------------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E0:82 H34:36 A0:13 C2 F00 X10 I125 M0)
+
+Layer V6SAVNEC_NARROW_ERR DELETED -- LVHEAP = 4/6/6
+
+V6SAVNEC_NARROW_ED = DFM COPY V6SAVNEC_NARROW_ERR EDGE
+------------------------------------------------------
+V6SAVNEC_NARROW_ED (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 140 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 4/6/6
+
+Layer M6.W.1::<1> DELETED -- LVHEAP = 4/6/6
+
+Layer ACTIVE_IGNGC DELETED -- LVHEAP = 3/6/6
+
+ACTIVE_SD = ACTIVE_IGNGC NOT GATE_NGC
+-------------------------------------
+ACTIVE_SD (HIER TYP=1 CFG=1 HGC=9 FGC=9 HEC=36 FEC=36 IGC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 141 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 1  LVHEAP = 1/3/3
+
+DRC RuleCheck M6.W.2 COMPLETED. Number of Results = 0 (0)
+
+Layer M6.W.2::<1> DELETED -- LVHEAP = 3/6/6
+
+DRC RuleCheck M6.W.3 COMPLETED. Number of Results = 0 (0)
+
+Layer M6.W.3::<1> DELETED -- LVHEAP = 3/6/6
+
+Layer M6.W.3::<2> DELETED -- LVHEAP = 3/6/6
+
+Layer M6.W.3::<3> DELETED -- LVHEAP = 3/6/6
+
+Layer M6.W.3::<4> DELETED -- LVHEAP = 3/6/6
+
+Layer M6.W.3::<5> DELETED -- LVHEAP = 3/6/6
+
+Layer M6.W.3::<6> DELETED -- LVHEAP = 3/6/6
+
+Layer M6.W.3::<7> DELETED -- LVHEAP = 3/6/6
+
+Layer M6.W.3::<8> DELETED -- LVHEAP = 3/6/6
+
+Layer M6.W.3::<9> DELETED -- LVHEAP = 3/6/6
+
+Layer M6.W.3::<10> DELETED -- LVHEAP = 3/6/6
+
+DRC RuleCheck M6.W.4 COMPLETED. Number of Results = 0 (0)
+
+Layer M6.W.4::<1> DELETED -- LVHEAP = 3/6/6
+
+Layer M6.W.4::<2> DELETED -- LVHEAP = 3/6/6
+
+Layer M6.W.4::<3> DELETED -- LVHEAP = 3/6/6
+
+Layer M6.W.4::<4> DELETED -- LVHEAP = 3/6/6
+
+Layer M6.W.4::<5> DELETED -- LVHEAP = 3/6/6
+
+DRC RuleCheck M6.W.5 COMPLETED. Number of Results = 0 (0)
+
+Layer M6.W.5::<1> DELETED -- LVHEAP = 3/6/6
+
+DRC RuleCheck M6.S.1 COMPLETED. Number of Results = 0 (0)
+
+Layer M6.S.1::<1> DELETED -- LVHEAP = 3/6/6
+
+DRC RuleCheck M6.S.2 COMPLETED. Number of Results = 0 (0)
+
+Layer M6.S.2::<1> DELETED -- LVHEAP = 3/6/6
+
+Layer M6.S.1::<2> DELETED -- LVHEAP = 3/6/6
+
+DRC RuleCheck M6.S.3 COMPLETED. Number of Results = 0 (0)
+
+Layer M6.S.3::<1> DELETED -- LVHEAP = 3/6/6
+
+Layer M6.S.3::<2> DELETED -- LVHEAP = 3/6/6
+
+DRC RuleCheck M6.S.4 COMPLETED. Number of Results = 0 (0)
+
+Layer M6.S.4::<1> DELETED -- LVHEAP = 3/6/6
+
+DRC RuleCheck M6.S.5 COMPLETED. Number of Results = 0 (0)
+
+Layer M6.S.5::<1> DELETED -- LVHEAP = 3/6/6
+
+DRC RuleCheck M6.AUX.2 COMPLETED. Number of Results = 0 (0)
+
+Layer M6.AUX.2::<1> DELETED -- LVHEAP = 3/6/6
+
+DRC RuleCheck M6.AUX.3 COMPLETED. Number of Results = 0 (0)
+
+Layer M6.AUX.3::<1> DELETED -- LVHEAP = 3/6/6
+
+DRC RuleCheck M7.W.1 COMPLETED. Number of Results = 0 (0)
+
+Layer M7.W.1::<1> DELETED -- LVHEAP = 3/6/6
+
+DRC RuleCheck M7.W.2 COMPLETED. Number of Results = 0 (0)
+
+Layer M7.W.2::<1> DELETED -- LVHEAP = 3/6/6
+
+DRC RuleCheck M7.W.3 COMPLETED. Number of Results = 0 (0)
+
+Layer M7.W.3::<1> DELETED -- LVHEAP = 3/6/6
+
+Layer M7.W.3::<2> DELETED -- LVHEAP = 3/6/6
+
+Layer M7.W.3::<3> DELETED -- LVHEAP = 3/6/6
+
+Layer M7.W.3::<4> DELETED -- LVHEAP = 3/6/6
+
+Layer M7.W.3::<5> DELETED -- LVHEAP = 3/6/6
+
+Layer M7.W.3::<6> DELETED -- LVHEAP = 3/6/6
+
+Layer M7.W.3::<7> DELETED -- LVHEAP = 3/6/6
+
+Layer M7.W.3::<8> DELETED -- LVHEAP = 3/6/6
+
+Layer M7.W.3::<9> DELETED -- LVHEAP = 3/6/6
+
+Layer M7.W.3::<10> DELETED -- LVHEAP = 3/6/6
+
+DRC RuleCheck M7.W.4 COMPLETED. Number of Results = 0 (0)
+
+Layer M7.W.4::<1> DELETED -- LVHEAP = 3/6/6
+
+Layer M7.W.4::<2> DELETED -- LVHEAP = 3/6/6
+
+Layer M7.W.4::<3> DELETED -- LVHEAP = 3/6/6
+
+Layer M7.W.4::<4> DELETED -- LVHEAP = 3/6/6
+
+Layer M7.W.4::<5> DELETED -- LVHEAP = 3/6/6
+
+DRC RuleCheck M7.W.5 COMPLETED. Number of Results = 0 (0)
+
+Layer M7.W.5::<1> DELETED -- LVHEAP = 3/6/6
+
+DRC RuleCheck M7.S.1 COMPLETED. Number of Results = 0 (0)
+
+Layer M7.S.1::<1> DELETED -- LVHEAP = 3/6/6
+
+DRC RuleCheck M7.S.2 COMPLETED. Number of Results = 0 (0)
+
+Layer M7.S.2::<1> DELETED -- LVHEAP = 3/6/6
+
+Layer M7.S.1::<2> DELETED -- LVHEAP = 3/6/6
+
+DRC RuleCheck M7.S.3 COMPLETED. Number of Results = 0 (0)
+
+Layer M7.S.3::<1> DELETED -- LVHEAP = 3/6/6
+
+Layer M7.S.3::<2> DELETED -- LVHEAP = 3/6/6
+
+DRC RuleCheck M7.S.4 COMPLETED. Number of Results = 0 (0)
+
+Layer M7.S.4::<1> DELETED -- LVHEAP = 3/6/6
+
+DRC RuleCheck M7.S.5 COMPLETED. Number of Results = 0 (0)
+
+Layer M7.S.5::<1> DELETED -- LVHEAP = 3/6/6
+
+DRC RuleCheck M7.AUX.1 COMPLETED. Number of Results = 0 (0)
+
+Layer M7.AUX.1::<1> DELETED -- LVHEAP = 3/6/6
+
+DRC RuleCheck M7.AUX.2 COMPLETED. Number of Results = 0 (0)
+
+Layer M7.AUX.2::<1> DELETED -- LVHEAP = 3/6/6
+
+DRC RuleCheck M7.AUX.3 COMPLETED. Number of Results = 0 (0)
+
+Layer M7.AUX.3::<1> DELETED -- LVHEAP = 3/6/6
+
+DRC RuleCheck V5.W.1 COMPLETED. Number of Results = 0 (0)
+
+Layer V5.W.1::<1> DELETED -- LVHEAP = 3/6/6
+
+Layer V5SAVNEC_NARROW_ED DELETED -- LVHEAP = 3/6/6
+
+Layer V5SAVWEC_NARROW_ED DELETED -- LVHEAP = 3/6/6
+
+DRC RuleCheck V5.S.3 COMPLETED. Number of Results = 0 (0)
+
+Layer V5.S.3::<1> DELETED -- LVHEAP = 3/6/6
+
+DRC RuleCheck V5.M5.EN.1 COMPLETED. Number of Results = 0 (0)
+
+Layer V5.M5.EN.1::<1> DELETED -- LVHEAP = 3/6/6
+
+DRC RuleCheck V5.M6.EN.2 COMPLETED. Number of Results = 0 (0)
+
+Layer V5.M6.EN.2::<1> DELETED -- LVHEAP = 3/6/6
+
+DRC RuleCheck V5.AUX.1 COMPLETED. Number of Results = 0 (0)
+
+Layer V5.AUX.1::<1> DELETED -- LVHEAP = 3/6/6
+
+DRC RuleCheck V5.M6.AUX.2 COMPLETED. Number of Results = 0 (0)
+
+Layer V5.M6.AUX.2::<1> DELETED -- LVHEAP = 3/6/6
+
+DRC RuleCheck V6.W.1 COMPLETED. Number of Results = 0 (0)
+
+Layer V6.W.1::<1> DELETED -- LVHEAP = 3/6/6
+
+Layer V6SAVNEC_NARROW_ED DELETED -- LVHEAP = 3/6/6
+
+Layer V6SAVWEC_NARROW_ED DELETED -- LVHEAP = 3/6/6
+
+DRC RuleCheck V6.S.3 COMPLETED. Number of Results = 0 (0)
+
+Layer V6.S.3::<1> DELETED -- LVHEAP = 3/6/6
+
+DRC RuleCheck V6.M6.EN.1 COMPLETED. Number of Results = 0 (0)
+
+Layer V6.M6.EN.1::<1> DELETED -- LVHEAP = 3/6/6
+
+DRC RuleCheck V6.M7.EN.2 COMPLETED. Number of Results = 0 (0)
+
+Layer V6.M7.EN.2::<1> DELETED -- LVHEAP = 3/6/6
+
+DRC RuleCheck V6.AUX.1 COMPLETED. Number of Results = 0 (0)
+
+Layer V6.AUX.1::<1> DELETED -- LVHEAP = 3/6/6
+
+DRC RuleCheck V6.M7.AUX.2 COMPLETED. Number of Results = 0 (0)
+
+Layer V6.M7.AUX.2::<1> DELETED -- LVHEAP = 3/6/6
+
+CONNECT started.  LVHEAP = 3/6/6  ELAPSED TIME = 1
+
+CONNECT ACTIVE_SD LISD BY SDT ...
+CONNECT LISD LIG ...
+CONNECT GATE_NGC LIG ...
+CONNECT LIG M1 BY V0 ...
+CONNECT LISD M1 BY V0 ...
+CONNECT M2 M1 BY V1 ...
+CONNECT M3 M2 BY V2 ...
+CONNECT M4 M3 BY V3 ...
+CONNECT M5 M4 BY V4 ...
+CONNECT M6 M5 BY V5 ...
+CONNECT M7 M6 BY V6 ...
+CONNECT M8 M7 BY V7 ...
+CONNECT M9 M8 BY V8 ...
+
+NODE UPDATE: V5
+NODE UPDATE: V6
+
+NODE UPDATE completed. CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6
+
+CONNECT completed.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  ELAPSED TIME = 1
+
+NETS = 13 (0)  EPINS = 0 (0)
+
+HIERARCHICAL CONNECTIVITY marked on layer V5
+
+HIERARCHICAL CONNECTIVITY marked on layer V6
+
+Layer SDT DELETED -- LVHEAP = 4/6/6
+
+Layer ACTIVE_SD DELETED -- LVHEAP = 4/6/6
+
+Layer LISD DELETED -- LVHEAP = 4/6/6
+
+Layer LIG DELETED -- LVHEAP = 4/6/6
+
+Layer GATE_NGC DELETED -- LVHEAP = 4/6/6
+
+Layer V0 DELETED -- LVHEAP = 4/6/6
+
+Layer M1 DELETED -- LVHEAP = 4/6/6
+
+Layer V1 DELETED -- LVHEAP = 4/6/6
+
+Layer M2 DELETED -- LVHEAP = 4/6/6
+
+Layer V2 DELETED -- LVHEAP = 4/6/6
+
+Layer M3 DELETED -- LVHEAP = 4/6/6
+
+Layer V3 DELETED -- LVHEAP = 4/6/6
+
+Layer M4 DELETED -- LVHEAP = 4/6/6
+
+Layer V4 DELETED -- LVHEAP = 4/6/6
+
+Layer M5 DELETED -- LVHEAP = 4/6/6
+
+Layer M6 DELETED -- LVHEAP = 4/6/6
+
+Layer M7 DELETED -- LVHEAP = 4/6/6
+
+Layer V7 DELETED -- LVHEAP = 4/6/6
+
+Layer M8 DELETED -- LVHEAP = 4/6/6
+
+Layer V8 DELETED -- LVHEAP = 4/6/6
+
+Layer M9 DELETED -- LVHEAP = 4/6/6
+
+V5.S.1::<1> = EXT V5 < 0.033 CONNECTED PROJECTING SINGULAR NOT CORNER
+V5.S.2::<1> = EXT V5 < 0.033 NOT CONNECTED PROJECTING SINGULAR NOT CORNER
+-------------------------------------------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E1:84 H0:39 A0:13 C1 F00 X10 I106 M1)
+
+Layer V5 DELETED -- LVHEAP = 4/6/6
+
+V5.S.1::<1> = EXT V5 < 0.033 CONNECTED PROJECTING SINGULAR NOT CORNER
+V5.S.2::<1> = EXT V5 < 0.033 NOT CONNECTED PROJECTING SINGULAR NOT CORNER
+-------------------------------------------------------------------------
+V5.S.1::<1> (HIER TYP=3 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0)
+V5.S.2::<1> (HIER TYP=3 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 143 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 3/6/6
+
+V6.S.1::<1> = EXT V6 < 0.045 CONNECTED PROJECTING SINGULAR NOT CORNER
+V6.S.2::<1> = EXT V6 < 0.045 NOT CONNECTED PROJECTING SINGULAR NOT CORNER
+-------------------------------------------------------------------------
+Operation EXECUTING on HDB 0 (T1 S0 E0:84 H0:39 A0:13 C1 F00 X10 I129 M1)
+
+Layer V6 DELETED -- LVHEAP = 4/6/6
+
+V6.S.1::<1> = EXT V6 < 0.045 CONNECTED PROJECTING SINGULAR NOT CORNER
+V6.S.2::<1> = EXT V6 < 0.045 NOT CONNECTED PROJECTING SINGULAR NOT CORNER
+-------------------------------------------------------------------------
+V6.S.1::<1> (HIER TYP=3 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0)
+V6.S.2::<1> (HIER TYP=3 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 IGC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 4/6/6  OPS COMPLETE = 145 OF 145  ELAPSED TIME = 1
+Operation COMPLETED on HDB 0  LVHEAP = 3/6/6
+
+DRC RuleCheck V5.S.1 COMPLETED. Number of Results = 0 (0)
+
+Layer V5.S.1::<1> DELETED -- LVHEAP = 4/6/6
+
+DRC RuleCheck V5.S.2 COMPLETED. Number of Results = 0 (0)
+
+Layer V5.S.2::<1> DELETED -- LVHEAP = 4/6/6
+
+DRC RuleCheck V6.S.1 COMPLETED. Number of Results = 0 (0)
+
+Layer V6.S.1::<1> DELETED -- LVHEAP = 4/6/6
+
+WRITE to ASCII DRC Results Database ESD_N_TEST.m6_m7.drc.db COMPLETED
+
+DRC RuleCheck V6.S.2 COMPLETED. Number of Results = 0 (0)
+
+Layer V6.S.2::<1> DELETED -- LVHEAP = 4/6/6
+
+Cumulative ONE-LAYER BOOLEAN Time: CPU = 0/0  REAL = 0/0
+Cumulative TWO-LAYER BOOLEAN Time: CPU = 0/0  REAL = 0/0
+Cumulative POLYGON TOPOLOGICAL Time: CPU = 0/0  REAL = 0/0
+Cumulative EDGE TOPOLOGICAL Time: CPU = 0/0  REAL = 0/0
+Cumulative EDGE MEASUREMENT Time: CPU = 0/0  REAL = 0/0
+Cumulative ONE-LAYER DRC Time: CPU = 0/0  REAL = 0/0
+Cumulative ONE-LAYER(A) DRC Time: CPU = 0/0  REAL = 0/0
+Cumulative TWO-LAYER DRC Time: CPU = 0/0  REAL = 0/0
+Cumulative RECTANGLE ENCLOSURE Time: CPU = 0/0  REAL = 0/0
+Cumulative WITH EDGE Time: CPU = 0/0  REAL = 0/0
+Cumulative DFM COPY Time: CPU = 0/0  REAL = 0/0
+Cumulative MISCELLANEOUS Time: CPU = 0/0  REAL = 0/0
+Cumulative CONNECT Time: CPU = 0/0  REAL = 0/0
+Cumulative RDB Time: CPU = 0/0  REAL = 0/0
+
+HDB 0: CPU TIME = 0  LVHEAP = 6
+HDB 1: CPU TIME = 0  LVHEAP = 3  RX = 0  TX = 0
+HDB 2: CPU TIME = 0  LVHEAP = 3  RX = 0  TX = 0
+HDB 3: CPU TIME = 0  LVHEAP = 3  RX = 0  TX = 0
+HDB 4: CPU TIME = 0  LVHEAP = 3  RX = 0  TX = 0
+HDB 0-4 TOTAL LVHEAP = 18
+
+
+--- CALIBRE::DRC-H EXECUTIVE MODULE COMPLETED.  CPU TIME = 0  REAL TIME = 0
+--- TOTAL RULECHECKS EXECUTED = 42
+--- TOTAL RESULTS GENERATED = 0 (0)
+--- TOTAL NAR RDB RESULTS GENERATED = 0
+--- TOTAL DENSITY RDB RESULTS GENERATED = 0
+--- DRC RESULTS DATABASE FILE = ESD_N_TEST.m6_m7.drc.db (ASCII)
+
+--- CALIBRE::DRC-H COMPLETED - Fri Dec 18 17:27:01 2026
+--- TOTAL CPU TIME = 0  REAL TIME = 1
+--- PROCESSOR COUNT = 4 + 4(virtual)
+--- SUMMARY REPORT FILE = ESD_N_TEST.m6_m7.drc.sum
+
