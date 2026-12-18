@@ -4,7 +4,7 @@ import re
 import klayout.db as db
 import pytest
 
-from iolib import rules, vias
+from iolib import drc_lite, rules, vias
 from iolib.connectivity import flatten, nets_by_label
 from iolib.layers import LAYERS, NM
 from iolib.model import CellModel, Inst
@@ -124,10 +124,13 @@ def test_track_alignment_for_any_xy():
         pc = res["pieces"]
         c = {k: ((v[0] + v[2]) / 2 / NM, (v[1] + v[3]) / 2 / NM)
              for k, v in pc.items()}
-        assert (c["M4"][1] - 3) % 48 == 0, (x, y)
-        assert c["M5"][0] % 48 == 0, (x, y)
-        assert c["M6"][1] % 64 == 0, (x, y)
-        assert c["M7"][0] % 64 == 0, (x, y)
+        # deck (VAR_M*_OFFSET = 0): tam = 2*w*k - w/2 -> canh tren luoi w
+        assert (c["M4"][1] + 12) % 48 == 0, (x, y)
+        assert (c["M5"][0] + 12) % 48 == 0, (x, y)
+        assert (c["M6"][1] + 16) % 64 == 0, (x, y)
+        assert (c["M7"][0] + 16) % 64 == 0, (x, y)
+        flat = drc_lite.check_aux(m)
+        assert not {k for k in flat if ".AUX" in k}, (x, y, flat)
         for k in range(2, 9):
             v = m.on(f"V{k}")[0]
             spec = rules.VIA[f"V{k}"]
@@ -223,6 +226,11 @@ def test_rules_via_sizes_match_tech_lef():
     for k in range(2, 9):
         cut = lef[f"VIA{k}{k + 1}"][f"V{k}"]
         size = (round(cut[2] - cut[0]), round(cut[3] - cut[1]))
+        if k == 7:
+            # LEF VIA78 32 x 32 trai deck V7.M8.AUX.2 (V7 phai cao bang M8 >= 40):
+            # iolib co y dung 32 x 40 (Calibre IO_BIDIR 2026-12-18)
+            assert size == (32, 32) and rules.VIA["V7"]["size"] == (32, 40)
+            continue
         assert size == rules.VIA[f"V{k}"]["size"], k
     assert rules.RULES["M8"]["dir"] == "H" and rules.RULES["M9"]["dir"] == "V"
 

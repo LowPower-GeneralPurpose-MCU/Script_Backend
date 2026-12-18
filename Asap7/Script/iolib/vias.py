@@ -3,6 +3,7 @@ from . import rules
 from .layers import NM
 
 _METALS = ["M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "M9"]
+TIP_SIDE = {"M2": 38, "M3": 38}   # do dai toi thieu mieng stack (nm), xem _grow
 
 
 def _foot(via, which, cx, cy):
@@ -35,6 +36,12 @@ def _grow(layer, rect):
     # dien tich (nm^2) / be rong (nm), lam tron len
     cross_nm = cross / NM
     need_nm = max(r["len_min"], int(-(-r["area"] // cross_nm)))
+    if layer in TIP_SIDE:
+        # M2/M3.S.2: canh <= 36 nm la "dau day", phai cach than day khac >= 25
+        # nm.  Mieng 28 nm (vua du dien tich) co ca bon canh la dau day nen nam
+        # sat mot day dai o track ke (khe 18) la loi (Calibre 2026-12-18, chan Y
+        # NAND -> PG); dai >= 38 nm thi canh dai thanh than day, khe 18 hop le.
+        need_nm = max(need_nm, TIP_SIDE[layer])
     delta = need_nm * NM - length
     if delta <= 0:
         return rect
@@ -48,7 +55,7 @@ def stack(m, x, y, lo, hi):
     """Chong via tu kim loai `lo` len `hi` (vi du "M2", "M9") tai (x, y).
 
     Moi lop via V(lo+1)..V(hi) co dung mot cut.  Mieng M4..M7 duoc ep tam len
-    track (M4 y = 3 + 48k, M5 x = 48k, M6 y = 64k, M7 x = 64k nm), cac lop khac
+    track (M4 y = 36 + 48k, M5 x = 36 + 48k, M6 y = 48 + 64k, M7 x = 48 + 64k nm), cac lop khac
     giu toa do (x, y) ban dau, nen mieng noi giua hai lop (vi du M3 tu y den
     track M4) tu keo dai.  Moi mieng du enclosure cua cac cut cham no, du
     do dai/dien tich toi thieu.

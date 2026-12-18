@@ -166,3 +166,13 @@ def test_every_v0_obeys_v0_m1_aux3_and_en1(case):
     m, _ = _arr(case)
     assert m.on("V0")
     assert _v0_m1_violations(m) == []
+
+
+@pytest.mark.parametrize("rows", [1, 2, 3])
+def test_rail_bars_obey_m3_tip_to_side(rows):
+    """M3.S.2: voi 2 hang thanh rail_high chi dai 34 nm (dau day); thanh 36 / 72
+    cu cach than thanh rail_low 18 nm -> Calibre bao (ESD_N / ESD_P / DRV_N
+    2026-12-18).  Thanh 27 / 81 cach nhau 36 nm."""
+    m, _ = mosarray.build("A", "n", 8, rows, gate="G", drain="D",
+                          rail_low="VSS", rail_high="VDDIO", gate_tie=None)
+    assert drc_lite.check_aux(m) == {}

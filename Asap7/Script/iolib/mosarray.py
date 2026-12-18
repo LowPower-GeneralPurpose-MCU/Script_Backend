@@ -27,7 +27,10 @@ TAP_W = 108 * NM
 H_DBU = H * NM
 BAR_W = 18 * NM            # be rong thanh M3
 BAR_EXT = 17 * NM          # thanh keo qua tam via dau/cuoi: du cho V3 (24 nm) + enc 5
-RAIL_BAR_X = {"low": 36 * NM, "high": 72 * NM}   # x trong vung TAPCELL (108 nm)
+# x trong vung TAPCELL (108 nm).  Hai thanh cach nhau 36 nm: voi 2 hang, thanh
+# rail_high chi dai 34 nm (<= 36 la "dau day") nen phai cach than thanh rail_low
+# >= 25 nm (M3.S.2); ban 36 / 72 (khe 18) bi Calibre bao 2026-12-18.
+RAIL_BAR_X = {"low": 27 * NM, "high": 81 * NM}
 GATE_X = 64 * NM           # tam V0/V1 gate trong hang (mos.py: V0 x 55..73, tab M1 x 18..78)
 GATE_Y = 135 * NM          # tam chan gate M1 (doi xung qua lat MX)
 V = 9 * NM                 # nua canh via 18 nm

@@ -3,7 +3,7 @@ import re
 import klayout.db as db
 import pytest
 
-from iolib import cells, drc_lite, rules, stdrow
+from iolib import cells, drc_lite, rings, rules, stdrow
 from iolib.connectivity import flatten, net_at, nets_by_label
 from iolib.layers import NM
 from iolib.model import CellModel, Inst
@@ -226,7 +226,10 @@ def test_via_spacing_and_enclosure(name):
         assert vr.space_check(v["s_min"] * NM).is_empty(), vname
         for p in vr.each():
             bb = p.bbox()
-            assert (bb.width(), bb.height()) == tuple(s * NM for s in v["size"]), vname
+            size = (bb.width(), bb.height())
+            if vname == "V7" and size == (32 * NM, rings.STRIPE_W):
+                continue            # V7 cao ca soc ring (V7.M8.AUX.2, cells._riser)
+            assert size == tuple(s * NM for s in v["size"]), vname
         for side, enc in (("below", v["enc_below"]), ("above", v["enc_above"])):
             metal = drc_lite.region(own, v[side])
             grown = vr.sized(enc[0] * NM, enc[1] * NM, 2)
@@ -244,12 +247,63 @@ def test_m4_to_m7_wires_are_on_tracks_and_widths_are_legal(name):
                 w, c = b.y1 - b.y0, (b.y0 + b.y1) / 2
             else:
                 w, c = b.x1 - b.x0, (b.x0 + b.x1) / 2
-            if layer == "M5" and w == 120 * NM:
-                pass                      # mieng pin 120 nm
-            elif w > 24 * NM and layer == "M5":
-                raise AssertionError((layer, b))
+            assert w == rl["w_min"] * NM, (layer, b)   # khong con mieng pin 120 nm
             nm = c / NM
             assert (nm - rl["offset"]) % rl["pitch"] == 0, (layer, b)
+
+
+# Calibre IO_BIDIR 2026-12-18 (truoc khi sua): GATE.AUX.2 945, M4..M7.AUX.1/2/3
+# 426, V7.M8.AUX.2 21, M9.W.5 12, M2/M3.S.2 4, M4.S.2/3/5 + M5.S.4 5.  drc_lite
+# .check_aux gia lap cac luat do (doi chieu trong test_drc_lite.py); cell phang
+# (ca std cell) phai sach.  IO_FILL1 / IO_FILL2 dung rieng co soc M8 dai 4.32 /
+# 8.64 um (M8.W.5: > 2 < 10 um) - chi hop le khi ghep canh cell khac.
+AUX_EXPECTED = {"IO_FILL1": {"M8.W.5": 9}, "IO_FILL2": {"M8.W.5": 9}}
+
+
+@pytest.mark.parametrize("name", IO)
+def test_calibre_aux_rules_hold(name):
+    assert drc_lite.check_aux(_flat(name)) == AUX_EXPECTED.get(name, {})
+
+
+@pytest.mark.parametrize("name", ("IO_OUT", "IO_BIDIR"))   # IO_IN: khong khoi nao chong cot
+def test_gate_fill_is_cut_by_gcut_and_never_on_active(name):
+    """Cot gate lien mot doc (GATE.AUX.2) nhung phan lap giua hai khoi la dao
+    GATE NOT GCUT rieng: khong cham ACTIVE va khong noi gate khoi nay voi khoi
+    kia (gate ESD buoc VSS / VDDIO, PG / NG, gate std cell)."""
+    flat = _flat(name)
+    gate = drc_lite.region(flat, "GATE")
+    gcut = drc_lite.region(flat, "GCUT")
+    active = drc_lite.region(flat, "ACTIVE")
+    tall = db.Region([p for p in gate.each() if p.bbox().height() > 2 * UM])
+    assert not tall.is_empty(), "khong co cot gate nao duoc lap"
+    floating = (tall - gcut).merged().not_interacting(active)
+    assert floating.count() > 0
+    for p in floating.each():                       # dao lap nam tron giua hai GCUT
+        b = p.bbox()
+        assert not gcut.interacting(db.Region(db.Box(b.left, b.bottom - 1, b.right, b.bottom))).is_empty()
+        assert not gcut.interacting(db.Region(db.Box(b.left, b.top, b.right, b.top + 1))).is_empty()
+
+
+def test_ring_m9_ties_are_ten_um_and_one_column_per_ring():
+    """M9.W.5: dai M9 noi 3 soc ring dai 10 um (khong phai 5 um), moi ring mot
+    cot x rieng; V8 chi o soc cua chinh ring do (ba ring van la ba net)."""
+    models, _ = _lib()
+    m = models["IO_VSS"]
+    ties = [b for b in m.on("M9") if b.y0 >= rings.BAND_Y0 and b.x1 - b.x0 == rings.TIE_W]
+    assert len(ties) == 3 * len(rings.tie_xs(cells.W_IO, 0))
+    assert {b.y1 - b.y0 for b in ties} == {rings.TIE_LEN}
+    assert len({b.x0 for b in ties}) == len(ties)
+
+
+def test_pad_column_and_pins_on_deck_tracks():
+    """Cot riser M7 PAD va chan M5 A / OE / Y nam tren track deck (tam
+    2*w*k - w/2: M7 48 + 64k, M5 36 + 48k)."""
+    assert (cells.PAD_COL // NM + 16) % 64 == 0
+    models, _ = _lib()
+    pins = [lb for lb in models["IO_BIDIR"].labels if lb.layer == "M5_PIN"]
+    assert len(pins) == 3
+    for lb in pins:
+        assert (lb.x // NM + 12) % 48 == 0, lb
 
 
 # ---------------------------------------------------- ghep canh nhau ---------

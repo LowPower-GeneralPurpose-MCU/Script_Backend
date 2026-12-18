@@ -9,13 +9,15 @@ Moi kich thuoc cell la boi cua 4.32 um (= BCNN cua luoi 48/54/64/80 nm).
 Cach noi (moi so toa do deu duoc kiem trong tests/test_cells.py):
   * PAD    soc M9 -> vias.stack xuong thanh M3 drain cua ESD_N/ESD_P/DRV_N/DRV_P
            (chi o cac thanh nam trong mot soc); PAD toi BUFx4 bang mot riser M7
-           (cot x = 29.696 um, giua cac mang) tu M9 o y = 70 um toi chan A, di
+           (cot x = 29.680 um, giua cac mang) tu M9 o y = 70 um toi chan A, di
            duoi cac soc M8 cua ring (khong co via V7 o do nen khong cham ring).
   * rail   moi rail (mang MOS, hang std cell) -> vias.stack toi M7 -> riser M7
            toi soc M8 gan nhat cua ring cung net (V7 chi tai soc do).
   * PG/NG  M5 doc thang tu chan Y cua NAND/NOR xuong thanh gate M3 cua DRV_P/DRV_N;
            cac mang va hang predriver duoc xep de hai cot M5 trung nhau.
   * A/OE/Y M5 doc tu hang std cell toi y = 120.96 um, nhan M5_PIN (50/251).
+  * cuoi cung: _fix_adjacent_tracks (M4..M7 hai track ke nhau) va
+           _fill_gate_columns (GATE.AUX.2: cot gate lien mot, cat bang GCUT).
   * nguon  bond pad VDD/VDDIO/VSS: keo mot so soc M9 qua dai ring toi soc M8 cua
            net do, V8 o giao diem; CLAMP noi rail vao ring bang riser M7.
 
@@ -25,7 +27,9 @@ phai chep ~170k via V9 vao moi cell.  Cac mang MOS duoc chep phang vao cell
 """
 import dataclasses
 
-from . import bondpad, mosarray, rings, rules, stdrow, vias
+import klayout.db as db
+
+from . import bondpad, drc_lite, mosarray, rings, rules, stdrow, vias
 from .layers import NM
 from .model import CellModel, Inst
 from .stdrow import connect, assign
@@ -63,7 +67,7 @@ STD_CELLS = [INV, NAND, NOR, BUF, TIEHI]
 # ---- vi tri (nm / dbu) ------------------------------------------------------
 ROW = 270 * NM                  # chieu cao hang MOS / std cell
 CPP = 54 * NM
-PAD_COL = 29696 * NM            # cot riser M7 cua PAD (boi cua 64 nm)
+PAD_COL = 29680 * NM            # cot riser M7 cua PAD (track M7: 48 + 64k nm)
 STRIPE_MARGIN = 250 * NM        # tam stack cach mep soc M9 >= 250 nm
 
 
@@ -72,9 +76,10 @@ def snap(y_um):
     return round(y_um * UM / ROW) * ROW
 
 
-# xo cua cac mang (dbu): boi cua 54 nm; thanh drain trai nam trong mot soc M9
+# xo cua cac mang (dbu): boi cua 54 nm; thanh drain trai nam trong mot soc M9.
+# DRV_N (8478, truoc 8424) chon de _pre_x0 co nghiem voi track M5 = 36 + 48k.
 XO = {"ESD_N": 5400 * NM, "ESD_P": 32562 * NM,
-      "DRV_P": 8208 * NM, "DRV_N": 8424 * NM, "CLAMP": 5400 * NM}
+      "DRV_P": 8208 * NM, "DRV_N": 8478 * NM, "CLAMP": 5400 * NM}
 YO = {"ESD_N": snap(59.0), "ESD_P": snap(59.0), "CLAMP": snap(59.0),
       "DRV_P": snap(62.4), "DRV_N": snap(65.1)}
 ROW_Y = snap(95.0)              # y duoi cua hang predriver / bo nhan
@@ -154,23 +159,29 @@ def _claim(m, x7, y0, y1, net):
     _RISERS[id(m)].append((x7, y0, y1, net))
 
 
-def _riser(m, x, y, lo, y_to, net):
-    """Stack tu `lo` len M7 tai (x, y), roi M7 doc toi y_to va stack M7 -> M8
-    tai do.  Tra ve toa do x cua cot M7."""
+def _riser(m, x, y, lo, stripe, net):
+    """Stack tu `lo` len M7 tai (x, y), roi M7 doc toi soc M8 stripe = (y0, y1)
+    cua ring va mot V7 o do.  V7.M8.AUX.2 doi V7 cao dung bang M8 tai cho do,
+    nen V7 tren soc ring (1 um) cao ca soc: 32 x 1000 nm (V7.W.1 chi doi 32 nm
+    theo chieu dai M8); M7 bao V7 11 nm o tren / duoi (V7.M7.EN.1).  Ban truoc
+    dat V7 32 x 32 giua soc: Calibre 2026-12-18 bao loi o moi riser.
+    Tra ve toa do x cua cot M7."""
     top = vias.stack(m, x, y, lo, "M7")["pieces"]["M7"]
     x7 = (top[0] + top[2]) // 2
-    end = vias.stack(m, x7, y_to, "M7", "M8")["pieces"]["M7"]
-    y0, y1 = min(top[1], end[1]), max(top[3], end[3])
+    s0, s1 = stripe
+    hw = rules.VIA["V7"]["size"][0] * NM // 2
+    enc = rules.VIA["V7"]["enc_below"][1] * NM
+    m.box("V7", x7 - hw, s0, x7 + hw, s1)
+    y0, y1 = min(top[1], s0 - enc), max(top[3], s1 + enc)
     _claim(m, x7, y0, y1, net)
     m.box("M7", top[0], y0, top[2], y1)
     return x7
 
 
-def _ring_y(res, net, below):
-    """Tam soc M8 gan nhat cua ring `net`: tu duoi len (below=True) la soc thap
-    nhat, tu tren xuong la soc cao nhat."""
-    y0, y1 = res[net][0] if below else res[net][-1]
-    return (y0 + y1) // 2
+def _ring_stripe(res, net, below):
+    """Soc M8 (y0, y1) gan nhat cua ring `net`: tu duoi len (below=True) la soc
+    thap nhat, tu tren xuong la soc cao nhat."""
+    return res[net][0] if below else res[net][-1]
 
 
 def _mos_rail_risers(m, land, res, ends, ypick=None):
@@ -181,7 +192,7 @@ def _mos_rail_risers(m, land, res, ends, ypick=None):
         xe = min(xs) if end == "L" else max(xs)
         pts = sorted((y, x) for x, y in land["rails"][net] if abs(x - xe) < 200 * NM)
         y, x = pts[(ypick or {}).get(net, 0)]
-        _riser(m, x, y, "M3", _ring_y(res, net, True), net)
+        _riser(m, x, y, "M3", _ring_stripe(res, net, True), net)
 
 
 def _row_rail_risers(m, row, res, rail_nets):
@@ -189,14 +200,15 @@ def _row_rail_risers(m, row, res, rail_nets):
     tu TAPCELL trai, rail tren (net sau) tu TAPCELL phai, de hai cot M7 khong
     roi vao cung mot track."""
     (nb, nt) = rail_nets
-    _riser(m, row.x0 + 36 * NM, row.y0, "M1", _ring_y(res, nb, False), nb)
-    _riser(m, row.x1 - 108 * NM + 72 * NM, row.y1, "M1", _ring_y(res, nt, False), nt)
+    _riser(m, row.x0 + 36 * NM, row.y0, "M1", _ring_stripe(res, nb, False), nb)
+    _riser(m, row.x1 - 108 * NM + 72 * NM, row.y1, "M1", _ring_stripe(res, nt, False), nt)
 
 
 def _top_pin(m, x5, y_from, net):
-    """M5 doc tu y_from toi mep tren; mieng pin rong 120 nm dai 2 um + nhan."""
+    """M5 doc rong 24 nm tu y_from toi mep tren + nhan.  Khong co mieng pin rong
+    hon: M5.AUX.3 cam M5 be goc (ban truoc them mieng 120 nm o dau tren, Calibre
+    2026-12-18 bao 12 canh)."""
     m.box("M5", x5 - 12 * NM, y_from, x5 + 12 * NM, H_IO)
-    m.box("M5", x5 - 60 * NM, H_IO - 2 * UM, x5 + 60 * NM, H_IO)
     m.label("M5_PIN", x5, H_IO - UM, net)
 
 
@@ -205,6 +217,105 @@ def _m5_pin_from(m, x, y, net):
     p = vias.stack(m, x, y, "M2", "M5")["pieces"]["M5"]
     x5 = (p[0] + p[2]) // 2
     _top_pin(m, x5, p[1], net)
+
+
+def _extend_along(m, layer, a, b):
+    """Hop moi (dbu) = hop a keo dai theo chieu day sao cho a, b (hai track ke
+    nhau) hop le theo drc_lite.adjacent_ok, ngan nhat co the, khong cham hinh
+    nao khac cung lop; None neu khong duoc."""
+    horiz = rules.RULES[layer]["dir"] == "H"
+    p = (a.left, a.right) if horiz else (a.bottom, a.top)
+    q = (b.left, b.right) if horiz else (b.bottom, b.top)
+    tip, t2t = drc_lite.TIP_W * NM, drc_lite.T2T * NM
+    los = sorted({v for v in (p[0], q[0] - tip, q[1] - t2t) if v <= p[0]}, reverse=True)
+    his = sorted({v for v in (p[1], q[1] + tip, q[0] + t2t) if v >= p[1]})
+    others = drc_lite.region(m, layer) - drc_lite.region(m, layer).interacting(
+        db.Region(a))
+    best = None
+    for lo in los:
+        for hi in his:
+            if not drc_lite.adjacent_ok((lo, hi), q):
+                continue
+            box = (lo, a.bottom, hi, a.top) if horiz else (a.left, lo, a.right, hi)
+            grown = db.Region(db.Box(*box)).sized(tip if horiz else 0,
+                                                  0 if horiz else tip, 2)
+            if not (grown & others).is_empty():
+                continue
+            if best is None or hi - lo < best[0]:
+                best = (hi - lo, box)
+    return best and best[1]
+
+
+def _fix_adjacent_tracks(m):
+    """M4..M7: hai mieng tren hai track ke nhau ma dau day lech nhau < 40 nm
+    (M*.S.3/S.4) hoac chay song song < 44 nm (S.5) - vi du mieng M4 cua hai
+    stack chan A / Y cua BUFx4, Calibre 2026-12-18 bao M4.S.2/S.3 - thi keo dai
+    mot mieng cho hop le.  Lap toi khi sach; loi neu khong sua duoc."""
+    for layer in ("M4", "M5", "M6", "M7"):
+        for _ in range(50):
+            pairs = drc_lite.adjacent_pairs(drc_lite.region(m, layer), layer)
+            if not pairs:
+                break
+            _, a, b = pairs[0]
+            short, long_ = sorted((a, b), key=lambda h: max(h.width(), h.height()))
+            box = _extend_along(m, layer, short, long_) or \
+                _extend_along(m, layer, long_, short)
+            if box is None:
+                raise ValueError(f"{m.name}: khong sua duoc {layer} {a} {b}")
+            m.box(layer, *box)
+        else:
+            raise ValueError(f"{m.name}: {layer} van con loi track ke nhau")
+
+
+_FEOL_KEEP_OUT = ("ACTIVE", "FIN", "LISD", "LIG", "SDT", "V0")
+
+
+def _fill_gate_columns(m):
+    """GATE.AUX.2 (EXTERNAL GATE_HE > 0 < 1000 OPPOSITE) cam hai doan GATE cung
+    cot doi mat nhau theo chieu doc, du cach xa bao nhieu: deck muon gate lien
+    mot doc, cat dien bang GCUT (nhu luoi poly cua std cell).  Mang MOS, TAPCELL
+    va hang std cell trong cell IO cung pha gate (tam 27 + 54k nm) nen cac khoi
+    xep chong nhau co cot gate trung x (Calibre IO_BIDIR 2026-12-18: 945 loi,
+    vi du ESD_N y 59.675 doi hang predriver y 95.035).
+
+    Lap moi khe giua hai doan GATE lien tiep cua mot cot bang GATE.  Dau moi
+    khoi da nam trong GCUT (mos.py: gate -5 .. 275.5, GCUT -22..22 / 248..292;
+    std cell tuong tu) nen phan lap la mot dao GATE_NGC noi, khong cham ACTIVE,
+    khong noi gate hai khoi voi nhau (ngoai GCUT khong cham ACTIVE / FIN / LISD
+    / LIG / SDT / V0).  Kiem ca hai dieu do o day."""
+    from .connectivity import flatten
+    from .pdk import std_gds
+    t = CellModel("T", m.width, m.height, [])
+    t.insts = [i for i in m.insts if i.cell != PADCELL]
+    t.boxes = [b for b in m.boxes if b.layer in ("GATE", "GCUT") + _FEOL_KEEP_OUT]
+    flat = flatten({"T": t}, "T", std_gds("R"), std_labels=False)
+    gate = drc_lite.region(flat, "GATE")
+    gcut = drc_lite.region(flat, "GCUT")
+    keep_out = db.Region()
+    for layer in _FEOL_KEEP_OUT:
+        keep_out += drc_lite.region(flat, layer)
+    # trong GCUT gate da bi cat (GATE_NGC = GATE NOT GCUT): dai LIG rail o mep
+    # hang (y 262..278) nam duoi dau gate 275.5 cung nhu trong std cell
+    keep_out -= gcut
+    cols = {}
+    for p in gate.each():
+        b = p.bbox()
+        cols.setdefault((b.left, b.right), []).append((b.bottom, b.top))
+    for (x0, x1), ys in sorted(cols.items()):
+        ys.sort()
+        xm = (x0 + x1) // 2
+        for (_, a1), (b0, _) in zip(ys, ys[1:]):
+            fill = db.Box(x0, a1, x1, b0)
+            if not (db.Region(fill) & keep_out).is_empty():
+                raise ValueError(f"{m.name}: lap gate x={xm // NM} cham FEOL")
+            for y in (a1, b0):
+                if not gcut.interacting(db.Region(db.Box(xm, y, xm + 1, y + 1))):
+                    raise ValueError(f"{m.name}: dau gate x={xm // NM} y={y // NM} "
+                                     "khong nam trong GCUT")
+            m.box("GATE", x0, a1, x1, b0)
+    gate = drc_lite.region(flat, "GATE") + drc_lite.region(m, "GATE")
+    if drc_lite.gate_facing(gate.merged()):
+        raise ValueError(f"{m.name}: van con GATE doi mat (cot lech x)")
 
 
 # ---------------------------------------------------------- khoi chuc nang --
@@ -344,6 +455,8 @@ def _signal_cell(name):
         _claim(m, x7, st["M7"][1], pa[3], "PAD")
         m.box("M7", pa[0], st["M7"][1], pa[2], pa[3])
         _m5_pin_from(m, xy, yy, "Y")
+    _fix_adjacent_tracks(m)
+    _fill_gate_columns(m)
     return m
 
 
@@ -353,8 +466,7 @@ def _power_cell(name, net):
     res = rings.draw(m, W_IO / UM)
     stripes = _add_pad(m, net)
     # keo mot so soc M9 (cach xa cac dai M9 cua ring) len toi soc cao nhat cua ring
-    n_tie = max(1, round(W_IO / rings.TIE_EVERY))
-    ties = [(2 * j + 1) * W_IO // (2 * n_tie) for j in range(n_tie)]   # dai M9 cua ring
+    ties = [t for k in range(len(rings.NETS)) for t in rings.tie_xs(W_IO, k)]
     y_top = res[net][-1][1]
     pick = [s for s in stripes
             if all(t - 100 * NM - s[2] >= UM or s[0] - (t + 100 * NM) >= UM
@@ -369,6 +481,8 @@ def _power_cell(name, net):
         _mos_rail_risers(m, clamp, res, {"VSS": "L", net: "R"})
         PROBES.setdefault(name, []).extend(
             ("M3", x, y, n) for n, pts in clamp["rails"].items() for x, y in pts)
+    _fix_adjacent_tracks(m)
+    _fill_gate_columns(m)
     return m
 
 
@@ -380,7 +494,8 @@ def _ring_cell(name, w_um):
 
 def _corner():
     """Goc 120.96 x 120.96 um: moi ring thanh chu L long nhau (nhanh ngang ra phia +x,
-    nhanh doc ra phia +y, dinh L o (d, d)), moi nhanh co 2 dai M9 noi 3 soc."""
+    nhanh doc ra phia +y, dinh L o (d, d)), moi nhanh co 2 dai M9 noi 3 soc
+    (dai 10 um, lech x theo ring nhu rings.tie_xs)."""
     m = _new("IO_CORNER")
     size = W_CORNER
     probes = PROBES.setdefault("IO_CORNER", [])
@@ -394,9 +509,10 @@ def _corner():
             probes.append(("M8", 110 * UM, d + rings.STRIPE_W // 2, net))
             probes.append(("M8", d + rings.STRIPE_W // 2, 110 * UM, net))
         lo, hi = ds[0], ds[-1] + rings.STRIPE_W
-        for c in (100 * UM, 115 * UM):
-            m.box("M9", c - half, lo, c + half, hi)               # noi 3 nhanh ngang
-            m.box("M9", lo, c - half, hi, c + half)               # noi 3 nhanh doc
+        t0, t1 = rings.tie_span(k, lo, hi)                        # dai 10 um (M9.W.5)
+        for c in (100 * UM + (k - 1) * rings.TIE_DX, 115 * UM + (k - 1) * rings.TIE_DX):
+            m.box("M9", c - half, t0, c + half, t1)               # noi 3 nhanh ngang
+            m.box("M9", t0, c - half, t1, c + half)               # noi 3 nhanh doc
             for d in ds:
                 vias.array(m, (c - half, d, c + half, d + rings.STRIPE_W),
                            "V8", "M8", "M9")
