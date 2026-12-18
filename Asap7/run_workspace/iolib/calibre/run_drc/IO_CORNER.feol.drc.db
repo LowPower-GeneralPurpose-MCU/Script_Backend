@@ -1,0 +1,892 @@
+IO_CORNER 10000
+WELL.W.1
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+WELL.W.1
+Minimum horizontal width of WELL is 108 nm.
+WELL.W.2
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+WELL.W.2
+Minimum vertical width of WELL is 54 nm.
+WELL.S.1
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+WELL.S.1
+Minimum vertical spacing between WELL layer polygons is 108 nm.
+WELL.S.2
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+WELL.S.2
+Minimum horizontal spacing between WELL layer polygons is 54 nm.
+WELL.A.1A
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+WELL.A.1A
+Minimum area of WELL is 5832 nm-sq.
+WELL.A.1B
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+WELL.A.1B
+Minimum enclosed area of WELL is 5832 nm-sq.
+WELL.GATE.EX.1
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+WELL.GATE.EX.1
+Minimum horizontal extension of WELL past GATE (not cut by GCUT layer) is 7 nm
+WELL.GATE.EX.2
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+WELL.GATE.EX.2
+Minimum vertical extension of WELL past GATE (not cut by GCUT layer)
+that does not interact with SRAMDRC, is 7 nm
+FIN.W.1
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+FIN.W.1
+Exact vertical FIN width is 7 nm.
+FIN.W.2
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+FIN.W.2
+Minimum horizontal FIN width is 108 nm.
+FIN.S.1
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+FIN.S.1
+Exact vertical FIN pitch is 27 nm. 
+FIN.AUX.1
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+FIN.AUX.1
+FIN may not bend.
+GATE.W.1
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+GATE.W.1
+Exact horizontal GATE width is 20 nm.
+GATE.W.2
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+GATE.W.2
+Minimum vertical GATE width is 40 nm.
+GATE.S.1
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+GATE.S.1
+Exact horizontal GATE pitch is 54 nm.
+GATE.S.2
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+GATE.S2
+Minimum horizontal GATE spacing is 34 nm.
+GATE.S.3
+0 0 6 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+GATE.S.3
+Every GATE (not cut by GCUT and not interacting with the layer SRAMDRC)
+must have at least one other GATE within 54 nm of its surrounding along the
+horizontal axis. The spacing being the distance between centers of the two
+GATE layer polygons. 
+GATE.AUX.1
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+GATE.AUX.1 
+GATE may not bend.
+GATE.AUX.2
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+GATE.AUX.2
+GATE may not be discontinuous along the vertical axis. Use GCUT layer to
+mark cuts in the GATE.
+GATE.ACTIVE.AUX.3
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+GATE.ACTIVE.AUX.3
+ACTIVE layer vertical edge may not lie inside, or coincide with, the GATE layer.
+GATE.ACTIVE.EX.1
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+GATE.ACTIVE.EX1
+Minimum vertical extension of GATE (not cut by GCUT) past ACTIVE is 4 nm.
+GATE.ACTIVE.EX.2
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+GATE.ACTIVE.EX2
+Minimum horizontal extension of ACTIVE interacting with GATE (not cut by
+GCUT layer) past GATE (not cut by GCUT layer) is 25 nm.
+GATE.LIG.EX.3
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+GATE.LIG.EX.3
+Minimum vertical extension of GATE (not cut by GCUT) past LIG is 5 nm.
+[Created by Rung-bin Lin in 2019.05.02]
+GATE.ACTIVE.S.4
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+GATE.ACTIVE.S.4
+Minimum horizontal spacing between ACTIVE and GATE (not cut by GCUT and not
+interacting with ACTIVE) is 9 nm.
+ACTIVE.FIN.EX.1
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+ACTIVE.FIN.EX.1
+Minimum vertical extension of ACTIVE past FIN is 10 nm.
+ACTIVE.W.1
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+ACTIVE.W.1
+Minimum vertical width of ACTIVE layer is 27 nm.		 
+ACTIVE.W.2
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+ACTIVE.W.2
+ACTIVE layer vertical width increment is an integer multiple of 27 nm.
+ACTIVE.W.3
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+ACTIVE.W.3
+Minimum horizontal width of ACTIVE is 16 nm.
+ACTIVE.S.1
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+ACTIVE.S.1
+Minimum vertical spacing of ACTIVE is 27 nm. 
+ACTIVE.S.2B
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+ACTIVE.S.2B
+Minimum horizontal spacing of ACTIVE is 38 nm.
+ACTIVE.WELL.S.4
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+ACTIVE.WELL.S.4
+Minimum spacing of ACTIVE (outside the layer SRAMDRC) to WELL is 27 nm.
+SRAM.ACTIVE.WELL.S.5
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+SRAM.ACTIVE.WELL.S.5
+Minimum spacing of ACTIVE (interacting with the layer SRAMDRC) to WELL
+is 13.5 nm.
+ACTIVE.WELL.EN.1
+0 0 7 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+ACTIVE.WELL.EN.1
+Minimum enclosure of ACTIVE (outside the layer SRAMDRC) by WELL is 19
+nm.
+[Modified by Rung-bin Lin in 2020.07.07]
+[original information by Minimum enclosure of ACTIVE (outside the layer SRAMDRC) 
+by WELL is 27 nm.
+SRAM.ACTIVE.WELL.EN.2
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+SRAM.ACTIVE.WELL.EN.2
+Minimum enclosure of ACTIVE (interacting with the layer SRAMDRC) by WELL
+is 13.5 nm.
+ACTIVE.A.1A
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+ACTIVE.A.1A
+Minimum area of an ACTIVE layer polygon that does not interact with the
+layer SRAMDRC is 864 nm-sq.
+ACTIVE.A.1B
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+ACTIVE.A.1B
+Minimum enclosed area of an ACTIVE layer polygon that does not interact with the
+layer SRAMDRC is 864 nm-sq.
+SRAM.ACTIVE.A.2A
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+SRAM.ACTIVE.A.2A
+Minimum area of an ACTIVE layer polygon that interacts with the
+layer SRAMDRC is 432 nm-sq
+SRAM.ACTIVE.A.2B
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+SRAM.ACTIVE.A.2B
+Minimum enclosed area of an ACTIVE layer polygon that interacts with the
+layer SRAMDRC is 432 nm-sq.
+ACTIVE.AUX.1
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+ACTIVE.AUX.1
+ACTIVE must always be enclosed by NSELECT or PSELECT, such that no ACTIVE
+layer edge(s) coincide with NSELECT or PSELECT layer edge(s). 
+SRAM.ACTIVE.AUX.2
+0 0 5 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+SRAM.ACTIVE.AUX.2
+ACTIVE layer polygons not belonging to an SRAM cell, i.e. those that are
+either completely outside the SRAMDRC layer or those that do not
+intersect the SRAMDRC layer, may not touch the SRAMDRC layer.
+ACTIVE.AUX.3
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+ACTIVE.AUX.3
+A notch in ACTIVE along vertical axis is not allowed. 
+ACTIVE.LUP.1
+0 0 5 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+ACTIVE.LUP.1
+Maximum distance, to prevent latch-up, between ACTIVE forming a MOS
+device and ACTIVE forming a bulk/substrate contact within the same
+WELL/substrate is 30 um.
+GCUT.W.1
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+GCUT.W.1
+Minimum vertical width of GCUT is 17 nm.
+GCUT.ACTIVE.S.1
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+GCUT.ACTIVE.S.1
+Minimum vertical spacing between GCUT and channel is 4 nm.
+GCUT.GATE.EX.1
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+GCUT.GATE.EX.1
+Minimum horizontal extension of GCUT past GATE is 17 nm. 
+GCUT.GATE.S.2
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+GCUT.GATE.S.2
+Minimum spacing of GCUT to GATE, when the former is not being used to
+cut a particular polygon drawn using the latter, is 17 nm.
+GCUT.S.3
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+GCUT.S.3
+Minimum vertical spacing between two GCUT layer polygons is 35 nm.
+GCUT.AUX.1
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+GCUT.AUX.1 
+GCUT layer may not exist without the layer GATE.
+GCUT.AUX.2
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+GCUT.AUX.2
+GCUT layer vertical edge may not lie inside, or coincide with, the GATE layer.
+GCUT.AUX.3
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+GCUT.AUX.3
+GCUT may not interact with channel.
+NSELECT.W.1
+0 0 5 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+NSELECT.W.1 
+Minimum horizontal width of NSELECT is 54 nm.
+[Modified by Rung-bin Lin in 2020.07.07]
+[original information by Minimum horizontal width of NSELECT is 108 nm.
+NSELECT.W.2
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+NSELECT.W.2 
+Minimum vertical width of NSELECT is 54 nm.
+NSELECT.ACTIVE.EN.1
+0 0 7 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+NSELECT.ACTIVE.EN.1
+Minimum horizontal enclosure of ACTIVE (not interacting with SRAMDRC) by
+NSELECT is 19 nm.
+[Modified by Rung-bin Lin in 2020.07.07]
+[original information by Minimum horizontal enclosure of ACTIVE 
+(not interacting with SRAMDRC) by NSELECT is 46 nm.
+NSELECT.ACTIVE.EN.2
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+NSELECT.ACTIVE.EN.2
+Minimum vertical enclosure of ACTIVE (not interacting with SRAMDRC) by
+NSELECT is 27 nm.
+SRAM.NSELECT.ACTIVE.EN.3
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+SRAM.NSELECT.ACTIVE.EN.3
+Minimum horizontal enclosure of ACTIVE (interacting with SRAMDRC) by
+NSELECT is 13.5 nm.
+SRAM.NSELECT.ACTIVE.EN.4
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+SRAM.NSELECT.ACTIVE.EN.4
+Minimum vertical enclosure of ACTIVE (interacting with SRAMDRC) by
+NSELECT is 13.5 nm.
+NSELECT.GATE.EX.1
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+NSELECT.GATE.EX.1 
+Minimum horizontal extension of NSELECT past GATE (not cut by GCUT) is
+7 nm.
+NSELECT.GATE.EX.2
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+NSELECT.GATE.EX.2
+Minimum vertical extension of NSELECT past GATE (not cut by GCUT layer)
+is 7 nm.
+PSELECT.W.1
+0 0 5 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+PSELECT.W.1 
+Minimum horizontal width of PSELECT is 54 nm.
+[Modified by Rung-bin Lin in 2020.07.07]
+[original information by Minimum horizontal width of PSELECT is 108 nm.
+PSELECT.W.2
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+PSELECT.W.2 
+Minimum vertical width of PSELECT is 54 nm.
+PSELECT.ACTIVE.EN.1
+0 0 7 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+PSELECT.ACTIVE.EN.1
+Minimum horizontal enclosure of ACTIVE (not interacting with SRAMDRC) by
+PSELECT 19 nm.
+[Modified by Rung-bin Lin in 2020.07.07]
+[original information by Minimum horizontal enclosure of ACTIVE 
+(not interacting with SRAMDRC) by PSELECT is 46 nm.
+PSELECT.ACTIVE.EN.2
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+PSELECT.ACTIVE.EN.2
+Minimum vertical enclosure of ACTIVE (not interacting with SRAMDRC) by
+PSELECT is 27 nm.
+SRAM.PSELECT.ACTIVE.EN.3
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+SRAM.PSELECT.ACTIVE.EN.3
+Minimum horizontal enclosure of ACTIVE (interacting with SRAMDRC) by
+PSELECT is 13.5 nm.
+SRAM.PSELECT.ACTIVE.EN.4
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+SRAM.PSELECT.ACTIVE.EN.4
+Minimum vertical enclosure of ACTIVE (interacting with SRAMDRC) by
+PSELECT is 13.5 nm.
+PSELECT.GATE.EX.1
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+PSELECT.GATE.EX.1 
+Minimum horizontal extension of PSELECT past GATE (not cut by GCUT) is 
+7 nm.
+PSELECT.GATE.EX.2
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+PSELECT.GATE.EX.2
+Minimum vertical extension of PSELECT past GATE (not cut by GCUT layer)
+is 7 nm.
+NSELECT.PSELECT.AUX.1
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+NSELECT.PSELECT.AUX.1
+NSELECT and PSELECT may not overlap
+SLVT.W.1
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+SLVT.W.1 
+Minimum horizontal width of SLVT is 108 nm.
+SLVT.W.2
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+SLVT.W.2 
+Minimum vertical width of SLVT is 54 nm.
+SLVT.ACTIVE.EN.1
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+SLVT.ACTIVE.EN.1
+Minimum horizontal enclosure of ACTIVE (not interacting with SRAMDRC) by
+SLVT is 46 nm.
+SLVT.ACTIVE.EN.2
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+SLVT.ACTIVE.EN.2
+Minimum vertical enclosure of ACTIVE (not interacting with SRAMDRC) by
+SLVT is 27 nm.
+SRAM.SLVT.ACTIVE.EN.3
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+SRAM.SLVT.ACTIVE.EN.3
+Minimum horizontal enclosure of ACTIVE (interacting with SRAMDRC) by
+SLVT is 13.5 nm.
+SRAM.SLVT.ACTIVE.EN.4
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+SRAM.SLVT.ACTIVE.EN.4
+Minimum vertical enclosure of ACTIVE (interacting with SRAMDRC) by
+SLVT is 13.5 nm.
+SLVT.GATE.EX.1
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+SLVT.GATE.EX.1 
+Minimum horizontal extension of SLVT past GATE (not cut by GCUT) is
+7 nm.
+SLVT.GATE.EX.2
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+SLVT.GATE.EX.2
+Minimum vertical extension of SLVT past GATE (not cut by GCUT layer) is
+7 nm.
+LVT.W.1
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+LVT.W.1 
+Minimum horizontal width of LVT is 108 nm.
+LVT.W.2
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+LVT.W.2 
+Minimum vertical width of LVT is 54 nm.
+LVT.ACTIVE.EN.1
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+LVT.ACTIVE.EN.1
+Minimum horizontal enclosure of ACTIVE (not interacting with SRAMDRC) by
+LVT is 46 nm.
+LVT.ACTIVE.EN.2
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+LVT.ACTIVE.EN.2
+Minimum vertical enclosure of ACTIVE (not interacting with SRAMDRC) by
+LVT is 27 nm.
+SRAM.LVT.ACTIVE.EN.3
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+SRAM.LVT.ACTIVE.EN.3
+Minimum horizontal enclosure of ACTIVE (interacting with SRAMDRC) by
+LVT is 13.5 nm.
+SRAM.LVT.ACTIVE.EN.4
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+SRAM.LVT.ACTIVE.EN.4
+Minimum vertical enclosure of ACTIVE (interacting with SRAMDRC) by
+LVT is 13.5 nm.
+LVT.GATE.EX.1
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+LVT.GATE.EX.1 
+Minimum horizontal extension of LVT past GATE (not cut by GCUT) is
+7 nm.
+LVT.GATE.EX.2
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+LVT.GATE.EX.2
+Minimum vertical extension of LVT past GATE (not cut by GCUT layer) is 7 nm.
+SRAMVT.W.1
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+SRAMVT.W.1 
+Minimum horizontal width of SRAMVT is 108 nm.
+SRAMVT.W.2
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+SRAMVT.W.2 
+Minimum vertical width of SRAMVT is 54 nm.
+SRAMVT.ACTIVE.EN.1
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+SRAMVT.ACTIVE.EN.1
+Minimum horizontal enclosure of ACTIVE (not interacting with SRAMDRC) by
+SRAMVT is 46 nm.
+SRAMVT.ACTIVE.EN.2
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+SRAMVT.ACTIVE.EN.2
+Minimum vertical enclosure of ACTIVE (not interacting with SRAMDRC) by
+SRAMVT is 27 nm.
+SRAM.SRAMVT.ACTIVE.EN.3
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+SRAM.SRAMVT.ACTIVE.EN.3
+Minimum horizontal enclosure of ACTIVE (interacting with SRAMDRC) by
+SRAMVT is 13.5 nm.
+SRAM.SRAMVT.ACTIVE.EN.4
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+SRAM.SRAMVT.ACTIVE.EN.4
+Minimum vertical enclosure of ACTIVE (interacting with SRAMDRC) by
+SRAMVT is 13.5 nm.
+SRAMVT.GATE.EX.1
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+SRAMVT.GATE.EX.1 
+Minimum horizontal extension of SRAMVT past GATE (not cut by GCUT) is
+7 nm.
+SRAMVT.GATE.EX.2
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+SRAMVT.GATE.EX.2
+Minimum vertical extension of SRAMVT past GATE (not cut by GCUT layer)
+is 7 nm.
+VT.AUX.2
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+VT.AUX.2
+VT layers (LVT, SLVT, and SRAMVT) may not overlap.
+DUMMY.W.1
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+DUMMY.W.1
+Width of dummy should be 40 nm 
+DUMMY.CHANNEL.S.1
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+DUMMY.CHANNEL.S.1
+DUMMY spacing from CHANNEL in horizontal direction is 24 nm
+DUMMY.CHANNEL.AUX.1
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+DUMMY.CHANNEL.AUX.1
+DUMMY must exactly overlap active and may not extend beyond it vertically
+DUMMY.AUX.2
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+DUMMY.AUX.2
+DUMMY must overlap active. DUMMY without active is not allowed
+SDT.W.1
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+SDT.W.1
+Minimum horizontal width of SDT is 24 nm.
+SDT.W.2
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+SDT.W.2
+Minimum vertical width of SDT (not interacting with SRAMDRC) is 27 nm. 
+SDT.W.3
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+SDT.W.3
+SDT (not interacting with SRAMDRC) layer vertical width increment is an
+integer multiple of 27 nm.
+SRAM.SDT.W.4
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+SRAM.SDT.W.4
+Minimum vertical width of SDT (interacting with SRAMDRC) is 17 nm.
+SDT.S.1
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+SDT.S.1
+Minimum horizontal spacing between two SDT layer polygons is 30 nm.
+SDT.GATE.S.2
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+SDT.GATE.S.2
+Minimum horizontal spacing between SDT and GATE is 5 nm.
+SDT.ACTIVE.OV.1
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+SDT.ACTIVE.OV.1
+Minimum vertical overlap between SDT and ACTIVE is 27 nm. 
+SDT.LISD.OV.2
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+SDT.LISD.OV.2
+Minimum vertical overlap between SDT and LISD is 27 nm. 
+SRAM.SDT.ACTIVE.OV.3
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+SRAM.SDT.ACTIVE.OV.3
+Minimum vertical overlap between SDT (interacting with SRAMDRC) and
+ACTIVE is 17 nm.
+SRAM.SDT.LISD.OV.4
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+SRAM.SDT.LISD.OV.4
+Minimum vertical overlap between SDT (interacting with SRAMDRC) and LISD
+is 17 nm.
+SDT.GATE.AUX.1
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+SDT.GATE.AUX.1
+SDT and GATE may not overlap or touch.
+SDT.ACTIVE.AUX.2
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+SDT.ACTIVE.AUX.2
+SDT (not interacting with SRAMDRC) horizontal edges must coincide with
+ACTIVE horizontal edges.
+SDT.ACTIVE.AUX.3
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+SDT.ACTIVE.AUX.3
+SDT may not be entirely outside ACTIVE.
+SDT.LISD.AUX.4
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+SDT.LISD.AUX.4
+SDT must always be inside LISD.
+LISD.W.1
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+LISD.W.1
+Minimum width of LISD is 24 nm.
+LISD.S.1
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+LISD.S.1
+Minimum (side-to-side) spacing between two LISD layer polygons' edges, when
+both edges are > 36 nm, is 18 nm.
+LISD.S.2
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+LISD.S.2
+Minimum (tip-to-side) spacing between two LISD layer polygons' edges, when
+one edge is <= 36 nm and the other edge is > 36 nm, is 25 nm.
+LISD.S.3
+0 0 5 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+LISD.S.3
+Minimum (tip-to-tip) spacing between two LISD layer polygons' (lying
+completely outside the layer SRAMDRC) edges, when both edges are >= 24
+nm and <= 36 nm, is 27 nm.
+SRAM.LISD.S.4
+0 0 5 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+SRAM.LISD.S.4
+Minimum (tip-to-tip) spacing between two LISD layer polygons'
+(interacting with the layer SRAMDRC) edges, when both edges are <=
+36 nm, is 27 nm. 
+LISD.A.1
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+LISD.A.1
+Minimum LISD area is 648 nm-sq.
+SRAM.LISD.AUX.1
+0 0 5 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+SRAM.LISD.AUX.1
+LISD layer polygons, which are either completely outside the SRAMDRC
+layer or which do not intersect the SRAMDRC layer, may not touch the SRAMDRC
+layer.
+LIG.W.1
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+LIG.W.1
+Minimum width of LIG is 16 nm.
+LIG.S.1
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+LIG.S.1
+Minimum (side-to-side) spacing between two LIG layer polygons' edges, when
+both edges are > 36 nm, is 18 nm.
+LIG.S.2
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+LIG.S.2
+Minimum (tip-to-side) spacing between two LIG layer polygons' edges, when
+one edge is <= 36 nm and the other edge is > 36 nm, is 25 nm.
+LIG.S.3
+0 0 5 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+LIG.S.3
+Minimum (tip-to-tip) spacing between two LIG layer polygons' (lying
+completely outside the layer SRAMDRC) edges, when both edges are >= 24 nm
+and <= 36 nm, is 27 nm.
+LIG.S.4
+0 0 5 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+LIG.S.4
+Minimum (tip-to-tip) spacing between two LIG layer polygons' (lying
+completely outside the layer SRAMDRC) edges, when both edges are < 24 nm,
+is 31 nm.
+LIG.S.5
+0 0 5 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+LIG.S.5
+Minimum (tip-to-tip) spacing between two LIG layer polygons' (lying
+completely outside the layer SRAMDRC) edges, when one of the edges is >=
+24 nm and <= 36 nm, and the other is < 24 nm, is 31 nm.
+LIG.GATE.S.9A
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+LIG.GATE.S.9A
+Minimum vertical spacing between LIG and GATE (not cut using GCUT) layer
+polygons is 14 nm.
+LIG.GATE.S.9B
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+LIG.GATE.S.9B
+Minimum horizontal spacing between LIG and GATE (not cut using GCUT) layer
+polygons is 17 nm.
+LIG.GCUT.S.11
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+LIG.GCUT.S.11
+Minimum vertical spacing between LIG and GCUT is 5 nm.
+LIG.A.1
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+LIG.A.1
+Minimum LIG area is 324 nm-sq.
+LIG.LISD.A.2
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+LIG.LISD.A.2
+Minimum area of overlap between LIG and LISD is 128 nm-sq.
+SRAM.LIG.AUX.2
+0 0 5 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+SRAM.LIG.AUX.2
+LIG layer polygons, which are either completely outside the SRAMDRC
+layer or which do not intersect the SRAMDRC layer, may not touch the SRAMDRC
+layer.
+V0.W.1
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+V0.W.1
+Minimum width of a V0 instance along the length of M1 is 18 nm.
+V0.S.1
+0 0 9 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+V0.S.1
+Minimum spacing between V0 instances [on the same M1 track | on parallel M1
+tracks, if they are not aligned with each other | on parallel M1 tracks, if
+they are fully or partially aligned with each other], is [18 nm | 27 nm |
+18 nm]. 
+NOTE: The lower bound in the last case will be set by M1, precluding any
+occurrence of V0 instances at a distance smaller than the minimum spacing
+between M1. 
+V0.S.2
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+V0.S.2
+Minimum corner-to-corner spacing between two V0 instances——both with a 5
+nm M1 end-cap——is 23 nm.
+V0.S.3
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+V0.S.3
+Minimum corner-to-corner spacing between two V0 instance——both without a
+5 nm M1 end-cap——is 30 nm.
+V0.S.4
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+V0.S.4
+Minimum corner-to-corner spacing between two V0 instances——one with
+and another without, a 5 nm M1 end-cap——is 27 nm.
+V0.M1.EN.1
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+V0.M1.EN.1
+Minimum enclosure of V0 by M1 on two opposite sides is 5 & 5 nm or 5 & 0 nm. 
+V0.LISD.EN.2
+0 0 5 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+V0.LISD.EN.2
+Minimum enclosure of V0 (interacting with LISD, but not with LIG) by LISD
+on at least two opposite sides is 3 nm and such a V0 must lie 
+completely inside LISD. 
+V0.LISD.EN.3
+0 0 5 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+V0.LISD.EN.3
+Minimum enclosure of V0 (sharing some, but not all its area with LISD) by
+LISD (interacting with LIG) on at least two opposite sides is 3 nm and such a
+V0 does not need to lie completely inside LISD. 
+V0.LIG.EN.4
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+V0.LIG.EN.4
+Minimum enclosure of LIG by V0 (interacting with LIG and not inside LISD)
+on two opposite sides is 1 nm. 
+V0.LIG.A.1
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+V0.LIG.A.1
+Minimum area of overlap between V0 (interacting with LIG and not inside
+LISD) and LIG is 288 nm-sq.
+V0.AUX.1
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+V0.AUX.1
+V0 must always interact with M1 and [LISD|LIG]. 
+V0.LIG.AUX.2
+0 0 5 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+V0.LIG.AUX.2
+An instance of V0 (interacting with LIG but not inside LIG and not inside
+LISD) with an edge (parallel to the LIG length) lying inside, or touching
+LIG, is not permitted.
+V0.M1.AUX.3
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+V0.M1.AUX.3
+V0 must exactly be the same width as M1 along the direction perpendicular
+to the M1 length.
+GEOMETRY.NONORTHOGONAL
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+GEOMETRY.NONORTHOGONAL
+Non-orthogonal shapes are not allowed
+ACTIVE.S.2A
+0 0 7 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+ACTIVE.S.2A	
+Minimum horizontal spacing between ACTIVE layers forming source/drain
+regions (of different transistors) on different nets is 38 nm.
+[Modified by Rung-bin Lin in 2019.12.27]
+[original information by Minimum horizontal spacing between ACTIVE layers forming source/drain
+regions (of different transistors) on different nets is 92 nm.]
+LIG.LISD.S.6
+0 0 7 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+LIG.LISD.S.6
+Minimum spacing between LIG and LISD layer polygons not on the same net
+is 4 nm.
+[Modified by Rung-bin Lin in 2019.05.02]
+[original information by Minimum spacing between LIG and LISD layer polygons 
+not on the same net is 14 nm.]
+LIG.LISD.S.7
+0 0 7 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+LIG.LISD.S.7
+Minimum corner-to-corner spacing between LISD and LIG not on the same net
+is 5nm.
+[Modified by Rung-bin Lin in 2019.06.19]
+[original information by Minimum corner-to-corner spacing between LISD and LIG 
+not on the same net is 15 nm.
+LIG.SDT.S.8
+0 0 7 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+LIG.SDT.S.8
+Minimum spacing between LIG and SDT layer polygons not on the same net is
+4 nm.
+[Modified by Rung-bin Lin in 2019.05.02]
+[original information by Minimum spacing between LIG and SDT layer polygons not on 
+the same net 14 nm.]
+LIG.LISD.OV.1
+0 0 3 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+LIG.LISD.OV.1
+Minimum overlap between LIG and LISD connected together is 8 nm.
+SRAM.LIG.GATE.OV.2
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+SRAM.LIG.GATE.OV.2
+Minimum overlap of LIG (interacting with the layer SRAMDRC) and GATE (not
+cut using GCUT) is 15 nm.
+LIG.GATE.A.3
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+LIG.GATE.A.3
+Minimum area of overlap between LIG (lying completely outside the layer
+SRAMDRC) and GATE (not cut using GCUT) is 320 nm-sq.
+SRAM.LIG.GATE.A.4
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+SRAM.LIG.GATE.A.4
+Minimum area of overlap between LIG (interacting with the layer
+SRAMDRC) and GATE (not cut using GCUT) is 240 nm-sq.
+LIG.GATE.AUX.1
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+LIG.GATE.AUX.1
+LIG layer (lying completely outside the layer SRAMDRC) vertical edge may
+not lie inside, or coincide with, the GATE layer.
+LIG.GATE.EX.1
+0 0 4 Dec 18 19:18:53 2026                     
+Rule File Pathname: run.drc.feol.cal
+LIG.GATE.EX.1
+Minimum extension of LIG (lying completely outside the layer SRAMDRC)
+over GATE (not cut using GCUT) on both opposite sides is 1 nm.

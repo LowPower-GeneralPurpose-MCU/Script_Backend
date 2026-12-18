@@ -1,6 +1,6 @@
 FAIL
-Calibre DRC IO_BIDIR - 2026-12-18 18:23
-  GDS     : /home/user1/Desktop/Script_Backend/Asap7/asap7/iolib/asap7_iolib.gds (2026-12-18 18:01)
+Calibre DRC IO_CORNER - 2026-12-18 19:19
+  GDS     : /home/user1/Desktop/Script_Backend/Asap7/asap7/iolib/asap7_iolib.gds (2026-12-18 19:14)
   deck    : /home/user1/Desktop/Script_Backend/Asap7/asap7/asap7sc7p5t_28/rul/calibreDRC.rul (run_drc/asap7_drc.rul: 6 lenh dac ta da comment)
   exclude : khong (kiem ca hop den SRAM)
   dbu     : 4000 dbu/um (ban ghi UNITS cua GDS) = LAYOUT PRECISION, PRECISION deck 10000 (x2.5)
@@ -10,47 +10,14 @@ Calibre DRC IO_BIDIR - 2026-12-18 18:23
   offset  : VAR_M7_XOFFSET=0: dat tu dong lenh
   magnify : AUTO -> 2.5 (dong '--- LAYOUT MAGNIFICATION' -> 'MAGNIFICATION:' cua log)
   nhom    : (run_drc/groups.list; chay lai mot nhom: make drc DRC_GROUPS=<nhom>)
-    feol    153 rule  xong sau 0h00m: 945 vi pham (945 phang)
-    m1_m3    51 rule  xong sau 0h00m: 4 vi pham (4 phang)
-    m4_m5    34 rule  xong sau 0h00m: 250 vi pham (250 phang)
-    m6_m7    42 rule  xong sau 0h00m: 181 vi pham (181 phang)
-    m8_m9    50 rule  xong sau 0h00m: 33 vi pham (33 phang)
+    feol    153 rule  xong sau 0h00m: 0 vi pham (0 phang)
+    m1_m3    51 rule  xong sau 0h00m: 0 vi pham (0 phang)
+    m4_m5    34 rule  xong sau 0h00m: 0 vi pham (0 phang)
+    m6_m7    42 rule  xong sau 0h00m: 0 vi pham (0 phang)
+    m8_m9    50 rule  xong sau 0h00m: 0 vi pham (0 phang)
     aux4      4 rule  CHUA CHAY (make drc DRC_GROUPS=aux4)
-  ket qua : 1413 vi pham theo phan cap (1413 phang), 16 rule co vi pham / 330 rule co ket qua / 334 rule - CO NHOM CHUA XONG / CU, KHONG KET LUAN DUOC
-  chi tiet: reports/IO_BIDIR.<nhom>.drc.sum, run_drc/IO_BIDIR.<nhom>.drc.db (Calibre RVE), logs/calibre_drc_<nhom>.log
+  ket qua : 0 vi pham theo phan cap (0 phang), 0 rule co vi pham / 330 rule co ket qua / 334 rule - CO NHOM CHUA XONG / CU, KHONG KET LUAN DUOC
+  chi tiet: reports/IO_CORNER.<nhom>.drc.sum, run_drc/IO_CORNER.<nhom>.drc.db (Calibre RVE), logs/calibre_drc_<nhom>.log
   (*) = cham DRC MAXIMUM RESULTS 1000: so that co the lon hon
 
-Theo lop / nhom luat (so phang):
-  GATE              945
-  M2                  1
-  M3                  3
-  M4                116
-  M5                134
-  M6                 84
-  M7                 97
-  M9                 12
-  V7                 21
-
-Rule co vi pham, giam dan theo so phang (phan cap / phang):
-  GATE.AUX.2                  945         945   GATE may not be discontinuous along the vertical axis. Use GCUT layer to
-  M5.AUX.1                    116         116   M5 vertical edges must be at a grid of 24 nm.
-  M4.AUX.1                    112         112   M4 horizontal edges must be at a grid of 24 nm.
-  M6.AUX.1                     84          84   M6 horizontal edges must be at a grid of 32 nm.
-  M7.AUX.1                     84          84   M7 vertical edges must be at a grid of 32 nm.
-  V7.M8.AUX.2                  21          21   V7 must exactly be the same width as M8 along the direction perpendicular
-  M7.AUX.2                     13          13   Minimum width M7 tracks must lie along the vertical routing tracks.
-  M5.AUX.3                     12          12   M5 may not bend.
-  M9.W.5                       12          12   Maximum width of M9 is 2000 nm.
-  M5.AUX.2                      5           5   Minimum width M5 tracks must lie along the vertical routing tracks.
-  M3.S.2                        3           3   Minimum (tip-to-side) spacing between two M3 layer polygons' edges, when
-  M4.S.3                        2           2   Minimum tip-to-tip spacing between two M4 layer polygons——that do not
-  M2.S.2                        1           1   Minimum (tip-to-side) spacing between two M2 layer polygons' edges, when
-  M4.S.2                        1           1   Minimum horizontal spacing between two M4 layer polygons'
-  M4.S.5                        1           1   Minimum parallel run length of two M4 layer polygons on adjacent
-  M5.S.4                        1           1   Minimum tip-to-tip spacing between two M5 layer polygons——that
-
-Cell co vi pham (10 cell nhieu nhat, so phan cap, chi nhom da xong; top_soc = hinh o muc top):
-  IO_BIDIR                               1404   GATE.AUX.2=945, M5.AUX.1=116, M4.AUX.1=112, M6.AUX.1=84, M7.AUX.1=84, M7.AUX.2=13
-  IO_BONDPAD                                9   V7.M8.AUX.2=9
-
-So hinh goc theo lop (phang): GCUT 118, GATE 3180, SRAMDRC 0, ACTIVE 61, WELL 35, FIN 350, NSELECT 35, PSELECT 35, SLVT 0, LVT 0, SRAMVT 0, DUMMY 0, SDT 3179, LISD 3179, LIG 89, V0 3212, M1 1674, M4 28, M5 36, M6 21, M7 47, M2 57, M3 80, M8 30, V1 1595, V2 59, V3 28, V4 28, V5 21, V6 21, V7 21, M9 38, V8 729, V9 175100, Pad 1
+So hinh goc theo lop (phang): GCUT 0, GATE 0, SRAMDRC 0, ACTIVE 0, WELL 0, FIN 0, NSELECT 0, PSELECT 0, SLVT 0, LVT 0, SRAMVT 0, DUMMY 0, SDT 0, LISD 0, LIG 0, V0 0, M1 0, M4 0, M5 0, M6 0, M7 0, M2 0, M3 0, M8 18, V1 0, V2 0, V3 0, V4 0, V5 0, V6 0, V7 0, M9 12, V8 720, V9 0, Pad 0

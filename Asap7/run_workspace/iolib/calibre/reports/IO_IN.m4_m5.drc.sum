@@ -3,7 +3,7 @@
 ==================================================================================
 === CALIBRE::DRC-H SUMMARY REPORT
 ===
-Execution Date/Time:       Fri Dec 18 18:22:07 2026
+Execution Date/Time:       Fri Dec 18 19:15:10 2026
 Calibre Version:           v2025.2_38.18    Mon Jun 2 16:41:43 PDT 2025
 Rule File Pathname:        run.drc.m4_m5.cal
 Rule File Title:           
@@ -38,13 +38,13 @@ LAYER LISD ..... TOTAL Original Geometry Count = 1618 (1636)
 LAYER LIG ...... TOTAL Original Geometry Count = 21   (39)
 LAYER V0 ....... TOTAL Original Geometry Count = 1633 (1651)
 LAYER M1 ....... TOTAL Original Geometry Count = 837  (855)
-LAYER M4 ....... TOTAL Original Geometry Count = 12   (12)
-LAYER M5 ....... TOTAL Original Geometry Count = 14   (14)
+LAYER M4 ....... TOTAL Original Geometry Count = 13   (13)
+LAYER M5 ....... TOTAL Original Geometry Count = 13   (13)
 LAYER M6 ....... TOTAL Original Geometry Count = 11   (11)
-LAYER M7 ....... TOTAL Original Geometry Count = 25   (25)
+LAYER M7 ....... TOTAL Original Geometry Count = 19   (19)
 LAYER M2 ....... TOTAL Original Geometry Count = 22   (22)
 LAYER M3 ....... TOTAL Original Geometry Count = 36   (36)
-LAYER M8 ....... TOTAL Original Geometry Count = 20   (20)
+LAYER M8 ....... TOTAL Original Geometry Count = 14   (14)
 LAYER V1 ....... TOTAL Original Geometry Count = 816  (816)
 LAYER V2 ....... TOTAL Original Geometry Count = 24   (24)
 LAYER V3 ....... TOTAL Original Geometry Count = 12   (12)
@@ -267,12 +267,12 @@ RULECHECK M4.W.3 ..................... TOTAL Result Count = 0  (0)
 RULECHECK M4.W.4 ..................... TOTAL Result Count = 0  (0)
 RULECHECK M4.W.5 ..................... TOTAL Result Count = 0  (0)
 RULECHECK M4.S.1 ..................... TOTAL Result Count = 0  (0)
-RULECHECK M4.S.2 ..................... TOTAL Result Count = 1  (1)
-RULECHECK M4.S.3 ..................... TOTAL Result Count = 2  (2)
+RULECHECK M4.S.2 ..................... TOTAL Result Count = 0  (0)
+RULECHECK M4.S.3 ..................... TOTAL Result Count = 0  (0)
 RULECHECK M4.S.4 ..................... TOTAL Result Count = 0  (0)
 RULECHECK M4.S.5 ..................... TOTAL Result Count = 0  (0)
-RULECHECK M4.AUX.1 ................... TOTAL Result Count = 48 (48)
-RULECHECK M4.AUX.2 ................... TOTAL Result Count = 0  (0)
+RULECHECK M4.AUX.1 ................... TOTAL Result Count = 0  (0)
+RULECHECK M4.AUX.2 ................... TOTAL Result Count = 12 (12)
 RULECHECK M4.AUX.3 ................... TOTAL Result Count = 0  (0)
 RULECHECK M4.AUX.4 ................... NOT EXECUTED
 RULECHECK M5.W.1 ..................... TOTAL Result Count = 0  (0)
@@ -285,9 +285,9 @@ RULECHECK M5.S.2 ..................... TOTAL Result Count = 0  (0)
 RULECHECK M5.S.3 ..................... TOTAL Result Count = 0  (0)
 RULECHECK M5.S.4 ..................... TOTAL Result Count = 0  (0)
 RULECHECK M5.S.5 ..................... TOTAL Result Count = 0  (0)
-RULECHECK M5.AUX.1 ................... TOTAL Result Count = 52 (52)
-RULECHECK M5.AUX.2 ................... TOTAL Result Count = 1  (1)
-RULECHECK M5.AUX.3 ................... TOTAL Result Count = 4  (4)
+RULECHECK M5.AUX.1 ................... TOTAL Result Count = 0  (0)
+RULECHECK M5.AUX.2 ................... TOTAL Result Count = 12 (12)
+RULECHECK M5.AUX.3 ................... TOTAL Result Count = 0  (0)
 RULECHECK M5.AUX.4 ................... NOT EXECUTED
 RULECHECK M6.W.1 ..................... NOT EXECUTED
 RULECHECK M6.W.2 ..................... NOT EXECUTED
@@ -394,18 +394,14 @@ RULECHECK V9.AUX.1 ................... NOT EXECUTED
 ----------------------------------------------------------------------------------
 --- RULECHECK RESULTS STATISTICS (BY CELL)
 ---
-CELL IO_IN ............... TOTAL Result Count = 108 (108)
-    RULECHECK M4.S.2 ..... TOTAL Result Count = 1   (1)
-    RULECHECK M4.S.3 ..... TOTAL Result Count = 2   (2)
-    RULECHECK M4.AUX.1 ... TOTAL Result Count = 48  (48)
-    RULECHECK M5.AUX.1 ... TOTAL Result Count = 52  (52)
-    RULECHECK M5.AUX.2 ... TOTAL Result Count = 1   (1)
-    RULECHECK M5.AUX.3 ... TOTAL Result Count = 4   (4)
+CELL IO_IN ............... TOTAL Result Count = 24 (24)
+    RULECHECK M4.AUX.2 ... TOTAL Result Count = 12 (12)
+    RULECHECK M5.AUX.2 ... TOTAL Result Count = 12 (12)
 ----------------------------------------------------------------------------------
 --- SUMMARY
 ---
 TOTAL CPU Time:                  0
 TOTAL REAL Time:                 1
-TOTAL Original Layer Geometries: 9171 (9324)
+TOTAL Original Layer Geometries: 9159 (9312)
 TOTAL DRC RuleChecks Executed:   34
-TOTAL DRC Results Generated:     108 (108)
+TOTAL DRC Results Generated:     24 (24)

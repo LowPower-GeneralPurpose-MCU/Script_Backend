@@ -3,21 +3,21 @@
 ==================================================================================
 === CALIBRE::DRC-H SUMMARY REPORT
 ===
-Execution Date/Time:       Fri Dec 18 18:22:52 2026
+Execution Date/Time:       Fri Dec 18 19:15:51 2026
 Calibre Version:           v2025.2_38.18    Mon Jun 2 16:41:43 PDT 2025
-Rule File Pathname:        run.drc.m1_m3.cal
+Rule File Pathname:        run.drc.m6_m7.cal
 Rule File Title:           
 Layout System:             GDS
 Layout Path(s):            /home/user1/Desktop/Script_Backend/Asap7/asap7/iolib/asap7_iolib.gds
-Layout Primary Cell:       IO_BIDIR
+Layout Primary Cell:       IO_OUT
 Current Directory:         /home/user1/Desktop/Script_Backend/Asap7/run_workspace/iolib/calibre/run_drc
 User Name:                 user1
 Maximum Results/RuleCheck: 1000
 Maximum Result Vertices:   4096
-DRC Results Database:      IO_BIDIR.m1_m3.drc.db (ASCII)
+DRC Results Database:      IO_OUT.m6_m7.drc.db (ASCII)
 Layout Depth:              ALL
 Text Depth:                PRIMARY
-Summary Report File:       IO_BIDIR.m1_m3.drc.sum (REPLACE)
+Summary Report File:       IO_OUT.m6_m7.drc.sum (REPLACE)
 Geometry Flagging:         ACUTE = NO  SKEW = NO  ANGLED = NO  OFFGRID = NO
                            NONSIMPLE POLYGON = NO  NONSIMPLE PATH = NO
 Excluded Cells:           
@@ -30,13 +30,30 @@ Keep Empty Checks:         YES
 ----------------------------------------------------------------------------------
 --- ORIGINAL LAYER STATISTICS
 ---
-LAYER M1 ... TOTAL Original Geometry Count = 1674 (1674)
-LAYER M4 ... TOTAL Original Geometry Count = 28   (28)
-LAYER M2 ... TOTAL Original Geometry Count = 57   (57)
-LAYER M3 ... TOTAL Original Geometry Count = 80   (80)
-LAYER V1 ... TOTAL Original Geometry Count = 1595 (1595)
-LAYER V2 ... TOTAL Original Geometry Count = 59   (59)
-LAYER V3 ... TOTAL Original Geometry Count = 28   (28)
+LAYER GCUT ..... TOTAL Original Geometry Count = 54   (111)
+LAYER GATE ..... TOTAL Original Geometry Count = 3764 (3802)
+LAYER ACTIVE ... TOTAL Original Geometry Count = 19   (57)
+LAYER SDT ...... TOTAL Original Geometry Count = 3129 (3167)
+LAYER LISD ..... TOTAL Original Geometry Count = 3129 (3167)
+LAYER LIG ...... TOTAL Original Geometry Count = 44   (82)
+LAYER V0 ....... TOTAL Original Geometry Count = 3155 (3193)
+LAYER M1 ....... TOTAL Original Geometry Count = 1629 (1667)
+LAYER M4 ....... TOTAL Original Geometry Count = 22   (22)
+LAYER M5 ....... TOTAL Original Geometry Count = 26   (26)
+LAYER M6 ....... TOTAL Original Geometry Count = 17   (17)
+LAYER M7 ....... TOTAL Original Geometry Count = 27   (27)
+LAYER M2 ....... TOTAL Original Geometry Count = 51   (51)
+LAYER M3 ....... TOTAL Original Geometry Count = 74   (74)
+LAYER M8 ....... TOTAL Original Geometry Count = 16   (16)
+LAYER V1 ....... TOTAL Original Geometry Count = 1593 (1593)
+LAYER V2 ....... TOTAL Original Geometry Count = 54   (54)
+LAYER V3 ....... TOTAL Original Geometry Count = 22   (22)
+LAYER V4 ....... TOTAL Original Geometry Count = 22   (22)
+LAYER V5 ....... TOTAL Original Geometry Count = 17   (17)
+LAYER V6 ....... TOTAL Original Geometry Count = 17   (17)
+LAYER V7 ....... TOTAL Original Geometry Count = 17   (17)
+LAYER M9 ....... TOTAL Original Geometry Count = 36   (36)
+LAYER V8 ....... TOTAL Original Geometry Count = 727  (727)
 ----------------------------------------------------------------------------------
 --- RULECHECK RESULTS STATISTICS
 ---
@@ -193,57 +210,57 @@ RULECHECK V0.LIG.A.1 ................. NOT EXECUTED
 RULECHECK V0.AUX.1 ................... NOT EXECUTED
 RULECHECK V0.LIG.AUX.2 ............... NOT EXECUTED
 RULECHECK V0.M1.AUX.3 ................ NOT EXECUTED
-RULECHECK M1.W.1 ..................... TOTAL Result Count = 0 (0)
-RULECHECK M1.S.1 ..................... TOTAL Result Count = 0 (0)
-RULECHECK M1.S.2 ..................... TOTAL Result Count = 0 (0)
-RULECHECK M1.S.3 ..................... TOTAL Result Count = 0 (0)
-RULECHECK M1.S.4 ..................... TOTAL Result Count = 0 (0)
-RULECHECK M1.S.5 ..................... TOTAL Result Count = 0 (0)
-RULECHECK M1.S.6 ..................... TOTAL Result Count = 0 (0)
-RULECHECK M1.A.1 ..................... TOTAL Result Count = 0 (0)
-RULECHECK M2.W.1 ..................... TOTAL Result Count = 0 (0)
-RULECHECK M2.S.1 ..................... TOTAL Result Count = 0 (0)
-RULECHECK M2.S.2 ..................... TOTAL Result Count = 1 (1)
-RULECHECK M2.S.3 ..................... TOTAL Result Count = 0 (0)
-RULECHECK M2.S.4 ..................... TOTAL Result Count = 0 (0)
-RULECHECK M2.S.5 ..................... TOTAL Result Count = 0 (0)
-RULECHECK M2.S.6 ..................... TOTAL Result Count = 0 (0)
-RULECHECK M2.A.1 ..................... TOTAL Result Count = 0 (0)
-RULECHECK M3.W.1 ..................... TOTAL Result Count = 0 (0)
-RULECHECK M3.S.1 ..................... TOTAL Result Count = 0 (0)
-RULECHECK M3.S.2 ..................... TOTAL Result Count = 3 (3)
-RULECHECK M3.S.3 ..................... TOTAL Result Count = 0 (0)
-RULECHECK M3.S.4 ..................... TOTAL Result Count = 0 (0)
-RULECHECK M3.S.5 ..................... TOTAL Result Count = 0 (0)
-RULECHECK M3.S.6 ..................... TOTAL Result Count = 0 (0)
-RULECHECK M3.A.1 ..................... TOTAL Result Count = 0 (0)
-RULECHECK V1.W.1 ..................... TOTAL Result Count = 0 (0)
-RULECHECK V1.S.1 ..................... TOTAL Result Count = 0 (0)
-RULECHECK V1.S.2 ..................... TOTAL Result Count = 0 (0)
-RULECHECK V1.S.3 ..................... TOTAL Result Count = 0 (0)
-RULECHECK V1.S.4 ..................... TOTAL Result Count = 0 (0)
-RULECHECK V1.M1.EN.1 ................. TOTAL Result Count = 0 (0)
-RULECHECK V1.M2.EN.2 ................. TOTAL Result Count = 0 (0)
-RULECHECK V1.AUX.1 ................... TOTAL Result Count = 0 (0)
-RULECHECK V1.M2.AUX.2 ................ TOTAL Result Count = 0 (0)
-RULECHECK V2.W.1 ..................... TOTAL Result Count = 0 (0)
-RULECHECK V2.S.1 ..................... TOTAL Result Count = 0 (0)
-RULECHECK V2.S.2 ..................... TOTAL Result Count = 0 (0)
-RULECHECK V2.S.3 ..................... TOTAL Result Count = 0 (0)
-RULECHECK V2.S.4 ..................... TOTAL Result Count = 0 (0)
-RULECHECK V2.M2.EN.1 ................. TOTAL Result Count = 0 (0)
-RULECHECK V2.M3.EN.2 ................. TOTAL Result Count = 0 (0)
-RULECHECK V2.AUX.1 ................... TOTAL Result Count = 0 (0)
-RULECHECK V2.M3.AUX.2 ................ TOTAL Result Count = 0 (0)
-RULECHECK V3.W.1 ..................... TOTAL Result Count = 0 (0)
-RULECHECK V3.S.1 ..................... TOTAL Result Count = 0 (0)
-RULECHECK V3.S.2 ..................... TOTAL Result Count = 0 (0)
-RULECHECK V3.S.3 ..................... TOTAL Result Count = 0 (0)
-RULECHECK V3.S.4 ..................... TOTAL Result Count = 0 (0)
-RULECHECK V3.M3.EN.1 ................. TOTAL Result Count = 0 (0)
-RULECHECK V3.M4.EN.2 ................. TOTAL Result Count = 0 (0)
-RULECHECK V3.AUX.1 ................... TOTAL Result Count = 0 (0)
-RULECHECK V3.M4.AUX.2 ................ TOTAL Result Count = 0 (0)
+RULECHECK M1.W.1 ..................... NOT EXECUTED
+RULECHECK M1.S.1 ..................... NOT EXECUTED
+RULECHECK M1.S.2 ..................... NOT EXECUTED
+RULECHECK M1.S.3 ..................... NOT EXECUTED
+RULECHECK M1.S.4 ..................... NOT EXECUTED
+RULECHECK M1.S.5 ..................... NOT EXECUTED
+RULECHECK M1.S.6 ..................... NOT EXECUTED
+RULECHECK M1.A.1 ..................... NOT EXECUTED
+RULECHECK M2.W.1 ..................... NOT EXECUTED
+RULECHECK M2.S.1 ..................... NOT EXECUTED
+RULECHECK M2.S.2 ..................... NOT EXECUTED
+RULECHECK M2.S.3 ..................... NOT EXECUTED
+RULECHECK M2.S.4 ..................... NOT EXECUTED
+RULECHECK M2.S.5 ..................... NOT EXECUTED
+RULECHECK M2.S.6 ..................... NOT EXECUTED
+RULECHECK M2.A.1 ..................... NOT EXECUTED
+RULECHECK M3.W.1 ..................... NOT EXECUTED
+RULECHECK M3.S.1 ..................... NOT EXECUTED
+RULECHECK M3.S.2 ..................... NOT EXECUTED
+RULECHECK M3.S.3 ..................... NOT EXECUTED
+RULECHECK M3.S.4 ..................... NOT EXECUTED
+RULECHECK M3.S.5 ..................... NOT EXECUTED
+RULECHECK M3.S.6 ..................... NOT EXECUTED
+RULECHECK M3.A.1 ..................... NOT EXECUTED
+RULECHECK V1.W.1 ..................... NOT EXECUTED
+RULECHECK V1.S.1 ..................... NOT EXECUTED
+RULECHECK V1.S.2 ..................... NOT EXECUTED
+RULECHECK V1.S.3 ..................... NOT EXECUTED
+RULECHECK V1.S.4 ..................... NOT EXECUTED
+RULECHECK V1.M1.EN.1 ................. NOT EXECUTED
+RULECHECK V1.M2.EN.2 ................. NOT EXECUTED
+RULECHECK V1.AUX.1 ................... NOT EXECUTED
+RULECHECK V1.M2.AUX.2 ................ NOT EXECUTED
+RULECHECK V2.W.1 ..................... NOT EXECUTED
+RULECHECK V2.S.1 ..................... NOT EXECUTED
+RULECHECK V2.S.2 ..................... NOT EXECUTED
+RULECHECK V2.S.3 ..................... NOT EXECUTED
+RULECHECK V2.S.4 ..................... NOT EXECUTED
+RULECHECK V2.M2.EN.1 ................. NOT EXECUTED
+RULECHECK V2.M3.EN.2 ................. NOT EXECUTED
+RULECHECK V2.AUX.1 ................... NOT EXECUTED
+RULECHECK V2.M3.AUX.2 ................ NOT EXECUTED
+RULECHECK V3.W.1 ..................... NOT EXECUTED
+RULECHECK V3.S.1 ..................... NOT EXECUTED
+RULECHECK V3.S.2 ..................... NOT EXECUTED
+RULECHECK V3.S.3 ..................... NOT EXECUTED
+RULECHECK V3.S.4 ..................... NOT EXECUTED
+RULECHECK V3.M3.EN.1 ................. NOT EXECUTED
+RULECHECK V3.M4.EN.2 ................. NOT EXECUTED
+RULECHECK V3.AUX.1 ................... NOT EXECUTED
+RULECHECK V3.M4.AUX.2 ................ NOT EXECUTED
 RULECHECK M4.W.1 ..................... NOT EXECUTED
 RULECHECK M4.W.2 ..................... NOT EXECUTED
 RULECHECK M4.W.3 ..................... NOT EXECUTED
@@ -272,33 +289,33 @@ RULECHECK M5.AUX.1 ................... NOT EXECUTED
 RULECHECK M5.AUX.2 ................... NOT EXECUTED
 RULECHECK M5.AUX.3 ................... NOT EXECUTED
 RULECHECK M5.AUX.4 ................... NOT EXECUTED
-RULECHECK M6.W.1 ..................... NOT EXECUTED
-RULECHECK M6.W.2 ..................... NOT EXECUTED
-RULECHECK M6.W.3 ..................... NOT EXECUTED
-RULECHECK M6.W.4 ..................... NOT EXECUTED
-RULECHECK M6.W.5 ..................... NOT EXECUTED
-RULECHECK M6.S.1 ..................... NOT EXECUTED
-RULECHECK M6.S.2 ..................... NOT EXECUTED
-RULECHECK M6.S.3 ..................... NOT EXECUTED
-RULECHECK M6.S.4 ..................... NOT EXECUTED
-RULECHECK M6.S.5 ..................... NOT EXECUTED
-RULECHECK M6.AUX.1 ................... NOT EXECUTED
-RULECHECK M6.AUX.2 ................... NOT EXECUTED
-RULECHECK M6.AUX.3 ................... NOT EXECUTED
+RULECHECK M6.W.1 ..................... TOTAL Result Count = 0  (0)
+RULECHECK M6.W.2 ..................... TOTAL Result Count = 0  (0)
+RULECHECK M6.W.3 ..................... TOTAL Result Count = 0  (0)
+RULECHECK M6.W.4 ..................... TOTAL Result Count = 0  (0)
+RULECHECK M6.W.5 ..................... TOTAL Result Count = 0  (0)
+RULECHECK M6.S.1 ..................... TOTAL Result Count = 0  (0)
+RULECHECK M6.S.2 ..................... TOTAL Result Count = 0  (0)
+RULECHECK M6.S.3 ..................... TOTAL Result Count = 0  (0)
+RULECHECK M6.S.4 ..................... TOTAL Result Count = 0  (0)
+RULECHECK M6.S.5 ..................... TOTAL Result Count = 0  (0)
+RULECHECK M6.AUX.1 ................... TOTAL Result Count = 0  (0)
+RULECHECK M6.AUX.2 ................... TOTAL Result Count = 17 (17)
+RULECHECK M6.AUX.3 ................... TOTAL Result Count = 0  (0)
 RULECHECK M6.AUX.4 ................... NOT EXECUTED
-RULECHECK M7.W.1 ..................... NOT EXECUTED
-RULECHECK M7.W.2 ..................... NOT EXECUTED
-RULECHECK M7.W.3 ..................... NOT EXECUTED
-RULECHECK M7.W.4 ..................... NOT EXECUTED
-RULECHECK M7.W.5 ..................... NOT EXECUTED
-RULECHECK M7.S.1 ..................... NOT EXECUTED
-RULECHECK M7.S.2 ..................... NOT EXECUTED
-RULECHECK M7.S.3 ..................... NOT EXECUTED
-RULECHECK M7.S.4 ..................... NOT EXECUTED
-RULECHECK M7.S.5 ..................... NOT EXECUTED
-RULECHECK M7.AUX.1 ................... NOT EXECUTED
-RULECHECK M7.AUX.2 ................... NOT EXECUTED
-RULECHECK M7.AUX.3 ................... NOT EXECUTED
+RULECHECK M7.W.1 ..................... TOTAL Result Count = 0  (0)
+RULECHECK M7.W.2 ..................... TOTAL Result Count = 0  (0)
+RULECHECK M7.W.3 ..................... TOTAL Result Count = 0  (0)
+RULECHECK M7.W.4 ..................... TOTAL Result Count = 0  (0)
+RULECHECK M7.W.5 ..................... TOTAL Result Count = 0  (0)
+RULECHECK M7.S.1 ..................... TOTAL Result Count = 0  (0)
+RULECHECK M7.S.2 ..................... TOTAL Result Count = 0  (0)
+RULECHECK M7.S.3 ..................... TOTAL Result Count = 0  (0)
+RULECHECK M7.S.4 ..................... TOTAL Result Count = 0  (0)
+RULECHECK M7.S.5 ..................... TOTAL Result Count = 0  (0)
+RULECHECK M7.AUX.1 ................... TOTAL Result Count = 0  (0)
+RULECHECK M7.AUX.2 ................... TOTAL Result Count = 17 (17)
+RULECHECK M7.AUX.3 ................... TOTAL Result Count = 0  (0)
 RULECHECK M7.AUX.4 ................... NOT EXECUTED
 RULECHECK V4.W.1 ..................... NOT EXECUTED
 RULECHECK V4.S.1 ..................... NOT EXECUTED
@@ -308,22 +325,22 @@ RULECHECK V4.M4.EN.1 ................. NOT EXECUTED
 RULECHECK V4.M5.EN.2 ................. NOT EXECUTED
 RULECHECK V4.AUX.1 ................... NOT EXECUTED
 RULECHECK V4.M5.AUX.2 ................ NOT EXECUTED
-RULECHECK V5.W.1 ..................... NOT EXECUTED
-RULECHECK V5.S.1 ..................... NOT EXECUTED
-RULECHECK V5.S.2 ..................... NOT EXECUTED
-RULECHECK V5.S.3 ..................... NOT EXECUTED
-RULECHECK V5.M5.EN.1 ................. NOT EXECUTED
-RULECHECK V5.M6.EN.2 ................. NOT EXECUTED
-RULECHECK V5.AUX.1 ................... NOT EXECUTED
-RULECHECK V5.M6.AUX.2 ................ NOT EXECUTED
-RULECHECK V6.W.1 ..................... NOT EXECUTED
-RULECHECK V6.S.1 ..................... NOT EXECUTED
-RULECHECK V6.S.2 ..................... NOT EXECUTED
-RULECHECK V6.S.3 ..................... NOT EXECUTED
-RULECHECK V6.M6.EN.1 ................. NOT EXECUTED
-RULECHECK V6.M7.EN.2 ................. NOT EXECUTED
-RULECHECK V6.AUX.1 ................... NOT EXECUTED
-RULECHECK V6.M7.AUX.2 ................ NOT EXECUTED
+RULECHECK V5.W.1 ..................... TOTAL Result Count = 0  (0)
+RULECHECK V5.S.1 ..................... TOTAL Result Count = 0  (0)
+RULECHECK V5.S.2 ..................... TOTAL Result Count = 0  (0)
+RULECHECK V5.S.3 ..................... TOTAL Result Count = 0  (0)
+RULECHECK V5.M5.EN.1 ................. TOTAL Result Count = 0  (0)
+RULECHECK V5.M6.EN.2 ................. TOTAL Result Count = 0  (0)
+RULECHECK V5.AUX.1 ................... TOTAL Result Count = 0  (0)
+RULECHECK V5.M6.AUX.2 ................ TOTAL Result Count = 0  (0)
+RULECHECK V6.W.1 ..................... TOTAL Result Count = 0  (0)
+RULECHECK V6.S.1 ..................... TOTAL Result Count = 0  (0)
+RULECHECK V6.S.2 ..................... TOTAL Result Count = 0  (0)
+RULECHECK V6.S.3 ..................... TOTAL Result Count = 0  (0)
+RULECHECK V6.M6.EN.1 ................. TOTAL Result Count = 0  (0)
+RULECHECK V6.M7.EN.2 ................. TOTAL Result Count = 0  (0)
+RULECHECK V6.AUX.1 ................... TOTAL Result Count = 0  (0)
+RULECHECK V6.M7.AUX.2 ................ TOTAL Result Count = 0  (0)
 RULECHECK V7.W.1 ..................... NOT EXECUTED
 RULECHECK V7.S.1 ..................... NOT EXECUTED
 RULECHECK V7.S.2 ..................... NOT EXECUTED
@@ -377,14 +394,14 @@ RULECHECK V9.AUX.1 ................... NOT EXECUTED
 ----------------------------------------------------------------------------------
 --- RULECHECK RESULTS STATISTICS (BY CELL)
 ---
-CELL IO_BIDIR .......... TOTAL Result Count = 4 (4)
-    RULECHECK M2.S.2 ... TOTAL Result Count = 1 (1)
-    RULECHECK M3.S.2 ... TOTAL Result Count = 3 (3)
+CELL IO_OUT .............. TOTAL Result Count = 34 (34)
+    RULECHECK M6.AUX.2 ... TOTAL Result Count = 17 (17)
+    RULECHECK M7.AUX.2 ... TOTAL Result Count = 17 (17)
 ----------------------------------------------------------------------------------
 --- SUMMARY
 ---
 TOTAL CPU Time:                  0
 TOTAL REAL Time:                 1
-TOTAL Original Layer Geometries: 3521 (3521)
-TOTAL DRC RuleChecks Executed:   51
-TOTAL DRC Results Generated:     4 (4)
+TOTAL Original Layer Geometries: 17661 (17984)
+TOTAL DRC RuleChecks Executed:   42
+TOTAL DRC Results Generated:     34 (34)

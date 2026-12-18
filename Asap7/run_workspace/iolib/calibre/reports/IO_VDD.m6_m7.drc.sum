@@ -3,7 +3,7 @@
 ==================================================================================
 === CALIBRE::DRC-H SUMMARY REPORT
 ===
-Execution Date/Time:       Fri Dec 18 18:21:15 2026
+Execution Date/Time:       Fri Dec 18 19:16:20 2026
 Calibre Version:           v2025.2_38.18    Mon Jun 2 16:41:43 PDT 2025
 Rule File Pathname:        run.drc.m6_m7.cal
 Rule File Title:           
@@ -41,10 +41,10 @@ LAYER M1 ....... TOTAL Original Geometry Count = 828  (842)
 LAYER M4 ....... TOTAL Original Geometry Count = 2    (2)
 LAYER M5 ....... TOTAL Original Geometry Count = 2    (2)
 LAYER M6 ....... TOTAL Original Geometry Count = 2    (2)
-LAYER M7 ....... TOTAL Original Geometry Count = 6    (6)
+LAYER M7 ....... TOTAL Original Geometry Count = 4    (4)
 LAYER M2 ....... TOTAL Original Geometry Count = 15   (15)
 LAYER M3 ....... TOTAL Original Geometry Count = 18   (18)
-LAYER M8 ....... TOTAL Original Geometry Count = 11   (11)
+LAYER M8 ....... TOTAL Original Geometry Count = 9    (9)
 LAYER V1 ....... TOTAL Original Geometry Count = 810  (810)
 LAYER V2 ....... TOTAL Original Geometry Count = 19   (19)
 LAYER V3 ....... TOTAL Original Geometry Count = 2    (2)
@@ -299,8 +299,8 @@ RULECHECK M6.S.2 ..................... TOTAL Result Count = 0 (0)
 RULECHECK M6.S.3 ..................... TOTAL Result Count = 0 (0)
 RULECHECK M6.S.4 ..................... TOTAL Result Count = 0 (0)
 RULECHECK M6.S.5 ..................... TOTAL Result Count = 0 (0)
-RULECHECK M6.AUX.1 ................... TOTAL Result Count = 8 (8)
-RULECHECK M6.AUX.2 ................... TOTAL Result Count = 0 (0)
+RULECHECK M6.AUX.1 ................... TOTAL Result Count = 0 (0)
+RULECHECK M6.AUX.2 ................... TOTAL Result Count = 2 (2)
 RULECHECK M6.AUX.3 ................... TOTAL Result Count = 0 (0)
 RULECHECK M6.AUX.4 ................... NOT EXECUTED
 RULECHECK M7.W.1 ..................... TOTAL Result Count = 0 (0)
@@ -313,7 +313,7 @@ RULECHECK M7.S.2 ..................... TOTAL Result Count = 0 (0)
 RULECHECK M7.S.3 ..................... TOTAL Result Count = 0 (0)
 RULECHECK M7.S.4 ..................... TOTAL Result Count = 0 (0)
 RULECHECK M7.S.5 ..................... TOTAL Result Count = 0 (0)
-RULECHECK M7.AUX.1 ................... TOTAL Result Count = 8 (8)
+RULECHECK M7.AUX.1 ................... TOTAL Result Count = 0 (0)
 RULECHECK M7.AUX.2 ................... TOTAL Result Count = 2 (2)
 RULECHECK M7.AUX.3 ................... TOTAL Result Count = 0 (0)
 RULECHECK M7.AUX.4 ................... NOT EXECUTED
@@ -394,15 +394,14 @@ RULECHECK V9.AUX.1 ................... NOT EXECUTED
 ----------------------------------------------------------------------------------
 --- RULECHECK RESULTS STATISTICS (BY CELL)
 ---
-CELL IO_VDD .............. TOTAL Result Count = 18 (18)
-    RULECHECK M6.AUX.1 ... TOTAL Result Count = 8  (8)
-    RULECHECK M7.AUX.1 ... TOTAL Result Count = 8  (8)
-    RULECHECK M7.AUX.2 ... TOTAL Result Count = 2  (2)
+CELL IO_VDD .............. TOTAL Result Count = 4 (4)
+    RULECHECK M6.AUX.2 ... TOTAL Result Count = 2 (2)
+    RULECHECK M7.AUX.2 ... TOTAL Result Count = 2 (2)
 ----------------------------------------------------------------------------------
 --- SUMMARY
 ---
 TOTAL CPU Time:                  0
 TOTAL REAL Time:                 1
-TOTAL Original Layer Geometries: 12549 (12668)
+TOTAL Original Layer Geometries: 12545 (12664)
 TOTAL DRC RuleChecks Executed:   42
-TOTAL DRC Results Generated:     18 (18)
+TOTAL DRC Results Generated:     4 (4)
