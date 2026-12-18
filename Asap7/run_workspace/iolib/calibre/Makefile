@@ -14,9 +14,17 @@ export IOLIB_CELL := $(CELL)
 IOLIB_DIR := $(abspath ../../../asap7/iolib)
 export IOLIB_CDL  := $(firstword $(wildcard $(IOLIB_DIR)/test/$(CELL).cdl) $(IOLIB_DIR)/asap7_iolib.cdl)
 # CDL std cell PDK: IO_IN/OUT/BIDIR (va ring test) goi BUFx4, INVx1, ...
-# (submodule nhu iolib/pdk.py; ASAP7_STDCELL_ROOT ghi de nhu mcu_v2).
-ASAP7_STDCELL_ROOT ?= $(abspath ../../../asap7/asap7sc7p5t_28)
-export IOLIB_STD_CDL ?= $(ASAP7_STDCELL_ROOT)/CDL/LVS/asap7sc7p5t_28_R.cdl
+# Thu lan luot nhu mcu_v2 (genus/rtl/flow/project_config.tcl): ASAP7_STDCELL_ROOT,
+# $ASAP7_ROOT|$ASAP7_HOME/asap7sc7p5t_28, submodule trong repo, roi
+# /home/user1/Desktop/asap7 (noi mcu_v2 LVS doc CDL tren may Linux; submodule
+# trong repo chi co rul/).  Lay file dau tien ton tai.
+STD_CDL_NAME := CDL/LVS/asap7sc7p5t_28_R.cdl
+STD_CDL_CANDIDATES := $(if $(ASAP7_STDCELL_ROOT),$(ASAP7_STDCELL_ROOT)/$(STD_CDL_NAME)) \
+    $(if $(ASAP7_ROOT),$(ASAP7_ROOT)/asap7sc7p5t_28/$(STD_CDL_NAME)) \
+    $(if $(ASAP7_HOME),$(ASAP7_HOME)/asap7sc7p5t_28/$(STD_CDL_NAME)) \
+    $(abspath ../../../asap7/asap7sc7p5t_28)/$(STD_CDL_NAME) \
+    /home/user1/Desktop/asap7/asap7sc7p5t_28/$(STD_CDL_NAME)
+export IOLIB_STD_CDL ?= $(firstword $(wildcard $(STD_CDL_CANDIDATES)) $(STD_CDL_CANDIDATES))
 export VAR_M4_YOFFSET ?= 0
 export VAR_M5_XOFFSET ?= 0
 export VAR_M6_YOFFSET ?= 0
