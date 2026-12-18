@@ -1,0 +1,8 @@
+* asap7_iolib - sinh boi Asap7/Script/iolib, khong sua tay
+.SUBCKT ESD_P8 PAD VDD VSS
+MM0 PAD VDD VDD VDD pmos_rvt w=648n l=20n nfin=24
+.ENDS
+
+.SUBCKT ESD_P_TEST PAD VDD VSS
+Xesd0 PAD VDD VSS ESD_P8
+.ENDS

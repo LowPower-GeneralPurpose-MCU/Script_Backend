@@ -1,36 +1,37 @@
 {
     "PLEASE DON'T EDIT OR PARSE": "This is automatically generated file for extracting in QS",
-    "CREATION TIME": "Fri Dec 18 17:26:08 2026",
+    "CREATION TIME": "Fri Dec 18 18:10:30 2026",
     "VERSION": "1",
-    "LVS BOTTOM ERRORS": [
-        "Different numbers of instances"
-    ],
     "LVS REPORT OPTION": [
         "N"
     ],
     "LVS CORRECT CELLS": [
         [
-            "ESD_N8",
-            "ESD_N8"
-        ]
-    ],
-    "LVS INCORRECT CELLS": [
+            "ESD_P8",
+            "ESD_P8"
+        ],
         [
-            "ESD_N_TEST",
-            "ESD_N_TEST"
+            "ESD_P_TEST",
+            "ESD_P_TEST"
         ]
     ],
     "PASSTHROUGHS": {
         "LAY": [
             {
-                "CELLNAME": "ESD_N_TEST",
+                "CELLNAME": "ESD_P_TEST",
+                "FOUND": "1"
+            }
+        ],
+        "SRC": [
+            {
+                "CELLNAME": "ESD_P_TEST",
                 "FOUND": "1"
             }
         ]
     },
     "TOP CELL PASSTHROUGH NETS AND PORTS": {
         "LAY": [
-            "VDD (port: VDD)"
+            "VSS (port: VSS)"
         ]
     }
 }

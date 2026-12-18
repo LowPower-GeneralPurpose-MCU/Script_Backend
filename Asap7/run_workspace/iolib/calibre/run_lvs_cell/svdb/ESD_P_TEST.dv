@@ -1,0 +1,8 @@
+# CALIBRE-LVS DISCREPANCY VIEWER TCL FILE 
+# FILE: svdb/ESD_P_TEST.dv
+dv_start matched                                  
+dv_cell {ESD_P8} {ESD_P8} matched
+dv_obj_count -transformed_nets {2 2} -transformed_inst {1 1} -transformed_port {2 2}
+dv_cell {ESD_P_TEST} {ESD_P_TEST} matched
+dv_obj_count -transformed_nets {3 3} -transformed_inst {1 1} -transformed_port {3 3}
+dv_end

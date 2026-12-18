@@ -1,6 +1,6 @@
 FAIL
-Calibre DRC ESD_N_TEST - 2026-12-18 17:27
-  GDS     : /home/user1/Desktop/Script_Backend/Asap7/asap7/iolib/test/ESD_N_TEST.gds (2026-12-18 16:57)
+Calibre DRC ESD_P_TEST - 2026-12-18 18:08
+  GDS     : /home/user1/Desktop/Script_Backend/Asap7/asap7/iolib/test/ESD_P_TEST.gds (2026-12-18 18:01)
   deck    : /home/user1/Desktop/Script_Backend/Asap7/asap7/asap7sc7p5t_28/rul/calibreDRC.rul (run_drc/asap7_drc.rul: 6 lenh dac ta da comment)
   exclude : khong (kiem ca hop den SRAM)
   dbu     : 4000 dbu/um (ban ghi UNITS cua GDS) = LAYOUT PRECISION, PRECISION deck 10000 (x2.5)
@@ -10,24 +10,14 @@ Calibre DRC ESD_N_TEST - 2026-12-18 17:27
   offset  : VAR_M7_XOFFSET=0: dat tu dong lenh
   magnify : AUTO -> 2.5 (dong '--- LAYOUT MAGNIFICATION' -> 'MAGNIFICATION:' cua log)
   nhom    : (run_drc/groups.list; chay lai mot nhom: make drc DRC_GROUPS=<nhom>)
-    feol    153 rule  xong sau 0h00m: 3 vi pham (3 phang)
+    feol    153 rule  xong sau 0h00m: 0 vi pham (0 phang)
     m1_m3    51 rule  xong sau 0h00m: 0 vi pham (0 phang)
     m4_m5    34 rule  xong sau 0h00m: 0 vi pham (0 phang)
     m6_m7    42 rule  xong sau 0h00m: 0 vi pham (0 phang)
     m8_m9    50 rule  xong sau 0h00m: 0 vi pham (0 phang)
     aux4      4 rule  CHUA CHAY (make drc DRC_GROUPS=aux4)
-  ket qua : 3 vi pham theo phan cap (3 phang), 2 rule co vi pham / 330 rule co ket qua / 334 rule - CO NHOM CHUA XONG / CU, KHONG KET LUAN DUOC
-  chi tiet: reports/ESD_N_TEST.<nhom>.drc.sum, run_drc/ESD_N_TEST.<nhom>.drc.db (Calibre RVE), logs/calibre_drc_<nhom>.log
+  ket qua : 0 vi pham theo phan cap (0 phang), 0 rule co vi pham / 330 rule co ket qua / 334 rule - CO NHOM CHUA XONG / CU, KHONG KET LUAN DUOC
+  chi tiet: reports/ESD_P_TEST.<nhom>.drc.sum, run_drc/ESD_P_TEST.<nhom>.drc.db (Calibre RVE), logs/calibre_drc_<nhom>.log
   (*) = cham DRC MAXIMUM RESULTS 1000: so that co the lon hon
 
-Theo lop / nhom luat (so phang):
-  V0                  3
-
-Rule co vi pham, giam dan theo so phang (phan cap / phang):
-  V0.M1.AUX.3                   2           2   V0 must exactly be the same width as M1 along the direction perpendicular
-  V0.M1.EN.1                    1           1   Minimum enclosure of V0 by M1 on two opposite sides is 5 & 5 nm or 5 & 0 nm.
-
-Cell co vi pham (10 cell nhieu nhat, so phan cap, chi nhom da xong; top_soc = hinh o muc top):
-  ESD_N_TEST                                3   V0.M1.AUX.3=2, V0.M1.EN.1=1
-
-So hinh goc theo lop (phang): GCUT 7, GATE 12, SRAMDRC 0, ACTIVE 3, WELL 2, FIN 20, NSELECT 2, PSELECT 2, SLVT 0, LVT 0, SRAMVT 0, DUMMY 0, SDT 11, LISD 11, LIG 5, V0 12, M1 9, M4 0, M5 0, M6 0, M7 0, M2 1, M3 0, M8 0, V1 4, V2 0, V3 0, V4 0, V5 0, V6 0, V7 0, M9 0, V8 0, V9 0, Pad 0
+So hinh goc theo lop (phang): GCUT 7, GATE 12, SRAMDRC 0, ACTIVE 3, WELL 2, FIN 20, NSELECT 2, PSELECT 2, SLVT 0, LVT 0, SRAMVT 0, DUMMY 0, SDT 11, LISD 11, LIG 5, V0 12, M1 10, M4 0, M5 0, M6 0, M7 0, M2 1, M3 0, M8 0, V1 4, V2 0, V3 0, V4 0, V5 0, V6 0, V7 0, M9 0, V8 0, V9 0, Pad 0
