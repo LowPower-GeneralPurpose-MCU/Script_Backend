@@ -1,0 +1,22 @@
+# Sinh boi scripts/gen_env.tcl tu project_setup.tcl - dung sua tay.
+export DESIGN='ESD_N_TEST'
+export CORES='4'
+export HYPER='-hyper'
+export CALIBRE='calibre'
+export GDS_FILE='/home/user1/Desktop/Script_Backend/Asap7/asap7/iolib/test/ESD_N_TEST.gds'
+export GDS_PRECISION='4000'
+export NETLIST_PWR=''
+export DRC_DECK='/home/user1/Desktop/Script_Backend/Asap7/asap7/asap7sc7p5t_28/rul/calibreDRC.rul'
+export LVS_DECK='/home/user1/Desktop/Script_Backend/Asap7/asap7/asap7sc7p5t_28/rul/calibreLVS.rul'
+export DRC_MAX_RESULTS='1000'
+export DRC_EXCLUDE_CELLS=''
+export LVS_EXTRA_POWER='VDDIO'
+# GDS_PRECISION=4000 dbu/um (ban ghi UNITS cua GDS) = LAYOUT PRECISION, PRECISION deck 10000 (x2.5)
+# VAR_M4_YOFFSET=0: dat tu dong lenh
+# VAR_M5_XOFFSET=0: dat tu dong lenh
+# VAR_M6_YOFFSET=0: dat tu dong lenh
+# VAR_M7_XOFFSET=0: dat tu dong lenh
+export VAR_M4_YOFFSET='0'
+export VAR_M5_XOFFSET='0'
+export VAR_M6_YOFFSET='0'
+export VAR_M7_XOFFSET='0'

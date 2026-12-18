@@ -1,0 +1,16 @@
+LAYOUT PRIMARY "ESD_N_TEST"
+LAYOUT PATH "/home/user1/Desktop/Script_Backend/Asap7/asap7/iolib/test/ESD_N_TEST.gds"
+LAYOUT SYSTEM GDSII
+LAYOUT PRECISION 4000
+LAYOUT MAGNIFY AUTO
+SOURCE PRIMARY "ESD_N_TEST"
+SOURCE PATH "/home/user1/Desktop/Script_Backend/Asap7/run_workspace/iolib/calibre/run_lvs_cell/ESD_N_TEST.source.net"
+SOURCE SYSTEM SPICE
+LVS REPORT "ESD_N_TEST.lvs.report"
+ERC RESULTS DATABASE "ESD_N_TEST.erc.db" ASCII
+ERC SUMMARY REPORT "ESD_N_TEST.lvs.summary" REPLACE HIER
+MASK SVDB DIRECTORY "svdb" QUERY
+LVS POWER NAME "VDD" "vdd!" "VDD!" "VDDIO"
+LVS GROUND NAME "VSS" "VSS!" "vss!"
+LVS RECOGNIZE GATES ALL
+INCLUDE "/home/user1/Desktop/Script_Backend/Asap7/run_workspace/iolib/calibre/run_lvs_cell/asap7_lvs.rul"
