@@ -20,7 +20,18 @@
 ## reports/chip_top_summary.rpt; saved/chip_top_final.enc.
 ############################################################
 
-set CHIP_INN  [file normalize [file join [file dirname [info script]] ..]]
+# Thu muc chip_v2/innovus: tu [info script] khi chay bang -files / source;
+# khi PASTE tung dong vao console thi [info script] rong -> lay [pwd] (phai
+# dang dung trong chip_v2/innovus).
+if {[info script] ne ""} {
+    set CHIP_INN [file normalize [file join [file dirname [info script]] ..]]
+} else {
+    set CHIP_INN [file normalize [pwd]]
+}
+if {![file isfile [file join $CHIP_INN tcl chip_top.tcl]]} {
+    error "Khong xac dinh duoc thu muc chip_v2/innovus (dang o [pwd]).
+  cd Asap7/run_workspace/chip_v2/innovus roi:  source tcl/chip_top.tcl"
+}
 set CHIP_DIR  [file dirname $CHIP_INN]
 set RW_DIR    [file dirname $CHIP_DIR]
 set ASAP7_DIR [file dirname $RW_DIR]
@@ -28,7 +39,16 @@ set MCU2_INN  [file join $RW_DIR mcu_v2 innovus]
 
 # TECH_LEF, CELL_LEFS, STD_GDS_FILES, MCU_SCALE, STDCELL_ROOT ... cua mcu_v2:
 # cung thu vien core da dung.
-source [file join $MCU2_INN tcl project_config.tcl]
+set MCU2_CONFIG [file join $MCU2_INN tcl project_config.tcl]
+if {![file isfile $MCU2_CONFIG]} {
+    error "Khong co $MCU2_CONFIG"
+}
+source $MCU2_CONFIG
+foreach v {MCU_SCALE TOP TECH_LEF CELL_LEFS STD_GDS_FILES} {
+    if {![info exists $v]} {
+        error "Nap $MCU2_CONFIG xong ma chua co bien $v - xem loi phia tren"
+    }
+}
 set CORE_TOP $TOP
 set TOP chip_top
 
