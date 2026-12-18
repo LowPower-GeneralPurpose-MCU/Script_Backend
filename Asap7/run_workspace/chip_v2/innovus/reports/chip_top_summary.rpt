@@ -1,0 +1,16 @@
+chip_top (chip_v2) - 2026-12-19 01:37
+core: /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/outputs/top_soc.lef
+top_soc 576.396 x 416.448 um tu top_soc.lef
+pad + corner: 70 instance, 70 fixed (doi 70)
+u_core tai (345.600, 423.360) - (921.996, 839.808)
+IO filler: 28 (doi 28)
+dai TIELO (341.280, 841.050) - (926.316, 842.130), 4 row
+well tap: 96 ()
+TIELO: placed tai {727.218 841.05}
+sroute blockPin: OK (sroute -connect {blockPin} -nets {VDD VSS} -blockPin useLef  -blockPinTarget {nearestTarget} -layerChangeRange {M8 M9}  -allowLayerChange 1 -allowJogging 1)
+sroute padPin: OK (sroute -connect {padPin} -nets {VDD VSS} -padPinPortConnect {allPort oneGeom}  -padPinTarget {blockring} -layerChangeRange {M8 M9}  -allowLayerChange 1 -allowJogging 1)
+sroute corePin: OK (sroute -connect {corePin} -nets {VDD VSS} -corePinTarget {blockring}  -layerChangeRange {M1 M9} -allowLayerChange 1 -allowJogging 1)
+special wire VDD/VSS: 4 4 -> 14 17
+verify_drc: 144 vi pham (reports/drc.rpt)
+connectivity: reports/conn_signal.rpt, reports/conn_pg.rpt
+outputs/chip_top_lvs.v ghep tu top_soc_pnr_pg.v

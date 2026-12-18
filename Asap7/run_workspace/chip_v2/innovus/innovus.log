@@ -1,0 +1,2215 @@
+
+Cadence Innovus(TM) Implementation System.
+Copyright 2024 Cadence Design Systems, Inc. All rights reserved worldwide.
+
+Version:	v23.14-s088_1, built Fri Feb 28 12:25:44 PST 2025
+Options:	
+Date:		Sat Dec 19 01:35:28 2026
+Host:		user1-EliteMini (x86_64 w/Linux 7.0.0-48-generic) (6cores*12cpus*AMD Ryzen 5 7545U 1024KB)
+OS:		Ubuntu 26.04.1 LTS
+
+License:
+		[01:35:28.206234] Configured Lic search path (23.02-s006): 5280@192.168.32.10:1700@192.168.32.10
+
+		invs	Innovus Implementation System	23.1	checkout succeeded
+		8 CPU jobs allowed with the current license(s). Use setMultiCpuUsage to set your required CPU count.
+Change the soft stacksize limit to 0.2%RAM (26 mbytes). Set global soft_stack_size_limit to change the value.
+Info: Process UID = 48761 / 2b3c87da-01e1-4113-8e26-b59642c0d65e / DyxgBAxlYi
+source /Cadence/DDI/INNOVUS231/tools.lnx86/../etc/synth/attr_def/plus_attr_defs.tcl
+Loading attribute definitions from mini dummy db...
+Info: Defined 24215 Synthesis attributes
+Info: Skipped defining 360 Synthesis attributes already defined in Innovus
+source /Cadence/DDI/INNOVUS231/tools.lnx86/../etc/synth/attr_def/plus_msg_defs.tcl
+
+**INFO:  MMMC transition support version v31-84 
+
+<CMD> set_global _enable_mmmc_by_default_flow      $CTE::mmmc_default
+<CMD> suppressMessage ENCEXT-2799
+<CMD> getVersion
+<CMD> getVersion
+<CMD> getVersion
+[INFO] Loading PVS 21.12 fill procedures
+<CMD> win
+<CMD> setLibraryUnit -time 1ns -cap 1pf
+<CMD> set ::init_lef_file {/home/user1/Desktop/Script_Backend/Asap7/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_1x_201209.fixed.lef /home/user1/Desktop/asap7/asap7sc7p5t_28/LEF/asap7sc7p5t_28_R_1x_220121a.lef /home/user1/Desktop/asap7/asap7sc7p5t_28/LEF/asap7sc7p5t_28_L_1x_220121a.lef /home/user1/Desktop/Script_Backend/Asap7/asap7/iolib/asap7_iolib.lef /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/outputs/top_soc.lef}
+<CMD> set ::init_verilog /home/user1/Desktop/Script_Backend/Asap7/run_workspace/chip_v2/chip_top.v
+<CMD> set ::init_top_cell chip_top
+<CMD> set ::init_pwr_net {VDD VDDIO}
+<CMD> set ::init_gnd_net VSS
+<CMD> set ::init_design_settop 1
+<CMD> init_design
+
+Loading LEF file /home/user1/Desktop/Script_Backend/Asap7/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_1x_201209.fixed.lef ...
+
+Loading LEF file /home/user1/Desktop/asap7/asap7sc7p5t_28/LEF/asap7sc7p5t_28_R_1x_220121a.lef ...
+Set DBUPerIGU to M1 pitch 36.
+[01:36:15.307251] Periodic Lic check successful
+[01:36:15.307266] Feature usage summary:
+[01:36:15.307267] Innovus_Impl_System
+[01:36:15.307272] Innovus_3nm_Opt
+
+(#124) This command "init_design" required an extra checkout of license invs_3nm.
+Additional license(s) checked out: 1 'invs_3nm' (Innovus_3nm_Opt; INVS03; 23.1) license(s)
+
+Loading LEF file /home/user1/Desktop/asap7/asap7sc7p5t_28/LEF/asap7sc7p5t_28_L_1x_220121a.lef ...
+
+Loading LEF file /home/user1/Desktop/Script_Backend/Asap7/asap7/iolib/asap7_iolib.lef ...
+
+Loading LEF file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/outputs/top_soc.lef ...
+
+##  Check design process and node:  
+##  Both design process and tech node are not set.
+
+*** End library_loading (cpu=0.00min, real=0.00min, mem=0.0M, fe_cpu=0.26min, fe_real=0.78min, fe_mem=1823.6M) ***
+#% Begin Load netlist data ... (date=12/19 01:36:15, mem=1846.9M)
+*** Begin netlist parsing (mem=1823.6M) ***
+Created 0 new cells from 0 timing libraries.
+Reading netlist ...
+Backslashed names will retain backslash and a trailing blank character.
+Reading verilog netlist '/home/user1/Desktop/Script_Backend/Asap7/run_workspace/chip_v2/chip_top.v'
+
+*** Memory Usage v#2 (Current mem = 1824.551M, initial mem = 847.699M) ***
+*** End netlist parsing (cpu=0:00:00.0, real=0:00:00.0, mem=1824.6M) ***
+#% End Load netlist data ... (date=12/19 01:36:15, total cpu=0:00:00.1, real=0:00:00.0, peak res=1852.4M, current mem=1852.4M)
+Set top cell to chip_top.
+Hooked 0 DB cells to tlib cells.
+Starting recursive module instantiation check.
+No recursion found.
+Building hierarchical netlist for Cell chip_top ...
+***** UseNewTieNetMode *****.
+*** Netlist is unique.
+Set DBUPerIGU to techSite asap7sc7p5t width 54.
+** info: there are 436 modules.
+** info: there are 1 stdCell insts.
+** info: there are 1 stdCell insts with at least one signal pin.
+** info: there are 70 Pad insts.
+** info: there are 1 macros.
+
+*** Memory Usage v#2 (Current mem = 1878.477M, initial mem = 847.699M) ***
+Initializing I/O assignment ...
+**WARN: (IMPFP-3961):	The techSite 'CornerSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+**WARN: (IMPFP-3961):	The techSite 'IOSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+**WARN: (IMPFP-3961):	The techSite 'CornerSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+**WARN: (IMPFP-3961):	The techSite 'IOSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+
+Honor LEF defined pitches for advanced node
+Start create_tracks
+Pre-connect netlist-defined P/G connections...
+**WARN: (IMPSYT-7328):	The design has been initialized in physical-only mode because the init_mmmc_file global variable was not defined. Timing analysis will not be possible within this session. You can only use commands that do not depend on timing data. If you need to use timing, you need to restart with an init_mmmc_file to define the timing setup, or you can save this design and use restoreDesign -mmmc_file <viewDef.tcl> to add the timing setup information.
+Extraction setup Started for TopCell chip_top 
+
+*** Summary of all messages that are not suppressed in this session:
+Severity  ID               Count  Summary                                  
+WARNING   IMPFP-3961           4  The techSite '%s' has no related standar...
+WARNING   IMPSYT-7328          1  The design has been initialized in physi...
+*** Message Summary: 5 warning(s), 0 error(s)
+
+<CMD> setDesignMode -process 7
+##  Process: 7             (User Set)               
+##     Node: (not set)                           
+
+##  Check design process and node:  
+##  Design tech node is not set.
+
+Applying the recommended capacitance filtering threshold values for 7nm process node: total_c_th=0, relative_c_th=1 and coupling_c_th=0.1.
+	These values will be used by all post-route extraction engines, including TQuantus, IQuantus and Quantus QRC extraction.
+	Capacitance filtering mode(-capFilterMode option of the setExtractRCMode) is 'relAndCoup' for all engines.
+	The accuracy mode for postRoute effortLevel low extraction will be set to 'high'.
+	Default value for EffortLevel(-effortLevel option of the setExtractRCMode) in postRoute extraction mode will be 'medium' if Quantus QRC technology file is specified else 'low'.
+<CMD> globalNetConnect VDD -type pgpin -pin VDD -inst * -verbose
+2 new pwr-pin connections were made to global net 'VDD'.
+<CMD> globalNetConnect VDDIO -type pgpin -pin VDDIO -inst * -verbose
+0 new pwr-pin connection was made to global net 'VDDIO'.
+<CMD> globalNetConnect VSS -type pgpin -pin VSS -inst * -verbose
+2 new gnd-pin connections were made to global net 'VSS'.
+<CMD> globalNetConnect VDD -type tiehi -inst * -verbose
+<CMD> globalNetConnect VSS -type tielo -inst * -verbose
+<CMD> applyGlobalNets
+*** Checked 5 GNC rules.
+*** Applying global-net connections...
+Pre-connect netlist-defined P/G connections...
+2 new pwr-pin connections were made to global net 'VDD'.
+0 new pwr-pin connection was made to global net 'VDDIO'.
+2 new gnd-pin connections were made to global net 'VSS'.
+*** Applied 5 GNC rules (cpu = 0:00:00.0)
+<CMD> floorPlan -site asap7sc7p5t -d 1270.080 1270.080 120.960 120.960 120.960 120.960
+**WARN: (IMPFP-501):	fplan box is not large enough to accommodate all the io pads.
+**WARN: (IMPFP-3961):	The techSite 'CornerSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+**WARN: (IMPFP-3961):	The techSite 'IOSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+**WARN: (IMPFP-3961):	The techSite 'CornerSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+**WARN: (IMPFP-3961):	The techSite 'IOSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+
+Honor LEF defined pitches for advanced node
+Start create_tracks
+**WARN: (IMPFP-325):	Floorplan of the design is resized. All current floorplan objects are automatically derived based on specified new floorplan. This may change blocks, fixed standard cells, existing routes and blockages.
+<CMD> loadIoFile /home/user1/Desktop/Script_Backend/Asap7/run_workspace/chip_v2/chip_top.io
+Reading IO assignment file "/home/user1/Desktop/Script_Backend/Asap7/run_workspace/chip_v2/chip_top.io" ...
+<CMD> deleteRow -all
+<CMD> placeInstance u_core 345.600 423.360 R0 -fixed
+<CMD> addIoFiller -cell {IO_FILL4 IO_FILL2 IO_FILL1} -prefix IOFILL
+Added 0 of filler cell 'IO_FILL4' on top side.
+Added 0 of filler cell 'IO_FILL2' on top side.
+Added 0 of filler cell 'IO_FILL1' on top side.
+Added 0 of filler cell 'IO_FILL4' on left side.
+Added 0 of filler cell 'IO_FILL2' on left side.
+Added 14 of filler cell 'IO_FILL1' on left side.
+Added 0 of filler cell 'IO_FILL4' on bottom side.
+Added 0 of filler cell 'IO_FILL2' on bottom side.
+Added 0 of filler cell 'IO_FILL1' on bottom side.
+Added 0 of filler cell 'IO_FILL4' on right side.
+Added 0 of filler cell 'IO_FILL2' on right side.
+Added 14 of filler cell 'IO_FILL1' on right side.
+<CMD> globalNetConnect VDD -type pgpin -pin VDD -inst * -verbose
+0 new pwr-pin connection was made to global net 'VDD'.
+<CMD> globalNetConnect VDDIO -type pgpin -pin VDDIO -inst * -verbose
+0 new pwr-pin connection was made to global net 'VDDIO'.
+<CMD> globalNetConnect VSS -type pgpin -pin VSS -inst * -verbose
+0 new gnd-pin connection was made to global net 'VSS'.
+<CMD> applyGlobalNets
+*** Checked 5 GNC rules.
+*** Applying global-net connections...
+Pre-connect netlist-defined P/G connections...
+30 new pwr-pin connections were made to global net 'VDD'.
+28 new pwr-pin connections were made to global net 'VDDIO'.
+30 new gnd-pin connections were made to global net 'VSS'.
+*** Applied 5 GNC rules (cpu = 0:00:00.0)
+<CMD> addRing -nets {VDD VSS} -type block_rings -around each_block -layer {top M8 bottom M8 left M9 right M9} -width 1.800 -spacing 1.800 -offset 4.320
+#% Begin addRing (date=12/19 01:36:15, mem=2145.3M)
+
+viaInitial starts at Sat Dec 19 01:36:15 2026
+viaInitial ends at Sat Dec 19 01:36:15 2026
+setAddStripeMode -use_exact_spacing true is set by default for this design under 20nm node. 
+Setting -use_cce to 1. ViaGen will call CCE to colorize via and may re-colorize surrounding vias to resolve color conflict within the local range.
+Setting -optimize_cross_via to 1. ViaGen will try to generate vias with the minimum enclosure.
+setViaGenMode -optimize_cross_via true is set by default for this design of 12nm node or under. 
+Setting -disable_via_merging to 1. ViaGen disables via merging with the via created earlier.
+setViaGenMode -disable_via_merging true is set by default for this design of 12nm node or under. 
+Setting -keep_existing_via to 1. ViaGen will keep the existing vias.
+setViaGenMode -keep_existing_via 1 is set by default for this design of 12nm node or under. 
+
+Loading cell geometries (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 2161.6M)
+Ring generation is complete.
+vias are now being generated.
+addRing created 8 wires.
+ViaGen created 8 vias, deleted 0 via to avoid violation.
++--------+----------------+----------------+
+|  Layer |     Created    |     Deleted    |
++--------+----------------+----------------+
+|   M8   |        4       |       NA       |
+|   V8   |        8       |        0       |
+|   M9   |        4       |       NA       |
++--------+----------------+----------------+
+setAddStripeMode -use_exact_spacing is reset to default value: false.
+setViaGenMode -disable_via_merging is reset to default value: false.
+setViaGenMode -keep_existing_via is reset to default value: 0.
+setViaGenMode -optimize_cross_via is reset to default value: false.
+#% End addRing (date=12/19 01:36:15, total cpu=0:00:00.1, real=0:00:00.0, peak res=2172.4M, current mem=2172.4M)
+<CMD> createRow -site asap7sc7p5t -area {341.280 841.050 926.316 842.130}
+<CMD> addWellTap -cell TAPCELL_ASAP7_75t_R -cellInterval 25 -prefix CHIP_WELLTAP
+Estimated cell power/ground rail width = 0.033 um
+**WARN: (IMPSP-5134):	Setting cellInterval to 24.948 (microns) as a multiple of cell TAPCELL_ASAP7_75t_R's techSite 'asap7sc7p5t' width of 0.054 microns
+Type 'man IMPSP-5134' for more detail.
+For 96 new insts, Inserted 96 well-taps <TAPCELL_ASAP7_75t_R> cells (prefix CHIP_WELLTAP).
+<CMD> getPlaceMode -place_hierarchical_flow -quiet
+<CMD> report_message -start_cmd
+<CMD> getRouteMode -maxRouteLayer -quiet
+<CMD> getRouteMode -user -maxRouteLayer
+<CMD> getPlaceMode -place_global_place_io_pins -quiet
+<CMD> getPlaceMode -user -maxRouteLayer
+<CMD> getPlaceMode -quiet -adaptiveFlowMode
+<CMD> getPlaceMode -timingDriven -quiet
+<CMD> getPlaceMode -adaptive -quiet
+<CMD> getPlaceMode -relaxSoftBlockageMode -quiet
+<CMD> getPlaceMode -user -relaxSoftBlockageMode
+<CMD> getPlaceMode -ignoreScan -quiet
+<CMD> getPlaceMode -user -ignoreScan
+<CMD> getPlaceMode -repairPlace -quiet
+<CMD> getPlaceMode -user -repairPlace
+<CMD> getPlaceMode -inPlaceOptMode -quiet
+<CMD> getPlaceMode -quiet -bypassFlowEffortHighChecking
+<CMD> getDesignMode -quiet -siPrevention
+<CMD> getPlaceMode -quiet -place_global_exp_enable_3d
+<CMD> getPlaceMode -quiet -place_global_exp_ignore_intra_ilm_out_of_corebox_check
+*** placeDesign #1 [begin] () : totSession cpu/real = 0:00:16.0/0:00:46.3 (0.3), mem = 2297.6M
+<CMD> getPlaceMode -exp_slack_driven -quiet
+<CMD> um::push_snapshot_stack
+<CMD> getDesignMode -quiet -flowEffort
+<CMD> getDesignMode -highSpeedCore -quiet
+<CMD> getPlaceMode -quiet -adaptive
+<CMD> set spgFlowInInitialPlace 1
+<CMD> getPlaceMode -sdpAlignment -quiet
+<CMD> getPlaceMode -softGuide -quiet
+<CMD> getPlaceMode -useSdpGroup -quiet
+<CMD> getPlaceMode -sdpAlignment -quiet
+<CMD> getPlaceMode -enableDbSaveAreaPadding -quiet
+<CMD> getPlaceMode -quiet -wireLenOptEffort
+<CMD> getPlaceMode -sdpPlace -quiet
+<CMD> getPlaceMode -exp_slack_driven -quiet
+<CMD> getPlaceMode -sdpPlace -quiet
+<CMD> getPlaceMode -groupHighLevelClkGate -quiet
+<CMD_INTERNAL> setvar spgRptErrorForScanConnection 0
+<CMD> getPlaceMode -place_global_exp_allow_missing_scan_chain -quiet
+<CMD> getPlaceMode -place_check_library -quiet
+<CMD> getPlaceMode -place_detail_exp_enable_3d_hdb -quiet
+<CMD> getPlaceMode -place_global_exp_heterogeneous_3d_placement -quiet
+<CMD> getPlaceMode -trimView -quiet
+<CMD> getPlaceMode -expTrimOptBeforeTDGP -quiet
+<CMD> getPlaceMode -quiet -useNonTimingDeleteBufferTree
+<CMD> getPlaceMode -congEffort -quiet
+<CMD> getPlaceMode -relaxSoftBlockageMode -quiet
+<CMD> getPlaceMode -user -relaxSoftBlockageMode
+<CMD> getPlaceMode -ignoreScan -quiet
+<CMD> getPlaceMode -user -ignoreScan
+<CMD> getPlaceMode -repairPlace -quiet
+<CMD> getPlaceMode -user -repairPlace
+<CMD> getPlaceMode -congEffort -quiet
+<CMD> getPlaceMode -fp -quiet
+<CMD> getPlaceMode -timingDriven -quiet
+<CMD> getPlaceMode -user -timingDriven
+<CMD> getPlaceMode -fastFp -quiet
+<CMD> getPlaceMode -clusterMode -quiet
+<CMD> get_proto_model -type_match {flex_module flex_instgroup} -committed -name -tcl
+<CMD> getPlaceMode -inPlaceOptMode -quiet
+<CMD> getPlaceMode -quiet -bypassFlowEffortHighChecking
+<CMD> getPlaceMode -ultraCongEffortFlow -quiet
+<CMD> getPlaceMode -forceTiming -quiet
+<CMD> getPlaceMode -fp -quiet
+<CMD> getPlaceMode -fastfp -quiet
+<CMD> getPlaceMode -timingDriven -quiet
+**WARN: (IMPSP-9513):	Timing constraint file does not exist
+**WARN: (IMPSP-9514):	Non-TimingDriven placement will be performed.
+<CMD> setPlaceMode -timingDriven 0
+<CMD> getPlaceMode -fp -quiet
+<CMD> getPlaceMode -fastfp -quiet
+<CMD> getPlaceMode -powerDriven -quiet
+<CMD> getExtractRCMode -quiet -engine
+<CMD> getAnalysisMode -quiet -clkSrcPath
+<CMD> getAnalysisMode -quiet -clockPropagation
+<CMD> getAnalysisMode -quiet -cppr
+<CMD> setExtractRCMode -engine preRoute
+<CMD> setAnalysisMode -clkSrcPath false -clockPropagation forcedIdeal
+<CMD> getPlaceMode -exp_slack_driven -quiet
+<CMD_INTERNAL> isAnalysisModeSetup
+<CMD> getPlaceMode -quiet -place_global_exp_solve_unbalance_path
+<CMD> getPlaceMode -quiet -NMPsuppressInfo
+<CMD> getPlaceMode -quiet -place_global_exp_wns_focus_v2
+<CMD> getPlaceMode -quiet -place_incr_exp_isolation_flow
+<CMD> getPlaceMode -wl_budget_mode -quiet
+<CMD> setPlaceMode -reset -place_global_exp_balance_buffer_chain
+<CMD> getPlaceMode -wl_budget_mode -quiet
+<CMD> setPlaceMode -reset -place_global_exp_balance_pipeline
+<CMD> getPlaceMode -place_global_exp_balance_buffer_chain -quiet
+<CMD> getPlaceMode -place_global_exp_balance_pipeline -quiet
+<CMD> getPlaceMode -tdgpMemFlow -quiet
+<CMD> getPlaceMode -user -resetCombineRFLevel
+<CMD> getPlaceMode -quiet -resetCombineRFLevel
+<CMD> setPlaceMode -resetCombineRFLevel 1000
+<CMD> getPlaceMode -place_global_exp_skp_unbalanced_net_weight -quiet
+<CMD> getPlaceMode -place_global_exp_skp_path_based_begin_point -quiet
+<CMD_INTERNAL> setvar spgSpeedupBuildVSM 1
+<CMD> getPlaceMode -tdgpResetCteTG -quiet
+<CMD> getPlaceMode -macroPlaceMode -quiet
+<CMD> getPlaceMode -place_global_replace_QP -quiet
+<CMD> getPlaceMode -macroPlaceMode -quiet
+<CMD> getPlaceMode -enableDistPlace -quiet
+<CMD> getPlaceMode -exp_slack_driven -quiet
+<CMD> getPlaceMode -place_global_ignore_spare -quiet
+<CMD> getPlaceMode -quiet -expNewFastMode
+<CMD> setPlaceMode -expHiddenFastMode 1
+<CMD> setPlaceMode -reset -ignoreScan
+<CMD> getPlaceMode -quiet -place_global_exp_auto_finish_floorplan
+<CMD> getPlaceMode -quiet -IOSlackAdjust
+*** Starting placeDesign default flow ***
+<CMD> getPlaceMode -tdgpCteZeroDelayModeDelBuf -quiet
+<CMD> set_global timing_enable_zero_delay_analysis_mode true
+<CMD> getPlaceMode -quiet -useNonTimingDeleteBufferTree
+<CMD> getPlaceMode -quiet -prePlaceOptSimplifyNetlist
+<CMD> getPlaceMode -quiet -enablePrePlaceOptimizations
+<CMD> getPlaceMode -quiet -prePlaceOptDecloneInv
+<CMD> deleteBufferTree -decloneInv
+<CMD> getPlaceMode -tdgpCteZeroDelayModeDelBuf -quiet
+<CMD> set_global timing_enable_zero_delay_analysis_mode false
+<CMD> getPlaceMode -exp_slack_driven -quiet
+<CMD> all_setup_analysis_views
+<CMD> getPlaceMode -quiet -expSkipGP
+<CMD> getPlaceMode -quiet -place_global_exp_inverter_rewiring
+<CMD> getPlaceMode -quiet -place_global_exp_enable_wdir_incrP_handoff
+<CMD> getPlaceMode -ignoreUnproperPowerInit -quiet
+<CMD> getPlaceMode -quiet -expSkipGP
+Deleted 0 physical inst  (cell - / prefix -).
+Did not delete 96 physical insts as they were marked preplaced.
+INFO: #ExclusiveGroups=0
+INFO: There are no Exclusive Groups.
+Extracting standard cell pins and blockage ...... 
+Pin and blockage extraction finished
+Extracting macro/IO cell pins and blockage ...... 
+Pin and blockage extraction finished
+*** Starting "NanoPlace(TM) placement v#9 (mem=2298.9M)" ...
+<CMD> setDelayCalMode -engine feDc
+No user-set net weight.
+Net fanout histogram:
+2		: 164 (99.4%) nets
+3		: 0 (0.0%) nets
+4     -	14	: 0 (0.0%) nets
+15    -	39	: 1 (0.6%) nets
+40    -	79	: 0 (0.0%) nets
+80    -	159	: 0 (0.0%) nets
+160   -	319	: 0 (0.0%) nets
+320   -	639	: 0 (0.0%) nets
+640   -	1279	: 0 (0.0%) nets
+1280  -	2559	: 0 (0.0%) nets
+2560  -	5119	: 0 (0.0%) nets
+5120+		: 0 (0.0%) nets
+Scan chains were not defined.
+#std cell=97 (96 fixed + 1 movable) #buf cell=0 #inv cell=0 #block=1 (0 floating + 1 preplaced)
+#ioInst=98 #net=165 #term=330 #term/net=2.00, #fixedIo=98, #floatIo=0, #fixedPin=46, #floatPin=0
+stdCell: 97 single + 0 double + 0 multi
+Total standard cell length = 0.0105 (mm), area = 0.0000 (mm^2)
+Average module density = 0.000.
+Density for the design = 0.000.
+       = stdcell_area 3 sites (0 um^2) / alloc_area 43144 sites (629 um^2).
+Pin Density = 0.007615.
+            = total # of pins 330 / total area 43336.
+[spp] 0
+**WARN: (IMPSP-9531):	Turning off clkGateAware when timingDriven is off
+=== lastAutoLevel = 12 
+Iteration  1: Total net bbox = 9.533e+01 (9.35e+01 1.82e+00)
+              Est.  stn bbox = 9.533e+01 (9.35e+01 1.82e+00)
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 2344.1M
+Iteration  2: Total net bbox = 9.533e+01 (9.35e+01 1.82e+00)
+              Est.  stn bbox = 9.533e+01 (9.35e+01 1.82e+00)
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 2344.1M
+Iteration  3: Total net bbox = 1.413e+00 (1.53e-10 1.41e+00)
+              Est.  stn bbox = 1.413e+00 (1.53e-10 1.41e+00)
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 2361.5M
+Iteration  4: Total net bbox = 1.413e+00 (0.00e+00 1.41e+00)
+              Est.  stn bbox = 1.413e+00 (0.00e+00 1.41e+00)
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 2361.5M
+Iteration  5: Total net bbox = 1.413e+00 (0.00e+00 1.41e+00)
+              Est.  stn bbox = 1.413e+00 (0.00e+00 1.41e+00)
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 2361.5M
+Iteration  6: Total net bbox = 1.413e+00 (0.00e+00 1.41e+00)
+              Est.  stn bbox = 1.413e+00 (0.00e+00 1.41e+00)
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 2377.5M
+<CMD> psp::embedded_egr_init_
+Max route layer is changed from 127 to 10 because there is no routing track above this layer
+Max route layer is changed from 127 to 10 because there is no routing track above this layer
+[NR-eGR] Started Early Global Route kernel ( Curr Mem: 2.29 MB )
+**WARN: (IMPPSP-1501):	Ignored degenerated net (#pins 2) : RTC_CLK
+**WARN: (IMPPSP-1501):	Ignored degenerated net (#pins 2) : RST_N
+**WARN: (IMPPSP-1501):	Ignored degenerated net (#pins 2) : TCK
+**WARN: (IMPPSP-1501):	Ignored degenerated net (#pins 2) : TRST_N
+**WARN: (IMPPSP-1501):	Ignored degenerated net (#pins 2) : CLK
+**WARN: (IMPPSP-1501):	Ignored degenerated net (#pins 2) : TMS
+**WARN: (IMPPSP-1501):	Ignored degenerated net (#pins 2) : TDI
+**WARN: (IMPPSP-1501):	Ignored degenerated net (#pins 2) : TDO
+**WARN: (IMPPSP-1501):	Ignored degenerated net (#pins 2) : PA0
+**WARN: (IMPPSP-1501):	Ignored degenerated net (#pins 2) : PA1
+**WARN: (IMPPSP-1501):	Ignored degenerated net (#pins 2) : PA2
+**WARN: (IMPPSP-1501):	Ignored degenerated net (#pins 2) : PA3
+**WARN: (IMPPSP-1501):	Ignored degenerated net (#pins 2) : PA4
+**WARN: (IMPPSP-1501):	Ignored degenerated net (#pins 2) : PA5
+**WARN: (IMPPSP-1501):	Ignored degenerated net (#pins 2) : PA6
+**WARN: (IMPPSP-1501):	Ignored degenerated net (#pins 2) : PA7
+**WARN: (IMPPSP-1501):	Ignored degenerated net (#pins 2) : PA8
+**WARN: (IMPPSP-1501):	Ignored degenerated net (#pins 2) : PA9
+**WARN: (IMPPSP-1501):	Ignored degenerated net (#pins 2) : PA10
+**WARN: (IMPPSP-1501):	Ignored degenerated net (#pins 2) : PA11
+<CMD> psp::embedded_egr_term_
+Iteration  7: Total net bbox = 9.456e+04 (4.78e+04 4.67e+04)
+              Est.  stn bbox = 9.456e+04 (4.78e+04 4.67e+04)
+              cpu = 0:00:01.2 real = 0:00:01.0 mem = 2528.0M
+Iteration  8: Total net bbox = 9.456e+04 (4.78e+04 4.67e+04)
+              Est.  stn bbox = 9.456e+04 (4.78e+04 4.67e+04)
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 2528.0M
+<CMD> psp::embedded_egr_init_
+Max route layer is changed from 127 to 10 because there is no routing track above this layer
+Max route layer is changed from 127 to 10 because there is no routing track above this layer
+<CMD> psp::embedded_egr_term_
+Iteration  9: Total net bbox = 9.456e+04 (4.78e+04 4.67e+04)
+              Est.  stn bbox = 9.456e+04 (4.78e+04 4.67e+04)
+              cpu = 0:00:03.0 real = 0:00:03.0 mem = 3027.6M
+Iteration 10: Total net bbox = 9.456e+04 (4.78e+04 4.67e+04)
+              Est.  stn bbox = 9.456e+04 (4.78e+04 4.67e+04)
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 3027.6M
+Iteration 11: Total net bbox = 1.413e+00 (0.00e+00 1.41e+00)
+              Est.  stn bbox = 1.413e+00 (0.00e+00 1.41e+00)
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 3059.7M
+Iteration 12: Total net bbox = 1.413e+00 (0.00e+00 1.41e+00)
+              Est.  stn bbox = 1.413e+00 (0.00e+00 1.41e+00)
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 3059.7M
+Iteration 13: Total net bbox = 1.413e+00 (0.00e+00 1.41e+00)
+              Est.  stn bbox = 1.413e+00 (0.00e+00 1.41e+00)
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 3059.7M
+Iteration 14: Total net bbox = 1.413e+00 (0.00e+00 1.41e+00)
+              Est.  stn bbox = 1.413e+00 (0.00e+00 1.41e+00)
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 3075.7M
+Iteration 15: Total net bbox = 9.456e+04 (4.78e+04 4.67e+04)
+              Est.  stn bbox = 9.456e+04 (4.78e+04 4.67e+04)
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 3059.7M
+Iteration 16: Total net bbox = 9.456e+04 (4.78e+04 4.67e+04)
+              Est.  stn bbox = 9.456e+04 (4.78e+04 4.67e+04)
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 3059.7M
+Iteration 17: Total net bbox = 9.456e+04 (4.78e+04 4.67e+04)
+              Est.  stn bbox = 9.456e+04 (4.78e+04 4.67e+04)
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 3059.7M
+*** cost = 9.456e+04 (4.78e+04 4.67e+04) (cpu for global=0:00:04.3) real=0:00:05.0***
+Solver runtime cpu: 0:00:00.0 real: 0:00:00.0
+Core Placement runtime cpu: 0:00:00.1 real: 0:00:01.0
+<CMD> scanReorder
+Begin: Reorder Scan Chains
+**WARN: (IMPSP-9025):	No scan chain specified/traced.
+Type 'man IMPSP-9025' for more detail.
+End: Reorder Scan Chains
+Disable CLEQ because CTE is in physical only mode.
+*** Starting refinePlace (0:00:20.5 mem=3059.7M) ***
+Total net bbox length = 9.459e+04 (4.785e+04 4.674e+04) (ext = 9.456e+04)
+Max route layer is changed from 127 to 10 because there is no routing track above this layer
+Max route layer is changed from 127 to 10 because there is no routing track above this layer
+Max route layer is changed from 127 to 10 because there is no routing track above this layer
+Max route layer is changed from 127 to 10 because there is no routing track above this layer
+Move report: Detail placement moves 1 insts, mean move: 0.03 um, max move: 0.03 um 
+	Max move on inst (u_tie_sdram_dq): (727.25, 841.05) --> (727.22, 841.05)
+	Runtime: CPU: 0:00:00.0 REAL: 0:00:00.0 MEM: 3027.6MB
+Summary Report:
+Instances move: 1 (out of 1 movable)
+Instances flipped: 0
+Mean displacement: 0.03 um
+Max displacement: 0.03 um (Instance: u_tie_sdram_dq) (727.251, 841.05) -> (727.218, 841.05)
+	Length: 3 sites, height: 1 rows, site name: asap7sc7p5t, cell type: TIELOx1_ASAP7_75t_R
+Physical-only instances move: 0 (out of 0 movable physical-only)
+Total net bbox length = 9.459e+04 (4.785e+04 4.674e+04) (ext = 9.456e+04)
+Runtime: CPU: 0:00:00.0 REAL: 0:00:00.0 MEM: 3027.6MB
+*** Finished refinePlace (0:00:20.5 mem=3027.6M) ***
+*** End of Placement (cpu=0:00:04.4, real=0:00:05.0, mem=3027.6M) ***
+default core: bins with density > 0.750 =  0.00 % ( 0 / 217 )
+Density distribution unevenness ratio = 0.000%
+<CMD> setDelayCalMode -engine aae
+<CMD> all_setup_analysis_views
+<CMD> getPlaceMode -quiet -tdgpAdjustNetWeightBySlack
+<CMD> get_ccopt_clock_trees *
+<CMD> getPlaceMode -exp_insert_guidance_clock_tree -quiet
+<CMD> getPlaceMode -exp_cluster_based_high_fanout_buffering -quiet
+<CMD> getPlaceMode -quiet -place_global_exp_heterogeneous_3d_placement
+<CMD> getPlaceMode -place_global_exp_incr_skp_preserve_mode_v2 -quiet
+<CMD> getPlaceMode -quiet -place_global_exp_netlist_balance_flow
+<CMD> getPlaceMode -quiet -place_global_exp_netlist_balance_flow
+<CMD> getPlaceMode -quiet -place_global_high_effort_density_smoother
+<CMD> getPlaceMode -quiet -timingEffort
+<CMD> getPlaceMode -quiet -place_detail_exp_enable_full_fgc_in_pod
+<CMD> getPlaceMode -quiet -place_detail_refinePlace_v3
+<CMD> getPlaceMode -quiet -place_detail_refinePlace_v2
+<CMD> getPlaceMode -quiet -place_detail_refinePlace_v2_pa_fgc_prects_on
+<CMD> getPlaceMode -exp_slack_driven -quiet
+<CMD> all_setup_analysis_views
+<CMD> getPlaceMode -quiet -cong_repair_commit_clock_net_route_attr
+<CMD> getPlaceMode -enableDbSaveAreaPadding -quiet
+<CMD> getPlaceMode -quiet -wireLenOptEffort
+<CMD> setPlaceMode -reset -improveWithPsp
+<CMD> getPlaceMode -quiet -debugGlobalPlace
+<CMD> getPlaceMode -congRepair -quiet
+<CMD> getPlaceMode -fp -quiet
+<CMD> getPlaceMode -user -rplaceIncrNPClkGateAwareMode
+<CMD> getPlaceMode -user -congRepairMaxIter
+<CMD> getPlaceMode -quiet -congRepairPDClkGateMode4
+<CMD> setPlaceMode -rplaceIncrNPClkGateAwareMode 4
+<CMD> getPlaceMode -quiet -expCongRepairPDOneLoop
+<CMD> setPlaceMode -congRepairMaxIter 1
+<CMD> getPlaceMode -quickCTS -quiet
+<CMD> get_proto_model -type_match {flex_module flex_instgroup} -committed -name -tcl
+<CMD> getPlaceMode -congRepairForceTrialRoute -quiet
+<CMD> getPlaceMode -user -congRepairForceTrialRoute
+<CMD> setPlaceMode -congRepairForceTrialRoute true
+<CMD> ::goMC::is_advanced_metrics_collection_running
+<CMD> congRepair
+Info: Disable timing driven in postCTS congRepair.
+
+Starting congRepair ...
+Max route layer is changed from 127 to 10 because there is no routing track above this layer
+Max route layer is changed from 127 to 10 because there is no routing track above this layer
+[NR-eGR] Early global route reroute all routable nets
+[NR-eGR] Track table information for default rule: 
+[NR-eGR] M1 has single uniform track structure
+[NR-eGR] M2 has non-uniform track structure
+[NR-eGR] M3 has single uniform track structure
+[NR-eGR] M4 has single uniform track structure
+[NR-eGR] M5 has single uniform track structure
+[NR-eGR] M6 has single uniform track structure
+[NR-eGR] M7 has single uniform track structure
+[NR-eGR] M8 has single uniform track structure
+[NR-eGR] M9 has single uniform track structure
+[NR-eGR] Pad has single uniform track structure
+[NR-eGR] Read 24 PG shapes
+[NR-eGR] Read 0 clock shapes
+[NR-eGR] Read 0 other shapes
+[NR-eGR] #Routing Blockages  : 0
+[NR-eGR] #Bump Blockages     : 0
+[NR-eGR] #Instance Blockages : 12216
+[NR-eGR] #PG Blockages       : 24
+[NR-eGR] #Halo Blockages     : 0
+[NR-eGR] #Boundary Blockages : 0
+[NR-eGR] #Clock Blockages    : 0
+[NR-eGR] #Other Blockages    : 0
+[NR-eGR] #prerouted nets         : 0
+[NR-eGR] #prerouted special nets : 0
+[NR-eGR] #prerouted wires        : 0
+[NR-eGR] Read 165 nets ( ignored 0 )
+[NR-eGR] ============ Routing rule table ============
+[NR-eGR] Rule id: 0  Rule name: (Default)  Nets: 119
+[NR-eGR] ========================================
+[NR-eGR] 
+[NR-eGR] Layer group 1: route 119 net(s) in layer range [2, 10]
+[NR-eGR] Early Global Route overflow of layer group 1: 0.00% H + 0.00% V. EstWL: 9.650880e+04um
+[NR-eGR] Congestion Analysis By layer: (blocked Gcells are excluded) 
+[NR-eGR]                        OverCon            
+[NR-eGR]                         #Gcell     %Gcell
+[NR-eGR]        Layer               (1)    OverCon
+[NR-eGR] ----------------------------------------------
+[NR-eGR]      M1 ( 1)         0( 0.00%)   ( 0.00%) 
+[NR-eGR]      M2 ( 2)         0( 0.00%)   ( 0.00%) 
+[NR-eGR]      M3 ( 3)         0( 0.00%)   ( 0.00%) 
+[NR-eGR]      M4 ( 4)         3( 0.00%)   ( 0.00%) 
+[NR-eGR]      M5 ( 5)         0( 0.00%)   ( 0.00%) 
+[NR-eGR]      M6 ( 6)         9( 0.00%)   ( 0.00%) 
+[NR-eGR]      M7 ( 7)         0( 0.00%)   ( 0.00%) 
+[NR-eGR]      M8 ( 8)         0( 0.00%)   ( 0.00%) 
+[NR-eGR]      M9 ( 9)         0( 0.00%)   ( 0.00%) 
+[NR-eGR]     Pad (10)         0( 0.00%)   ( 0.00%) 
+[NR-eGR] ----------------------------------------------
+[NR-eGR]        Total        12( 0.00%)   ( 0.00%) 
+[NR-eGR] 
+[NR-eGR] Overflow after Early Global Route 0.00% H + 0.00% V
+[NR-eGR] Finished Early Global Route kernel ( CPU: 7.23 sec, Real: 7.23 sec, Curr Mem: 3.01 MB )
+Early Global Route congestion estimation runtime: 7.26 seconds, mem = 3945.6M
+Local HotSpot Analysis: normalized max congestion hotspot area = 0.00, normalized total congestion hotspot area = 0.00 (area is in unit of 4 std-cell row bins)
+Skipped repairing congestion.
+[NR-eGR] Connected 0 must-join pins/ports (post-process)
+[NR-eGR] Total eGR-routed clock nets wire length: 0um, number of vias: 0
+[NR-eGR] --------------------------------------------------------------------------
+[NR-eGR]              Length (um)  Vias 
+[NR-eGR] -------------------------------
+[NR-eGR]  M1   (1V)             0     1 
+[NR-eGR]  M2   (2H)          7865    37 
+[NR-eGR]  M3   (3V)         14782    67 
+[NR-eGR]  M4   (4H)         11948   101 
+[NR-eGR]  M5   (5V)         10766   149 
+[NR-eGR]  M6   (6H)         20741   158 
+[NR-eGR]  M7   (7V)         17243    52 
+[NR-eGR]  M8   (8H)          9183    14 
+[NR-eGR]  M9   (9V)          4002     0 
+[NR-eGR]  Pad  (10H)            0     0 
+[NR-eGR] -------------------------------
+[NR-eGR]       Total        96530   579 
+[NR-eGR] --------------------------------------------------------------------------
+[NR-eGR] Total half perimeter of net bounding box: 96618um
+[NR-eGR] Total length: 96530um, number of vias: 579
+[NR-eGR] --------------------------------------------------------------------------
+Max route layer is changed from 127 to 10 because there is no routing track above this layer
+Early Global Route wiring runtime: 1.79 seconds, mem = 3997.2M
+Tdgp not enabled or already been cleared! skip clearing
+End of congRepair (cpu=0:00:09.3, real=0:00:09.0)
+<CMD> ::goMC::is_advanced_metrics_collection_running
+<CMD> ::goMC::is_advanced_metrics_collection_running
+<CMD> ::goMC::is_advanced_metrics_collection_running
+<CMD> setPlaceMode -reset -congRepairForceTrialRoute
+<CMD> getPlaceMode -quiet -congRepairPDClkGateMode4
+<CMD> setPlaceMode -reset -rplaceIncrNPClkGateAwareMode
+<CMD> setPlaceMode -reset -congRepairMaxIter
+<CMD> getPlaceMode -congRepairCleanupPadding -quiet
+<CMD> getPlaceMode -quiet -wireLenOptEffort
+<CMD> all_setup_analysis_views
+<CMD> getPlaceMode -place_global_exp_incr_skp_preserve_mode_v2 -quiet
+<CMD> getPlaceMode -quiet -place_global_exp_netlist_balance_flow
+<CMD> getPlaceMode -quiet -place_global_exp_netlist_balance_flow
+<CMD> getPlaceMode -quiet -place_global_high_effort_density_smoother
+<CMD> getPlaceMode -quiet -timingEffort
+<CMD> getPlaceMode -tdgpDumpStageTiming -quiet
+*** Finishing placeDesign default flow ***
+<CMD> getPlaceMode -quiet -tdgpAdjustNetWeightBySlack
+**placeDesign ... cpu = 0: 0:14, real = 0: 0:15, mem = 3997.2M **
+<CMD> getPlaceMode -trimView -quiet
+<CMD> getOptMode -quiet -viewOptPolishing
+<CMD> getOptMode -quiet -fastViewOpt
+<CMD_INTERNAL> spInternalUse deleteViewOptManager
+<CMD_INTERNAL> spInternalUse tdgp clearSkpData
+Tdgp not enabled or already been cleared! skip clearing
+<CMD> setAnalysisMode -clkSrcPath true -clockPropagation sdcControl
+<CMD> getPlaceMode -exp_slack_driven -quiet
+<CMD> setExtractRCMode -engine preRoute
+<CMD> setPlaceMode -reset -relaxSoftBlockageMode
+<CMD> setPlaceMode -reset -ignoreScan
+<CMD> setPlaceMode -reset -repairPlace
+<CMD> getPlaceMode -quiet -NMPsuppressInfo
+<CMD_INTERNAL> setvar spgSpeedupBuildVSM 0
+<CMD> getPlaceMode -macroPlaceMode -quiet
+<CMD> getPlaceMode -place_global_replace_QP -quiet
+<CMD> getPlaceMode -macroPlaceMode -quiet
+<CMD> getPlaceMode -exp_slack_driven -quiet
+<CMD> getPlaceMode -place_global_ignore_spare -quiet
+<CMD> getPlaceMode -tdgpMemFlow -quiet
+<CMD> setPlaceMode -reset -resetCombineRFLevel
+<CMD> getPlaceMode -place_global_exp_skp_unbalanced_net_weight -quiet
+<CMD> getPlaceMode -place_global_exp_skp_path_based_begin_point -quiet
+<CMD> getPlaceMode -quiet -place_global_exp_solve_unbalance_path
+<CMD> setPlaceMode -reset -expHiddenFastMode
+<CMD> getPlaceMode -tcg2Pass -quiet
+<CMD> getPlaceMode -quiet -wireLenOptEffort
+<CMD> getPlaceMode -fp -quiet
+<CMD> getPlaceMode -fastfp -quiet
+<CMD> getPlaceMode -doRPlace -quiet
+<CMD> getPlaceMode -RTCPlaceDesignFlow -quiet
+<CMD> getPlaceMode -quickCTS -quiet
+<CMD> set spgFlowInInitialPlace 0
+<CMD> getPlaceMode -user -maxRouteLayer
+<CMD_INTERNAL> spInternalUse TDGP resetIgnoreNetLoad
+<CMD> getPlaceMode -place_global_exp_balance_pipeline -quiet
+<CMD> getDesignMode -quiet -flowEffort
+<CMD> report_message -end_cmd
+
+*** Summary of all messages that are not suppressed in this session:
+Severity  ID               Count  Summary                                  
+WARNING   IMPSP-9513           1  Timing constraint file does not exist    
+WARNING   IMPSP-9514           1  Non-TimingDriven placement will be perfo...
+WARNING   IMPSP-9531           1  Turning off clkGateAware when timingDriv...
+WARNING   IMPSP-9025           1  No scan chain specified/traced.          
+WARNING   NRIF-95              4  Option setNanoRouteMode -routeTopRouting...
+WARNING   IMPPSP-1501         20  Ignored degenerated net (#pins %u) : %s  
+*** Message Summary: 28 warning(s), 0 error(s)
+
+<CMD> um::create_snapshot -name final -auto min
+<CMD> um::pop_snapshot_stack
+<CMD> um::create_snapshot -name place_design
+*** placeDesign #1 [finish] () : cpu/real = 0:00:13.9/0:00:14.9 (0.9), totSession cpu/real = 0:00:29.9/0:01:01.2 (0.5), mem = 3997.2M
+<CMD> getPlaceMode -exp_slack_driven -quiet
+<CMD> addFiller -cell {FILLER_ASAP7_75t_R FILLERxp5_ASAP7_75t_R} -prefix CHIP_FILLER
+**Info: (IMPSP-2055): Transparent Filler Flow is OFF !
+
+*INFO: Adding fillers to top-module.
+*INFO:   Added 21570 filler insts (cell FILLER_ASAP7_75t_R / prefix CHIP_FILLER).
+*INFO:   Added 1 filler inst  (cell FILLERxp5_ASAP7_75t_R / prefix CHIP_FILLER).
+*INFO: Total 21571 filler insts added - prefix CHIP_FILLER (CPU: 0:00:00.3).
+For 21571 new insts, <CMD> globalNetConnect VDD -type pgpin -pin VDD -inst * -verbose
+0 new pwr-pin connection was made to global net 'VDD'.
+<CMD> globalNetConnect VSS -type pgpin -pin VSS -inst * -verbose
+0 new gnd-pin connection was made to global net 'VSS'.
+<CMD> applyGlobalNets
+*** Checked 5 GNC rules.
+*** Applying global-net connections...
+Pre-connect netlist-defined P/G connections...
+21697 new pwr-pin connections were made to global net 'VDD'.
+28 new pwr-pin connections were made to global net 'VDDIO'.
+21697 new gnd-pin connections were made to global net 'VSS'.
+*** Applied 5 GNC rules (cpu = 0:00:00.0)
+<CMD> sroute -connect blockPin -nets {VDD VSS} -blockPin useLef -blockPinTarget nearestTarget -layerChangeRange {M8 M9} -allowLayerChange 1 -allowJogging 1
+#% Begin sroute (date=12/19 01:36:31, mem=2539.8M)
+Setting -use_cce to 1. ViaGen will call CCE to colorize via and may re-colorize surrounding vias to resolve color conflict within the local range.
+Setting -optimize_cross_via to 1. ViaGen will try to generate vias with the minimum enclosure.
+setViaGenMode -optimize_cross_via true is set by default for this design of 12nm node or under. 
+Setting -disable_via_merging to 1. ViaGen disables via merging with the via created earlier.
+setViaGenMode -disable_via_merging true is set by default for this design of 12nm node or under. 
+Setting -keep_existing_via to 1. ViaGen will keep the existing vias.
+setViaGenMode -keep_existing_via 1 is set by default for this design of 12nm node or under. 
+setAddStripeMode -use_exact_spacing true is set by default for this design under 20nm node. 
+*** Begin SPECIAL ROUTE on Sat Dec 19 01:36:31 2026 ***
+SPECIAL ROUTE ran on directory: /home/user1/Desktop/Script_Backend/Asap7/run_workspace/chip_v2/innovus
+SPECIAL ROUTE ran on machine: user1-EliteMini (Linux 7.0.0-48-generic x86_64 2.82Ghz)
+
+Begin option processing ...
+srouteConnectPowerBump set to false
+routeSelectNet set to "VDD VSS"
+routeSpecial set to true
+srouteBlockPin set to "useLef"
+srouteBottomLayerLimit set to 8
+srouteConnectConverterPin set to false
+srouteConnectCorePin set to false
+srouteConnectPadPin set to false
+srouteConnectStripe set to false
+srouteFollowCorePinEnd set to 3
+srouteFollowPadPin set to false
+srouteJogControl set to "preferWithChanges differentLayer"
+sroutePadPinAllPorts set to true
+sroutePreserveExistingRoutes set to true
+srouteRoutePowerBarPortOnBothDir set to true
+srouteStopBlockPin set to "nearestTarget"
+srouteTopLayerLimit set to 9
+End option processing: cpu: 0:00:00, real: 0:00:00, peak: 1411.00 megs.
+
+Reading DB technology information...
+Finished reading DB technology information.
+Reading floorplan and netlist information...
+Finished reading floorplan and netlist information.
+Read in 21 layers, 10 routing layers, 1 overlap layer
+Read in 1 nondefault rule, 0 used
+Read in 13 macros, 13 used
+Read in 103 components
+  4 core components: 0 unplaced, 3 placed, 1 fixed
+  94 pad components: 0 unplaced, 28 placed, 66 fixed
+  1 block/ring components: 0 unplaced, 0 placed, 1 fixed
+  4 other components: 0 unplaced, 0 placed, 4 fixed
+Read in 49 logical pins
+Read in 1 blockages
+Read in 49 nets
+Read in 3 special nets, 2 routed
+Read in 304 terminals
+2 nets selected.
+
+Begin power routing ...
+**WARN: (IMPSR-554):	The specified top target layer is beyond top routing layer. Set top target layer to 9.
+**WARN: (IMPSR-555):	The specified Bottom target layer is below bottom routing layer. Set bottom target layer to 8.
+  Number of Block ports routed: 8
+  Number of Power Bump ports routed: 0
+End power routing: cpu: 0:00:00, real: 0:00:00, peak: 1411.00 megs.
+
+
+
+ Begin updating DB with routing results ...
+ Updating DB with 2 via definition ...
+setAddStripeMode -use_exact_spacing is reset to default value: false.
+setViaGenMode -disable_via_merging is reset to default value: false.
+setViaGenMode -keep_existing_via is reset to default value: 0.
+setViaGenMode -optimize_cross_via is reset to default value: false.
+setAddStripeMode -use_exact_spacing true is set by default for this design under 20nm node. 
+Setting -use_cce to 1. ViaGen will call CCE to colorize via and may re-colorize surrounding vias to resolve color conflict within the local range.
+Setting -optimize_cross_via to 1. ViaGen will try to generate vias with the minimum enclosure.
+setViaGenMode -optimize_cross_via true is set by default for this design of 12nm node or under. 
+Setting -disable_via_merging to 1. ViaGen disables via merging with the via created earlier.
+setViaGenMode -disable_via_merging true is set by default for this design of 12nm node or under. 
+Setting -keep_existing_via to 1. ViaGen will keep the existing vias.
+setViaGenMode -keep_existing_via 1 is set by default for this design of 12nm node or under. 
+
+sroute post-processing starts at Sat Dec 19 01:36:31 2026
+The viaGen is rebuilding shadow vias for net VSS.
+sroute post-processing ends at Sat Dec 19 01:36:31 2026
+
+sroute post-processing starts at Sat Dec 19 01:36:31 2026
+The viaGen is rebuilding shadow vias for net VDD.
+sroute post-processing ends at Sat Dec 19 01:36:31 2026
+sroute created 8 wires.
+ViaGen created 8 vias, deleted 0 via to avoid violation.
++--------+----------------+----------------+
+|  Layer |     Created    |     Deleted    |
++--------+----------------+----------------+
+|   M8   |        4       |       NA       |
+|   V8   |        8       |        0       |
+|   M9   |        4       |       NA       |
++--------+----------------+----------------+
+setAddStripeMode -use_exact_spacing is reset to default value: false.
+setViaGenMode -disable_via_merging is reset to default value: false.
+setViaGenMode -keep_existing_via is reset to default value: 0.
+setViaGenMode -optimize_cross_via is reset to default value: false.
+#% End sroute (date=12/19 01:36:31, total cpu=0:00:00.2, real=0:00:00.0, peak res=2539.8M, current mem=2293.8M)
+<CMD> sroute -connect padPin -nets {VDD VSS} -padPinPortConnect {allPort oneGeom} -padPinTarget blockring -layerChangeRange {M8 M9} -allowLayerChange 1 -allowJogging 1
+#% Begin sroute (date=12/19 01:36:31, mem=2293.8M)
+Setting -use_cce to 1. ViaGen will call CCE to colorize via and may re-colorize surrounding vias to resolve color conflict within the local range.
+Setting -optimize_cross_via to 1. ViaGen will try to generate vias with the minimum enclosure.
+setViaGenMode -optimize_cross_via true is set by default for this design of 12nm node or under. 
+Setting -disable_via_merging to 1. ViaGen disables via merging with the via created earlier.
+setViaGenMode -disable_via_merging true is set by default for this design of 12nm node or under. 
+Setting -keep_existing_via to 1. ViaGen will keep the existing vias.
+setViaGenMode -keep_existing_via 1 is set by default for this design of 12nm node or under. 
+setAddStripeMode -use_exact_spacing true is set by default for this design under 20nm node. 
+*** Begin SPECIAL ROUTE on Sat Dec 19 01:36:31 2026 ***
+SPECIAL ROUTE ran on directory: /home/user1/Desktop/Script_Backend/Asap7/run_workspace/chip_v2/innovus
+SPECIAL ROUTE ran on machine: user1-EliteMini (Linux 7.0.0-48-generic x86_64 2.82Ghz)
+
+Begin option processing ...
+srouteConnectPowerBump set to false
+routeSelectNet set to "VDD VSS"
+routeSpecial set to true
+srouteBottomLayerLimit set to 8
+srouteConnectBlockPin set to false
+srouteConnectConverterPin set to false
+srouteConnectCorePin set to false
+srouteConnectStripe set to false
+srouteFollowCorePinEnd set to 3
+srouteFollowPadPin set to false
+srouteJogControl set to "preferWithChanges differentLayer"
+sroutePadPinAllPorts set to true
+sroutePadPinTarget set to "blockring"
+sroutePreserveExistingRoutes set to true
+srouteRoutePowerBarPortOnBothDir set to true
+srouteTopLayerLimit set to 9
+End option processing: cpu: 0:00:00, real: 0:00:00, peak: 1411.00 megs.
+
+Reading DB technology information...
+Finished reading DB technology information.
+Reading floorplan and netlist information...
+Finished reading floorplan and netlist information.
+Read in 21 layers, 10 routing layers, 1 overlap layer
+Read in 1 nondefault rule, 0 used
+Read in 13 macros, 13 used
+Read in 103 components
+  4 core components: 0 unplaced, 3 placed, 1 fixed
+  94 pad components: 0 unplaced, 28 placed, 66 fixed
+  1 block/ring components: 0 unplaced, 0 placed, 1 fixed
+  4 other components: 0 unplaced, 0 placed, 4 fixed
+Read in 49 logical pins
+Read in 1 blockages
+Read in 49 nets
+Read in 3 special nets, 2 routed
+Read in 304 terminals
+2 nets selected.
+
+Begin power routing ...
+**WARN: (IMPSR-554):	The specified top target layer is beyond top routing layer. Set top target layer to 9.
+**WARN: (IMPSR-555):	The specified Bottom target layer is below bottom routing layer. Set bottom target layer to 8.
+**WARN: (IMPSR-1256):	Unable to find any CORE class pad pin of the VDD net due to unavailability of the pin or check netlist in the routing area or layer. Change routing area or layer to include the expected pin or check netlist. Alternatively, change port class in the technology file.
+Type 'man IMPSR-1256' for more detail.
+Cannot find any AREAIO class pad pin of net VDD. Check net list, or change port class in the technology file, or change option to include pin in given range.
+**WARN: (IMPSR-1256):	Unable to find any CORE class pad pin of the VSS net due to unavailability of the pin or check netlist in the routing area or layer. Change routing area or layer to include the expected pin or check netlist. Alternatively, change port class in the technology file.
+Type 'man IMPSR-1256' for more detail.
+Cannot find any AREAIO class pad pin of net VSS. Check net list, or change port class in the technology file, or change option to include pin in given range.
+  Number of IO ports routed: 0
+End power routing: cpu: 0:00:00, real: 0:00:00, peak: 1411.00 megs.
+
+
+
+ Begin updating DB with routing results ...
+ Updating DB with 0 via definition ...
+setAddStripeMode -use_exact_spacing is reset to default value: false.
+setViaGenMode -disable_via_merging is reset to default value: false.
+setViaGenMode -keep_existing_via is reset to default value: 0.
+setViaGenMode -optimize_cross_via is reset to default value: false.
+setAddStripeMode -use_exact_spacing true is set by default for this design under 20nm node. 
+Setting -use_cce to 1. ViaGen will call CCE to colorize via and may re-colorize surrounding vias to resolve color conflict within the local range.
+Setting -optimize_cross_via to 1. ViaGen will try to generate vias with the minimum enclosure.
+setViaGenMode -optimize_cross_via true is set by default for this design of 12nm node or under. 
+Setting -disable_via_merging to 1. ViaGen disables via merging with the via created earlier.
+setViaGenMode -disable_via_merging true is set by default for this design of 12nm node or under. 
+Setting -keep_existing_via to 1. ViaGen will keep the existing vias.
+setViaGenMode -keep_existing_via 1 is set by default for this design of 12nm node or under. 
+sroute created 0 wire.
+ViaGen created 0 via, deleted 0 via to avoid violation.
+setAddStripeMode -use_exact_spacing is reset to default value: false.
+setViaGenMode -disable_via_merging is reset to default value: false.
+setViaGenMode -keep_existing_via is reset to default value: 0.
+setViaGenMode -optimize_cross_via is reset to default value: false.
+#% End sroute (date=12/19 01:36:31, total cpu=0:00:00.1, real=0:00:00.0, peak res=2296.0M, current mem=2296.0M)
+<CMD> sroute -connect corePin -nets {VDD VSS} -corePinTarget blockring -layerChangeRange {M1 M9} -allowLayerChange 1 -allowJogging 1
+#% Begin sroute (date=12/19 01:36:31, mem=2296.0M)
+Setting -use_cce to 1. ViaGen will call CCE to colorize via and may re-colorize surrounding vias to resolve color conflict within the local range.
+Setting -optimize_cross_via to 1. ViaGen will try to generate vias with the minimum enclosure.
+setViaGenMode -optimize_cross_via true is set by default for this design of 12nm node or under. 
+Setting -disable_via_merging to 1. ViaGen disables via merging with the via created earlier.
+setViaGenMode -disable_via_merging true is set by default for this design of 12nm node or under. 
+Setting -keep_existing_via to 1. ViaGen will keep the existing vias.
+setViaGenMode -keep_existing_via 1 is set by default for this design of 12nm node or under. 
+setAddStripeMode -use_exact_spacing true is set by default for this design under 20nm node. 
+*** Begin SPECIAL ROUTE on Sat Dec 19 01:36:31 2026 ***
+SPECIAL ROUTE ran on directory: /home/user1/Desktop/Script_Backend/Asap7/run_workspace/chip_v2/innovus
+SPECIAL ROUTE ran on machine: user1-EliteMini (Linux 7.0.0-48-generic x86_64 2.82Ghz)
+
+Begin option processing ...
+srouteConnectPowerBump set to false
+routeSelectNet set to "VDD VSS"
+routeSpecial set to true
+srouteBottomLayerLimit set to 1
+srouteConnectBlockPin set to false
+srouteConnectConverterPin set to false
+srouteConnectPadPin set to false
+srouteConnectStripe set to false
+srouteCorePinTarget set to "blockring"
+srouteFollowCorePinEnd set to 3
+srouteFollowPadPin set to false
+srouteJogControl set to "preferWithChanges differentLayer"
+sroutePadPinAllPorts set to true
+sroutePreserveExistingRoutes set to true
+srouteRoutePowerBarPortOnBothDir set to true
+srouteTopLayerLimit set to 9
+End option processing: cpu: 0:00:00, real: 0:00:00, peak: 1411.00 megs.
+
+Reading DB technology information...
+Finished reading DB technology information.
+Reading floorplan and netlist information...
+Finished reading floorplan and netlist information.
+Read in 21 layers, 10 routing layers, 1 overlap layer
+Read in 1 nondefault rule, 0 used
+Read in 433 macros, 13 used
+Read in 21767 components
+  21668 core components: 0 unplaced, 21572 placed, 96 fixed
+  94 pad components: 0 unplaced, 28 placed, 66 fixed
+  1 block/ring components: 0 unplaced, 0 placed, 1 fixed
+  4 other components: 0 unplaced, 0 placed, 4 fixed
+Read in 49 logical pins
+Read in 1 blockages
+Read in 49 nets
+Read in 3 special nets, 2 routed
+Read in 43632 terminals
+2 nets selected.
+
+Begin power routing ...
+**WARN: (IMPSR-554):	The specified top target layer is beyond top routing layer. Set top target layer to 9.
+**WARN: (IMPPP-4500):	Extended number of geometries exist around 346.676000, 841.860000 between the M1 and M9 layers. This may increase the run time.
+Type 'man IMPPP-4500' for more detail.
+**WARN: (IMPPP-4500):	Extended number of geometries exist around 920.916000, 841.860000 between the M1 and M9 layers. This may increase the run time.
+Type 'man IMPPP-4500' for more detail.
+**WARN: (IMPPP-4500):	Extended number of geometries exist around 346.676000, 841.320000 between the M1 and M9 layers. This may increase the run time.
+Type 'man IMPPP-4500' for more detail.
+**WARN: (IMPPP-4500):	Extended number of geometries exist around 920.916000, 841.320000 between the M1 and M9 layers. This may increase the run time.
+Type 'man IMPPP-4500' for more detail.
+CPU time for VDD FollowPin 0 seconds
+**WARN: (IMPPP-4500):	Extended number of geometries exist around 346.036000, 842.130000 between the M1 and M9 layers. This may increase the run time.
+Type 'man IMPPP-4500' for more detail.
+**WARN: (IMPPP-4500):	Extended number of geometries exist around 921.556000, 842.130000 between the M1 and M9 layers. This may increase the run time.
+Type 'man IMPPP-4500' for more detail.
+**WARN: (IMPPP-4500):	Extended number of geometries exist around 346.036000, 841.590000 between the M1 and M9 layers. This may increase the run time.
+Type 'man IMPPP-4500' for more detail.
+**WARN: (IMPPP-4500):	Extended number of geometries exist around 921.556000, 841.590000 between the M1 and M9 layers. This may increase the run time.
+Type 'man IMPPP-4500' for more detail.
+**WARN: (IMPPP-4500):	Extended number of geometries exist around 346.036000, 841.050000 between the M1 and M9 layers. This may increase the run time.
+Type 'man IMPPP-4500' for more detail.
+**WARN: (IMPPP-4500):	Extended number of geometries exist around 921.556000, 841.050000 between the M1 and M9 layers. This may increase the run time.
+Type 'man IMPPP-4500' for more detail.
+CPU time for VSS FollowPin 0 seconds
+**WARN: (IMPPP-610):	The power planner failed to find a matching VIARULE, so no via was created between layer: M2 & M3, size: 0.02 x 0.02 at (-635.04, -635.04).
+Type 'man IMPPP-610' for more detail.
+**WARN: (IMPPP-610):	The power planner failed to find a matching VIARULE, so no via was created between layer: M3 & M4, size: 0.02 x 0.02 at (-635.04, -635.04).
+Type 'man IMPPP-610' for more detail.
+**WARN: (IMPPP-610):	The power planner failed to find a matching VIARULE, so no via was created between layer: M4 & M5, size: 0.02 x 0.02 at (-635.04, -635.04).
+Type 'man IMPPP-610' for more detail.
+**WARN: (IMPPP-610):	The power planner failed to find a matching VIARULE, so no via was created between layer: M5 & M6, size: 0.02 x 0.02 at (-635.04, -635.04).
+Type 'man IMPPP-610' for more detail.
+**WARN: (IMPPP-610):	The power planner failed to find a matching VIARULE, so no via was created between layer: M6 & M7, size: 0.02 x 0.02 at (-635.04, -635.04).
+Type 'man IMPPP-610' for more detail.
+**WARN: (IMPPP-610):	The power planner failed to find a matching VIARULE, so no via was created between layer: M7 & M8, size: 0.02 x 0.02 at (-635.04, -635.04).
+Type 'man IMPPP-610' for more detail.
+**WARN: (IMPPP-610):	The power planner failed to find a matching VIARULE, so no via was created between layer: M2 & M3, size: 0.02 x 0.02 at (-635.04, -635.04).
+Type 'man IMPPP-610' for more detail.
+**WARN: (IMPPP-610):	The power planner failed to find a matching VIARULE, so no via was created between layer: M3 & M4, size: 0.02 x 0.02 at (-635.04, -635.04).
+Type 'man IMPPP-610' for more detail.
+**WARN: (IMPPP-610):	The power planner failed to find a matching VIARULE, so no via was created between layer: M4 & M5, size: 0.02 x 0.02 at (-635.04, -635.04).
+Type 'man IMPPP-610' for more detail.
+**WARN: (IMPPP-610):	The power planner failed to find a matching VIARULE, so no via was created between layer: M5 & M6, size: 0.02 x 0.02 at (-635.04, -635.04).
+Type 'man IMPPP-610' for more detail.
+**WARN: (IMPPP-610):	The power planner failed to find a matching VIARULE, so no via was created between layer: M6 & M7, size: 0.02 x 0.02 at (-635.04, -635.04).
+Type 'man IMPPP-610' for more detail.
+**WARN: (IMPPP-610):	The power planner failed to find a matching VIARULE, so no via was created between layer: M7 & M8, size: 0.02 x 0.02 at (-635.04, -635.04).
+Type 'man IMPPP-610' for more detail.
+**WARN: (IMPPP-610):	The power planner failed to find a matching VIARULE, so no via was created between layer: M2 & M3, size: 0.02 x 0.02 at (-635.04, -635.04).
+Type 'man IMPPP-610' for more detail.
+**WARN: (IMPPP-610):	The power planner failed to find a matching VIARULE, so no via was created between layer: M3 & M4, size: 0.02 x 0.02 at (-635.04, -635.04).
+Type 'man IMPPP-610' for more detail.
+**WARN: (IMPPP-610):	The power planner failed to find a matching VIARULE, so no via was created between layer: M4 & M5, size: 0.02 x 0.02 at (-635.04, -635.04).
+Type 'man IMPPP-610' for more detail.
+**WARN: (IMPPP-610):	The power planner failed to find a matching VIARULE, so no via was created between layer: M5 & M6, size: 0.02 x 0.02 at (-635.04, -635.04).
+Type 'man IMPPP-610' for more detail.
+**WARN: (IMPPP-610):	The power planner failed to find a matching VIARULE, so no via was created between layer: M6 & M7, size: 0.02 x 0.02 at (-635.04, -635.04).
+Type 'man IMPPP-610' for more detail.
+**WARN: (IMPPP-610):	The power planner failed to find a matching VIARULE, so no via was created between layer: M7 & M8, size: 0.02 x 0.02 at (-635.04, -635.04).
+Type 'man IMPPP-610' for more detail.
+**WARN: (IMPPP-610):	The power planner failed to find a matching VIARULE, so no via was created between layer: M2 & M3, size: 0.02 x 0.02 at (-635.04, -635.04).
+Type 'man IMPPP-610' for more detail.
+**WARN: (IMPPP-610):	The power planner failed to find a matching VIARULE, so no via was created between layer: M3 & M4, size: 0.02 x 0.02 at (-635.04, -635.04).
+Type 'man IMPPP-610' for more detail.
+**WARN: (EMS-27):	Message (IMPPP-610) has exceeded the current message display limit of 20.
+To increase the message display limit, refer to the product command reference manual.
+  Number of Core ports routed: 10
+  Number of Followpin connections: 5
+End power routing: cpu: 0:00:01, real: 0:00:01, peak: 1419.00 megs.
+
+
+
+ Begin updating DB with routing results ...
+ Updating DB with 8 via definition ...
+setAddStripeMode -use_exact_spacing is reset to default value: false.
+setViaGenMode -disable_via_merging is reset to default value: false.
+setViaGenMode -keep_existing_via is reset to default value: 0.
+setViaGenMode -optimize_cross_via is reset to default value: false.
+setAddStripeMode -use_exact_spacing true is set by default for this design under 20nm node. 
+Setting -use_cce to 1. ViaGen will call CCE to colorize via and may re-colorize surrounding vias to resolve color conflict within the local range.
+Setting -optimize_cross_via to 1. ViaGen will try to generate vias with the minimum enclosure.
+setViaGenMode -optimize_cross_via true is set by default for this design of 12nm node or under. 
+Setting -disable_via_merging to 1. ViaGen disables via merging with the via created earlier.
+setViaGenMode -disable_via_merging true is set by default for this design of 12nm node or under. 
+Setting -keep_existing_via to 1. ViaGen will keep the existing vias.
+setViaGenMode -keep_existing_via 1 is set by default for this design of 12nm node or under. 
+
+sroute post-processing starts at Sat Dec 19 01:36:32 2026
+The viaGen is rebuilding shadow vias for net VSS.
+sroute post-processing ends at Sat Dec 19 01:36:32 2026
+
+sroute post-processing starts at Sat Dec 19 01:36:32 2026
+The viaGen is rebuilding shadow vias for net VDD.
+sroute post-processing ends at Sat Dec 19 01:36:32 2026
+sroute created 15 wires.
+ViaGen created 10 vias, deleted 0 via to avoid violation.
++--------+----------------+----------------+
+|  Layer |     Created    |     Deleted    |
++--------+----------------+----------------+
+|   M1   |        5       |       NA       |
+|   V1   |       10       |        0       |
+|   M2   |       10       |       NA       |
++--------+----------------+----------------+
+setAddStripeMode -use_exact_spacing is reset to default value: false.
+setViaGenMode -disable_via_merging is reset to default value: false.
+setViaGenMode -keep_existing_via is reset to default value: 0.
+setViaGenMode -optimize_cross_via is reset to default value: false.
+#% End sroute (date=12/19 01:36:32, total cpu=0:00:00.6, real=0:00:01.0, peak res=2311.8M, current mem=2311.8M)
+<CMD> setNanoRouteMode -routeBottomRoutingLayer 2 -routeTopRoutingLayer 7 -routeWithTimingDriven false -routeWithSiDriven false
+#WARNING (NRIF-90) Option setNanoRouteMode -route_bottom_routing_layer is obsolete. It will continue to work for the current release. To ensure compatibility with future releases, use option setDesignMode -bottomRoutingLayer instead.
+#WARNING (NRIF-91) Option setNanoRouteMode -route_top_routing_layer is obsolete. It will continue to work for the current release. To ensure compatibility with future releases, use option setDesignMode -topRoutingLayer instead.
+<CMD> routeDesign -globalDetail
+#% Begin routeDesign (date=12/19 01:36:32, mem=2312.1M)
+#routeDesign: cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2312.20 (MB), peak = 3675.76 (MB)
+AAE_INFO: Pre Route call back at the beginning of routeDesign
+#**INFO: setDesignMode -flowEffort standard
+#**INFO: setDesignMode -powerEffort none
+#WARNING (NRIG-96) Selected single pass global detail route "-globalDetail". Clock eco and post optimizations will not be run. See "man NRIG-96" for more details.
+**INFO: User settings:
+setNanoRouteMode -route_route_side                      front
+setNanoRouteMode -route_extract_third_party_compatible  false
+setNanoRouteMode -route_bottom_routing_layer            2
+setNanoRouteMode -route_top_routing_layer               7
+setNanoRouteMode -route_with_si_driven                  false
+setNanoRouteMode -route_with_timing_driven              false
+setDesignMode -process                                  7
+setExtractRCMode -coupling_c_th                         0.1
+setExtractRCMode -engine                                preRoute
+setExtractRCMode -relative_c_th                         1
+setExtractRCMode -total_c_th                            0
+setDelayCalMode -engine                                 aae
+setDelayCalMode -ignoreNetLoad                          false
+
+#**INFO: multi-cut via swapping will not be performed after routing.
+#**INFO: All auto set options tuned by routeDesign will be restored to their original settings on command completion.
+Begin checking placement ... (start mem=3989.0M, init mem=3989.2M)
+*info: Placed = 21669          (Fixed = 97)
+*info: Unplaced = 0           
+Placement Density:100.00%(629/629)
+Placement Density (including fixed std cells):100.00%(631/631)
+Finished checkPlace (total: cpu=0:00:00.1, real=0:00:00.0; vio checks: cpu=0:00:00.1, real=0:00:00.0; mem=3989.2M)
+
+changeUseClockNetStatus Option :  -ignoreSkipRoutingNets -noFixedNetWires 
+*** Changed status on (0) nets in Clock.
+*** End changeUseClockNetStatus (cpu=0:00:00.0, real=0:00:00.0, mem=3989.2M) ***
+% Begin globalDetailRoute (date=12/19 01:36:32, mem=2306.2M)
+
+globalDetailRoute
+
+#Start globalDetailRoute on Sat Dec 19 01:36:32 2026
+#
+#NanoRoute Version 23.14-s088_1 NR250219-0822/23_14-UB
+#Total number of trivial nets (e.g. < 2 pins) = 49 (skipped).
+#Total number of routable nets = 119.
+#Total number of nets in the design = 168.
+#119 routable nets do not have any wires.
+#119 nets will be global routed.
+#Start routing data preparation on Sat Dec 19 01:36:32 2026
+#
+#Rebuild pin access data for design.
+#Initial pin access analysis.
+#Detail pin access analysis.
+# M1           V   Track-Pitch = 0.03600    Line-2-Via Pitch = 0.03600
+# M2           H   Track-Pitch = 0.03600    Line-2-Via Pitch = 0.03600
+# M3           V   Track-Pitch = 0.03600    Line-2-Via Pitch = 0.03600
+# M4           H   Track-Pitch = 0.04800    Line-2-Via Pitch = 0.04800
+# M5           V   Track-Pitch = 0.04800    Line-2-Via Pitch = 0.04800
+# M6           H   Track-Pitch = 0.06400    Line-2-Via Pitch = 0.06400
+# M7           V   Track-Pitch = 0.06400    Line-2-Via Pitch = 0.06400
+# M8           H   Track-Pitch = 0.08000    Line-2-Via Pitch = 0.08000
+# M9           V   Track-Pitch = 0.08000    Line-2-Via Pitch = 0.08000
+# Pad          H   Track-Pitch = 2.24000    Line-2-Via Pitch = 2.04000
+#Bottom routing layer index=2(M2), bottom routing layer for shielding=4(M4), bottom shield layer=4(M4)
+#shield_bottom_stripe_layer=1(M1), shield_top_stripe_layer=7(M7)
+#pin_access_rlayer=2(M2)
+#shield_top_dpt_rlayer=-1 top_rlayer=7 top_trim_metal_rlayer=-1 rlayer_lowest=1 bottom_rlayer=4
+#enable_trim_layer_shield=F enable_dpt_layer_shield=F has_line_end_grid=F
+#enable_dpt_layer_shield=F
+#has_line_end_grid=F
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2345.97 (MB), peak = 3675.76 (MB)
+#Regenerating Ggrids automatically.
+#Auto generating G-grids with size=15 tracks, using layer M3's pitch = 0.03600.
+#Using automatically generated G-grids.
+#Done routing data preparation.
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2357.18 (MB), peak = 3675.76 (MB)
+#Start instance access analysis using 1 thread...
+#Set layer M1 to be advanced pin access layer.
+#Instance access analysis statistics:
+#Cpu time = 00:00:00
+#Elapsed time = 00:00:00
+#Increased memory = 0.23 (MB)
+#Total memory = 2357.59 (MB)
+#Peak memory = 3675.76 (MB)
+#
+#Finished routing data preparation on Sat Dec 19 01:36:32 2026
+#
+#Cpu time = 00:00:00
+#Elapsed time = 00:00:00
+#Increased memory = 48.13 (MB)
+#Total memory = 2357.65 (MB)
+#Peak memory = 3675.76 (MB)
+#
+#
+#Start global routing on Sat Dec 19 01:36:32 2026
+#
+#
+#Start global routing initialization on Sat Dec 19 01:36:32 2026
+#
+#Number of eco nets is 0
+#
+#Start global routing data preparation on Sat Dec 19 01:36:32 2026
+#
+#Start routing resource analysis on Sat Dec 19 01:36:32 2026
+#
+#Routing resource analysis is done on Sat Dec 19 01:36:37 2026
+#
+#  Resource Analysis:
+#
+#               Routing  #Avail      #Track     #Total     %Gcell
+#  Layer      Direction   Track     Blocked      Gcell    Blocked
+#  --------------------------------------------------------------
+#  M2             H       27969        4960     5531904    15.01%
+#  M3             V       30026        5253     5531904    14.87%
+#  M4             H       22020        3852     5531904    14.87%
+#  M5             V       21984        3887     5531904    14.98%
+#  M6             H       16015        2802     5531904    14.87%
+#  M7             V       15974        2844     5531904    15.05%
+#  --------------------------------------------------------------
+#  Total                 133990      14.98%    33191424    14.94%
+#
+#
+#
+#
+#Global routing data preparation is done on Sat Dec 19 01:36:37 2026
+#
+#cpu time = 00:00:05, elapsed time = 00:00:05, memory = 2853.80 (MB), peak = 3675.76 (MB)
+#
+#
+#Global routing initialization is done on Sat Dec 19 01:36:37 2026
+#
+#cpu time = 00:00:05, elapsed time = 00:00:05, memory = 2952.00 (MB), peak = 3675.76 (MB)
+#
+#start global routing iteration 1...
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2952.41 (MB), peak = 3675.76 (MB)
+#
+#start global routing iteration 2...
+#cpu time = 00:00:04, elapsed time = 00:00:04, memory = 2962.80 (MB), peak = 3675.76 (MB)
+#
+#start global routing iteration 3...
+#cpu time = 00:00:03, elapsed time = 00:00:03, memory = 3003.05 (MB), peak = 3675.76 (MB)
+#
+#
+#Total number of trivial nets (e.g. < 2 pins) = 49 (skipped).
+#Total number of routable nets = 119.
+#Total number of nets in the design = 168.
+#
+#119 routable nets have routed wires.
+#
+#Routed nets constraints summary:
+#-----------------------------
+#        Rules   Unconstrained  
+#-----------------------------
+#      Default             119  
+#-----------------------------
+#        Total             119  
+#-----------------------------
+#
+#Routing constraints summary of the whole design:
+#-----------------------------
+#        Rules   Unconstrained  
+#-----------------------------
+#      Default             119  
+#-----------------------------
+#        Total             119  
+#-----------------------------
+#
+#
+#  Congestion Analysis: (blocked Gcells are excluded)
+#
+#                 OverCon          
+#                  #Gcell    %Gcell
+#     Layer           (1)   OverCon
+#  --------------------------------
+#  M2            0(0.00%)   (0.00%)
+#  M3            0(0.00%)   (0.00%)
+#  M4            0(0.00%)   (0.00%)
+#  M5            0(0.00%)   (0.00%)
+#  M6            0(0.00%)   (0.00%)
+#  M7            0(0.00%)   (0.00%)
+#  --------------------------------
+#     Total      0(0.00%)   (0.00%)
+#
+#  The worst congested Gcell overcon (routing demand over resource in number of tracks) = 1
+#  Overflow after GR: 0.00% H + 0.00% V
+#
+#Hotspot report including placement blocked areas
+[hotspot] +------------+---------------+---------------+-------------------------------------+
+[hotspot] |   layer    |  max hotspot  | total hotspot |            hotspot bbox             |
+[hotspot] +------------+---------------+---------------+-------------------------------------+
+[hotspot] |   M2(H)    |          2.60 |         62.44 |  1196.64   129.60  1205.28   138.24 |
+[hotspot] |   M3(V)    |          0.00 |          0.00 |   (none)                            |
+[hotspot] |   M4(H)    |          0.00 |          0.00 |   (none)                            |
+[hotspot] |   M5(V)    |          4.16 |         91.58 |  1149.12   120.96  1157.76   129.60 |
+[hotspot] |   M6(H)    |          0.00 |          0.00 |   (none)                            |
+[hotspot] |   M7(V)    |          3.12 |         68.68 |  1183.68   142.56  1192.32   151.20 |
+[hotspot] +------------+---------------+---------------+-------------------------------------+
+[hotspot] |   worst    | (M5)     4.16 | (M5)    91.58 |                                     |
+[hotspot] +------------+---------------+---------------+-------------------------------------+
+[hotspot] | all layers |          0.00 |          0.00 |                                     |
+[hotspot] +------------+---------------+---------------+-------------------------------------+
+Local HotSpot Analysis (blockage included) (3d): normalized congestion max/total hotspot area = 0.00/0.00 (area is in unit of 4 std-cell row bins)
+#Complete Global Routing.
+#
+#  Routing Statistics
+#
+#---------------+-----------+-----+
+#  Layer        | Length(um)| Vias|
+#---------------+-----------+-----+
+#  Active ( 0H) |          0|    0|
+#  M1 ( 1V)     |          0|    1|
+#  M2 ( 2H)     |          0|    1|
+#  M3 ( 3V)     |       2668|   21|
+#  M4 ( 4H)     |      47603|  326|
+#  M5 ( 5V)     |      43674|  166|
+#  M6 ( 6H)     |       2102|  162|
+#  M7 ( 7V)     |        592|    0|
+#  M8 ( 8H)     |          0|    0|
+#  M9 ( 9V)     |          0|    0|
+#  Pad (10H)    |          0|    0|
+#---------------+-----------+-----+
+#  Total        |      96639|  677|
+#---------------+-----------+-----+
+#
+# Total half perimeter of net bounding box: 94664 um.
+#Max overcon = 0 track.
+#Total overcon = 0.00%.
+#Worst layer Gcell overcon rate = 0.00%.
+#
+#Global routing statistics:
+#Cpu time = 00:00:15
+#Elapsed time = 00:00:15
+#Increased memory = 642.99 (MB)
+#Total memory = 3000.70 (MB)
+#Peak memory = 3675.76 (MB)
+#
+#Finished global routing on Sat Dec 19 01:36:47 2026
+#
+#
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2503.64 (MB), peak = 3675.76 (MB)
+#Start Track Assignment.
+#Done with 261 horizontal wires in 74 hboxes and 358 vertical wires in 74 hboxes.
+#Done with 31 horizontal wires in 74 hboxes and 0 vertical wires in 74 hboxes.
+#Done with 74 horizontal wires in 74 hboxes and 74 vertical wires in 74 hboxes.
+#
+#Track assignment summary:
+# layer   (wire length)   (overlap)     (long ovlp)	(with obs/pg/clk)  
+#------------------------------------------------------------------------
+# M2             0.00 	  0.00%  	  0.00% 	  0.00%
+# M3          2667.68 	  0.00%  	  0.00% 	  0.00%
+# M4         47590.78 	  0.00%  	  0.00% 	  0.00%
+# M5         43676.66 	  0.00%  	  0.00% 	  0.00%
+# M6          2105.43 	  0.00%  	  0.00% 	  0.00%
+# M7           598.44 	  7.26%  	  0.00% 	  7.26%
+#------------------------------------------------------------------------
+# All       96638.98  	  0.05% 	  0.00% 	  7.26%
+#Complete Track Assignment.
+#
+#  Routing Statistics
+#
+#---------------+-----------+-----+
+#  Layer        | Length(um)| Vias|
+#---------------+-----------+-----+
+#  Active ( 0H) |          0|    0|
+#  M1 ( 1V)     |          0|    1|
+#  M2 ( 2H)     |          0|    1|
+#  M3 ( 3V)     |       2667|   21|
+#  M4 ( 4H)     |      47587|  326|
+#  M5 ( 5V)     |      43672|  166|
+#  M6 ( 6H)     |       2103|  162|
+#  M7 ( 7V)     |        594|    0|
+#  M8 ( 8H)     |          0|    0|
+#  M9 ( 9V)     |          0|    0|
+#  Pad (10H)    |          0|    0|
+#---------------+-----------+-----+
+#  Total        |      96623|  677|
+#---------------+-----------+-----+
+#
+# Total half perimeter of net bounding box: 94664 um.
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2506.19 (MB), peak = 3675.76 (MB)
+#
+#Routing data preparation, pin analysis, global routing and track assignment statistics:
+#Cpu time = 00:00:15
+#Elapsed time = 00:00:15
+#Increased memory = 196.99 (MB)
+#Total memory = 2506.19 (MB)
+#Peak memory = 3675.76 (MB)
+#
+#Start Detail Routing..
+#start initial detail routing ...
+#    completing 10% with 15 violations
+#    elapsed time = 00:00:01, memory = 2538.02 (MB)
+#    completing 20% with 15 violations
+#    elapsed time = 00:00:03, memory = 2534.54 (MB)
+#    completing 30% with 56 violations
+#    elapsed time = 00:00:04, memory = 2540.00 (MB)
+#    completing 40% with 56 violations
+#    elapsed time = 00:00:06, memory = 2558.55 (MB)
+#    completing 50% with 95 violations
+#    elapsed time = 00:00:07, memory = 2559.25 (MB)
+#    completing 60% with 120 violations
+#    elapsed time = 00:00:08, memory = 2558.51 (MB)
+#    completing 70% with 122 violations
+#    elapsed time = 00:00:10, memory = 2551.70 (MB)
+#    completing 80% with 138 violations
+#    elapsed time = 00:00:11, memory = 2554.51 (MB)
+#    completing 90% with 138 violations
+#    elapsed time = 00:00:12, memory = 2551.79 (MB)
+#    completing 100% with 138 violations
+#    elapsed time = 00:00:13, memory = 2552.04 (MB)
+#   number of violations = 138
+#
+#  By Layer and Type:
+#
+#---------+-------+-----+-------+
+#  -      | MetSpc| Rect| Totals|
+#---------+-------+-----+-------+
+#  M1     |      0|    0|      0|
+#  M2     |      0|    0|      0|
+#  M3     |      0|    0|      0|
+#  M4     |      0|    0|      0|
+#  M5     |      2|  136|    138|
+#  Totals |      2|  136|    138|
+#---------+-------+-----+-------+
+#
+#cpu time = 00:00:14, elapsed time = 00:00:13, memory = 2506.57 (MB), peak = 3675.76 (MB)
+#start 1st optimization iteration ...
+#   number of violations = 136
+#
+#  By Layer and Type:
+#
+#---------+-----+-------+
+#  -      | Rect| Totals|
+#---------+-----+-------+
+#  M1     |    0|      0|
+#  M2     |    0|      0|
+#  M3     |    0|      0|
+#  M4     |    0|      0|
+#  M5     |  136|    136|
+#  Totals |  136|    136|
+#---------+-----+-------+
+#
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2528.37 (MB), peak = 3675.76 (MB)
+#start 2nd optimization iteration ...
+#   number of violations = 136
+#
+#  By Layer and Type:
+#
+#---------+-----+-------+
+#  -      | Rect| Totals|
+#---------+-----+-------+
+#  M1     |    0|      0|
+#  M2     |    0|      0|
+#  M3     |    0|      0|
+#  M4     |    0|      0|
+#  M5     |  136|    136|
+#  Totals |  136|    136|
+#---------+-----+-------+
+#
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2521.52 (MB), peak = 3675.76 (MB)
+#start 3rd optimization iteration ...
+#   number of violations = 136
+#
+#  By Layer and Type:
+#
+#---------+-----+-------+
+#  -      | Rect| Totals|
+#---------+-----+-------+
+#  M1     |    0|      0|
+#  M2     |    0|      0|
+#  M3     |    0|      0|
+#  M4     |    0|      0|
+#  M5     |  136|    136|
+#  Totals |  136|    136|
+#---------+-----+-------+
+#
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2531.35 (MB), peak = 3675.76 (MB)
+#start 4th optimization iteration ...
+#   number of violations = 136
+#
+#  By Layer and Type:
+#
+#---------+-----+-------+
+#  -      | Rect| Totals|
+#---------+-----+-------+
+#  M1     |    0|      0|
+#  M2     |    0|      0|
+#  M3     |    0|      0|
+#  M4     |    0|      0|
+#  M5     |  136|    136|
+#  Totals |  136|    136|
+#---------+-----+-------+
+#
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2529.61 (MB), peak = 3675.76 (MB)
+#start 5th optimization iteration ...
+#   number of violations = 136
+#
+#  By Layer and Type:
+#
+#---------+-----+-------+
+#  -      | Rect| Totals|
+#---------+-----+-------+
+#  M1     |    0|      0|
+#  M2     |    0|      0|
+#  M3     |    0|      0|
+#  M4     |    0|      0|
+#  M5     |  136|    136|
+#  Totals |  136|    136|
+#---------+-----+-------+
+#
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2541.03 (MB), peak = 3675.76 (MB)
+#start 6th optimization iteration ...
+#   number of violations = 136
+#
+#  By Layer and Type:
+#
+#---------+-----+-------+
+#  -      | Rect| Totals|
+#---------+-----+-------+
+#  M1     |    0|      0|
+#  M2     |    0|      0|
+#  M3     |    0|      0|
+#  M4     |    0|      0|
+#  M5     |  136|    136|
+#  Totals |  136|    136|
+#---------+-----+-------+
+#
+#cpu time = 00:00:01, elapsed time = 00:00:01, memory = 2564.17 (MB), peak = 3675.76 (MB)
+#start 7th optimization iteration ...
+#   number of violations = 136
+#
+#  By Layer and Type:
+#
+#---------+-----+-------+
+#  -      | Rect| Totals|
+#---------+-----+-------+
+#  M1     |    0|      0|
+#  M2     |    0|      0|
+#  M3     |    0|      0|
+#  M4     |    0|      0|
+#  M5     |  136|    136|
+#  Totals |  136|    136|
+#---------+-----+-------+
+#
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2564.20 (MB), peak = 3675.76 (MB)
+#start 8th optimization iteration ...
+#   number of violations = 136
+#
+#  By Layer and Type:
+#
+#---------+-----+-------+
+#  -      | Rect| Totals|
+#---------+-----+-------+
+#  M1     |    0|      0|
+#  M2     |    0|      0|
+#  M3     |    0|      0|
+#  M4     |    0|      0|
+#  M5     |  136|    136|
+#  Totals |  136|    136|
+#---------+-----+-------+
+#
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2563.89 (MB), peak = 3675.76 (MB)
+#start 9th optimization iteration ...
+#   number of violations = 136
+#
+#  By Layer and Type:
+#
+#---------+-----+-------+
+#  -      | Rect| Totals|
+#---------+-----+-------+
+#  M1     |    0|      0|
+#  M2     |    0|      0|
+#  M3     |    0|      0|
+#  M4     |    0|      0|
+#  M5     |  136|    136|
+#  Totals |  136|    136|
+#---------+-----+-------+
+#
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2564.40 (MB), peak = 3675.76 (MB)
+#start 10th optimization iteration ...
+#   number of violations = 136
+#
+#  By Layer and Type:
+#
+#---------+-----+-------+
+#  -      | Rect| Totals|
+#---------+-----+-------+
+#  M1     |    0|      0|
+#  M2     |    0|      0|
+#  M3     |    0|      0|
+#  M4     |    0|      0|
+#  M5     |  136|    136|
+#  Totals |  136|    136|
+#---------+-----+-------+
+#
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2565.03 (MB), peak = 3675.76 (MB)
+#start 11th optimization iteration ...
+#   number of violations = 136
+#
+#  By Layer and Type:
+#
+#---------+-----+-------+
+#  -      | Rect| Totals|
+#---------+-----+-------+
+#  M1     |    0|      0|
+#  M2     |    0|      0|
+#  M3     |    0|      0|
+#  M4     |    0|      0|
+#  M5     |  136|    136|
+#  Totals |  136|    136|
+#---------+-----+-------+
+#
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2563.96 (MB), peak = 3675.76 (MB)
+#start 12th optimization iteration ...
+#   number of violations = 136
+#
+#  By Layer and Type:
+#
+#---------+-----+-------+
+#  -      | Rect| Totals|
+#---------+-----+-------+
+#  M1     |    0|      0|
+#  M2     |    0|      0|
+#  M3     |    0|      0|
+#  M4     |    0|      0|
+#  M5     |  136|    136|
+#  Totals |  136|    136|
+#---------+-----+-------+
+#
+#cpu time = 00:00:01, elapsed time = 00:00:01, memory = 2564.51 (MB), peak = 3675.76 (MB)
+#start 13th optimization iteration ...
+#   number of violations = 136
+#
+#  By Layer and Type:
+#
+#---------+-----+-------+
+#  -      | Rect| Totals|
+#---------+-----+-------+
+#  M1     |    0|      0|
+#  M2     |    0|      0|
+#  M3     |    0|      0|
+#  M4     |    0|      0|
+#  M5     |  136|    136|
+#  Totals |  136|    136|
+#---------+-----+-------+
+#
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2562.88 (MB), peak = 3675.76 (MB)
+#start 14th optimization iteration ...
+#   number of violations = 136
+#
+#  By Layer and Type:
+#
+#---------+-----+-------+
+#  -      | Rect| Totals|
+#---------+-----+-------+
+#  M1     |    0|      0|
+#  M2     |    0|      0|
+#  M3     |    0|      0|
+#  M4     |    0|      0|
+#  M5     |  136|    136|
+#  Totals |  136|    136|
+#---------+-----+-------+
+#
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2562.72 (MB), peak = 3675.76 (MB)
+#start 15th optimization iteration ...
+#   number of violations = 136
+#
+#  By Layer and Type:
+#
+#---------+-----+-------+
+#  -      | Rect| Totals|
+#---------+-----+-------+
+#  M1     |    0|      0|
+#  M2     |    0|      0|
+#  M3     |    0|      0|
+#  M4     |    0|      0|
+#  M5     |  136|    136|
+#  Totals |  136|    136|
+#---------+-----+-------+
+#
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2563.51 (MB), peak = 3675.76 (MB)
+#start 16th optimization iteration ...
+#   number of violations = 136
+#
+#  By Layer and Type:
+#
+#---------+-----+-------+
+#  -      | Rect| Totals|
+#---------+-----+-------+
+#  M1     |    0|      0|
+#  M2     |    0|      0|
+#  M3     |    0|      0|
+#  M4     |    0|      0|
+#  M5     |  136|    136|
+#  Totals |  136|    136|
+#---------+-----+-------+
+#
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2564.11 (MB), peak = 3675.76 (MB)
+#start 17th optimization iteration ...
+#   number of violations = 136
+#
+#  By Layer and Type:
+#
+#---------+-----+-------+
+#  -      | Rect| Totals|
+#---------+-----+-------+
+#  M1     |    0|      0|
+#  M2     |    0|      0|
+#  M3     |    0|      0|
+#  M4     |    0|      0|
+#  M5     |  136|    136|
+#  Totals |  136|    136|
+#---------+-----+-------+
+#
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2563.20 (MB), peak = 3675.76 (MB)
+#start 18th optimization iteration ...
+#   number of violations = 136
+#
+#  By Layer and Type:
+#
+#---------+-----+-------+
+#  -      | Rect| Totals|
+#---------+-----+-------+
+#  M1     |    0|      0|
+#  M2     |    0|      0|
+#  M3     |    0|      0|
+#  M4     |    0|      0|
+#  M5     |  136|    136|
+#  Totals |  136|    136|
+#---------+-----+-------+
+#
+#cpu time = 00:00:01, elapsed time = 00:00:01, memory = 2563.91 (MB), peak = 3675.76 (MB)
+#Complete Detail Routing.
+#
+#  Routing Statistics
+#
+#---------------+-----------+-----+
+#  Layer        | Length(um)| Vias|
+#---------------+-----------+-----+
+#  Active ( 0H) |          0|    0|
+#  M1 ( 1V)     |          0|    1|
+#  M2 ( 2H)     |          0|    1|
+#  M3 ( 3V)     |       2673|   81|
+#  M4 ( 4H)     |      47603|  414|
+#  M5 ( 5V)     |      43683|  192|
+#  M6 ( 6H)     |       2115|  141|
+#  M7 ( 7V)     |        547|    0|
+#  M8 ( 8H)     |          0|    0|
+#  M9 ( 9V)     |          0|    0|
+#  Pad (10H)    |          0|    0|
+#---------------+-----------+-----+
+#  Total        |      96621|  830|
+#---------------+-----------+-----+
+#
+# Total half perimeter of net bounding box: 94664 um.
+#Total number of DRC violations = 136
+#Cpu time = 00:00:20
+#Elapsed time = 00:00:20
+#Increased memory = 46.47 (MB)
+#Total memory = 2552.66 (MB)
+#Peak memory = 3675.76 (MB)
+#
+#Start Post Route wire spreading..
+#
+#Start DRC checking..
+#   number of violations = 136
+#
+#  By Layer and Type:
+#
+#---------+-----+-------+
+#  -      | Rect| Totals|
+#---------+-----+-------+
+#  M1     |    0|      0|
+#  M2     |    0|      0|
+#  M3     |    0|      0|
+#  M4     |    0|      0|
+#  M5     |  136|    136|
+#  Totals |  136|    136|
+#---------+-----+-------+
+#
+#cpu time = 00:00:08, elapsed time = 00:00:08, memory = 2545.82 (MB), peak = 3675.76 (MB)
+#CELL_VIEW chip_top,init has 136 DRC violations
+#Total number of DRC violations = 136
+#
+#Start data preparation for wire spreading...
+#
+#Data preparation is done on Sat Dec 19 01:37:15 2026
+#
+#
+#Start Post Route Wire Spread.
+#Done with 0 horizontal wires in 147 hboxes and 0 vertical wires in 147 hboxes.
+#Complete Post Route Wire Spread.
+#
+#
+#  Routing Statistics
+#
+#---------------+-----------+-----+
+#  Layer        | Length(um)| Vias|
+#---------------+-----------+-----+
+#  Active ( 0H) |          0|    0|
+#  M1 ( 1V)     |          0|    1|
+#  M2 ( 2H)     |          0|    1|
+#  M3 ( 3V)     |       2673|   81|
+#  M4 ( 4H)     |      47603|  414|
+#  M5 ( 5V)     |      43683|  192|
+#  M6 ( 6H)     |       2115|  141|
+#  M7 ( 7V)     |        547|    0|
+#  M8 ( 8H)     |          0|    0|
+#  M9 ( 9V)     |          0|    0|
+#  Pad (10H)    |          0|    0|
+#---------------+-----------+-----+
+#  Total        |      96621|  830|
+#---------------+-----------+-----+
+#
+# Total half perimeter of net bounding box: 94664 um.
+#
+#Start DRC checking..
+#   number of violations = 136
+#
+#  By Layer and Type:
+#
+#---------+-----+-------+
+#  -      | Rect| Totals|
+#---------+-----+-------+
+#  M1     |    0|      0|
+#  M2     |    0|      0|
+#  M3     |    0|      0|
+#  M4     |    0|      0|
+#  M5     |  136|    136|
+#  Totals |  136|    136|
+#---------+-----+-------+
+#
+#cpu time = 00:00:08, elapsed time = 00:00:08, memory = 2542.27 (MB), peak = 3675.76 (MB)
+#CELL_VIEW chip_top,init has 136 DRC violations
+#Total number of DRC violations = 136
+#   number of violations = 136
+#
+#  By Layer and Type:
+#
+#---------+-----+-------+
+#  -      | Rect| Totals|
+#---------+-----+-------+
+#  M1     |    0|      0|
+#  M2     |    0|      0|
+#  M3     |    0|      0|
+#  M4     |    0|      0|
+#  M5     |  136|    136|
+#  Totals |  136|    136|
+#---------+-----+-------+
+#
+#cpu time = 00:00:08, elapsed time = 00:00:08, memory = 2538.98 (MB), peak = 3675.76 (MB)
+#CELL_VIEW chip_top,init has 136 DRC violations
+#Total number of DRC violations = 136
+#Post Route wire spread is done.
+#
+#  Routing Statistics
+#
+#---------------+-----------+-----+
+#  Layer        | Length(um)| Vias|
+#---------------+-----------+-----+
+#  Active ( 0H) |          0|    0|
+#  M1 ( 1V)     |          0|    1|
+#  M2 ( 2H)     |          0|    1|
+#  M3 ( 3V)     |       2673|   81|
+#  M4 ( 4H)     |      47603|  414|
+#  M5 ( 5V)     |      43683|  192|
+#  M6 ( 6H)     |       2115|  141|
+#  M7 ( 7V)     |        547|    0|
+#  M8 ( 8H)     |          0|    0|
+#  M9 ( 9V)     |          0|    0|
+#  Pad (10H)    |          0|    0|
+#---------------+-----------+-----+
+#  Total        |      96621|  830|
+#---------------+-----------+-----+
+#
+# Total half perimeter of net bounding box: 94664 um.
+#detailRoute Statistics:
+#Cpu time = 00:00:36
+#Elapsed time = 00:00:36
+#Increased memory = 32.79 (MB)
+#Total memory = 2538.98 (MB)
+#Peak memory = 3675.76 (MB)
+Extracting standard cell pins and blockage ...... 
+Pin and blockage extraction finished
+#
+#globalDetailRoute statistics:
+#Cpu time = 00:00:51
+#Elapsed time = 00:00:51
+#Increased memory = 193.49 (MB)
+#Total memory = 2500.21 (MB)
+#Peak memory = 3675.76 (MB)
+#Number of warnings = 0
+#Total number of warnings = 25
+#Number of fails = 0
+#Total number of fails = 0
+#Complete globalDetailRoute on Sat Dec 19 01:37:23 2026
+#
+% End globalDetailRoute (date=12/19 01:37:23, total cpu=0:00:51.5, real=0:00:51.0, peak res=2551.8M, current mem=2498.5M)
+AAE_INFO: Post Route call back at the end of routeDesign
+#routeDesign: cpu time = 00:00:52, elapsed time = 00:00:52, memory = 2498.53 (MB), peak = 3675.76 (MB)
+#
+#  Scalability Statistics
+#
+#----------------------------+---------+-------------+------------+
+#  routeDesign               | cpu time| elapsed time| scalability|
+#----------------------------+---------+-------------+------------+
+#  Pre Callback              | 00:00:00|     00:00:00|         1.0|
+#  Post Callback             | 00:00:00|     00:00:00|         1.0|
+#  Timing Data Generation    | 00:00:00|     00:00:00|         1.0|
+#  DB Import                 | 00:00:00|     00:00:00|         1.0|
+#  DB Export                 | 00:00:00|     00:00:00|         1.0|
+#  Cell Pin Access           | 00:00:00|     00:00:00|         1.0|
+#  Instance Pin Access       | 00:00:00|     00:00:00|         1.0|
+#  Data Preparation          | 00:00:00|     00:00:00|         1.0|
+#  Global Routing            | 00:00:15|     00:00:15|         1.0|
+#  Track Assignment          | 00:00:00|     00:00:00|         1.0|
+#  Detail Routing            | 00:00:20|     00:00:20|         1.0|
+#  Post Route Wire Spreading | 00:00:16|     00:00:16|         1.0|
+#  Entire Command            | 00:00:52|     00:00:52|         1.0|
+#----------------------------+---------+-------------+------------+
+#
+*** Message Summary: 0 warning(s), 0 error(s)
+
+#% End routeDesign (date=12/19 01:37:23, total cpu=0:00:51.7, real=0:00:51.0, peak res=2551.8M, current mem=2498.5M)
+<CMD> verify_drc -limit 100000 -report reports/drc.rpt
+#-limit 100000                           # int, default=100000, user setting
+#-check_same_via_cell true               # bool, default=false, user setting
+#-report reports/drc.rpt                 # string, default="", user setting
+ *** Starting Verify DRC (MEM: 4005.3) ***
+
+  VERIFY DRC ...... Starting Verification
+  VERIFY DRC ...... Initializing
+  VERIFY DRC ...... Deleting Existing Violations
+  VERIFY DRC ...... Creating Sub-Areas
+ VERIFY_DRC: checking all layers except Pad to Pad ...
+  VERIFY DRC ...... Using new threading
+ VERIFY_DRC: checking layers from Pad to Pad ...
+  VERIFY DRC ...... Using new threading
+
+  Verification Complete : 144 Viols.
+
+ Violation Summary By Layer and Type:
+
+	           Rect    Short   Totals
+	M5          136        0      136
+	M8            0        4        4
+	M9            0        4        4
+	Totals      136        8      144
+
+ *** End Verify DRC (CPU TIME: 0:00:01.9  ELAPSED TIME: 0:00:02.0  MEM: 0.0M) ***
+
+<CMD> verifyConnectivity -type regular -error 100000 -report reports/conn_signal.rpt
+VERIFY_CONNECTIVITY use new engine.
+
+******** Start: VERIFY CONNECTIVITY ********
+Start Time: Sat Dec 19 01:37:25 2026
+
+Design Name: chip_top
+Database Units: 1000
+Design Boundary: (0.0000, 0.0000) (1270.0800, 1270.0800)
+Error Limit = 100000; Warning Limit = 50
+Check specified nets
+**WARN: (IMPVFC-97):	IO pin VDD of net VDD has not been assigned. Please make sure it is assigned and rerun verifyConnectivity.
+**WARN: (IMPVFC-97):	IO pin VDDIO of net VDDIO has not been assigned. Please make sure it is assigned and rerun verifyConnectivity.
+**WARN: (IMPVFC-97):	IO pin VSS of net VSS has not been assigned. Please make sure it is assigned and rerun verifyConnectivity.
+
+Begin Summary 
+  Found no problems or warnings.
+End Summary
+
+End Time: Sat Dec 19 01:37:25 2026
+Time Elapsed: 0:00:00.0
+
+******** End: VERIFY CONNECTIVITY ********
+  Verification Complete : 0 Viols.  0 Wrngs.
+  (CPU Time: 0:00:00.0  MEM: 0.000M)
+
+<CMD> verifyConnectivity -nets {VDD VDDIO VSS} -type special -error 100000 -report reports/conn_pg.rpt
+VERIFY_CONNECTIVITY use new engine.
+
+******** Start: VERIFY CONNECTIVITY ********
+Start Time: Sat Dec 19 01:37:25 2026
+
+Design Name: chip_top
+Database Units: 1000
+Design Boundary: (0.0000, 0.0000) (1270.0800, 1270.0800)
+Error Limit = 100000; Warning Limit = 50
+Check specified nets
+*** Checking Net VDD
+**WARN: (IMPVFC-97):	IO pin VDD of net VDD has not been assigned. Please make sure it is assigned and rerun verifyConnectivity.
+Net VDD: has special routes with opens, has regular routing with opens, dangling Wire.
+*** Checking Net VDDIO
+**WARN: (IMPVFC-97):	IO pin VDDIO of net VDDIO has not been assigned. Please make sure it is assigned and rerun verifyConnectivity.
+*** Checking Net VSS
+**WARN: (IMPVFC-97):	IO pin VSS of net VSS has not been assigned. Please make sure it is assigned and rerun verifyConnectivity.
+Net VSS: has special routes with opens, has regular routing with opens, dangling Wire.
+
+Begin Summary 
+    7 Problem(s) (IMPVFC-200): Special Wires: Pieces of the net are not connected together.
+    2 Problem(s) (IMPVFC-92): Pieces of the net are not connected together.
+    10 Problem(s) (IMPVFC-94): The net has dangling wire(s).
+    19 total info(s) created.
+End Summary
+
+End Time: Sat Dec 19 01:37:25 2026
+Time Elapsed: 0:00:00.0
+
+******** End: VERIFY CONNECTIVITY ********
+  Verification Complete : 19 Viols.  0 Wrngs.
+  (CPU Time: 0:00:00.0  MEM: 0.000M)
+
+<CMD> checkPlace reports/check_place.rpt
+Begin checking placement ... (start mem=4005.2M, init mem=4005.2M)
+*info: Placed = 21669          (Fixed = 97)
+*info: Unplaced = 0           
+Placement Density:100.00%(629/629)
+Placement Density (including fixed std cells):100.00%(631/631)
+Finished checkPlace (total: cpu=0:00:00.3, real=0:00:01.0; vio checks: cpu=0:00:00.2, real=0:00:01.0; mem=4005.2M)
+<CMD> saveNetlist outputs/chip_top_pnr.v -excludeLeafCell
+Writing Netlist "outputs/chip_top_pnr.v" ...
+<CMD> saveNetlist outputs/chip_top_pnr_pg.v -includePowerGround -includePhysicalInst -excludeLeafCell
+Writing Netlist "outputs/chip_top_pnr_pg.v" ...
+Pwr name (VDD).
+Pwr name (VDDIO).
+Gnd name (VSS).
+2 Pwr names and 1 Gnd names.
+<CMD> defOut -floorplan -netlist -routing outputs/chip_top_pnr.def
+Writing DEF file 'outputs/chip_top_pnr.def', current time is Sat Dec 19 01:37:26 2026 ...
+unitPerMicron=1000, dbgMicronPerDBU=0.001000, unitPerDBU=1.000000
+DEF file 'outputs/chip_top_pnr.def' is written, current time is Sat Dec 19 01:37:26 2026 ...
+<CMD> setStreamOutMode -labelAllPinShape true -pinTextOrientation automatic -virtualConnection false -textSize 1
+<CMD> streamOut outputs/chip_top.gds -mapFile outputs/chip_top_gds.map -merge {/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/outputs/top_soc.gds /home/user1/Desktop/Script_Backend/Asap7/asap7/iolib/asap7_iolib.gds /home/user1/Desktop/asap7/asap7sc7p5t_28/GDS/asap7sc7p5t_28_R_220121a.gds /home/user1/Desktop/asap7/asap7sc7p5t_28/GDS/asap7sc7p5t_28_L_220121a.gds} -units 20000 -dieAreaAsBoundary
+Merge file: /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/outputs/top_soc.gds has version number: 600
+Merge file: /home/user1/Desktop/Script_Backend/Asap7/asap7/iolib/asap7_iolib.gds has version number: 600
+Merge file: /home/user1/Desktop/asap7/asap7sc7p5t_28/GDS/asap7sc7p5t_28_R_220121a.gds has version number: 5
+Merge file: /home/user1/Desktop/asap7/asap7sc7p5t_28/GDS/asap7sc7p5t_28_L_220121a.gds has version number: 5
+Parse flat map file 'outputs/chip_top_gds.map'
+Writing GDSII file ...
+	****** db unit per micron = 1000 ******
+	****** output gds2 file unit per micron = 20000 ******
+	****** unit scaling factor = 20 ******
+Output for instance
+Output for bump
+Output for physical terminals
+Output for logical terminals
+Output for regular nets
+Output for special nets and metal fills
+Convert 0 swires and 0 svias from compressed groups
+Output for via structure generation total number 10
+Statistics for GDS generated (version 600)
+----------------------------------------
+Stream Out Layer Mapping Information:
+GDS Layer Number          GDS Layer Name
+----------------------------------------
+    96                               Pad
+    95                                V9
+    90                                M9
+    85                                V8
+    80                                M8
+    75                                V7
+    70                                M7
+    40                                M4
+    60                                M6
+    20                                M2
+    30                                M3
+    35                                V3
+    25                                V2
+    50                                M5
+    21                                V1
+    19                                M1
+    65                                V6
+    45                                V4
+    55                                V5
+
+
+Stream Out Information Processed for GDS version 600:
+Units: 20000 DBU
+
+Object                             Count
+----------------------------------------
+Instances                          21767
+
+Ports/Pins                             0
+
+Nets                                 956
+    metal layer M2                     1
+    metal layer M3                    41
+    metal layer M4                   268
+    metal layer M5                   329
+    metal layer M6                   179
+    metal layer M7                   138
+
+    Via Instances                    830
+
+Special Nets                          31
+    metal layer M1                     5
+    metal layer M2                    10
+    metal layer M8                     8
+    metal layer M9                     8
+
+    Via Instances                     26
+
+Metal Fills                            0
+
+    Via Instances                      0
+
+Metal FillOPCs                         0
+
+    Via Instances                      0
+
+Metal FillDRCs                         0
+
+    Via Instances                      0
+
+Text                                  46
+    metal layer Pad                   46
+
+
+Blockages                              0
+
+
+Custom Text                            0
+
+
+Custom Box                             0
+
+Trim Metal                             0
+
+Scanning GDS file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/outputs/top_soc.gds to register cell name ......
+Scanning GDS file /home/user1/Desktop/Script_Backend/Asap7/asap7/iolib/asap7_iolib.gds to register cell name ......
+Scanning GDS file /home/user1/Desktop/asap7/asap7sc7p5t_28/GDS/asap7sc7p5t_28_R_220121a.gds to register cell name ......
+Scanning GDS file /home/user1/Desktop/asap7/asap7sc7p5t_28/GDS/asap7sc7p5t_28_L_220121a.gds to register cell name ......
+Merging GDS file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/outputs/top_soc.gds ......
+	****** Merge file: /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/outputs/top_soc.gds has version number: 600.
+	****** Merge file: /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/outputs/top_soc.gds has units: 20000 per micron.
+	****** unit scaling factor = 1 ******
+**WARN: (IMPOGDS-4003):	Ignoring duplicate structure VIA34.
+A structure with the same name already exists in the loaded design.
+**WARN: (IMPOGDS-4003):	Ignoring duplicate structure VIA56.
+A structure with the same name already exists in the loaded design.
+**WARN: (IMPOGDS-4003):	Ignoring duplicate structure VIA45.
+A structure with the same name already exists in the loaded design.
+**WARN: (IMPOGDS-4003):	Ignoring duplicate structure VIA67.
+A structure with the same name already exists in the loaded design.
+**WARN: (IMPOGDS-4003):	Ignoring duplicate structure VIA12.
+A structure with the same name already exists in the loaded design.
+**WARN: (IMPOGDS-4003):	Ignoring duplicate structure VIA23.
+A structure with the same name already exists in the loaded design.
+    There are 6 structures ignored in file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/outputs/top_soc.gds
+Merging GDS file /home/user1/Desktop/Script_Backend/Asap7/asap7/iolib/asap7_iolib.gds ......
+	****** Merge file: /home/user1/Desktop/Script_Backend/Asap7/asap7/iolib/asap7_iolib.gds has version number: 600.
+	****** Merge file: /home/user1/Desktop/Script_Backend/Asap7/asap7/iolib/asap7_iolib.gds has units: 4000 per micron.
+	****** unit scaling factor = 5 ******
+**WARN: (IMPOGDS-4004):	Ignoring duplicate structure NOR2xp33_ASAP7_75t_R found in /home/user1/Desktop/Script_Backend/Asap7/asap7/iolib/asap7_iolib.gds. To avoid the warning message, use the option -uniquifyCellNames to disable cells duplication.
+**WARN: (IMPOGDS-4004):	Ignoring duplicate structure NAND2xp5_ASAP7_75t_R found in /home/user1/Desktop/Script_Backend/Asap7/asap7/iolib/asap7_iolib.gds. To avoid the warning message, use the option -uniquifyCellNames to disable cells duplication.
+**WARN: (IMPOGDS-4004):	Ignoring duplicate structure INVx1_ASAP7_75t_R found in /home/user1/Desktop/Script_Backend/Asap7/asap7/iolib/asap7_iolib.gds. To avoid the warning message, use the option -uniquifyCellNames to disable cells duplication.
+**WARN: (IMPOGDS-4004):	Ignoring duplicate structure TIEHIx1_ASAP7_75t_R found in /home/user1/Desktop/Script_Backend/Asap7/asap7/iolib/asap7_iolib.gds. To avoid the warning message, use the option -uniquifyCellNames to disable cells duplication.
+**WARN: (IMPOGDS-4004):	Ignoring duplicate structure BUFx4_ASAP7_75t_R found in /home/user1/Desktop/Script_Backend/Asap7/asap7/iolib/asap7_iolib.gds. To avoid the warning message, use the option -uniquifyCellNames to disable cells duplication.
+**WARN: (IMPOGDS-4004):	Ignoring duplicate structure TAPCELL_ASAP7_75t_R found in /home/user1/Desktop/Script_Backend/Asap7/asap7/iolib/asap7_iolib.gds. To avoid the warning message, use the option -uniquifyCellNames to disable cells duplication.
+    There are 6 structures ignored in file /home/user1/Desktop/Script_Backend/Asap7/asap7/iolib/asap7_iolib.gds
+Merging GDS file /home/user1/Desktop/asap7/asap7sc7p5t_28/GDS/asap7sc7p5t_28_R_220121a.gds ......
+	****** Merge file: /home/user1/Desktop/asap7/asap7sc7p5t_28/GDS/asap7sc7p5t_28_R_220121a.gds has version number: 5.
+	****** Merge file: /home/user1/Desktop/asap7/asap7sc7p5t_28/GDS/asap7sc7p5t_28_R_220121a.gds has units: 4000 per micron.
+	****** unit scaling factor = 5 ******
+**WARN: (IMPOGDS-4004):	Ignoring duplicate structure NOR2xp33_ASAP7_75t_R found in /home/user1/Desktop/asap7/asap7sc7p5t_28/GDS/asap7sc7p5t_28_R_220121a.gds. To avoid the warning message, use the option -uniquifyCellNames to disable cells duplication.
+**WARN: (IMPOGDS-4004):	Ignoring duplicate structure AND3x1_ASAP7_75t_R found in /home/user1/Desktop/asap7/asap7sc7p5t_28/GDS/asap7sc7p5t_28_R_220121a.gds. To avoid the warning message, use the option -uniquifyCellNames to disable cells duplication.
+**WARN: (IMPOGDS-4004):	Ignoring duplicate structure DFFHQNx2_ASAP7_75t_R found in /home/user1/Desktop/asap7/asap7sc7p5t_28/GDS/asap7sc7p5t_28_R_220121a.gds. To avoid the warning message, use the option -uniquifyCellNames to disable cells duplication.
+**WARN: (IMPOGDS-4004):	Ignoring duplicate structure NOR3xp33_ASAP7_75t_R found in /home/user1/Desktop/asap7/asap7sc7p5t_28/GDS/asap7sc7p5t_28_R_220121a.gds. To avoid the warning message, use the option -uniquifyCellNames to disable cells duplication.
+**WARN: (IMPOGDS-4004):	Ignoring duplicate structure AO221x1_ASAP7_75t_R found in /home/user1/Desktop/asap7/asap7sc7p5t_28/GDS/asap7sc7p5t_28_R_220121a.gds. To avoid the warning message, use the option -uniquifyCellNames to disable cells duplication.
+**WARN: (IMPOGDS-4004):	Ignoring duplicate structure AND4x1_ASAP7_75t_R found in /home/user1/Desktop/asap7/asap7sc7p5t_28/GDS/asap7sc7p5t_28_R_220121a.gds. To avoid the warning message, use the option -uniquifyCellNames to disable cells duplication.
+**WARN: (IMPOGDS-4004):	Ignoring duplicate structure HB4xp67_ASAP7_75t_R found in /home/user1/Desktop/asap7/asap7sc7p5t_28/GDS/asap7sc7p5t_28_R_220121a.gds. To avoid the warning message, use the option -uniquifyCellNames to disable cells duplication.
+**WARN: (IMPOGDS-4004):	Ignoring duplicate structure BUFx4_ASAP7_75t_R found in /home/user1/Desktop/asap7/asap7sc7p5t_28/GDS/asap7sc7p5t_28_R_220121a.gds. To avoid the warning message, use the option -uniquifyCellNames to disable cells duplication.
+**WARN: (IMPOGDS-4004):	Ignoring duplicate structure OR4x1_ASAP7_75t_R found in /home/user1/Desktop/asap7/asap7sc7p5t_28/GDS/asap7sc7p5t_28_R_220121a.gds. To avoid the warning message, use the option -uniquifyCellNames to disable cells duplication.
+**WARN: (IMPOGDS-4004):	Ignoring duplicate structure AOI332xp33_ASAP7_75t_R found in /home/user1/Desktop/asap7/asap7sc7p5t_28/GDS/asap7sc7p5t_28_R_220121a.gds. To avoid the warning message, use the option -uniquifyCellNames to disable cells duplication.
+**WARN: (IMPOGDS-4004):	Ignoring duplicate structure AND5x1_ASAP7_75t_R found in /home/user1/Desktop/asap7/asap7sc7p5t_28/GDS/asap7sc7p5t_28_R_220121a.gds. To avoid the warning message, use the option -uniquifyCellNames to disable cells duplication.
+**WARN: (IMPOGDS-4004):	Ignoring duplicate structure HB1xp67_ASAP7_75t_R found in /home/user1/Desktop/asap7/asap7sc7p5t_28/GDS/asap7sc7p5t_28_R_220121a.gds. To avoid the warning message, use the option -uniquifyCellNames to disable cells duplication.
+**WARN: (IMPOGDS-4004):	Ignoring duplicate structure AO333x1_ASAP7_75t_R found in /home/user1/Desktop/asap7/asap7sc7p5t_28/GDS/asap7sc7p5t_28_R_220121a.gds. To avoid the warning message, use the option -uniquifyCellNames to disable cells duplication.
+**WARN: (IMPOGDS-4004):	Ignoring duplicate structure TIEHIx1_ASAP7_75t_R found in /home/user1/Desktop/asap7/asap7sc7p5t_28/GDS/asap7sc7p5t_28_R_220121a.gds. To avoid the warning message, use the option -uniquifyCellNames to disable cells duplication.
+**WARN: (EMS-27):	Message (IMPOGDS-4004) has exceeded the current message display limit of 20.
+To increase the message display limit, refer to the product command reference manual.
+    There are 133 structures ignored in file /home/user1/Desktop/asap7/asap7sc7p5t_28/GDS/asap7sc7p5t_28_R_220121a.gds
+Merging GDS file /home/user1/Desktop/asap7/asap7sc7p5t_28/GDS/asap7sc7p5t_28_L_220121a.gds ......
+	****** Merge file: /home/user1/Desktop/asap7/asap7sc7p5t_28/GDS/asap7sc7p5t_28_L_220121a.gds has version number: 5.
+	****** Merge file: /home/user1/Desktop/asap7/asap7sc7p5t_28/GDS/asap7sc7p5t_28_L_220121a.gds has units: 4000 per micron.
+	****** unit scaling factor = 5 ******
+    There are 101 structures ignored in file /home/user1/Desktop/asap7/asap7sc7p5t_28/GDS/asap7sc7p5t_28_L_220121a.gds
+######Streamout is finished!
+<CMD> saveDesign saved/chip_top_final.enc
+#% Begin save design ... (date=12/19 01:37:50, mem=2538.4M)
+INFO: Current data have to be saved into a temporary db: 'chip_top_final.enc.dat.tmp' first. It will be renamed to the correct name 'chip_top_final.enc.dat' after the old db was deleted.
+% Begin Save ccopt configuration ... (date=12/19 01:37:50, mem=2538.5M)
+% End Save ccopt configuration ... (date=12/19 01:37:50, total cpu=0:00:00.0, real=0:00:01.0, peak res=2539.8M, current mem=2539.8M)
+% Begin Save netlist data ... (date=12/19 01:37:51, mem=2557.3M)
+Writing Binary DB to saved/chip_top_final.enc.dat.tmp/chip_top.v.bin in single-threaded mode...
+% End Save netlist data ... (date=12/19 01:37:51, total cpu=0:00:00.0, real=0:00:00.0, peak res=2557.4M, current mem=2557.4M)
+Saving symbol-table file ...
+Saving congestion map file saved/chip_top_final.enc.dat.tmp/chip_top.route.congmap.gz ...
+% Begin Save AAE data ... (date=12/19 01:37:51, mem=2557.8M)
+Saving AAE Data ...
+% End Save AAE data ... (date=12/19 01:37:51, total cpu=0:00:00.0, real=0:00:00.0, peak res=2558.6M, current mem=2558.6M)
+Saving preference file saved/chip_top_final.enc.dat.tmp/gui.pref.tcl ...
+Saving mode setting ...
+**WARN: (IMPMF-5054):	fill_setting_save command is obsolete and should not be used any more. It still works in this release but will be removed in future release. Recommend to use Pegasus metal fill flow which is the replacement.
+Saving global file ...
+% Begin Save floorplan data ... (date=12/19 01:37:51, mem=2559.1M)
+Saving floorplan file ...
+% End Save floorplan data ... (date=12/19 01:37:51, total cpu=0:00:00.1, real=0:00:00.0, peak res=2559.1M, current mem=2559.1M)
+Saving PG file saved/chip_top_final.enc.dat.tmp/chip_top.pg.gz, version#2, (Created by Innovus v23.14-s088_1 on Sat Dec 19 01:37:51 2026)
+*** Completed savePGFile (cpu=0:00:00.0 real=0:00:00.0 mem=3989.2M) ***
+*info - save blackBox cells to lef file saved/chip_top_final.enc.dat.tmp/chip_top.bbox.lef
+Saving Drc markers ...
+... 299 markers are saved ...
+... 280 geometry drc markers are saved ...
+... 0 antenna drc markers are saved ...
+% Begin Save placement data ... (date=12/19 01:37:51, mem=2559.6M)
+** Saving stdCellPlacement_binary (version# 2) ...
+Save Adaptive View Pruning View Names to Binary file
+% End Save placement data ... (date=12/19 01:37:51, total cpu=0:00:00.0, real=0:00:00.0, peak res=2559.7M, current mem=2559.7M)
+% Begin Save routing data ... (date=12/19 01:37:51, mem=2559.7M)
+Saving route file ...
+*** Completed saveRoute (cpu=0:00:00.0 real=0:00:00.0 mem=3989.2M) ***
+% End Save routing data ... (date=12/19 01:37:51, total cpu=0:00:00.1, real=0:00:01.0, peak res=2560.1M, current mem=2560.1M)
+Saving property file saved/chip_top_final.enc.dat.tmp/chip_top.prop
+*** Completed saveProperty (cpu=0:00:00.0 real=0:00:00.0 mem=3989.2M) ***
+#Saving pin access data to file saved/chip_top_final.enc.dat.tmp/chip_top.apa ...
+#
+% Begin Save power constraints data ... (date=12/19 01:37:52, mem=2561.1M)
+% End Save power constraints data ... (date=12/19 01:37:52, total cpu=0:00:00.0, real=0:00:00.0, peak res=2561.5M, current mem=2561.5M)
+Generated self-contained design chip_top_final.enc.dat.tmp
+#% End save design ... (date=12/19 01:37:52, total cpu=0:00:01.1, real=0:00:02.0, peak res=2562.0M, current mem=2562.0M)
+
+*** Summary of all messages that are not suppressed in this session:
+Severity  ID               Count  Summary                                  
+WARNING   IMPMF-5054           1  fill_setting_save command is obsolete an...
+*** Message Summary: 1 warning(s), 0 error(s)
+
+<CMD> fit
+<CMD> zoomBox -547.28400 57.83900 1755.57600 1245.36400
+<CMD> zoomBox -179.58200 308.54500 1234.66400 1037.83500
+<CMD> zoomBox 121.50600 442.41000 990.03000 890.28500
+<CMD> zoomBox 350.55200 544.24400 803.92900 778.03900
+<CMD> zoomBox 252.97500 501.66500 880.48800 825.25700
+<CMD> zoomBox 29.87300 405.25600 1051.67600 932.17300
+<CMD> setLayerPreference violation -isVisible 0
+<CMD> zoomBox -84.02700 349.01200 1118.09400 968.91500
+<CMD> zoomBox -218.02900 282.84300 1196.23300 1012.14100
+<CMD> zoomBox -757.05700 9.84700 1545.83400 1197.38800
+<CMD> zoomBox -1294.27400 -262.57300 1893.11800 1381.08200
+<CMD> zoomBox -998.26600 -114.56900 1711.01700 1282.53800
+<CMD> zoomBox -532.79500 118.16700 1424.66300 1127.57700
+<CMD> zoomBox -351.00900 209.06000 1312.83000 1067.05800
+<CMD> zoomBox 42.46200 402.77600 1064.26800 929.69500
+<CMD> zoomBox 284.10200 521.74300 911.62100 845.33800
+<CMD> zoomBox 341.71500 550.14300 875.10600 825.19900
+<CMD> zoomBox 497.76500 627.06900 776.20100 770.65100
+<CMD> zoomBox 523.32800 639.67000 759.99900 761.71500
+<CMD> zoomBox 390.17300 574.28100 843.56000 808.08100
+<CMD> zoomBox 214.91300 487.87900 953.17900 868.58400
+<CMD> fit
