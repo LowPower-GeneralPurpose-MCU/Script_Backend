@@ -355,15 +355,22 @@ chip_step "sroute" {
              -allowLayerChange 1 -allowJogging 1}
         {sroute -connect {padPin} -nets {VDD VSS}}
     }
-    # Rail M1 cua moi row -> core ring / block ring o hai dau; khong khoan via
-    # M1->M9 o moi cho cat stripe (hang chuc nghin via, IMPPP-610).
-    chip_try "sroute corePin" {
-        {sroute -connect {corePin} -nets {VDD VSS} -corePinTarget {ring blockring} \
-             -crossoverViaLayerRange {M1 M1} -targetViaLayerRange {M1 M9} \
-             -allowLayerChange 1 -allowJogging 1}
-        {sroute -connect {corePin} -nets {VDD VSS} -corePinTarget {ring blockring} \
-             -layerChangeRange {M1 M9} -allowLayerChange 1}
-        {sroute -connect {corePin} -nets {VDD VSS}}
+    # Rail M1 cua moi row -> ring.  MAC DINH TAT (CHIP_RAILS=1 de bat): run
+    # 2026-12-19 ket > 60 phut, 7 GB RAM o day (~3600 row phu ca chip, moi
+    # rail thu via M1->M9 that bai IMPPP-610).
+    if {[info exists ::env(CHIP_RAILS)] && $::env(CHIP_RAILS) eq "1"} {
+        # Rail M1 cua moi row -> core ring / block ring o hai dau; khong khoan via
+        # M1->M9 o moi cho cat stripe (hang chuc nghin via, IMPPP-610).
+        chip_try "sroute corePin" {
+            {sroute -connect {corePin} -nets {VDD VSS} -corePinTarget {ring blockring} \
+                 -crossoverViaLayerRange {M1 M1} -targetViaLayerRange {M1 M9} \
+                 -allowLayerChange 1 -allowJogging 1}
+            {sroute -connect {corePin} -nets {VDD VSS} -corePinTarget {ring blockring} \
+                 -layerChangeRange {M1 M9} -allowLayerChange 1}
+            {sroute -connect {corePin} -nets {VDD VSS}}
+        }
+    } else {
+        chip_note "sroute corePin: BO QUA (CHIP_RAILS=1 de bat)"
     }
     chip_note "special wire VDD/VSS: $before -> [chip_swire_count VDD] [chip_swire_count VSS]"
 }
