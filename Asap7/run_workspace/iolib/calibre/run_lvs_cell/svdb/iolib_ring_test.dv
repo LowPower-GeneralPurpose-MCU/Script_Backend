@@ -1,0 +1,20 @@
+# CALIBRE-LVS DISCREPANCY VIEWER TCL FILE 
+# FILE: svdb/iolib_ring_test.dv
+dv_start matched                                  
+dv_cell {BUFx4_ASAP7_75t_R} {BUFx4_ASAP7_75t_R} matched
+dv_obj_count -transformed_nets {4 4} -transformed_inst {1 1} -transformed_port {4 4}
+dv_cell {INVx1_ASAP7_75t_R} {INVx1_ASAP7_75t_R} matched
+dv_obj_count -transformed_nets {4 4} -transformed_inst {1 1} -transformed_port {4 4}
+dv_cell {IO_VDD} {IO_VDD} matched
+dv_obj_count -transformed_nets {2 2} -transformed_inst {1 1} -transformed_port {2 2}
+dv_cell {IO_VDDIO} {IO_VDDIO} matched
+dv_obj_count -transformed_nets {2 2} -transformed_inst {1 1} -transformed_port {2 2}
+dv_cell {NAND2xp5_ASAP7_75t_R} {NAND2xp5_ASAP7_75t_R} matched
+dv_obj_count -transformed_nets {5 5} -transformed_inst {1 1} -transformed_port {5 5}
+dv_cell {NOR2xp33_ASAP7_75t_R} {NOR2xp33_ASAP7_75t_R} matched
+dv_obj_count -transformed_nets {5 5} -transformed_inst {1 1} -transformed_port {5 5}
+dv_cell {IO_BIDIR} {IO_BIDIR} matched
+dv_obj_count -transformed_nets {10 10} -transformed_inst {8 8} -transformed_port {7 7}
+dv_cell {iolib_ring_test} {iolib_ring_test} matched
+dv_obj_count -transformed_nets {19 19} -transformed_inst {12 12} -transformed_port {19 19}
+dv_end

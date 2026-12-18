@@ -1,0 +1,1179 @@
+
+
+
+                  ##################################################
+                  ##                                              ##
+                  ##         C A L I B R E    S Y S T E M         ##
+                  ##                                              ##
+                  ##             L V S   R E P O R T              ##
+                  ##                                              ##
+                  ##################################################
+
+
+
+REPORT FILE NAME:         iolib_ring_test.lvs.report
+LAYOUT NAME:              iolib_ring_test.extracted.net ('iolib_ring_test')
+SOURCE NAME:              /home/user1/Desktop/Script_Backend/Asap7/run_workspace/iolib/calibre/run_lvs_cell/iolib_ring_test.source.net ('iolib_ring_test')
+RULE FILE:                run.lvs.cal
+RULE FILE TITLE:          LVS Rule File for ASAP7 PDK
+HCELL FILE:               hcell.list
+CREATION TIME:            Fri Dec 18 18:28:29 2026
+CURRENT DIRECTORY:        /home/user1/Desktop/Script_Backend/Asap7/run_workspace/iolib/calibre/run_lvs_cell
+USER NAME:                user1
+CALIBRE VERSION:          v2025.2_38.18    Mon Jun 2 16:41:43 PDT 2025
+
+
+
+                               OVERALL COMPARISON RESULTS
+
+
+
+                         #       ###################       _   _   
+                        #        #                 #       *   *   
+                   #   #         #     CORRECT     #         |     
+                    # #          #                 #       \___/  
+                     #           ###################               
+
+
+  Warning:  Unbalanced smashed mosfets were matched.
+  Warning:  Ambiguity points were found and resolved arbitrarily.
+
+
+**************************************************************************************************************
+                                      CELL  SUMMARY
+**************************************************************************************************************
+
+  Result         Layout                        Source
+  -----------    -----------                   --------------
+  CORRECT        BUFx4_ASAP7_75t_R             BUFx4_ASAP7_75t_R
+  CORRECT        INVx1_ASAP7_75t_R             INVx1_ASAP7_75t_R
+  CORRECT        IO_VDD                        IO_VDD
+  CORRECT        IO_VDDIO                      IO_VDDIO
+  CORRECT        NAND2xp5_ASAP7_75t_R          NAND2xp5_ASAP7_75t_R
+  CORRECT        NOR2xp33_ASAP7_75t_R          NOR2xp33_ASAP7_75t_R
+  CORRECT        IO_BIDIR                      IO_BIDIR
+  CORRECT        iolib_ring_test               iolib_ring_test
+
+
+
+**************************************************************************************************************
+                                      LVS PARAMETERS
+**************************************************************************************************************
+
+
+o LVS Setup:
+
+   LVS COMPONENT TYPE PROPERTY            element
+   LVS COMPONENT SUBTYPE PROPERTY         model
+   // LVS PIN NAME PROPERTY
+   LVS POWER NAME                         "VDD" "vdd!" "VDD!" "VDDIO"
+   LVS GROUND NAME                        "VSS" "VSS!" "vss!"
+   LVS CELL SUPPLY                        NO
+   LVS RECOGNIZE GATES                    ALL
+   // LVS HCELL REPORT
+   LVS IGNORE PORTS                       NO
+   LVS CHECK PORT NAMES                   YES
+   LVS IGNORE TRIVIAL NAMED PORTS         NO
+   LVS BUILTIN DEVICE PIN SWAP            YES
+   LVS ALL CAPACITOR PINS SWAPPABLE       NO
+   LVS DISCARD PINS BY DEVICE             NO
+   LVS SOFT SUBSTRATE PINS                NO
+   LVS INJECT LOGIC                       YES
+   LVS EXPAND UNBALANCED CELLS            YES
+   LVS FLATTEN INSIDE CELL                NO
+   LVS EXPAND SEED PROMOTIONS             NO
+   LVS PRESERVE PARAMETERIZED CELLS       NO
+   LVS GLOBALS ARE PORTS                  YES
+   LVS RELAX INITIAL CPOINTS              NONE
+   LVS REVERSE WL                         NO
+   // LVS NETLIST FILTER DEVICES          NO
+   // LVS PRESERVE BOX PORTS              NO
+   LVS SPICE PREFER PINS                  NO
+   LVS SPICE SLASH IS SPACE               YES
+   LVS SPICE ALLOW FLOATING PINS          YES
+   // LVS SPICE ALLOW INLINE PARAMETERS     
+   LVS SPICE ALLOW UNQUOTED STRINGS       NO
+   LVS SPICE CONDITIONAL LDD              NO
+   LVS SPICE CULL PRIMITIVE SUBCIRCUITS   NO
+   // LVS SPICE EXCLUDE CELL SOURCE
+   // LVS SPICE EXCLUDE CELL LAYOUT
+   // LVS SPICE IGNORE PARAMETER
+   LVS SPICE IMPLIED MOS AREA             NO
+   // LVS SPICE MULTIPLIER NAME
+   LVS SPICE OVERRIDE GLOBALS             NO
+   LVS SPICE REDEFINE PARAM               NO
+   LVS SPICE REPLICATE DEVICES            NO
+   LVS SPICE SCALE X PARAMETERS           NO
+   LVS SPICE STRICT WL                    NO
+   // LVS SPICE OPTION
+   LVS STRICT SUBTYPES                    NO
+   LVS EXACT SUBTYPES                     NO
+   LAYOUT CASE                            NO
+   SOURCE CASE                            NO
+   LVS COMPARE CASE                       NO
+   LVS COMPARE CASE STRICT                NO
+   LVS DOWNCASE DEVICE                    NO
+   LVS REPORT MAXIMUM                     100
+   LVS PROPERTY RESOLUTION MAXIMUM        32
+   // LVS SIGNATURE MAXIMUM
+   // LVS FILTER UNUSED OPTION
+   LVS REPORT OPTION                      N
+   LVS REPORT UNITS                       YES
+   LVS SWAPPABLE HCELL PINS               GENERAL
+   // LVS NON USER NAME PORT
+   // LVS NON USER NAME NET
+   // LVS NON USER NAME INSTANCE
+   // LVS IGNORE DEVICE PIN
+   // LVS PREFER NETS FILTER SOURCE
+   // LVS PREFER NETS FILTER LAYOUT
+   LVS PREFER PORT NETS                   NO
+   LVS EXPAND ON ERROR                    NO
+   LVS EXPAND AMBIGUOUSLY HIGH SHORTED HCELLS NO
+   LVS AUGMENT HCELLS                     NONE
+
+   // Reduction
+
+   LVS REDUCE SERIES MOS                  NO
+   LVS REDUCE PARALLEL MOS                YES
+   LVS REDUCE SEMI SERIES MOS             NO
+   LVS REDUCE SPLIT GATES                 YES SEMI ALSO
+   LVS REDUCE PARALLEL BIPOLAR            YES
+   LVS REDUCE SERIES CAPACITORS           YES
+   LVS REDUCE PARALLEL CAPACITORS         YES
+   LVS REDUCE SERIES RESISTORS            YES
+   LVS REDUCE PARALLEL RESISTORS          YES
+   LVS REDUCE PARALLEL DIODES             YES
+   LVS REDUCTION PRIORITY                 PARALLEL
+   
+   LVS SHORT EQUIVALENT NODES             NO
+
+   // Trace Property
+
+   TRACE PROPERTY  mn(nmos_rvt)  l l 0 ABSOLUTE
+   TRACE PROPERTY  mn(nmos_rvt)  w w 0 ABSOLUTE
+   TRACE PROPERTY  mn(nmos_rvt)  nfin nfin 0 ABSOLUTE
+   TRACE PROPERTY  mp(pmos_rvt)  l l 0 ABSOLUTE
+   TRACE PROPERTY  mp(pmos_rvt)  w w 0 ABSOLUTE
+   TRACE PROPERTY  mp(pmos_rvt)  nfin nfin 0 ABSOLUTE
+   TRACE PROPERTY  mn(nmos_sram)  l l 0 ABSOLUTE
+   TRACE PROPERTY  mn(nmos_sram)  w w 0 ABSOLUTE
+   TRACE PROPERTY  mn(nmos_sram)  nfin nfin 0 ABSOLUTE
+   TRACE PROPERTY  mp(pmos_sram)  l l 0 ABSOLUTE
+   TRACE PROPERTY  mp(pmos_sram)  w w 0 ABSOLUTE
+   TRACE PROPERTY  mp(pmos_sram)  nfin nfin 0 ABSOLUTE
+   TRACE PROPERTY  mn(nmos_lvt)  l l 0 ABSOLUTE
+   TRACE PROPERTY  mn(nmos_lvt)  w w 0 ABSOLUTE
+   TRACE PROPERTY  mn(nmos_lvt)  nfin nfin 0 ABSOLUTE
+   TRACE PROPERTY  mp(pmos_lvt)  l l 0 ABSOLUTE
+   TRACE PROPERTY  mp(pmos_lvt)  w w 0 ABSOLUTE
+   TRACE PROPERTY  mp(pmos_lvt)  nfin nfin 0 ABSOLUTE
+   TRACE PROPERTY  mn(nmos_slvt)  l l 0 ABSOLUTE
+   TRACE PROPERTY  mn(nmos_slvt)  w w 0 ABSOLUTE
+   TRACE PROPERTY  mn(nmos_slvt)  nfin nfin 0 ABSOLUTE
+   TRACE PROPERTY  mp(pmos_slvt)  l l 0 ABSOLUTE
+   TRACE PROPERTY  mp(pmos_slvt)  w w 0 ABSOLUTE
+   TRACE PROPERTY  mp(pmos_slvt)  nfin nfin 0 ABSOLUTE
+
+
+
+                               CELL COMPARISON RESULTS
+
+
+
+                         #       ###################       _   _   
+                        #        #                 #       *   *   
+                   #   #         #     CORRECT     #         |     
+                    # #          #                 #       \___/  
+                     #           ###################               
+
+
+
+LAYOUT CELL NAME:         BUFx4_ASAP7_75t_R
+SOURCE CELL NAME:         BUFx4_ASAP7_75t_R
+
+--------------------------------------------------------------------------------------------------------------
+
+INITIAL NUMBERS OF OBJECTS
+--------------------------
+
+                Layout    Source         Component Type
+                ------    ------         --------------
+ Ports:              4         4
+
+ Nets:               5         5
+
+ Instances:          5         2    *    MN (4 pins)
+                     5         2    *    MP (4 pins)
+                ------    ------
+ Total Inst:        10         4
+
+
+NUMBERS OF OBJECTS AFTER TRANSFORMATION
+---------------------------------------
+
+                Layout    Source         Component Type
+                ------    ------         --------------
+ Ports:              4         4
+
+ Nets:               4         4
+
+ Instances:          1         1         _invx2v (4 pins)
+                ------    ------
+ Total Inst:         1         1
+
+
+       * = Number of objects in layout different from number in source.
+
+
+
+**************************************************************************************************************
+                               INFORMATION AND WARNINGS
+**************************************************************************************************************
+
+
+                  Matched    Matched    Unmatched    Unmatched    Component
+                   Layout     Source       Layout       Source    Type
+                  -------    -------    ---------    ---------    ---------
+   Ports:               4          4            0            0
+
+   Nets:                4          4            0            0
+
+   Instances:           1          1            0            0    _invx2v
+                  -------    -------    ---------    ---------
+   Total Inst:          1          1            0            0
+
+
+o Statistics:
+
+   8 layout mos transistors were reduced to 2.
+     6 mos transistors were deleted by parallel reduction.
+
+
+o Initial Correspondence Points:
+
+   Ports:        VDD VSS A Y
+
+
+
+                               CELL COMPARISON RESULTS
+
+
+
+                         #       ###################       _   _   
+                        #        #                 #       *   *   
+                   #   #         #     CORRECT     #         |     
+                    # #          #                 #       \___/  
+                     #           ###################               
+
+
+
+LAYOUT CELL NAME:         INVx1_ASAP7_75t_R
+SOURCE CELL NAME:         INVx1_ASAP7_75t_R
+
+--------------------------------------------------------------------------------------------------------------
+
+INITIAL NUMBERS OF OBJECTS
+--------------------------
+
+                Layout    Source         Component Type
+                ------    ------         --------------
+ Ports:              4         4
+
+ Nets:               4         4
+
+ Instances:          1         1         MN (4 pins)
+                     1         1         MP (4 pins)
+                ------    ------
+ Total Inst:         2         2
+
+
+NUMBERS OF OBJECTS AFTER TRANSFORMATION
+---------------------------------------
+
+                Layout    Source         Component Type
+                ------    ------         --------------
+ Ports:              4         4
+
+ Nets:               4         4
+
+ Instances:          1         1         _invv (4 pins)
+                ------    ------
+ Total Inst:         1         1
+
+
+
+**************************************************************************************************************
+                               INFORMATION AND WARNINGS
+**************************************************************************************************************
+
+
+                  Matched    Matched    Unmatched    Unmatched    Component
+                   Layout     Source       Layout       Source    Type
+                  -------    -------    ---------    ---------    ---------
+   Ports:               4          4            0            0
+
+   Nets:                4          4            0            0
+
+   Instances:           1          1            0            0    _invv
+                  -------    -------    ---------    ---------
+   Total Inst:          1          1            0            0
+
+
+o Initial Correspondence Points:
+
+   Ports:        VDD VSS A Y
+
+
+
+                               CELL COMPARISON RESULTS
+
+
+
+                         #       ###################       _   _   
+                        #        #                 #       *   *   
+                   #   #         #     CORRECT     #         |     
+                    # #          #                 #       \___/  
+                     #           ###################               
+
+
+  Warning:  Unbalanced smashed mosfets were matched.
+
+LAYOUT CELL NAME:         IO_VDD
+SOURCE CELL NAME:         IO_VDD
+
+--------------------------------------------------------------------------------------------------------------
+
+INITIAL NUMBERS OF OBJECTS
+--------------------------
+
+                Layout    Source         Component Type
+                ------    ------         --------------
+ Ports:              2         3    *
+
+ Nets:               3         3
+
+ Instances:       1600         4    *    MN (4 pins)
+                ------    ------
+ Total Inst:      1600         4
+
+
+NUMBERS OF OBJECTS AFTER TRANSFORMATION
+---------------------------------------
+
+                Layout    Source         Component Type
+                ------    ------         --------------
+ Ports:              2         2
+
+ Nets:               2         2
+
+ Instances:          1         1         MN (4 pins)
+                ------    ------
+ Total Inst:         1         1
+
+
+       * = Number of objects in layout different from number in source.
+
+
+
+**************************************************************************************************************
+                               INFORMATION AND WARNINGS
+**************************************************************************************************************
+
+
+                  Matched    Matched    Unmatched    Unmatched    Component
+                   Layout     Source       Layout       Source    Type
+                  -------    -------    ---------    ---------    ---------
+   Ports:               2          2            0            0
+
+   Nets:                2          2            0            0
+
+   Instances:           1          1            0            0    MN(NMOS_RVT)
+                  -------    -------    ---------    ---------
+   Total Inst:          1          1            0            0
+
+
+o Statistics:
+
+   1 isolated layout net was deleted.
+
+   1 source trivial port was deleted.
+
+   1600 layout mos transistors were reduced to 1.
+     1599 mos transistors were deleted by parallel reduction.
+   4 source mos transistors were reduced to 1.
+     3 mos transistors were deleted by parallel reduction.
+
+
+o Isolated Layout Nets:
+
+      (Layout nets which are not connected to any instances or ports).
+
+   VDDIO
+
+
+o Matching Deleted Isolated Layout Nets:
+
+      (Deleted isolated layout nets from circuit extraction whose names
+       matched names in the source design).
+
+   VDDIO
+
+
+o Initial Correspondence Points:
+
+   Ports:        VDD VSS
+
+
+o Matched Mosfets Which Have Been Unequally Reduced:
+
+       M0(5.5790,59.1570)                                        Mcl_MM0
+       M1599(27.1250,60.1020)                                    Mcl_MM3
+       M1598(27.1250,59.6970)                                    Mcl_MM2
+       M1597(27.1250,59.5620)                                    Mcl_MM1
+       M1596(27.1250,59.1570)                                    ** missing smashed mosfet **
+       M1595(27.0710,60.1020)                                    ** missing smashed mosfet **
+       M1594(27.0710,59.6970)                                    ** missing smashed mosfet **
+       M1593(27.0710,59.5620)                                    ** missing smashed mosfet **
+       M1592(27.0710,59.1570)                                    ** missing smashed mosfet **
+       M1591(27.0170,60.1020)                                    ** missing smashed mosfet **
+       M1590(27.0170,59.6970)                                    ** missing smashed mosfet **
+       M1589(27.0170,59.5620)                                    ** missing smashed mosfet **
+       M1588(27.0170,59.1570)                                    ** missing smashed mosfet **
+       M1587(26.9630,60.1020)                                    ** missing smashed mosfet **
+       M1586(26.9630,59.6970)                                    ** missing smashed mosfet **
+       M1585(26.9630,59.5620)                                    ** missing smashed mosfet **
+       M1584(26.9630,59.1570)                                    ** missing smashed mosfet **
+       M1583(26.9090,60.1020)                                    ** missing smashed mosfet **
+       M1582(26.9090,59.6970)                                    ** missing smashed mosfet **
+       M1581(26.9090,59.5620)                                    ** missing smashed mosfet **
+       M1580(26.9090,59.1570)                                    ** missing smashed mosfet **
+       M1579(26.8550,60.1020)                                    ** missing smashed mosfet **
+       M1578(26.8550,59.6970)                                    ** missing smashed mosfet **
+       M1577(26.8550,59.5620)                                    ** missing smashed mosfet **
+       M1576(26.8550,59.1570)                                    ** missing smashed mosfet **
+       M1575(26.8010,60.1020)                                    ** missing smashed mosfet **
+       M1574(26.8010,59.6970)                                    ** missing smashed mosfet **
+       M1573(26.8010,59.5620)                                    ** missing smashed mosfet **
+       M1572(26.8010,59.1570)                                    ** missing smashed mosfet **
+       M1571(26.7470,60.1020)                                    ** missing smashed mosfet **
+       M1570(26.7470,59.6970)                                    ** missing smashed mosfet **
+       M1569(26.7470,59.5620)                                    ** missing smashed mosfet **
+       M1568(26.7470,59.1570)                                    ** missing smashed mosfet **
+       M1567(26.6930,60.1020)                                    ** missing smashed mosfet **
+       M1566(26.6930,59.6970)                                    ** missing smashed mosfet **
+       M1565(26.6930,59.5620)                                    ** missing smashed mosfet **
+       M1564(26.6930,59.1570)                                    ** missing smashed mosfet **
+       M1563(26.6390,60.1020)                                    ** missing smashed mosfet **
+       M1562(26.6390,59.6970)                                    ** missing smashed mosfet **
+       M1561(26.6390,59.5620)                                    ** missing smashed mosfet **
+       M1560(26.6390,59.1570)                                    ** missing smashed mosfet **
+       M1559(26.5850,60.1020)                                    ** missing smashed mosfet **
+       M1558(26.5850,59.6970)                                    ** missing smashed mosfet **
+       M1557(26.5850,59.5620)                                    ** missing smashed mosfet **
+       M1556(26.5850,59.1570)                                    ** missing smashed mosfet **
+       M1555(26.5310,60.1020)                                    ** missing smashed mosfet **
+       M1554(26.5310,59.6970)                                    ** missing smashed mosfet **
+       M1553(26.5310,59.5620)                                    ** missing smashed mosfet **
+       M1552(26.5310,59.1570)                                    ** missing smashed mosfet **
+       M1551(26.4770,60.1020)                                    ** missing smashed mosfet **
+       M1550(26.4770,59.6970)                                    ** missing smashed mosfet **
+       M1549(26.4770,59.5620)                                    ** missing smashed mosfet **
+       M1548(26.4770,59.1570)                                    ** missing smashed mosfet **
+       M1547(26.4230,60.1020)                                    ** missing smashed mosfet **
+       M1546(26.4230,59.6970)                                    ** missing smashed mosfet **
+       M1545(26.4230,59.5620)                                    ** missing smashed mosfet **
+       M1544(26.4230,59.1570)                                    ** missing smashed mosfet **
+       M1543(26.3690,60.1020)                                    ** missing smashed mosfet **
+       M1542(26.3690,59.6970)                                    ** missing smashed mosfet **
+       M1541(26.3690,59.5620)                                    ** missing smashed mosfet **
+       M1540(26.3690,59.1570)                                    ** missing smashed mosfet **
+       M1539(26.3150,60.1020)                                    ** missing smashed mosfet **
+       M1538(26.3150,59.6970)                                    ** missing smashed mosfet **
+       M1537(26.3150,59.5620)                                    ** missing smashed mosfet **
+       M1536(26.3150,59.1570)                                    ** missing smashed mosfet **
+       M1535(26.2610,60.1020)                                    ** missing smashed mosfet **
+       M1534(26.2610,59.6970)                                    ** missing smashed mosfet **
+       M1533(26.2610,59.5620)                                    ** missing smashed mosfet **
+       M1532(26.2610,59.1570)                                    ** missing smashed mosfet **
+       M1531(26.2070,60.1020)                                    ** missing smashed mosfet **
+       M1530(26.2070,59.6970)                                    ** missing smashed mosfet **
+       M1529(26.2070,59.5620)                                    ** missing smashed mosfet **
+       M1528(26.2070,59.1570)                                    ** missing smashed mosfet **
+       M1527(26.1530,60.1020)                                    ** missing smashed mosfet **
+       M1526(26.1530,59.6970)                                    ** missing smashed mosfet **
+       M1525(26.1530,59.5620)                                    ** missing smashed mosfet **
+       M1524(26.1530,59.1570)                                    ** missing smashed mosfet **
+       M1523(26.0990,60.1020)                                    ** missing smashed mosfet **
+       M1522(26.0990,59.6970)                                    ** missing smashed mosfet **
+       M1521(26.0990,59.5620)                                    ** missing smashed mosfet **
+       M1520(26.0990,59.1570)                                    ** missing smashed mosfet **
+       M1519(26.0450,60.1020)                                    ** missing smashed mosfet **
+       M1518(26.0450,59.6970)                                    ** missing smashed mosfet **
+       M1517(26.0450,59.5620)                                    ** missing smashed mosfet **
+       M1516(26.0450,59.1570)                                    ** missing smashed mosfet **
+       M1515(25.9910,60.1020)                                    ** missing smashed mosfet **
+       M1514(25.9910,59.6970)                                    ** missing smashed mosfet **
+       M1513(25.9910,59.5620)                                    ** missing smashed mosfet **
+       M1512(25.9910,59.1570)                                    ** missing smashed mosfet **
+       M1511(25.9370,60.1020)                                    ** missing smashed mosfet **
+       M1510(25.9370,59.6970)                                    ** missing smashed mosfet **
+       M1509(25.9370,59.5620)                                    ** missing smashed mosfet **
+       M1508(25.9370,59.1570)                                    ** missing smashed mosfet **
+       M1507(25.8830,60.1020)                                    ** missing smashed mosfet **
+       M1506(25.8830,59.6970)                                    ** missing smashed mosfet **
+       M1505(25.8830,59.5620)                                    ** missing smashed mosfet **
+       M1504(25.8830,59.1570)                                    ** missing smashed mosfet **
+       M1503(25.8290,60.1020)                                    ** missing smashed mosfet **
+       M1502(25.8290,59.6970)                                    ** missing smashed mosfet **
+       M1501(25.8290,59.5620)                                    ** missing smashed mosfet **
+       M1500(25.8290,59.1570)                                    ** missing smashed mosfet **
+       M1499(25.7750,60.1020)                                    ** missing smashed mosfet **
+       M1498(25.7750,59.6970)                                    ** missing smashed mosfet **
+       M1497(25.7750,59.5620)                                    ** missing smashed mosfet **
+
+
+
+
+                               CELL COMPARISON RESULTS
+
+
+
+                         #       ###################       _   _   
+                        #        #                 #       *   *   
+                   #   #         #     CORRECT     #         |     
+                    # #          #                 #       \___/  
+                     #           ###################               
+
+
+  Warning:  Unbalanced smashed mosfets were matched.
+
+LAYOUT CELL NAME:         IO_VDDIO
+SOURCE CELL NAME:         IO_VDDIO
+
+--------------------------------------------------------------------------------------------------------------
+
+INITIAL NUMBERS OF OBJECTS
+--------------------------
+
+                Layout    Source         Component Type
+                ------    ------         --------------
+ Ports:              2         3    *
+
+ Nets:               3         3
+
+ Instances:       1600         4    *    MN (4 pins)
+                ------    ------
+ Total Inst:      1600         4
+
+
+NUMBERS OF OBJECTS AFTER TRANSFORMATION
+---------------------------------------
+
+                Layout    Source         Component Type
+                ------    ------         --------------
+ Ports:              2         2
+
+ Nets:               2         2
+
+ Instances:          1         1         MN (4 pins)
+                ------    ------
+ Total Inst:         1         1
+
+
+       * = Number of objects in layout different from number in source.
+
+
+
+**************************************************************************************************************
+                               INFORMATION AND WARNINGS
+**************************************************************************************************************
+
+
+                  Matched    Matched    Unmatched    Unmatched    Component
+                   Layout     Source       Layout       Source    Type
+                  -------    -------    ---------    ---------    ---------
+   Ports:               2          2            0            0
+
+   Nets:                2          2            0            0
+
+   Instances:           1          1            0            0    MN(NMOS_RVT)
+                  -------    -------    ---------    ---------
+   Total Inst:          1          1            0            0
+
+
+o Statistics:
+
+   1 isolated layout net was deleted.
+
+   1 source trivial port was deleted.
+
+   1600 layout mos transistors were reduced to 1.
+     1599 mos transistors were deleted by parallel reduction.
+   4 source mos transistors were reduced to 1.
+     3 mos transistors were deleted by parallel reduction.
+
+
+o Isolated Layout Nets:
+
+      (Layout nets which are not connected to any instances or ports).
+
+   VDD
+
+
+o Matching Deleted Isolated Layout Nets:
+
+      (Deleted isolated layout nets from circuit extraction whose names
+       matched names in the source design).
+
+   VDD
+
+
+o Initial Correspondence Points:
+
+   Ports:        VDDIO VSS
+
+
+o Matched Mosfets Which Have Been Unequally Reduced:
+
+       M0(5.5790,59.1570)                                        Mcl_MM0
+       M1599(27.1250,60.1020)                                    Mcl_MM3
+       M1598(27.1250,59.6970)                                    Mcl_MM2
+       M1597(27.1250,59.5620)                                    Mcl_MM1
+       M1596(27.1250,59.1570)                                    ** missing smashed mosfet **
+       M1595(27.0710,60.1020)                                    ** missing smashed mosfet **
+       M1594(27.0710,59.6970)                                    ** missing smashed mosfet **
+       M1593(27.0710,59.5620)                                    ** missing smashed mosfet **
+       M1592(27.0710,59.1570)                                    ** missing smashed mosfet **
+       M1591(27.0170,60.1020)                                    ** missing smashed mosfet **
+       M1590(27.0170,59.6970)                                    ** missing smashed mosfet **
+       M1589(27.0170,59.5620)                                    ** missing smashed mosfet **
+       M1588(27.0170,59.1570)                                    ** missing smashed mosfet **
+       M1587(26.9630,60.1020)                                    ** missing smashed mosfet **
+       M1586(26.9630,59.6970)                                    ** missing smashed mosfet **
+       M1585(26.9630,59.5620)                                    ** missing smashed mosfet **
+       M1584(26.9630,59.1570)                                    ** missing smashed mosfet **
+       M1583(26.9090,60.1020)                                    ** missing smashed mosfet **
+       M1582(26.9090,59.6970)                                    ** missing smashed mosfet **
+       M1581(26.9090,59.5620)                                    ** missing smashed mosfet **
+       M1580(26.9090,59.1570)                                    ** missing smashed mosfet **
+       M1579(26.8550,60.1020)                                    ** missing smashed mosfet **
+       M1578(26.8550,59.6970)                                    ** missing smashed mosfet **
+       M1577(26.8550,59.5620)                                    ** missing smashed mosfet **
+       M1576(26.8550,59.1570)                                    ** missing smashed mosfet **
+       M1575(26.8010,60.1020)                                    ** missing smashed mosfet **
+       M1574(26.8010,59.6970)                                    ** missing smashed mosfet **
+       M1573(26.8010,59.5620)                                    ** missing smashed mosfet **
+       M1572(26.8010,59.1570)                                    ** missing smashed mosfet **
+       M1571(26.7470,60.1020)                                    ** missing smashed mosfet **
+       M1570(26.7470,59.6970)                                    ** missing smashed mosfet **
+       M1569(26.7470,59.5620)                                    ** missing smashed mosfet **
+       M1568(26.7470,59.1570)                                    ** missing smashed mosfet **
+       M1567(26.6930,60.1020)                                    ** missing smashed mosfet **
+       M1566(26.6930,59.6970)                                    ** missing smashed mosfet **
+       M1565(26.6930,59.5620)                                    ** missing smashed mosfet **
+       M1564(26.6930,59.1570)                                    ** missing smashed mosfet **
+       M1563(26.6390,60.1020)                                    ** missing smashed mosfet **
+       M1562(26.6390,59.6970)                                    ** missing smashed mosfet **
+       M1561(26.6390,59.5620)                                    ** missing smashed mosfet **
+       M1560(26.6390,59.1570)                                    ** missing smashed mosfet **
+       M1559(26.5850,60.1020)                                    ** missing smashed mosfet **
+       M1558(26.5850,59.6970)                                    ** missing smashed mosfet **
+       M1557(26.5850,59.5620)                                    ** missing smashed mosfet **
+       M1556(26.5850,59.1570)                                    ** missing smashed mosfet **
+       M1555(26.5310,60.1020)                                    ** missing smashed mosfet **
+       M1554(26.5310,59.6970)                                    ** missing smashed mosfet **
+       M1553(26.5310,59.5620)                                    ** missing smashed mosfet **
+       M1552(26.5310,59.1570)                                    ** missing smashed mosfet **
+       M1551(26.4770,60.1020)                                    ** missing smashed mosfet **
+       M1550(26.4770,59.6970)                                    ** missing smashed mosfet **
+       M1549(26.4770,59.5620)                                    ** missing smashed mosfet **
+       M1548(26.4770,59.1570)                                    ** missing smashed mosfet **
+       M1547(26.4230,60.1020)                                    ** missing smashed mosfet **
+       M1546(26.4230,59.6970)                                    ** missing smashed mosfet **
+       M1545(26.4230,59.5620)                                    ** missing smashed mosfet **
+       M1544(26.4230,59.1570)                                    ** missing smashed mosfet **
+       M1543(26.3690,60.1020)                                    ** missing smashed mosfet **
+       M1542(26.3690,59.6970)                                    ** missing smashed mosfet **
+       M1541(26.3690,59.5620)                                    ** missing smashed mosfet **
+       M1540(26.3690,59.1570)                                    ** missing smashed mosfet **
+       M1539(26.3150,60.1020)                                    ** missing smashed mosfet **
+       M1538(26.3150,59.6970)                                    ** missing smashed mosfet **
+       M1537(26.3150,59.5620)                                    ** missing smashed mosfet **
+       M1536(26.3150,59.1570)                                    ** missing smashed mosfet **
+       M1535(26.2610,60.1020)                                    ** missing smashed mosfet **
+       M1534(26.2610,59.6970)                                    ** missing smashed mosfet **
+       M1533(26.2610,59.5620)                                    ** missing smashed mosfet **
+       M1532(26.2610,59.1570)                                    ** missing smashed mosfet **
+       M1531(26.2070,60.1020)                                    ** missing smashed mosfet **
+       M1530(26.2070,59.6970)                                    ** missing smashed mosfet **
+       M1529(26.2070,59.5620)                                    ** missing smashed mosfet **
+       M1528(26.2070,59.1570)                                    ** missing smashed mosfet **
+       M1527(26.1530,60.1020)                                    ** missing smashed mosfet **
+       M1526(26.1530,59.6970)                                    ** missing smashed mosfet **
+       M1525(26.1530,59.5620)                                    ** missing smashed mosfet **
+       M1524(26.1530,59.1570)                                    ** missing smashed mosfet **
+       M1523(26.0990,60.1020)                                    ** missing smashed mosfet **
+       M1522(26.0990,59.6970)                                    ** missing smashed mosfet **
+       M1521(26.0990,59.5620)                                    ** missing smashed mosfet **
+       M1520(26.0990,59.1570)                                    ** missing smashed mosfet **
+       M1519(26.0450,60.1020)                                    ** missing smashed mosfet **
+       M1518(26.0450,59.6970)                                    ** missing smashed mosfet **
+       M1517(26.0450,59.5620)                                    ** missing smashed mosfet **
+       M1516(26.0450,59.1570)                                    ** missing smashed mosfet **
+       M1515(25.9910,60.1020)                                    ** missing smashed mosfet **
+       M1514(25.9910,59.6970)                                    ** missing smashed mosfet **
+       M1513(25.9910,59.5620)                                    ** missing smashed mosfet **
+       M1512(25.9910,59.1570)                                    ** missing smashed mosfet **
+       M1511(25.9370,60.1020)                                    ** missing smashed mosfet **
+       M1510(25.9370,59.6970)                                    ** missing smashed mosfet **
+       M1509(25.9370,59.5620)                                    ** missing smashed mosfet **
+       M1508(25.9370,59.1570)                                    ** missing smashed mosfet **
+       M1507(25.8830,60.1020)                                    ** missing smashed mosfet **
+       M1506(25.8830,59.6970)                                    ** missing smashed mosfet **
+       M1505(25.8830,59.5620)                                    ** missing smashed mosfet **
+       M1504(25.8830,59.1570)                                    ** missing smashed mosfet **
+       M1503(25.8290,60.1020)                                    ** missing smashed mosfet **
+       M1502(25.8290,59.6970)                                    ** missing smashed mosfet **
+       M1501(25.8290,59.5620)                                    ** missing smashed mosfet **
+       M1500(25.8290,59.1570)                                    ** missing smashed mosfet **
+       M1499(25.7750,60.1020)                                    ** missing smashed mosfet **
+       M1498(25.7750,59.6970)                                    ** missing smashed mosfet **
+       M1497(25.7750,59.5620)                                    ** missing smashed mosfet **
+
+
+
+
+                               CELL COMPARISON RESULTS
+
+
+
+                         #       ###################       _   _   
+                        #        #                 #       *   *   
+                   #   #         #     CORRECT     #         |     
+                    # #          #                 #       \___/  
+                     #           ###################               
+
+
+
+LAYOUT CELL NAME:         NAND2xp5_ASAP7_75t_R
+SOURCE CELL NAME:         NAND2xp5_ASAP7_75t_R
+
+--------------------------------------------------------------------------------------------------------------
+
+INITIAL NUMBERS OF OBJECTS
+--------------------------
+
+                Layout    Source         Component Type
+                ------    ------         --------------
+ Ports:              5         5
+
+ Nets:               6         6
+
+ Instances:          2         2         MN (4 pins)
+                     2         2         MP (4 pins)
+                ------    ------
+ Total Inst:         4         4
+
+
+NUMBERS OF OBJECTS AFTER TRANSFORMATION
+---------------------------------------
+
+                Layout    Source         Component Type
+                ------    ------         --------------
+ Ports:              5         5
+
+ Nets:               5         5
+
+ Instances:          1         1         _nand2v (5 pins)
+                ------    ------
+ Total Inst:         1         1
+
+
+
+**************************************************************************************************************
+                               INFORMATION AND WARNINGS
+**************************************************************************************************************
+
+
+                  Matched    Matched    Unmatched    Unmatched    Component
+                   Layout     Source       Layout       Source    Type
+                  -------    -------    ---------    ---------    ---------
+   Ports:               5          5            0            0
+
+   Nets:                5          5            0            0
+
+   Instances:           1          1            0            0    _nand2v
+                  -------    -------    ---------    ---------
+   Total Inst:          1          1            0            0
+
+
+o Initial Correspondence Points:
+
+   Ports:        VDD VSS A B Y
+
+
+
+                               CELL COMPARISON RESULTS
+
+
+
+                         #       ###################       _   _   
+                        #        #                 #       *   *   
+                   #   #         #     CORRECT     #         |     
+                    # #          #                 #       \___/  
+                     #           ###################               
+
+
+
+LAYOUT CELL NAME:         NOR2xp33_ASAP7_75t_R
+SOURCE CELL NAME:         NOR2xp33_ASAP7_75t_R
+
+--------------------------------------------------------------------------------------------------------------
+
+INITIAL NUMBERS OF OBJECTS
+--------------------------
+
+                Layout    Source         Component Type
+                ------    ------         --------------
+ Ports:              5         5
+
+ Nets:               6         6
+
+ Instances:          2         2         MN (4 pins)
+                     2         2         MP (4 pins)
+                ------    ------
+ Total Inst:         4         4
+
+
+NUMBERS OF OBJECTS AFTER TRANSFORMATION
+---------------------------------------
+
+                Layout    Source         Component Type
+                ------    ------         --------------
+ Ports:              5         5
+
+ Nets:               5         5
+
+ Instances:          1         1         _nor2v (5 pins)
+                ------    ------
+ Total Inst:         1         1
+
+
+
+**************************************************************************************************************
+                               INFORMATION AND WARNINGS
+**************************************************************************************************************
+
+
+                  Matched    Matched    Unmatched    Unmatched    Component
+                   Layout     Source       Layout       Source    Type
+                  -------    -------    ---------    ---------    ---------
+   Ports:               5          5            0            0
+
+   Nets:                5          5            0            0
+
+   Instances:           1          1            0            0    _nor2v
+                  -------    -------    ---------    ---------
+   Total Inst:          1          1            0            0
+
+
+o Initial Correspondence Points:
+
+   Ports:        VDD VSS A B Y
+
+
+
+                               CELL COMPARISON RESULTS
+
+
+
+                         #       ###################       _   _   
+                        #        #                 #       *   *   
+                   #   #         #     CORRECT     #         |     
+                    # #          #                 #       \___/  
+                     #           ###################               
+
+
+  Warning:  Unbalanced smashed mosfets were matched.
+
+LAYOUT CELL NAME:         IO_BIDIR
+SOURCE CELL NAME:         IO_BIDIR
+
+--------------------------------------------------------------------------------------------------------------
+
+INITIAL NUMBERS OF OBJECTS
+--------------------------
+
+                Layout    Source         Component Type
+                ------    ------         --------------
+ Ports:              7         7
+
+ Nets:              10        10
+
+ Instances:       1400         4    *    MN (4 pins)
+                  1700         5    *    MP (4 pins)
+                     1         1         BUFx4_ASAP7_75t_R (4 pins)
+                     1         1         INVx1_ASAP7_75t_R (4 pins)
+                     1         1         NAND2xp5_ASAP7_75t_R (5 pins)
+                     1         1         NOR2xp33_ASAP7_75t_R (5 pins)
+                ------    ------
+ Total Inst:      3104        13
+
+
+NUMBERS OF OBJECTS AFTER TRANSFORMATION
+---------------------------------------
+
+                Layout    Source         Component Type
+                ------    ------         --------------
+ Ports:              7         7
+
+ Nets:              10        10
+
+ Instances:          2         2         MN (4 pins)
+                     2         2         MP (4 pins)
+                     1         1         BUFx4_ASAP7_75t_R (4 pins)
+                     1         1         INVx1_ASAP7_75t_R (4 pins)
+                     1         1         NAND2xp5_ASAP7_75t_R (5 pins)
+                     1         1         NOR2xp33_ASAP7_75t_R (5 pins)
+                ------    ------
+ Total Inst:         8         8
+
+
+       * = Number of objects in layout different from number in source.
+
+
+
+**************************************************************************************************************
+                               INFORMATION AND WARNINGS
+**************************************************************************************************************
+
+
+                  Matched    Matched    Unmatched    Unmatched    Component
+                   Layout     Source       Layout       Source    Type
+                  -------    -------    ---------    ---------    ---------
+   Ports:               7          7            0            0
+
+   Nets:               10         10            0            0
+
+   Instances:           2          2            0            0    MN(NMOS_RVT)
+                        2          2            0            0    MP(PMOS_RVT)
+                        1          1            0            0    BUFx4_ASAP7_75t_R
+                        1          1            0            0    INVx1_ASAP7_75t_R
+                        1          1            0            0    NAND2xp5_ASAP7_75t_R
+                        1          1            0            0    NOR2xp33_ASAP7_75t_R
+                  -------    -------    ---------    ---------
+   Total Inst:          8          8            0            0
+
+
+o Statistics:
+
+   3100 layout mos transistors were reduced to 4.
+     3096 mos transistors were deleted by parallel reduction.
+   9 source mos transistors were reduced to 4.
+     5 mos transistors were deleted by parallel reduction.
+
+
+o Initial Correspondence Points:
+
+   Ports:        VDDIO VDD VSS Y A OE
+
+
+o Matched Mosfets Which Have Been Unequally Reduced:
+
+       M0(5.5790,59.1570)                                        MeN_MM0
+       M1399(27.1250,59.5620)                                    MeN_MM1
+       M1398(27.1250,59.1570)                                    ** missing smashed mosfet **
+       M1397(27.0710,59.5620)                                    ** missing smashed mosfet **
+       M1396(27.0710,59.1570)                                    ** missing smashed mosfet **
+       M1395(27.0170,59.5620)                                    ** missing smashed mosfet **
+       M1394(27.0170,59.1570)                                    ** missing smashed mosfet **
+       M1393(26.9630,59.5620)                                    ** missing smashed mosfet **
+       M1392(26.9630,59.1570)                                    ** missing smashed mosfet **
+       M1391(26.9090,59.5620)                                    ** missing smashed mosfet **
+       M1390(26.9090,59.1570)                                    ** missing smashed mosfet **
+       M1389(26.8550,59.5620)                                    ** missing smashed mosfet **
+       M1388(26.8550,59.1570)                                    ** missing smashed mosfet **
+       M1387(26.8010,59.5620)                                    ** missing smashed mosfet **
+       M1386(26.8010,59.1570)                                    ** missing smashed mosfet **
+       M1385(26.7470,59.5620)                                    ** missing smashed mosfet **
+       M1384(26.7470,59.1570)                                    ** missing smashed mosfet **
+       M1383(26.6930,59.5620)                                    ** missing smashed mosfet **
+       M1382(26.6930,59.1570)                                    ** missing smashed mosfet **
+       M1381(26.6390,59.5620)                                    ** missing smashed mosfet **
+       M1380(26.6390,59.1570)                                    ** missing smashed mosfet **
+       M1379(26.5850,59.5620)                                    ** missing smashed mosfet **
+       M1378(26.5850,59.1570)                                    ** missing smashed mosfet **
+       M1377(26.5310,59.5620)                                    ** missing smashed mosfet **
+       M1376(26.5310,59.1570)                                    ** missing smashed mosfet **
+       M1375(26.4770,59.5620)                                    ** missing smashed mosfet **
+       M1374(26.4770,59.1570)                                    ** missing smashed mosfet **
+       M1373(26.4230,59.5620)                                    ** missing smashed mosfet **
+       M1372(26.4230,59.1570)                                    ** missing smashed mosfet **
+       M1371(26.3690,59.5620)                                    ** missing smashed mosfet **
+       M1370(26.3690,59.1570)                                    ** missing smashed mosfet **
+       M1369(26.3150,59.5620)                                    ** missing smashed mosfet **
+       M1368(26.3150,59.1570)                                    ** missing smashed mosfet **
+       M1367(26.2610,59.5620)                                    ** missing smashed mosfet **
+       M1366(26.2610,59.1570)                                    ** missing smashed mosfet **
+       M1365(26.2070,59.5620)                                    ** missing smashed mosfet **
+       M1364(26.2070,59.1570)                                    ** missing smashed mosfet **
+       M1363(26.1530,59.5620)                                    ** missing smashed mosfet **
+       M1362(26.1530,59.1570)                                    ** missing smashed mosfet **
+       M1361(26.0990,59.5620)                                    ** missing smashed mosfet **
+       M1360(26.0990,59.1570)                                    ** missing smashed mosfet **
+       M1359(26.0450,59.5620)                                    ** missing smashed mosfet **
+       M1358(26.0450,59.1570)                                    ** missing smashed mosfet **
+       M1357(25.9910,59.5620)                                    ** missing smashed mosfet **
+       M1356(25.9910,59.1570)                                    ** missing smashed mosfet **
+       M1355(25.9370,59.5620)                                    ** missing smashed mosfet **
+       M1354(25.9370,59.1570)                                    ** missing smashed mosfet **
+       M1353(25.8830,59.5620)                                    ** missing smashed mosfet **
+       M1352(25.8830,59.1570)                                    ** missing smashed mosfet **
+       M1351(25.8290,59.5620)                                    ** missing smashed mosfet **
+       M1350(25.8290,59.1570)                                    ** missing smashed mosfet **
+       M1349(25.7750,59.5620)                                    ** missing smashed mosfet **
+       M1348(25.7750,59.1570)                                    ** missing smashed mosfet **
+       M1347(25.7210,59.5620)                                    ** missing smashed mosfet **
+       M1346(25.7210,59.1570)                                    ** missing smashed mosfet **
+       M1345(25.6670,59.5620)                                    ** missing smashed mosfet **
+       M1344(25.6670,59.1570)                                    ** missing smashed mosfet **
+       M1343(25.6130,59.5620)                                    ** missing smashed mosfet **
+       M1342(25.6130,59.1570)                                    ** missing smashed mosfet **
+       M1341(25.5590,59.5620)                                    ** missing smashed mosfet **
+       M1340(25.5590,59.1570)                                    ** missing smashed mosfet **
+       M1339(25.5050,59.5620)                                    ** missing smashed mosfet **
+       M1338(25.5050,59.1570)                                    ** missing smashed mosfet **
+       M1337(25.4510,59.5620)                                    ** missing smashed mosfet **
+       M1336(25.4510,59.1570)                                    ** missing smashed mosfet **
+       M1335(25.3970,59.5620)                                    ** missing smashed mosfet **
+       M1334(25.3970,59.1570)                                    ** missing smashed mosfet **
+       M1333(25.3430,59.5620)                                    ** missing smashed mosfet **
+       M1332(25.3430,59.1570)                                    ** missing smashed mosfet **
+       M1331(25.2890,59.5620)                                    ** missing smashed mosfet **
+       M1330(25.2890,59.1570)                                    ** missing smashed mosfet **
+       M1329(25.2350,59.5620)                                    ** missing smashed mosfet **
+       M1328(25.2350,59.1570)                                    ** missing smashed mosfet **
+       M1327(25.1810,59.5620)                                    ** missing smashed mosfet **
+       M1326(25.1810,59.1570)                                    ** missing smashed mosfet **
+       M1325(25.1270,59.5620)                                    ** missing smashed mosfet **
+       M1324(25.1270,59.1570)                                    ** missing smashed mosfet **
+       M1323(25.0730,59.5620)                                    ** missing smashed mosfet **
+       M1322(25.0730,59.1570)                                    ** missing smashed mosfet **
+       M1321(25.0190,59.5620)                                    ** missing smashed mosfet **
+       M1320(25.0190,59.1570)                                    ** missing smashed mosfet **
+       M1319(24.9650,59.5620)                                    ** missing smashed mosfet **
+       M1318(24.9650,59.1570)                                    ** missing smashed mosfet **
+       M1317(24.9110,59.5620)                                    ** missing smashed mosfet **
+       M1316(24.9110,59.1570)                                    ** missing smashed mosfet **
+       M1315(24.8570,59.5620)                                    ** missing smashed mosfet **
+       M1314(24.8570,59.1570)                                    ** missing smashed mosfet **
+       M1313(24.8030,59.5620)                                    ** missing smashed mosfet **
+       M1312(24.8030,59.1570)                                    ** missing smashed mosfet **
+       M1309(24.7490,59.5620)                                    ** missing smashed mosfet **
+       M1308(24.7490,59.1570)                                    ** missing smashed mosfet **
+       M1305(24.6950,59.5620)                                    ** missing smashed mosfet **
+       M1304(24.6950,59.1570)                                    ** missing smashed mosfet **
+       M1301(24.6410,59.5620)                                    ** missing smashed mosfet **
+       M1300(24.6410,59.1570)                                    ** missing smashed mosfet **
+       M1297(24.5870,59.5620)                                    ** missing smashed mosfet **
+       M1296(24.5870,59.1570)                                    ** missing smashed mosfet **
+       M1293(24.5330,59.5620)                                    ** missing smashed mosfet **
+       M1292(24.5330,59.1570)                                    ** missing smashed mosfet **
+       M1289(24.4790,59.5620)                                    ** missing smashed mosfet **
+       M1288(24.4790,59.1570)                                    ** missing smashed mosfet **
+       M1285(24.4250,59.5620)                                    ** missing smashed mosfet **
+
+
+
+
+                   CELL COMPARISON RESULTS ( TOP LEVEL )
+
+
+
+                         #       ###################       _   _   
+                        #        #                 #       *   *   
+                   #   #         #     CORRECT     #         |     
+                    # #          #                 #       \___/  
+                     #           ###################               
+
+
+  Warning:  Ambiguity points were found and resolved arbitrarily.
+
+LAYOUT CELL NAME:         iolib_ring_test
+SOURCE CELL NAME:         iolib_ring_test
+
+--------------------------------------------------------------------------------------------------------------
+
+NUMBERS OF OBJECTS
+------------------
+
+                Layout    Source         Component Type
+                ------    ------         --------------
+ Ports:             19        19
+
+ Nets:              19        19
+
+ Instances:          4         4         IO_VDD (2 pins)
+                     4         4         IO_VDDIO (2 pins)
+                     4         4         IO_BIDIR (7 pins)
+                ------    ------
+ Total Inst:        12        12
+
+
+
+**************************************************************************************************************
+                               INFORMATION AND WARNINGS
+**************************************************************************************************************
+
+
+                  Matched    Matched    Unmatched    Unmatched    Component
+                   Layout     Source       Layout       Source    Type
+                  -------    -------    ---------    ---------    ---------
+   Ports:              19         19            0            0
+
+   Nets:               19         19            0            0
+
+   Instances:           4          4            0            0    IO_VDD
+                        4          4            0            0    IO_VDDIO
+                        4          4            0            0    IO_BIDIR
+                  -------    -------    ---------    ---------
+   Total Inst:         12         12            0            0
+
+
+o Statistics:
+
+   6 instances were matched arbitrarily.
+
+
+o Initial Correspondence Points:
+
+   Ports:        VDDIO VDD VSS OE3 A3 Y3 OE0 A0 Y0 OE2 A2 Y2 OE1 A1 Y1 PAD3 PAD0 PAD2 PAD1
+
+
+o Ambiguity Resolution Points:
+
+      (Each one of the following objects belongs to a group of indistinguishable objects.
+       The listed objects were matched arbitrarily by the Ambiguity Resolution feature of LVS.
+       Arbitrary matching may be prevented by assigning names to these objects or to adjacent nets).
+
+       Layout                                                    Source
+       ------                                                    ------
+
+                                   Instances
+                                   ---------
+
+       X4(5.0000,138.2400)  IO_VDDIO                             Xb_IO_VDDIO  IO_VDDIO
+       X5(138.2400,410.1200)  IO_VDDIO                           Xr_IO_VDDIO  IO_VDDIO
+       X6(302.4000,5.0000)  IO_VDDIO                             Xt_IO_VDDIO  IO_VDDIO
+       X12(5.0000,259.2000)  IO_VDD                              Xb_IO_VDD  IO_VDD
+       X13(181.4400,5.0000)  IO_VDD                              Xr_IO_VDD  IO_VDD
+       X14(259.2000,410.1200)  IO_VDD                            Xt_IO_VDD  IO_VDD
+
+
+
+**************************************************************************************************************
+                                         SUMMARY
+**************************************************************************************************************
+
+Total CPU Time:      0 sec
+Total Elapsed Time:  0 sec
