@@ -328,7 +328,7 @@ def test_cdl_devices_and_instances():
     for l in lines("IO_BIDIR", "M"):
         assert l.split()[0].startswith("M") and "_MM" in l.split()[0]
     xs = {l.split()[-1] for l in lines("IO_BIDIR", "X")}
-    assert {cells.INV, cells.NAND, cells.NOR, cells.BUF, TAP} <= xs
+    assert xs == {cells.INV, cells.NAND, cells.NOR, cells.BUF}   # TAPCELL: khong X
     assert cells.TIEHI not in xs
     assert cells.TIEHI in {l.split()[-1] for l in lines("IO_OUT", "X")}
     assert cells.BUF not in {l.split()[-1] for l in lines("IO_OUT", "X")}

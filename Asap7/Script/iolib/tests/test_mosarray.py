@@ -45,7 +45,8 @@ def test_cdl_rows_devices_and_total_nfin(case):
     total = sum(int(l.split("nfin=")[1]) for l in devs)
     assert total == 3 * nf * rows
     assert all((" nmos_rvt " if kind == "n" else " pmos_rvt ") in l for l in devs)
-    assert len([l for l in text.splitlines() if l.startswith("Xtap")]) == 2 * rows
+    # TAPCELL khong linh kien: layout bi Calibre gop vao cha -> khong co dong X
+    assert not [l for l in text.splitlines() if l.startswith("X")]
 
 
 @pytest.mark.parametrize("case", CASES)
@@ -155,3 +156,13 @@ def test_invalid_arguments():
     with pytest.raises(ValueError):    # gate_tie='low' nhung gate khac rail_low
         mosarray.build("X", "n", 4, 2, gate="NG", drain="PAD",
                        rail_low="VSS", rail_high="VDD", gate_tie="low")
+
+
+@pytest.mark.parametrize("case", CASES)
+def test_every_v0_obeys_v0_m1_aux3_and_en1(case):
+    """Calibre 2026-12-18 (ESD_N_TEST): gate strap 28 nm -> V0.M1.AUX.3/EN.1.
+    Kiem moi V0 cua mang (moi hang, ca hang lat)."""
+    from iolib.tests.test_mos_feol import _v0_m1_violations
+    m, _ = _arr(case)
+    assert m.on("V0")
+    assert _v0_m1_violations(m) == []

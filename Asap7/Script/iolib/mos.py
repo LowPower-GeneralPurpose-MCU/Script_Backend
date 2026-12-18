@@ -15,6 +15,9 @@ from .model import CellModel, Device
 
 CPP = 54   # nm, gate pitch
 H = 270    # nm, chieu cao hang
+GATE_V0 = (55, 126, 73, 144)    # V0 gate tren dai LIG (nhu INVx1)
+GATE_TAB = (18, 126, 78, 144)   # tab M1 ngang = INVx1 o y 126..144
+GATE_BAR = (18, 36)             # x cot M1 doc noi gate xuong/len rail
 
 
 def _b(m, layer, x0, y0, x1, y1):
@@ -114,16 +117,23 @@ def mos_row(name, kind, nf, *, gate, drain, source, rail_bot, rail_top,
     m.label("M2_PIN", drains[0] * NM, (via_y[0] + via_y[1]) * NM // 2, drain)
 
     # ---- Gate: dai LIG qua moi gate that, V0 + M1 o dau trai ---------------
+    # Cach INVx1 dat V0 gate len M1: tab M1 ngang cao dung 18 nm = canh V0
+    # (y 126..144, V0.M1.AUX.3: V0 rong bang M1 theo phuong vuong goc chieu
+    # dai), dau phai keo qua V0 5 nm (x 78, V0.M1.EN.1 "5 & 0").  Gate tie
+    # xuong/len rail bang cot M1 doc x GATE_BAR (giong cot doc cua INVx1), dat
+    # o ben trai V0 rail k = 1 (x 45..63): neu M1 phu len V0 rail thi canh
+    # tren V0 rail khong con trung canh M1 -> lai AUX.3.  Tab cach stub drain
+    # (x 99, y <= 108 / >= 162) 21 nm ngang va 18 nm doc.
     g1 = 27 + CPP
     gn = 27 + CPP * nf
     _b(m, "LIG", g1 - 27, 124, gn + 12, 146)
-    _b(m, "V0", 55, 126, 73, 144)
+    _b(m, "V0", *GATE_V0)
+    _b(m, "M1", *GATE_TAB)
     if gate_tie == "bot":
-        _b(m, "M1", 50, -9, 78, 146)
+        _b(m, "M1", GATE_BAR[0], -9, GATE_BAR[1], GATE_TAB[3])
     elif gate_tie == "top":
-        _b(m, "M1", 50, 124, 78, 279)
+        _b(m, "M1", GATE_BAR[0], GATE_TAB[1], GATE_BAR[1], 279)
     else:
-        _b(m, "M1", 50, 120, 78, 150)
         m.label("M1_PIN", 64 * NM, 135 * NM, gate)
 
     model = "nmos_rvt" if kind == "n" else "pmos_rvt"

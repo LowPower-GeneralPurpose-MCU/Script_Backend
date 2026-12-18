@@ -169,12 +169,12 @@ def test_cdl_x_lines_follow_std_subckt_port_order():
         "nand": {"A": "A", "B": "OE", "Y": "PG", "VDD": "VDDIO", "VSS": "VSS"},
         "nor": {"A": "A", "B": "OE_n", "Y": "NG", "VDD": "VDDIO", "VSS": "VSS"},
     }
-    want = [f"Xtap_inv{s} VDD VSS {TAP}".replace("VDD VSS", "VDDIO VSS") for s in "LR"]
+    want = []          # TAPCELL khong linh kien: khong co dong X
     for cell, inst in PRE:
         want.append(f"X{inst} " + " ".join(expect_nets[inst][p] for p in ports[cell])
                     + f" {cell}")
     assert sorted(got) == sorted(want)
-    assert len(got) == 5
+    assert len(got) == 3
 
 
 def test_std_ports_reads_pdk_cdl():

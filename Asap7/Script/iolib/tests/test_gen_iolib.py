@@ -37,7 +37,7 @@ def test_files_written_and_library_has_all_ten_cells():
     text = (d / "asap7_iolib.cdl").read_text()
     for n, ports in cells.PORTS.items():
         assert f".SUBCKT {n} {' '.join(ports)}" in text
-    assert f".SUBCKT {cells.TAP} VDD VSS" in text          # stub rong cho TAPCELL
+    assert cells.TAP not in text          # TAPCELL khong linh kien: khong X, khong .SUBCKT
     assert ".SUBCKT INVx1_ASAP7_75t_R" not in text         # std cell khac khong chep
     assert cells.PADCELL not in text
 
@@ -122,7 +122,7 @@ def test_ring_test_side_is_a_multiple_of_4_32_um_and_cells_fill_it():
     assert 2 * cells.W_CORNER + side == D
 
 
-def test_ring_test_cdl_has_one_instance_per_cell_and_bidir_nets():
+def test_ring_test_cdl_has_one_instance_per_cell_with_devices_and_bidir_nets():
     d, _ = _gen("a")
     lines = (d / "test" / "iolib_ring_test.cdl").read_text().splitlines()
     top = [l for l in lines if l.startswith(f".SUBCKT {gen_iolib.RING} ")][0]
@@ -130,7 +130,12 @@ def test_ring_test_cdl_has_one_instance_per_cell_and_bidir_nets():
     start = lines.index(top)
     body = lines[start + 1:lines.index(".ENDS", start)]
     xs = [l.split() for l in body if l.startswith("X")]
-    assert len(xs) == 4 + 4 * 5                  # 4 corner + 4 canh x 5 cell
+    # IO_CORNER, IO_FILL4, IO_VSS khong co linh kien -> khong co dong X (layout
+    # cua chung bi Calibre gop vao cell cha); con 4 canh x BIDIR/VDD/VDDIO.
+    assert len(xs) == 4 * 3
+    assert {x[-1] for x in xs} == {"IO_BIDIR", "IO_VDD", "IO_VDDIO"}
+    for gone in ("IO_CORNER", "IO_FILL4", "IO_VSS", cells.TAP):
+        assert gone not in "\n".join(lines)
     bidir = [x for x in xs if x[-1] == "IO_BIDIR"]
     assert len(bidir) == 4
     assert {x[1] for x in bidir} == {f"PAD{i}" for i in range(4)}
