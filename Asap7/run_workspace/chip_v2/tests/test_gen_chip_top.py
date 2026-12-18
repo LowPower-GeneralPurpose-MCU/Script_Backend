@@ -197,7 +197,8 @@ def test_generate_deterministic_and_committed_outputs_current(g, tmp_path):
     for pa, pb in zip(a, b):
         assert pa.read_bytes() == pb.read_bytes()
         committed = g.HERE / pa.name
-        assert committed.read_bytes() == pa.read_bytes(), \
+        # autocrlf co the doi ban checkout sang CRLF: so sanh sau khi bo \r
+        assert committed.read_bytes().replace(b"\r\n", b"\n") == pa.read_bytes(), \
             f"{pa.name} trong repo cu: chay lai gen_chip_top.py"
 
 
