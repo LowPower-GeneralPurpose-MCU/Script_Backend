@@ -21,12 +21,17 @@ def _gen(tag="a"):
     return _C[tag]
 
 
+LIB_FILES = ("asap7_iolib.gds", "asap7_iolib.cdl", "asap7_iolib.lef",
+             "asap7_iolib_TT.lib", "asap7_iolib_SS.lib", "asap7_iolib_FF.lib",
+             "test/iolib_ring_test.gds", "test/iolib_ring_test.cdl")
+
+
 def test_files_written_and_library_has_all_ten_cells():
     d, files = _gen("a")
-    for p in (d / "asap7_iolib.gds", d / "asap7_iolib.cdl",
-              d / "test" / "iolib_ring_test.gds", d / "test" / "iolib_ring_test.cdl"):
+    for rel in LIB_FILES:
+        p = d / rel
         assert p.is_file() and p.stat().st_size > 1000, p
-    assert len(files) == 4
+    assert sorted(files) == sorted(d / rel for rel in LIB_FILES)
     ly = db.Layout()
     ly.read(str(d / "asap7_iolib.gds"))
     have = {c.name for c in ly.each_cell()}
@@ -110,8 +115,7 @@ def test_ring_test_metal_drc_clean_and_geometry_inside_die():
 def test_generator_is_deterministic_byte_for_byte():
     d1, _ = _gen("a")
     d2, _ = _gen("b")
-    for rel in ("asap7_iolib.gds", "asap7_iolib.cdl",
-                "test/iolib_ring_test.gds", "test/iolib_ring_test.cdl"):
+    for rel in LIB_FILES:
         assert (d1 / rel).read_bytes() == (d2 / rel).read_bytes(), rel
 
 

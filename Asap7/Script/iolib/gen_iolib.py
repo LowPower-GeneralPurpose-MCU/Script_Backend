@@ -2,22 +2,26 @@
 Chay:  python -I Asap7/Script/iolib/gen_iolib.py [thu_muc_ra]
 Mac dinh ghi vao Asap7/asap7/iolib/:
   asap7_iolib.gds / .cdl            10 cell IO + cell con IO_BONDPAD (khong top chung)
+  asap7_iolib.lef                   SITE IOSite / CornerSite + 10 MACRO (chan tu mo hinh)
+  asap7_iolib_{TT,SS,FF}.lib        Liberty UOC LUONG (chua characterize), tu bang
+                                    NLDM std cell (std_timing.json) + RC tang ra / bond pad
   test/iolib_ring_test.gds / .cdl   vong 501.12 x 501.12 um: 4 corner, moi canh
                                     IO_BIDIR, IO_VDD, IO_VSS, IO_VDDIO + IO_FILL4
-Dau ra tat dinh (GDS khong co dau thoi gian).
+Dau ra tat dinh (GDS khong co dau thoi gian).  Cuoi cung chay check_iolib tren
+cac file vua ghi; co loi thi dung (RuntimeError).
 """
 import sys
 from pathlib import Path
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-    from iolib import cells, stdrow
+    from iolib import cells, check_iolib, stdrow, write_lef, write_lib
     from iolib.model import CellModel, Inst
     from iolib.pdk import ASAP7, std_gds
     from iolib.write_cdl import write_cdl
     from iolib.write_gds import write_gds
 else:
-    from . import cells, stdrow
+    from . import cells, check_iolib, stdrow, write_lef, write_lib
     from .model import CellModel, Inst
     from .pdk import ASAP7, std_gds
     from .write_cdl import write_cdl
@@ -103,11 +107,18 @@ def generate(out_dir=OUT):
     write_gds(gds, names, models, std)
     write_cdl(cdl, models, names, stubs=stubs, extern=_std_extern(), skip=skip)
     written += [gds, cdl]
+    lef = out_dir / "asap7_iolib.lef"
+    write_lef.write_lef(lef, models, names, std)
+    written.append(lef)
+    written += write_lib.write_libs(out_dir, models)
     ring_test_model(models)
     gds, cdl = test_dir / f"{RING}.gds", test_dir / f"{RING}.cdl"
     write_gds(gds, RING, models, std)
     write_cdl(cdl, models, RING, stubs=stubs, extern=_std_extern(), skip=skip)
     written += [gds, cdl]
+    errs = check_iolib.check(out_dir)
+    if errs:
+        raise RuntimeError("check_iolib FAIL:\n  " + "\n  ".join(errs))
     return written
 
 

@@ -221,3 +221,18 @@ def nets_by_label(model):
 
 def net_at(model, layer, x, y):
     return _extract(model).net_at(layer, x, y)
+
+
+def net_region(model, probe_layer, x, y, layer):
+    """db.Region (da merge) cac hinh tren `layer` cua net chua diem (x, y) tren
+    `probe_layer` (vd nhan M5_PIN -> lop M5).  Dung de lay hinh chan cho LEF."""
+    ext = _extract(model)
+    cid = ext.net_at(probe_layer, x, y)
+    for n in ext.l2n.netlist().top_circuit().each_net():
+        if n.cluster_id == cid:
+            return ext.l2n.shapes_of_net(n, ext.regions[layer], True).merged()
+    # hinh co lap (khong cham gi): chi chinh no, va chi khi cung lop
+    if probe_layer != layer:
+        return db.Region()
+    flat = db.Region(ext.cell.shapes(ext.li[layer])).merged()
+    return flat.interacting(db.Region(db.Box(x - 1, y - 1, x + 1, y + 1)))
