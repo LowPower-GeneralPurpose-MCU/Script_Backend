@@ -223,6 +223,13 @@ def _add_pad(m, net):
     """Dat bond pad (cell con) len m; PAD cua pad la net `net` cua cell.  Tra ve
     cac soc M9."""
     m.insts.append(Inst(PADCELL, "pad", 0, 0, (("PAD", net),)))
+    # Calibre chi doc text o cell top (TEXT DEPTH PRIMARY): nhan PAD nam trong
+    # IO_BONDPAD thi cell IO dung rieng khong co ten port PAD -> LVS INCORRECT
+    # (IO_IN / IO_BIDIR 2026-12-18; ring test qua vi top ring tu dan PAD<i>).
+    # Pad dat o (0, 0) nen chep thang toa do nhan len cell cha.
+    for t in pad_model()[0].labels:
+        if t.layer == "M9_PIN" and t.text == "PAD":
+            m.label("M9_PIN", t.x, t.y, net)
     return pad_model()[1]
 
 

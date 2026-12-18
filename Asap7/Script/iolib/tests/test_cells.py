@@ -340,3 +340,14 @@ def test_cdl_devices_and_instances():
     assert inv.split()[1:-1] == ["OE", "VDDIO", "VSS", "OE_n"]      # A VDD VSS Y
     buf = [l for l in lines("IO_BIDIR", "X") if l.endswith(cells.BUF)][0]
     assert buf.split()[1:-1] == ["PAD", "VDD", "VSS", "Y"]
+
+
+@pytest.mark.parametrize("name", SIGNAL + POWER)
+def test_every_port_has_a_label_at_the_cell_top(name):
+    """Calibre doc text o cell top (TEXT DEPTH PRIMARY): moi port cua cell IO
+    phai co nhan ngay trong cell, khong chi trong IO_BONDPAD (LVS IO_IN /
+    IO_BIDIR 2026-12-18 INCORRECT vi thieu nhan PAD)."""
+    models, _ = _lib()
+    m = models[name]
+    texts = {t.text for t in m.labels}
+    assert set(m.ports) <= texts, set(m.ports) - texts
