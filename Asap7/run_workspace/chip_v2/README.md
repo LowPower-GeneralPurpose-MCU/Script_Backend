@@ -10,7 +10,10 @@ Plan: `docs/superpowers/plans/2026-12-18-asap7-chip-top-part2.md`.
 | `chip_top.v` | Netlist: 66 pad + 4 corner + `top_soc u_core` + TIELO cho `sdram_dq_i` (SDRAM không ra pad) |
 | `chip_top.io` | File IO bản 3 của Innovus: offset theo lưới 4.32 µm, hướng S R0 / E R90 / N R180 / W R270 |
 | `tests/` | `python -I -m pytest -q Asap7/run_workspace/chip_v2/tests` |
-| `innovus/`, `calibre/`, `tempus/` | **Chỉ là khung**, chưa chạy (cần core mcu_v2 sạch DRC/LVS trước) |
+| `innovus/` | Flow Innovus batch (bản nhanh, physical-only) → `outputs/chip_top.gds`; xem `innovus/README.md` |
+| `virtuoso/strmin_chip_top.sh` | Nạp `chip_top.gds` vào Virtuoso để xem |
+| `calibre/` | `make drc` / `make lvs` dùng chung script mcu_v2 (CAL_ROOT); netlist LVS `chip_top_lvs.v` |
+| `tempus/` | Chỉ là khung: cần model timing của `top_soc` |
 
 Sinh lại sau khi sửa bảng (hoặc sau khi port `top_soc` đổi):
 
