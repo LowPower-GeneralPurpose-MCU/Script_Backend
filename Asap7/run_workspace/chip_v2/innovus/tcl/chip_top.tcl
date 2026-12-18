@@ -376,6 +376,19 @@ chip_step "route tin hieu" {
     routeDesign -globalDetail
 }
 
+# ----------------------------------------------------------------- METAL FILL
+# Phu kim loai vung trong quanh top_soc (mat do kim loai - buoc that cua chip
+# cong nghiep, va lam vung trong khong con den).  Tat: export CHIP_METAL_FILL=0.
+# Chi M2..M7 (M8/M9 da co stripe); bo qua tren top_soc (macro co san fill).
+if {![info exists ::env(CHIP_METAL_FILL)] || $::env(CHIP_METAL_FILL) ne "0"} {
+    chip_step "metal fill" {
+        chip_try "addMetalFill" {
+            {addMetalFill -layer {M2 M3 M4 M5 M6 M7} -timingAware off}
+            {addMetalFill -layer {M2 M3 M4 M5 M6 M7}}
+        }
+    }
+}
+
 # ----------------------------------------------------------------- KIEM (chi bao cao)
 chip_step "kiem tra (khong chan)" {
     set drc_n "?"
