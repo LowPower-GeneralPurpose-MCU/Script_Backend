@@ -55,7 +55,9 @@ if grep -q 'could not be licensed' calibre_lvs.out; then
     echo "LVS_CELL $DESIGN: LICENSE FAIL - Calibre chua chay LVS (xem 'could not be licensed' trong log)"
     echo "  kiem tra tien trinh calibre cu con giu license: ps -eo pid,stat,etime,cmd | grep -i calibre"
     exit 2
-elif grep -q "#     CORRECT     #" "$DESIGN.lvs.report"; then
+# Report co banner OVERALL truoc, sau do banner tung cell (cell con CORRECT
+# khong co nghia top CORRECT): chi doc banner dau tien.
+elif grep -m1 -E "#     (IN)?CORRECT     #" "$DESIGN.lvs.report" | grep -q "#     CORRECT     #"; then
     echo "LVS_CELL $DESIGN: CORRECT"
 else
     echo "LVS_CELL $DESIGN: INCORRECT - doc run_lvs_cell/$DESIGN.lvs.report"
