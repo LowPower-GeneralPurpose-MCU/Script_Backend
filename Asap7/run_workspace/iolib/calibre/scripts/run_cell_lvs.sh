@@ -48,9 +48,14 @@ echo "LVS RECOGNIZE GATES ALL"                         >> $cal
 echo "INCLUDE \"$PWD/$deck\""                          >> $cal
 
 $CALIBRE -64 -lvs -hier -spice $DESIGN.extracted.net -turbo $CORES $HYPER \
-    -hcell hcell.list $cal
+    -hcell hcell.list $cal 2>&1 | tee calibre_lvs.out
 
-if grep -q "#     CORRECT     #" "$DESIGN.lvs.report"; then
+# Khong lay duoc license thi report rong: bao dung loi, khong bao INCORRECT gia.
+if grep -q 'could not be licensed' calibre_lvs.out; then
+    echo "LVS_CELL $DESIGN: LICENSE FAIL - Calibre chua chay LVS (xem 'could not be licensed' trong log)"
+    echo "  kiem tra tien trinh calibre cu con giu license: ps -eo pid,stat,etime,cmd | grep -i calibre"
+    exit 2
+elif grep -q "#     CORRECT     #" "$DESIGN.lvs.report"; then
     echo "LVS_CELL $DESIGN: CORRECT"
 else
     echo "LVS_CELL $DESIGN: INCORRECT - doc run_lvs_cell/$DESIGN.lvs.report"
