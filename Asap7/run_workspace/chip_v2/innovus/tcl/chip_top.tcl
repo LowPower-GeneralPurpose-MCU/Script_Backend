@@ -94,14 +94,29 @@ set STRIPE_S_NM    1800
 set STRIPE_PITCH_NM 43200
 # Khoang trong quanh top_soc khong co row (ring cua core + 3.24 um).
 set CORE_KEEPOUT_NM [expr {$RING_SPAN_NM + 3240}]
-# Row CHI con mot dai TIE_ROWS hang ngay tren keepout, rong bang top_soc (cho
-# TIELO + tap + filler).  Run 2026-12-19 de row phu ca chip: 25491 well tap
-# khong co rail -> conn_pg.rpt 25464 IMPVFC-92, va sroute corePin ket > 60 phut.
-set TIE_ROWS       4
+# Row phu CA vung trong frame (tru keepout quanh top_soc), do day decap +
+# filler nhu frame chip cong nghiep.  Nguon cho row (cach mcu_v2 KHOI 10):
+#   1. rail M1 followpin, KHONG via (nhanh, ca chip);
+#   2. stripe M5 doc hep (W 0.024, S 0.12, pitch STD_M5_PITCH) chong via
+#      M1 -> M8 bang via *_PG cua mcu_v2 (SOC_PG_STACK_VIAS), cat stripe M8.
+# Run 2026-12-19 01:xx thu sroute corePin M1->M9 moi cho cat stripe: > 60 phut,
+# 7 GB, IMPPP-610 -> KHONG dung cach do nua.
+set STD_M5_W_NM     24
+set STD_M5_S_NM     120
+set STD_M5_PITCH_NM 25920
+set STD_M5_GRID_NM  144     ;# tam stripe = track M3 0.036 va M5 0.048 (mcu_v2 SOC_M5_CGRID)
+# Chong via M1->M5: ban *_PG cua tech LEF 1x (mieng du AREA); VIA12..45 mac
+# dinh bi viaGen bo (IMPPP-4405) roi ra widePWR -> EndOfLine M3.  Chep tu
+# mcu_v2 soc_fp_config.tcl SOC_PG_STACK_VIAS (khong source file do o day).
+set STD_PG_STACK_VIAS {VIA12_PG VIA23_PG VIA34_PG VIA45_PG VIA56}
 set IO_FILLERS     {IO_FILL4 IO_FILL2 IO_FILL1}
 set IO_FILL_EXPECT 28       ;# 14 + 14 (canh E, W) theo gen_chip_top.py
 set TIE_INST       u_tie_sdram_dq
 set TAP_CELL       TAPCELL_ASAP7_75t_R
+# Decap truoc (lon -> nho), filler lap khe con lai.  Cell nao khong co trong
+# LEF da nap thi bo (chip_lib_cells).
+set STD_DECAPS     {DECAPx10_ASAP7_75t_R DECAPx6_ASAP7_75t_R DECAPx4_ASAP7_75t_R
+                    DECAPx2_ASAP7_75t_R DECAPx1_ASAP7_75t_R}
 set STD_FILLERS    {FILLER_ASAP7_75t_R FILLERxp5_ASAP7_75t_R}
 set GDS_UNITS      20000    ;# nhu mcu_v2 SOC_GDS_UNITS (GDS OpenFinRAM 4000 dbu/um)
 # Bang lop GDS: chep tu mcu_v2/innovus/tcl/manual/soc_fp_config.tcl (SOC_GDS_LAYERS).
@@ -274,37 +289,25 @@ chip_step "IO filler" {
 
 # ----------------------------------------------------------------- NGUON
 chip_step "row + TIELO" {
-    # floorPlan tao row phu ca vung core; cat het, chi chua dai TIE_ROWS hang
-    # [TS_X0, TS_X1] x [TS_Y0, TS_Y1] ngay tren keepout cua top_soc.  Moc row
-    # (CORE_MARGIN 146.88) la boi cua 0.054 va 0.27 nen snap tu 0 van trung row.
+    # floorPlan tao row phu ca vung core; chi cat keepout quanh top_soc + ring.
+    # Moc row (CORE_MARGIN 146.88) la boi cua 0.054 va 0.27 nen snap tu 0 van
+    # trung row.
+    set KO_X0 [snap_dn [expr {$CORE_X0 - $CORE_KEEPOUT_NM}] $SITE_W_NM]
+    set KO_Y0 [snap_dn [expr {$CORE_Y0 - $CORE_KEEPOUT_NM}] $ROW_H_NM]
+    set KO_X1 [snap_up [expr {$CORE_X1 + $CORE_KEEPOUT_NM}] $SITE_W_NM]
     set KO_Y1 [snap_up [expr {$CORE_Y1 + $CORE_KEEPOUT_NM}] $ROW_H_NM]
-    set TS_X0 [snap_up $CORE_X0 $SITE_W_NM]
-    set TS_X1 [snap_dn $CORE_X1 $SITE_W_NM]
-    set TS_Y0 $KO_Y1
-    set TS_Y1 [expr {$TS_Y0 + $TIE_ROWS * $ROW_H_NM}]
-    set CB0 $CORE_MARGIN_NM
-    set CB1 [expr {$DIE_NM - $CORE_MARGIN_NM}]
-    foreach a [list \
-            [list $CB0 $CB0 $CB1 $TS_Y0] [list $CB0 $TS_Y1 $CB1 $CB1] \
-            [list $CB0 $TS_Y0 $TS_X0 $TS_Y1] [list $TS_X1 $TS_Y0 $CB1 $TS_Y1]] {
-        lassign $a x0 y0 x1 y1
-        if {$x1 > $x0 && $y1 > $y0} {
-            cutRow -area [list [um $x0] [um $y0] [um $x1] [um $y1]]
-        }
-    }
-    chip_note "row: [llength [dbGet -e top.fPlan.rows]] (doi $TIE_ROWS, dai ([um $TS_X0], [um $TS_Y0]) - ([um $TS_X1], [um $TS_Y1]))"
+    cutRow -area [list [um $KO_X0] [um $KO_Y0] [um $KO_X1] [um $KO_Y1]]
+    chip_note "row: [llength [dbGet -e top.fPlan.rows]] (cat keepout ([um $KO_X0], [um $KO_Y0]) - ([um $KO_X1], [um $KO_Y1]))"
     catch {addWellTap -cell $TAP_CELL -cellInterval 50 -prefix CHIP_WELLTAP} tap_err
     chip_note "well tap: [llength [dbGet -e top.insts.name CHIP_WELLTAP*]] ($tap_err)"
     if {[catch {placeDesign} perr]} {
-        chip_note "placeDesign loi ($perr) - dat TIELO bang tay trong dai row"
+        chip_note "placeDesign loi ($perr) - dat TIELO bang tay tren keepout"
         placeInstance $TIE_INST [um [snap_dn [expr {($CORE_X0 + $CORE_X1) / 2}] $SITE_W_NM]] \
-            [um $TS_Y0] R0 -placed
+            [um $KO_Y1] R0 -placed
         catch {refinePlace}
     }
-    if {[catch {addFiller -cell $STD_FILLERS -prefix CHIP_FILLER} ferr]} {
-        chip_note "addFiller loi: $ferr"
-    }
-    chip_note "std filler: [llength [dbGet -e top.insts.name CHIP_FILLER*]]"
+    # Decap + filler o buoc "decap + filler" (sau route tin hieu, nhu mcu_v2
+    # KHOI 15) de router con cho M1/M2.
     chip_note "TIELO: [dbGet [dbGet -p top.insts.name $TIE_INST].pStatus]\
  tai [dbGet [dbGet -p top.insts.name $TIE_INST].pt]"
     foreach net {VDD VSS} {
@@ -315,13 +318,26 @@ chip_step "row + TIELO" {
 
 chip_step "core ring + block ring + stripe" {
     # Core ring: 3 cap VDD/VSS xen ke, giua khe IO <-> vung core.
-    set ring_common [list -nets {VDD VSS} -type core_rings -follow core -center 1 \
+    # -offset tuong minh, KHONG -center 1: run 2026-12-19 11:54 -center 1 dat
+    # ring o 223.38..1045.46 (giua vung core, khong o khe IO <-> core).
+    # -follow core: offset tinh ra ngoai tu bien core (146.88) -> ring nam trong
+    # [IO_H + off, CORE_MARGIN - off] voi off = (CORE_GAP - be rong ring) / 2.
+    set RING_TOTAL_NM [expr {(4 * $CORE_RING_BITS - 1) * $RING_W_NM}]  ;# W = S
+    set RING_GAP_OFF_NM [expr {($CORE_GAP_NM - $RING_TOTAL_NM) / 2}]
+    set wg [list -use_wire_group 1 -use_wire_group_bits $CORE_RING_BITS \
+        -use_interleaving_wire_group 1]
+    set ring_common [list -nets {VDD VSS} -type core_rings \
         -layer {top M8 bottom M8 left M9 right M9} \
         -width [um $RING_W_NM] -spacing [um $RING_S_NM]]
     chip_try "core ring" [list \
-        [concat addRing $ring_common [list -use_wire_group 1 \
-             -use_wire_group_bits $CORE_RING_BITS -use_interleaving_wire_group 1]] \
-        [concat addRing $ring_common]]
+        [concat addRing $ring_common [list -follow core -offset [um $RING_GAP_OFF_NM]] $wg] \
+        [concat addRing $ring_common [list -follow io -offset [um $RING_GAP_OFF_NM]] $wg]]
+    set rb [chip_ring_bbox]
+    if {[llength $rb] == 4 && [lindex $rb 0] >= $IO_H_NM && [lindex $rb 0] < $CORE_MARGIN_NM} {
+        chip_note "core ring: hop ([um [lindex $rb 0]], [um [lindex $rb 1]]) - ([um [lindex $rb 2]], [um [lindex $rb 3]]) - trong khe IO <-> core"
+    } else {
+        chip_note "core ring: LOI vi tri - hop {$rb} nm khong nam trong khe [um $IO_H_NM]..[um $CORE_MARGIN_NM]"
+    }
     # Block ring quanh top_soc (noi chan PG cua core).
     addRing -nets {VDD VSS} -type block_rings -around each_block \
         -layer {top M8 bottom M8 left M9 right M9} \
@@ -426,21 +442,52 @@ chip_step "sroute" {
     } else {
         chip_note "sroute padPin: LOI - 0 day tu pad nguon toi core ring (lef pad co PORT CLASS CORE chua? sinh lai: python -I Asap7/Script/iolib/gen_iolib.py)"
     }
-    # Rail M1 cua dai row TIELO -> stripe M9 cat ngang dai (va block ring).
-    # -area gioi han trong dai nen chi vai chuc via M1->M9 (run cu ~3600 row
-    # phu ca chip ket > 60 phut, IMPPP-610).  Tat: CHIP_RAILS=0.
+    # Nguon cho row (xem STD_M5_*): followpin M1 khong via, roi stripe M5 hep
+    # chong via M1 -> M8.  Tat ca hai: CHIP_RAILS=0.
     if {![info exists ::env(CHIP_RAILS)] || $::env(CHIP_RAILS) ne "0"} {
-        set tie_area [list [um $TS_X0] [um $TS_Y0] [um $TS_X1] [um $TS_Y1]]
-        chip_try "sroute corePin" [list \
-            [list sroute -connect {corePin} -nets {VDD VSS} -area $tie_area \
-                 -corePinTarget {stripe ring blockring} \
-                 -crossoverViaLayerRange {M1 M9} -targetViaLayerRange {M1 M9} \
-                 -allowLayerChange 1 -allowJogging 1] \
-            [list sroute -connect {corePin} -nets {VDD VSS} -area $tie_area \
-                 -layerChangeRange {M1 M9} -allowLayerChange 1] \
-            [list sroute -connect {corePin} -nets {VDD VSS} -area $tie_area]]
+        setSrouteMode -reset
+        catch {setSrouteMode -viaConnectToShape {noshape}}
+        chip_try "sroute followpin" {
+            {sroute -connect {corePin} -nets {VDD VSS} -corePinCheckStdcellGeoms \
+                 -allowJogging 0 -allowLayerChange 0}
+            {sroute -connect {corePin} -nets {VDD VSS} -allowJogging 0 -allowLayerChange 0}
+        }
+        setSrouteMode -reset
+        # Stripe M5 trong core ring [lo, hi], tranh keepout quanh top_soc.
+        set m5_areas [list \
+            [list $lo $lo $KO_X0 $hi] [list $KO_X1 $lo $hi $hi] \
+            [list $KO_X0 $KO_Y1 $KO_X1 $hi] [list $KO_X0 $lo $KO_X1 $KO_Y0]]
+        set pg_vias {}
+        foreach v $STD_PG_STACK_VIAS {
+            if {[llength [dbGet -e head.vias.name $v]] > 0} { lappend pg_vias $v }
+        }
+        set n_m5 0
+        foreach a $m5_areas {
+            lassign $a x0 y0 x1 y1
+            if {$x1 - $x0 < $STD_M5_PITCH_NM || $y1 - $y0 < $STD_M5_PITCH_NM} { continue }
+            set x0 [snap_up $x0 $STD_M5_GRID_NM]
+            set area [list [um $x0] [um $y0] [um $x1] [um $y1]]
+            set base [list addStripe -nets {VDD VSS} -layer M5 -direction vertical \
+                -width [um $STD_M5_W_NM] -spacing [um $STD_M5_S_NM] \
+                -set_to_set_distance [um $STD_M5_PITCH_NM] \
+                -start_offset [um [expr {10 * $STD_M5_GRID_NM}]] -area $area]
+            # Innovus reset mode sau moi addStripe -> dat lai tung lan (mcu_v2).
+            set pre [list setAddStripeMode -reset]
+            set mode [list setAddStripeMode -allow_jog none -allow_nonpreferred_dir none \
+                -break_at none -stacked_via_bottom_layer M1 -stacked_via_top_layer M8]
+            set vp [expr {[llength $pg_vias] ? \
+                [list setViaGenMode -disable_via_merging true -viarule_preference $pg_vias] : {}}]
+            set ok [chip_try "stripe M5 [um $x0],[um $y0]" [list \
+                [join [list $pre $mode $vp [concat $base {-snap_wire_center_to_grid Grid}]] "\n"] \
+                [join [list $pre $mode $vp $base] "\n"] \
+                [join [list $pre $mode $base] "\n"]]]
+            if {$ok ne ""} { incr n_m5 }
+            catch {setViaGenMode -reset}
+        }
+        setAddStripeMode -reset
+        chip_note "stripe M5 std cell: $n_m5 vung, via [expr {[llength $pg_vias] ? $pg_vias : {mac dinh}}]"
     } else {
-        chip_note "sroute corePin: BO QUA (CHIP_RAILS=0)"
+        chip_note "rail M1 + stripe M5: BO QUA (CHIP_RAILS=0)"
     }
     chip_note "special wire VDD/VSS: $before -> [chip_swire_count VDD] [chip_swire_count VSS]"
 }
@@ -451,6 +498,31 @@ chip_step "route tin hieu" {
     setNanoRouteMode -routeBottomRoutingLayer 2 -routeTopRoutingLayer 7 \
         -routeWithTimingDriven false -routeWithSiDriven false
     routeDesign -globalDetail
+}
+
+# ----------------------------------------------------------------- DECAP + FILLER
+chip_step "decap + filler" {
+    set have [dbGet -e head.libCells.name]
+    set decaps {}
+    foreach c $STD_DECAPS { if {$c in $have} { lappend decaps $c } }
+    set fills {}
+    foreach c $STD_FILLERS { if {$c in $have} { lappend fills $c } }
+    if {[llength $decaps]} {
+        # Decap lap truoc (cell lon nhat truoc), filler lap khe nho con lai.
+        if {[catch {addFiller -cell $decaps -prefix CHIP_DECAP} err]} {
+            chip_note "addFiller decap loi: $err"
+        }
+    } else {
+        chip_note "CANH BAO: LEF khong co cell decap nao trong {$STD_DECAPS}"
+    }
+    if {[catch {addFiller -cell $fills -prefix CHIP_FILLER} err]} {
+        chip_note "addFiller filler loi: $err"
+    }
+    foreach net {VDD VSS} {
+        globalNetConnect $net -type pgpin -pin $net -inst * -verbose
+    }
+    applyGlobalNets
+    chip_note "decap: [llength [dbGet -e top.insts.name CHIP_DECAP*]] ($decaps), filler: [llength [dbGet -e top.insts.name CHIP_FILLER*]]"
 }
 
 # ----------------------------------------------------------------- KIEM (chi bao cao)
