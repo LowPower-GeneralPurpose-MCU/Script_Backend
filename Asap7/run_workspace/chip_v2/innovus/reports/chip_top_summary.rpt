@@ -1,46 +1,47 @@
-chip_top (chip_v2) - 2026-12-19 13:20
+chip_top (chip_v2) - 2026-12-19 19:07
 core: /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/outputs/top_soc.lef
 top_soc 576.396 x 416.448 um tu top_soc.lef
+core box: {146.88 146.88 1123.2 1123.2} (bien 146.880 dung)
 pad + corner: 70 instance, 70 fixed (doi 70)
 u_core tai (345.600, 423.360) - (921.996, 839.808)
 IO filler: 28 (doi 28)
-row: 4359 (cat keepout (332.640, 410.400) - (934.956, 852.930))
-well tap: 25491 ()
-TIELO: placed tai {727.218 852.93}
+row: 5255 (cat keepout (332.640, 410.400) - (934.956, 852.930))
+well tap: 57907 ()
+TIELO: placed tai {727.272 853.2}
 core ring: OK (addRing -nets {VDD VSS} -type core_rings -layer {top M8 bottom M8 left M9 right M9} -width 1.800 -spacing 1.800 -follow core -offset 3.060 -use_wire_group 1 -use_wire_group_bits 3 -use_interleaving_wire_group 1)
-core ring: LOI vi tri - hop {244980 244980 1025100 1025100} nm khong nam trong khe 120.960..146.880
-stripe tu mep ngoai core ring: 244.980 .. 1025.100
-stripe M9 146.880,244.980: OK (addStripe -nets {VDD VSS} -layer M9 -direction vertical -width 1.800 -spacing 1.800 -set_to_set_distance 43.200 -start_offset 5.0 -area {146.880 244.980 335.880 1025.100})
-stripe M9 931.716,244.980: OK (addStripe -nets {VDD VSS} -layer M9 -direction vertical -width 1.800 -spacing 1.800 -set_to_set_distance 43.200 -start_offset 5.0 -area {931.716 244.980 1123.200 1025.100})
-stripe M9 341.280,844.128: OK (addStripe -nets {VDD VSS} -layer M9 -direction vertical -width 1.800 -spacing 1.800 -set_to_set_distance 43.200 -start_offset 5.0 -area {341.280 844.128 926.316 1025.100})
-stripe M9 341.280,244.980: OK (addStripe -nets {VDD VSS} -layer M9 -direction vertical -width 1.800 -spacing 1.800 -set_to_set_distance 43.200 -start_offset 5.0 -area {341.280 244.980 926.316 419.040})
-stripe M8 244.980,849.528: OK (addStripe -nets {VDD VSS} -layer M8 -direction horizontal -width 1.800 -spacing 1.800 -set_to_set_distance 43.200 -start_offset 5.0 -area {244.980 849.528 1025.100 1123.200})
-stripe M8 244.980,146.880: OK (addStripe -nets {VDD VSS} -layer M8 -direction horizontal -width 1.800 -spacing 1.800 -set_to_set_distance 43.200 -start_offset 5.0 -area {244.980 146.880 1025.100 413.640})
-stripe M8 244.980,419.040: OK (addStripe -nets {VDD VSS} -layer M8 -direction horizontal -width 1.800 -spacing 1.800 -set_to_set_distance 43.200 -start_offset 5.0 -area {244.980 419.040 341.280 844.128})
-stripe M8 926.316,419.040: OK (addStripe -nets {VDD VSS} -layer M8 -direction horizontal -width 1.800 -spacing 1.800 -set_to_set_distance 43.200 -start_offset 5.0 -area {926.316 419.040 1025.100 844.128})
-stripe: special wire VDD 16 -> 88
+core ring: hop (124.020, 124.020) - (1146.060, 1146.060) - trong khe IO <-> core
+stripe tu mep ngoai core ring: 124.020 .. 1146.060
+stripe M9 146.880,124.020: OK (addStripe -nets {VDD VSS} -layer M9 -direction vertical -width 1.800 -spacing 1.800 -set_to_set_distance 43.200 -start_offset 5.0 -area {146.880 124.020 335.880 1146.060})
+stripe M9 931.716,124.020: OK (addStripe -nets {VDD VSS} -layer M9 -direction vertical -width 1.800 -spacing 1.800 -set_to_set_distance 43.200 -start_offset 5.0 -area {931.716 124.020 1123.200 1146.060})
+stripe M9 341.280,844.128: OK (addStripe -nets {VDD VSS} -layer M9 -direction vertical -width 1.800 -spacing 1.800 -set_to_set_distance 43.200 -start_offset 5.0 -area {341.280 844.128 926.316 1146.060})
+stripe M9 341.280,124.020: OK (addStripe -nets {VDD VSS} -layer M9 -direction vertical -width 1.800 -spacing 1.800 -set_to_set_distance 43.200 -start_offset 5.0 -area {341.280 124.020 926.316 419.040})
+stripe M8 124.020,849.528: OK (addStripe -nets {VDD VSS} -layer M8 -direction horizontal -width 1.800 -spacing 1.800 -set_to_set_distance 43.200 -start_offset 5.0 -area {124.020 849.528 1146.060 1123.200})
+stripe M8 124.020,146.880: OK (addStripe -nets {VDD VSS} -layer M8 -direction horizontal -width 1.800 -spacing 1.800 -set_to_set_distance 43.200 -start_offset 5.0 -area {124.020 146.880 1146.060 413.640})
+stripe M8 124.020,419.040: OK (addStripe -nets {VDD VSS} -layer M8 -direction horizontal -width 1.800 -spacing 1.800 -set_to_set_distance 43.200 -start_offset 5.0 -area {124.020 419.040 341.280 844.128})
+stripe M8 926.316,419.040: OK (addStripe -nets {VDD VSS} -layer M8 -direction horizontal -width 1.800 -spacing 1.800 -set_to_set_distance 43.200 -start_offset 5.0 -area {926.316 419.040 1146.060 844.128})
+stripe: special wire VDD 16 -> 89
 sroute blockPin: OK (sroute -connect {blockPin} -nets {VDD VSS} -blockPin useLef  -blockPinTarget {nearestTarget} -layerChangeRange {M8 M9}  -allowLayerChange 1 -allowJogging 1)
 sroute padPin: OK, 86 day (sroute -connect {padPin} -nets {VDD VSS} -padPinPortConnect {allPort oneGeom}  -padPinTarget {ring} -layerChangeRange {M8 M9}  -allowLayerChange 1 -allowJogging 0)
 sroute followpin: OK (sroute -connect {corePin} -nets {VDD VSS} -corePinCheckStdcellGeoms  -allowJogging 0 -allowLayerChange 0)
-stripe M5 245.088,244.980: OK (setAddStripeMode -reset
+stripe M5 124.128,124.020: OK (setAddStripeMode -reset
 setAddStripeMode -allow_jog none -allow_nonpreferred_dir none -break_at none -stacked_via_bottom_layer M1 -stacked_via_top_layer M8
 setViaGenMode -disable_via_merging true -viarule_preference {VIA12_PG VIA23_PG VIA34_PG VIA45_PG VIA56}
-addStripe -nets {VDD VSS} -layer M5 -direction vertical -width 0.024 -spacing 0.120 -set_to_set_distance 25.920 -start_offset 1.440 -area {245.088 244.980 332.640 1025.100} -snap_wire_center_to_grid Grid)
-stripe M5 934.992,244.980: OK (setAddStripeMode -reset
+addStripe -nets {VDD VSS} -layer M5 -direction vertical -width 0.024 -spacing 0.120 -set_to_set_distance 25.920 -start_offset 1.440 -area {124.128 124.020 332.640 1146.060} -snap_wire_center_to_grid Grid)
+stripe M5 934.992,124.020: OK (setAddStripeMode -reset
 setAddStripeMode -allow_jog none -allow_nonpreferred_dir none -break_at none -stacked_via_bottom_layer M1 -stacked_via_top_layer M8
 setViaGenMode -disable_via_merging true -viarule_preference {VIA12_PG VIA23_PG VIA34_PG VIA45_PG VIA56}
-addStripe -nets {VDD VSS} -layer M5 -direction vertical -width 0.024 -spacing 0.120 -set_to_set_distance 25.920 -start_offset 1.440 -area {934.992 244.980 1025.100 1025.100} -snap_wire_center_to_grid Grid)
+addStripe -nets {VDD VSS} -layer M5 -direction vertical -width 0.024 -spacing 0.120 -set_to_set_distance 25.920 -start_offset 1.440 -area {934.992 124.020 1146.060 1146.060} -snap_wire_center_to_grid Grid)
 stripe M5 332.640,852.930: OK (setAddStripeMode -reset
 setAddStripeMode -allow_jog none -allow_nonpreferred_dir none -break_at none -stacked_via_bottom_layer M1 -stacked_via_top_layer M8
 setViaGenMode -disable_via_merging true -viarule_preference {VIA12_PG VIA23_PG VIA34_PG VIA45_PG VIA56}
-addStripe -nets {VDD VSS} -layer M5 -direction vertical -width 0.024 -spacing 0.120 -set_to_set_distance 25.920 -start_offset 1.440 -area {332.640 852.930 934.956 1025.100} -snap_wire_center_to_grid Grid)
-stripe M5 332.640,244.980: OK (setAddStripeMode -reset
+addStripe -nets {VDD VSS} -layer M5 -direction vertical -width 0.024 -spacing 0.120 -set_to_set_distance 25.920 -start_offset 1.440 -area {332.640 852.930 934.956 1146.060} -snap_wire_center_to_grid Grid)
+stripe M5 332.640,124.020: OK (setAddStripeMode -reset
 setAddStripeMode -allow_jog none -allow_nonpreferred_dir none -break_at none -stacked_via_bottom_layer M1 -stacked_via_top_layer M8
 setViaGenMode -disable_via_merging true -viarule_preference {VIA12_PG VIA23_PG VIA34_PG VIA45_PG VIA56}
-addStripe -nets {VDD VSS} -layer M5 -direction vertical -width 0.024 -spacing 0.120 -set_to_set_distance 25.920 -start_offset 1.440 -area {332.640 244.980 934.956 410.400} -snap_wire_center_to_grid Grid)
+addStripe -nets {VDD VSS} -layer M5 -direction vertical -width 0.024 -spacing 0.120 -set_to_set_distance 25.920 -start_offset 1.440 -area {332.640 124.020 934.956 410.400} -snap_wire_center_to_grid Grid)
 stripe M5 std cell: 4 vung, via VIA12_PG VIA23_PG VIA34_PG VIA45_PG VIA56
-special wire VDD/VSS: 88 87 -> 2414 2330
-decap: 871119 (DECAPx10_ASAP7_75t_R DECAPx6_ASAP7_75t_R DECAPx4_ASAP7_75t_R DECAPx2_ASAP7_75t_R DECAPx1_ASAP7_75t_R), filler: 36822
+special wire VDD/VSS: 89 87 -> 2872 2787
+decap: 2190077 (DECAPx10_ASAP7_75t_R DECAPx6_ASAP7_75t_R DECAPx4_ASAP7_75t_R DECAPx2_ASAP7_75t_R DECAPx1_ASAP7_75t_R), filler: 105307
 verify_drc: 247 vi pham (reports/drc.rpt)
 connectivity: reports/conn_signal.rpt, reports/conn_pg.rpt
 metal fill: BO QUA (CHIP_METAL_FILL=1 de bat)
