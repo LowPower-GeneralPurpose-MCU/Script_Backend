@@ -4,17 +4,17 @@ Copyright 2024 Cadence Design Systems, Inc. All rights reserved worldwide.
 
 Version:	v23.14-s088_1, built Fri Feb 28 12:25:44 PST 2025
 Options:	
-Date:		Sat Dec 19 03:04:27 2026
+Date:		Sat Dec 19 11:51:40 2026
 Host:		user1-EliteMini (x86_64 w/Linux 7.0.0-48-generic) (6cores*12cpus*AMD Ryzen 5 7545U 1024KB)
 OS:		Ubuntu 26.04.1 LTS
 
 License:
-		[03:04:27.206210] Configured Lic search path (23.02-s006): 5280@192.168.32.10:1700@192.168.32.10
+		[11:51:41.206186] Configured Lic search path (23.02-s006): 5280@192.168.32.10:1700@192.168.32.10
 
 		invs	Innovus Implementation System	23.1	checkout succeeded
 		8 CPU jobs allowed with the current license(s). Use setMultiCpuUsage to set your required CPU count.
 Change the soft stacksize limit to 0.2%RAM (26 mbytes). Set global soft_stack_size_limit to change the value.
-Info: Process UID = 461274 / 4403b3b8-74ae-496c-b7b7-3b77a8ecd264 / 9Akm7D9zde
+Info: Process UID = 2970228 / 867b3cf9-6a50-4853-8f96-a00b5d3e7fab / d9BBLnJG5w
 source /Cadence/DDI/INNOVUS231/tools.lnx86/../etc/synth/attr_def/plus_attr_defs.tcl
 Loading attribute definitions from mini dummy db...
 Info: Defined 24215 Synthesis attributes
@@ -43,10 +43,10 @@ Loading LEF file /home/user1/Desktop/Script_Backend/Asap7/asap7/asap7sc7p5t_28/t
 
 Loading LEF file /home/user1/Desktop/asap7/asap7sc7p5t_28/LEF/asap7sc7p5t_28_R_1x_220121a.lef ...
 Set DBUPerIGU to M1 pitch 36.
-[03:05:26.518536] Periodic Lic check successful
-[03:05:26.518547] Feature usage summary:
-[03:05:26.518547] Innovus_Impl_System
-[03:05:26.518547] Innovus_3nm_Opt
+[11:52:35.462914] Periodic Lic check successful
+[11:52:35.462929] Feature usage summary:
+[11:52:35.462930] Innovus_Impl_System
+[11:52:35.462930] Innovus_3nm_Opt
 
 (#124) This command "init_design" required an extra checkout of license invs_3nm.
 Additional license(s) checked out: 1 'invs_3nm' (Innovus_3nm_Opt; INVS03; 23.1) license(s)
@@ -60,17 +60,17 @@ Loading LEF file /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/i
 ##  Check design process and node:  
 ##  Both design process and tech node are not set.
 
-*** End library_loading (cpu=0.00min, real=0.00min, mem=0.0M, fe_cpu=0.26min, fe_real=0.98min, fe_mem=1823.8M) ***
-#% Begin Load netlist data ... (date=12/19 03:05:26, mem=1846.0M)
+*** End library_loading (cpu=0.00min, real=0.00min, mem=0.0M, fe_cpu=0.26min, fe_real=0.92min, fe_mem=1823.8M) ***
+#% Begin Load netlist data ... (date=12/19 11:52:35, mem=1846.1M)
 *** Begin netlist parsing (mem=1823.8M) ***
 Created 0 new cells from 0 timing libraries.
 Reading netlist ...
 Backslashed names will retain backslash and a trailing blank character.
 Reading verilog netlist '/home/user1/Desktop/Script_Backend/Asap7/run_workspace/chip_v2/chip_top.v'
 
-*** Memory Usage v#2 (Current mem = 1823.848M, initial mem = 847.699M) ***
-*** End netlist parsing (cpu=0:00:00.0, real=0:00:00.0, mem=1823.8M) ***
-#% End Load netlist data ... (date=12/19 03:05:26, total cpu=0:00:00.0, real=0:00:00.0, peak res=1851.6M, current mem=1851.6M)
+*** Memory Usage v#2 (Current mem = 1824.848M, initial mem = 847.699M) ***
+*** End netlist parsing (cpu=0:00:00.0, real=0:00:00.0, mem=1824.8M) ***
+#% End Load netlist data ... (date=12/19 11:52:35, total cpu=0:00:00.0, real=0:00:00.0, peak res=1851.7M, current mem=1851.7M)
 Set top cell to chip_top.
 Hooked 0 DB cells to tlib cells.
 Starting recursive module instantiation check.
@@ -180,12 +180,15 @@ Pre-connect netlist-defined P/G connections...
 28 new pwr-pin connections were made to global net 'VDDIO'.
 30 new gnd-pin connections were made to global net 'VSS'.
 *** Applied 5 GNC rules (cpu = 0:00:00.0)
-<CMD> cutRow -area {332.640 410.400 934.956 852.930}
+<CMD> cutRow -area {146.880 146.880 1123.200 852.930}
+<CMD> cutRow -area {146.880 854.010 1123.200 1123.200}
+<CMD> cutRow -area {146.880 852.930 345.600 854.010}
+<CMD> cutRow -area {921.996 852.930 1123.200 854.010}
 <CMD> addWellTap -cell TAPCELL_ASAP7_75t_R -cellInterval 50 -prefix CHIP_WELLTAP
 Estimated cell power/ground rail width = 0.033 um
 **WARN: (IMPSP-5134):	Setting cellInterval to 49.950 (microns) as a multiple of cell TAPCELL_ASAP7_75t_R's techSite 'asap7sc7p5t' width of 0.054 microns
 Type 'man IMPSP-5134' for more detail.
-For 25491 new insts, Inserted 25491 well-taps <TAPCELL_ASAP7_75t_R> cells (prefix CHIP_WELLTAP).
+For 52 new insts, Inserted 52 well-taps <TAPCELL_ASAP7_75t_R> cells (prefix CHIP_WELLTAP).
 <CMD> getPlaceMode -place_hierarchical_flow -quiet
 <CMD> report_message -start_cmd
 <CMD> getRouteMode -maxRouteLayer -quiet
@@ -206,7 +209,7 @@ For 25491 new insts, Inserted 25491 well-taps <TAPCELL_ASAP7_75t_R> cells (prefi
 <CMD> getDesignMode -quiet -siPrevention
 <CMD> getPlaceMode -quiet -place_global_exp_enable_3d
 <CMD> getPlaceMode -quiet -place_global_exp_ignore_intra_ilm_out_of_corebox_check
-*** placeDesign #1 [begin] () : totSession cpu/real = 0:00:17.0/0:00:58.9 (0.3), mem = 2323.9M
+*** placeDesign #1 [begin] () : totSession cpu/real = 0:00:16.1/0:00:53.1 (0.3), mem = 2293.9M
 <CMD> getPlaceMode -exp_slack_driven -quiet
 <CMD> um::push_snapshot_stack
 <CMD> getDesignMode -quiet -flowEffort
@@ -313,14 +316,14 @@ For 25491 new insts, Inserted 25491 well-taps <TAPCELL_ASAP7_75t_R> cells (prefi
 <CMD> getPlaceMode -ignoreUnproperPowerInit -quiet
 <CMD> getPlaceMode -quiet -expSkipGP
 Deleted 0 physical inst  (cell - / prefix -).
-Did not delete 25491 physical insts as they were marked preplaced.
+Did not delete 52 physical insts as they were marked preplaced.
 INFO: #ExclusiveGroups=0
 INFO: There are no Exclusive Groups.
 Extracting standard cell pins and blockage ...... 
 Pin and blockage extraction finished
 Extracting macro/IO cell pins and blockage ...... 
 Pin and blockage extraction finished
-*** Starting "NanoPlace(TM) placement v#9 (mem=2325.2M)" ...
+*** Starting "NanoPlace(TM) placement v#9 (mem=2295.2M)" ...
 <CMD> setDelayCalMode -engine feDc
 No user-set net weight.
 Net fanout histogram:
@@ -337,52 +340,40 @@ Net fanout histogram:
 2560  -	5119	: 0 (0.0%) nets
 5120+		: 0 (0.0%) nets
 Scan chains were not defined.
-#std cell=25492 (25491 fixed + 1 movable) #buf cell=0 #inv cell=0 #block=1 (0 floating + 1 preplaced)
+#std cell=53 (52 fixed + 1 movable) #buf cell=0 #inv cell=0 #block=1 (0 floating + 1 preplaced)
 #ioInst=98 #net=165 #term=330 #term/net=2.00, #fixedIo=98, #floatIo=0, #fixedPin=46, #floatPin=0
-stdCell: 25492 single + 0 double + 0 multi
-Total standard cell length = 2.7532 (mm), area = 0.0007 (mm^2)
+stdCell: 53 single + 0 double + 0 multi
+Total standard cell length = 0.0058 (mm), area = 0.0000 (mm^2)
 Average module density = 0.000.
 Density for the design = 0.000.
-       = stdcell_area 3 sites (0 um^2) / alloc_area 18659612 sites (272057 um^2).
-Pin Density = 0.000008921.
-            = total # of pins 330 / total area 36992000.
+       = stdcell_area 3 sites (0 um^2) / alloc_area 42592 sites (621 um^2).
+Pin Density = 0.007729.
+            = total # of pins 330 / total area 42696.
 [spp] 0
 **WARN: (IMPSP-9531):	Turning off clkGateAware when timingDriven is off
 === lastAutoLevel = 12 
-Iteration  1: Total net bbox = 2.926e+02 (9.11e+01 2.01e+02)
-              Est.  stn bbox = 2.926e+02 (9.11e+01 2.01e+02)
-              cpu = 0:00:00.2 real = 0:00:00.0 mem = 2629.5M
-Iteration  2: Total net bbox = 2.926e+02 (9.11e+01 2.01e+02)
-              Est.  stn bbox = 2.926e+02 (9.11e+01 2.01e+02)
-              cpu = 0:00:00.0 real = 0:00:00.0 mem = 2629.5M
-Iteration  3: Total net bbox = 5.747e-08 (2.48e-08 3.27e-08)
-              Est.  stn bbox = 5.747e-08 (2.48e-08 3.27e-08)
-              cpu = 0:00:00.0 real = 0:00:00.0 mem = 2647.9M
-Iteration  4: Total net bbox = 5.689e-08 (2.45e-08 3.24e-08)
-              Est.  stn bbox = 5.689e-08 (2.45e-08 3.24e-08)
-              cpu = 0:00:00.0 real = 0:00:00.0 mem = 2647.9M
-Iteration  5: Total net bbox = 5.632e-08 (2.42e-08 3.21e-08)
-              Est.  stn bbox = 5.632e-08 (2.42e-08 3.21e-08)
-              cpu = 0:00:00.0 real = 0:00:00.0 mem = 2647.9M
-Iteration  6: Total net bbox = 1.241e+00 (3.56e-05 1.24e+00)
-              Est.  stn bbox = 1.241e+00 (3.56e-05 1.24e+00)
-              cpu = 0:00:00.0 real = 0:00:00.0 mem = 2665.3M
-Iteration  7: Total net bbox = 9.456e+04 (4.78e+04 4.67e+04)
-              Est.  stn bbox = 9.456e+04 (4.78e+04 4.67e+04)
-              cpu = 0:00:00.0 real = 0:00:00.0 mem = 2665.3M
-Iteration  8: Total net bbox = 9.456e+04 (4.78e+04 4.67e+04)
-              Est.  stn bbox = 9.456e+04 (4.78e+04 4.67e+04)
-              cpu = 0:00:00.1 real = 0:00:00.0 mem = 2665.3M
-Iteration  9: Total net bbox = 9.456e+04 (4.78e+04 4.67e+04)
-              Est.  stn bbox = 9.456e+04 (4.78e+04 4.67e+04)
-              cpu = 0:00:00.3 real = 0:00:01.0 mem = 2681.3M
-Iteration 10: Total net bbox = 9.456e+04 (4.78e+04 4.67e+04)
-              Est.  stn bbox = 9.456e+04 (4.78e+04 4.67e+04)
-              cpu = 0:00:00.1 real = 0:00:00.0 mem = 2681.3M
+Iteration  1: Total net bbox = 1.073e+02 (9.36e+01 1.37e+01)
+              Est.  stn bbox = 1.073e+02 (9.36e+01 1.37e+01)
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 2340.4M
+Iteration  2: Total net bbox = 1.073e+02 (9.36e+01 1.37e+01)
+              Est.  stn bbox = 1.073e+02 (9.36e+01 1.37e+01)
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 2340.4M
+Iteration  3: Total net bbox = 1.329e+01 (3.51e-07 1.33e+01)
+              Est.  stn bbox = 1.329e+01 (3.51e-07 1.33e+01)
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 2357.8M
+Iteration  4: Total net bbox = 1.329e+01 (3.51e-07 1.33e+01)
+              Est.  stn bbox = 1.329e+01 (3.51e-07 1.33e+01)
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 2357.8M
+Iteration  5: Total net bbox = 1.329e+01 (3.51e-07 1.33e+01)
+              Est.  stn bbox = 1.329e+01 (3.51e-07 1.33e+01)
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 2357.8M
+Iteration  6: Total net bbox = 1.329e+01 (1.53e-09 1.33e+01)
+              Est.  stn bbox = 1.329e+01 (1.53e-09 1.33e+01)
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 2373.8M
 <CMD> psp::embedded_egr_init_
 Max route layer is changed from 127 to 10 because there is no routing track above this layer
 Max route layer is changed from 127 to 10 because there is no routing track above this layer
-[NR-eGR] Started Early Global Route kernel ( Curr Mem: 2.59 MB )
+[NR-eGR] Started Early Global Route kernel ( Curr Mem: 2.29 MB )
 **WARN: (IMPPSP-1501):	Ignored degenerated net (#pins 2) : RTC_CLK
 **WARN: (IMPPSP-1501):	Ignored degenerated net (#pins 2) : RST_N
 **WARN: (IMPPSP-1501):	Ignored degenerated net (#pins 2) : TCK
@@ -404,89 +395,74 @@ Max route layer is changed from 127 to 10 because there is no routing track abov
 **WARN: (IMPPSP-1501):	Ignored degenerated net (#pins 2) : PA10
 **WARN: (IMPPSP-1501):	Ignored degenerated net (#pins 2) : PA11
 <CMD> psp::embedded_egr_term_
-Iteration 11: Total net bbox = 9.456e+04 (4.78e+04 4.67e+04)
-              Est.  stn bbox = 9.456e+04 (4.78e+04 4.67e+04)
-              cpu = 0:00:01.4 real = 0:00:01.0 mem = 2718.8M
-Iteration 12: Total net bbox = 9.456e+04 (4.78e+04 4.67e+04)
-              Est.  stn bbox = 9.456e+04 (4.78e+04 4.67e+04)
-              cpu = 0:00:00.1 real = 0:00:00.0 mem = 2718.8M
+Iteration  7: Total net bbox = 9.457e+04 (4.78e+04 4.68e+04)
+              Est.  stn bbox = 9.457e+04 (4.78e+04 4.68e+04)
+              cpu = 0:00:01.2 real = 0:00:01.0 mem = 2525.7M
+Iteration  8: Total net bbox = 9.457e+04 (4.78e+04 4.68e+04)
+              Est.  stn bbox = 9.457e+04 (4.78e+04 4.68e+04)
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 2525.7M
 <CMD> psp::embedded_egr_init_
 Max route layer is changed from 127 to 10 because there is no routing track above this layer
 Max route layer is changed from 127 to 10 because there is no routing track above this layer
 <CMD> psp::embedded_egr_term_
-Iteration 13: Total net bbox = 9.457e+04 (4.78e+04 4.68e+04)
+Iteration  9: Total net bbox = 9.457e+04 (4.78e+04 4.68e+04)
               Est.  stn bbox = 9.457e+04 (4.78e+04 4.68e+04)
-              cpu = 0:00:01.7 real = 0:00:02.0 mem = 2762.8M
-Iteration 14: Total net bbox = 9.457e+04 (4.78e+04 4.68e+04)
+              cpu = 0:00:02.9 real = 0:00:03.0 mem = 3024.3M
+Iteration 10: Total net bbox = 9.457e+04 (4.78e+04 4.68e+04)
               Est.  stn bbox = 9.457e+04 (4.78e+04 4.68e+04)
-              cpu = 0:00:00.1 real = 0:00:00.0 mem = 2762.8M
-<CMD> psp::embedded_egr_init_
-Max route layer is changed from 127 to 10 because there is no routing track above this layer
-Max route layer is changed from 127 to 10 because there is no routing track above this layer
-<CMD> psp::embedded_egr_term_
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 3024.3M
+Iteration 11: Total net bbox = 1.329e+01 (0.00e+00 1.33e+01)
+              Est.  stn bbox = 1.329e+01 (0.00e+00 1.33e+01)
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 3056.3M
+Iteration 12: Total net bbox = 1.329e+01 (0.00e+00 1.33e+01)
+              Est.  stn bbox = 1.329e+01 (0.00e+00 1.33e+01)
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 3056.3M
+Iteration 13: Total net bbox = 1.329e+01 (0.00e+00 1.33e+01)
+              Est.  stn bbox = 1.329e+01 (0.00e+00 1.33e+01)
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 3056.3M
+Iteration 14: Total net bbox = 1.329e+01 (0.00e+00 1.33e+01)
+              Est.  stn bbox = 1.329e+01 (0.00e+00 1.33e+01)
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 3072.3M
 Iteration 15: Total net bbox = 9.457e+04 (4.78e+04 4.68e+04)
               Est.  stn bbox = 9.457e+04 (4.78e+04 4.68e+04)
-              cpu = 0:00:02.8 real = 0:00:03.0 mem = 2834.0M
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 3056.3M
 Iteration 16: Total net bbox = 9.457e+04 (4.78e+04 4.68e+04)
               Est.  stn bbox = 9.457e+04 (4.78e+04 4.68e+04)
-              cpu = 0:00:00.1 real = 0:00:00.0 mem = 2834.0M
-<CMD> psp::embedded_egr_init_
-Max route layer is changed from 127 to 10 because there is no routing track above this layer
-Max route layer is changed from 127 to 10 because there is no routing track above this layer
-<CMD> psp::embedded_egr_term_
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 3056.3M
 Iteration 17: Total net bbox = 9.457e+04 (4.78e+04 4.68e+04)
               Est.  stn bbox = 9.457e+04 (4.78e+04 4.68e+04)
-              cpu = 0:00:06.3 real = 0:00:06.0 mem = 3072.9M
-Iteration 18: Total net bbox = 9.457e+04 (4.78e+04 4.68e+04)
-              Est.  stn bbox = 9.457e+04 (4.78e+04 4.68e+04)
-              cpu = 0:00:00.1 real = 0:00:00.0 mem = 3072.9M
-<CMD> psp::embedded_egr_init_
-Max route layer is changed from 127 to 10 because there is no routing track above this layer
-Max route layer is changed from 127 to 10 because there is no routing track above this layer
-<CMD> psp::embedded_egr_term_
-Iteration 19: Total net bbox = 9.457e+04 (4.78e+04 4.68e+04)
-              Est.  stn bbox = 9.457e+04 (4.78e+04 4.68e+04)
-              cpu = 0:00:19.9 real = 0:00:20.0 mem = 3958.9M
-Iteration 20: Total net bbox = 9.457e+04 (4.78e+04 4.68e+04)
-              Est.  stn bbox = 9.457e+04 (4.78e+04 4.68e+04)
-              cpu = 0:00:00.2 real = 0:00:01.0 mem = 3958.9M
-Iteration 21: Total net bbox = 9.457e+04 (4.78e+04 4.68e+04)
-              Est.  stn bbox = 9.457e+04 (4.78e+04 4.68e+04)
-              cpu = 0:00:08.8 real = 0:00:08.0 mem = 4246.9M
-Iteration 22: Total net bbox = 9.457e+04 (4.78e+04 4.68e+04)
-              Est.  stn bbox = 9.457e+04 (4.78e+04 4.68e+04)
-              cpu = 0:00:00.1 real = 0:00:00.0 mem = 4246.9M
-*** cost = 9.457e+04 (4.78e+04 4.68e+04) (cpu for global=0:00:42.9) real=0:00:43.0***
-Solver runtime cpu: 0:00:06.6 real: 0:00:06.6
-Core Placement runtime cpu: 0:00:13.7 real: 0:00:14.0
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 3056.3M
+*** cost = 9.457e+04 (4.78e+04 4.68e+04) (cpu for global=0:00:04.1) real=0:00:05.0***
+Solver runtime cpu: 0:00:00.0 real: 0:00:00.0
+Core Placement runtime cpu: 0:00:00.1 real: 0:00:01.0
 <CMD> scanReorder
 Begin: Reorder Scan Chains
 **WARN: (IMPSP-9025):	No scan chain specified/traced.
 Type 'man IMPSP-9025' for more detail.
 End: Reorder Scan Chains
 Disable CLEQ because CTE is in physical only mode.
-*** Starting refinePlace (0:01:03 mem=4246.9M) ***
+*** Starting refinePlace (0:00:20.5 mem=3056.3M) ***
 Total net bbox length = 9.460e+04 (4.785e+04 4.676e+04) (ext = 9.456e+04)
 Max route layer is changed from 127 to 10 because there is no routing track above this layer
 Max route layer is changed from 127 to 10 because there is no routing track above this layer
 Max route layer is changed from 127 to 10 because there is no routing track above this layer
 Max route layer is changed from 127 to 10 because there is no routing track above this layer
-Move report: Detail placement moves 1 insts, mean move: 0.09 um, max move: 0.09 um 
-	Max move on inst (u_tie_sdram_dq): (727.23, 853.00) --> (727.22, 852.93)
-	Runtime: CPU: 0:00:00.3 REAL: 0:00:00.0 MEM: 4214.9MB
+Move report: Detail placement moves 1 insts, mean move: 0.03 um, max move: 0.03 um 
+	Max move on inst (u_tie_sdram_dq): (727.25, 852.93) --> (727.22, 852.93)
+	Runtime: CPU: 0:00:00.0 REAL: 0:00:00.0 MEM: 3024.3MB
 Summary Report:
 Instances move: 1 (out of 1 movable)
 Instances flipped: 0
-Mean displacement: 0.09 um
-Max displacement: 0.09 um (Instance: u_tie_sdram_dq) (727.233, 853.003) -> (727.218, 852.93)
+Mean displacement: 0.03 um
+Max displacement: 0.03 um (Instance: u_tie_sdram_dq) (727.251, 852.93) -> (727.218, 852.93)
 	Length: 3 sites, height: 1 rows, site name: asap7sc7p5t, cell type: TIELOx1_ASAP7_75t_R
 Physical-only instances move: 0 (out of 0 movable physical-only)
 Total net bbox length = 9.460e+04 (4.785e+04 4.676e+04) (ext = 9.456e+04)
-Runtime: CPU: 0:00:00.3 REAL: 0:00:00.0 MEM: 4214.9MB
-*** Finished refinePlace (0:01:03 mem=4214.9M) ***
-*** End of Placement (cpu=0:00:45.8, real=0:00:47.0, mem=4214.9M) ***
-default core: bins with density > 0.750 = 44.34 % ( 32802 / 73984 )
-Density distribution unevenness ratio = 52.630%
+Runtime: CPU: 0:00:00.0 REAL: 0:00:00.0 MEM: 3024.3MB
+*** Finished refinePlace (0:00:20.5 mem=3024.3M) ***
+*** End of Placement (cpu=0:00:04.2, real=0:00:05.0, mem=3024.3M) ***
+default core: bins with density > 0.750 =  0.00 % ( 0 / 214 )
+Density distribution unevenness ratio = 0.000%
 <CMD> setDelayCalMode -engine aae
 <CMD> all_setup_analysis_views
 <CMD> getPlaceMode -quiet -tdgpAdjustNetWeightBySlack
@@ -582,8 +558,8 @@ Max route layer is changed from 127 to 10 because there is no routing track abov
 [NR-eGR]        Total        12( 0.00%)   ( 0.00%) 
 [NR-eGR] 
 [NR-eGR] Overflow after Early Global Route 0.00% H + 0.00% V
-[NR-eGR] Finished Early Global Route kernel ( CPU: 6.97 sec, Real: 6.99 sec, Curr Mem: 3.35 MB )
-Early Global Route congestion estimation runtime: 7.02 seconds, mem = 4560.6M
+[NR-eGR] Finished Early Global Route kernel ( CPU: 7.77 sec, Real: 7.73 sec, Curr Mem: 3.01 MB )
+Early Global Route congestion estimation runtime: 7.76 seconds, mem = 3942.3M
 Local HotSpot Analysis: normalized max congestion hotspot area = 0.00, normalized total congestion hotspot area = 0.00 (area is in unit of 4 std-cell row bins)
 Skipped repairing congestion.
 [NR-eGR] Connected 0 must-join pins/ports (post-process)
@@ -608,9 +584,9 @@ Skipped repairing congestion.
 [NR-eGR] Total length: 96542um, number of vias: 579
 [NR-eGR] --------------------------------------------------------------------------
 Max route layer is changed from 127 to 10 because there is no routing track above this layer
-Early Global Route wiring runtime: 1.78 seconds, mem = 4576.6M
+Early Global Route wiring runtime: 1.75 seconds, mem = 3993.9M
 Tdgp not enabled or already been cleared! skip clearing
-End of congRepair (cpu=0:00:09.0, real=0:00:09.0)
+End of congRepair (cpu=0:00:09.8, real=0:00:10.0)
 <CMD> ::goMC::is_advanced_metrics_collection_running
 <CMD> ::goMC::is_advanced_metrics_collection_running
 <CMD> ::goMC::is_advanced_metrics_collection_running
@@ -629,7 +605,7 @@ End of congRepair (cpu=0:00:09.0, real=0:00:09.0)
 <CMD> getPlaceMode -tdgpDumpStageTiming -quiet
 *** Finishing placeDesign default flow ***
 <CMD> getPlaceMode -quiet -tdgpAdjustNetWeightBySlack
-**placeDesign ... cpu = 0: 0:56, real = 0: 0:57, mem = 4576.6M **
+**placeDesign ... cpu = 0: 0:14, real = 0: 0:16, mem = 3993.9M **
 <CMD> getPlaceMode -trimView -quiet
 <CMD> getOptMode -quiet -viewOptPolishing
 <CMD> getOptMode -quiet -fastViewOpt
@@ -682,9 +658,16 @@ WARNING   IMPPSP-1501         20  Ignored degenerated net (#pins %u) : %s
 <CMD> um::create_snapshot -name final -auto min
 <CMD> um::pop_snapshot_stack
 <CMD> um::create_snapshot -name place_design
-*** placeDesign #1 [finish] () : cpu/real = 0:00:55.7/0:00:56.8 (1.0), totSession cpu/real = 0:01:12.7/0:01:55.7 (0.6), mem = 4576.6M
+*** placeDesign #1 [finish] () : cpu/real = 0:00:14.2/0:00:15.2 (0.9), totSession cpu/real = 0:00:30.3/0:01:08.3 (0.4), mem = 3993.9M
 <CMD> getPlaceMode -exp_slack_driven -quiet
-<CMD> globalNetConnect VDD -type pgpin -pin VDD -inst * -verbose
+<CMD> addFiller -cell {FILLER_ASAP7_75t_R FILLERxp5_ASAP7_75t_R} -prefix CHIP_FILLER
+**Info: (IMPSP-2055): Transparent Filler Flow is OFF !
+
+*INFO: Adding fillers to top-module.
+*INFO:   Added 21271 filler insts (cell FILLER_ASAP7_75t_R / prefix CHIP_FILLER).
+*INFO:   Added 47 filler insts (cell FILLERxp5_ASAP7_75t_R / prefix CHIP_FILLER).
+*INFO: Total 21318 filler insts added - prefix CHIP_FILLER (CPU: 0:00:00.3).
+For 21318 new insts, <CMD> globalNetConnect VDD -type pgpin -pin VDD -inst * -verbose
 0 new pwr-pin connection was made to global net 'VDD'.
 <CMD> globalNetConnect VSS -type pgpin -pin VSS -inst * -verbose
 0 new gnd-pin connection was made to global net 'VSS'.
@@ -692,15 +675,15 @@ WARNING   IMPPSP-1501         20  Ignored degenerated net (#pins %u) : %s
 *** Checked 5 GNC rules.
 *** Applying global-net connections...
 Pre-connect netlist-defined P/G connections...
-25521 new pwr-pin connections were made to global net 'VDD'.
+21400 new pwr-pin connections were made to global net 'VDD'.
 28 new pwr-pin connections were made to global net 'VDDIO'.
-25521 new gnd-pin connections were made to global net 'VSS'.
+21400 new gnd-pin connections were made to global net 'VSS'.
 *** Applied 5 GNC rules (cpu = 0:00:00.0)
 <CMD> addRing -nets {VDD VSS} -type core_rings -follow core -center 1 -layer {top M8 bottom M8 left M9 right M9} -width 1.800 -spacing 1.800 -use_wire_group 1 -use_wire_group_bits 3 -use_interleaving_wire_group 1
-#% Begin addRing (date=12/19 03:06:24, mem=2730.7M)
+#% Begin addRing (date=12/19 11:52:51, mem=2533.6M)
 
-viaInitial starts at Sat Dec 19 03:06:24 2026
-viaInitial ends at Sat Dec 19 03:06:24 2026
+viaInitial starts at Sat Dec 19 11:52:51 2026
+viaInitial ends at Sat Dec 19 11:52:51 2026
 setAddStripeMode -use_exact_spacing true is set by default for this design under 20nm node. 
 Setting -use_cce to 1. ViaGen will call CCE to colorize via and may re-colorize surrounding vias to resolve color conflict within the local range.
 Setting -optimize_cross_via to 1. ViaGen will try to generate vias with the minimum enclosure.
@@ -710,8 +693,7 @@ setViaGenMode -disable_via_merging true is set by default for this design of 12n
 Setting -keep_existing_via to 1. ViaGen will keep the existing vias.
 setViaGenMode -keep_existing_via 1 is set by default for this design of 12nm node or under. 
 
-Loading cell geometries (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-The power planner has cut rows, and such rows will be considered to be placement objects.
+Loading cell geometries (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
 Ring generation is complete.
 vias are now being generated.
 addRing created 24 wires.
@@ -727,9 +709,9 @@ setAddStripeMode -use_exact_spacing is reset to default value: false.
 setViaGenMode -disable_via_merging is reset to default value: false.
 setViaGenMode -keep_existing_via is reset to default value: 0.
 setViaGenMode -optimize_cross_via is reset to default value: false.
-#% End addRing (date=12/19 03:06:24, total cpu=0:00:00.1, real=0:00:00.0, peak res=2735.4M, current mem=2735.4M)
+#% End addRing (date=12/19 11:52:51, total cpu=0:00:00.1, real=0:00:00.0, peak res=2541.3M, current mem=2541.3M)
 <CMD> addRing -nets {VDD VSS} -type block_rings -around each_block -layer {top M8 bottom M8 left M9 right M9} -width 1.800 -spacing 1.800 -offset 4.320
-#% Begin addRing (date=12/19 03:06:24, mem=2735.4M)
+#% Begin addRing (date=12/19 11:52:51, mem=2541.3M)
 setAddStripeMode -use_exact_spacing true is set by default for this design under 20nm node. 
 Setting -use_cce to 1. ViaGen will call CCE to colorize via and may re-colorize surrounding vias to resolve color conflict within the local range.
 Setting -optimize_cross_via to 1. ViaGen will try to generate vias with the minimum enclosure.
@@ -739,8 +721,7 @@ setViaGenMode -disable_via_merging true is set by default for this design of 12n
 Setting -keep_existing_via to 1. ViaGen will keep the existing vias.
 setViaGenMode -keep_existing_via 1 is set by default for this design of 12nm node or under. 
 
-Loading cell geometries (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-The power planner has cut rows, and such rows will be considered to be placement objects.
+Loading cell geometries (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
 Ring generation is complete.
 vias are now being generated.
 addRing created 8 wires.
@@ -756,10 +737,10 @@ setAddStripeMode -use_exact_spacing is reset to default value: false.
 setViaGenMode -disable_via_merging is reset to default value: false.
 setViaGenMode -keep_existing_via is reset to default value: 0.
 setViaGenMode -optimize_cross_via is reset to default value: false.
-#% End addRing (date=12/19 03:06:24, total cpu=0:00:00.1, real=0:00:00.0, peak res=2735.4M, current mem=2735.4M)
+#% End addRing (date=12/19 11:52:51, total cpu=0:00:00.1, real=0:00:00.0, peak res=2541.4M, current mem=2541.4M)
 <CMD> setAddStripeMode -stacked_via_bottom_layer M8 -stacked_via_top_layer M9
-<CMD> addStripe -nets {VDD VSS} -layer M9 -direction vertical -width 1.800 -spacing 1.800 -set_to_set_distance 43.200 -start_offset 5.0 -area {146.880 121.460 335.880 1148.620}
-#% Begin addStripe (date=12/19 03:06:24, mem=2735.4M)
+<CMD> addStripe -nets {VDD VSS} -layer M9 -direction vertical -width 1.800 -spacing 1.800 -set_to_set_distance 43.200 -start_offset 5.0 -area {146.880 223.380 335.880 1045.458}
+#% Begin addStripe (date=12/19 11:52:51, mem=2541.5M)
 setAddStripeMode -use_exact_spacing true is set by default for this design under 20nm node. 
 Setting -use_cce to 1. ViaGen will call CCE to colorize via and may re-colorize surrounding vias to resolve color conflict within the local range.
 Setting -optimize_cross_via to 1. ViaGen will try to generate vias with the minimum enclosure.
@@ -769,33 +750,33 @@ setViaGenMode -disable_via_merging true is set by default for this design of 12n
 Setting -keep_existing_via to 1. ViaGen will keep the existing vias.
 setViaGenMode -keep_existing_via 1 is set by default for this design of 12nm node or under. 
 
-Initialize fgc environment(mem: 4576.6M) ...  done(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Loading cell geometries (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Loading wires (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Loading via instances (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
+Initialize fgc environment(mem: 3977.7M) ...  done(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Loading cell geometries (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Loading wires (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Loading via instances (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
 Starting stripe generation ...
 Non-Default Mode Option Settings :
   -use_exact_spacing  1
 Stripe generation is complete.
 vias are now being generated.
 addStripe created 18 wires.
-ViaGen created 51 vias, deleted 0 via to avoid violation.
+ViaGen created 43 vias, deleted 0 via to avoid violation.
 +--------+----------------+----------------+
 |  Layer |     Created    |     Deleted    |
 +--------+----------------+----------------+
-|   M8   |        1       |       NA       |
-|   V8   |       44       |        0       |
+|   M8   |        2       |       NA       |
+|   V8   |       39       |        0       |
 |   M9   |       14       |       NA       |
-|   V9   |        7       |        0       |
-|   Pad  |        3       |       NA       |
+|   V9   |        4       |        0       |
+|   Pad  |        2       |       NA       |
 +--------+----------------+----------------+
 setAddStripeMode -use_exact_spacing is reset to default value: false.
 setViaGenMode -disable_via_merging is reset to default value: false.
 setViaGenMode -keep_existing_via is reset to default value: 0.
 setViaGenMode -optimize_cross_via is reset to default value: false.
-#% End addStripe (date=12/19 03:06:25, total cpu=0:00:00.3, real=0:00:01.0, peak res=2737.1M, current mem=2737.1M)
-<CMD> addStripe -nets {VDD VSS} -layer M9 -direction vertical -width 1.800 -spacing 1.800 -set_to_set_distance 43.200 -start_offset 5.0 -area {931.716 121.460 1123.200 1148.620}
-#% Begin addStripe (date=12/19 03:06:25, mem=2737.1M)
+#% End addStripe (date=12/19 11:52:51, total cpu=0:00:00.2, real=0:00:00.0, peak res=2543.9M, current mem=2543.9M)
+<CMD> addStripe -nets {VDD VSS} -layer M9 -direction vertical -width 1.800 -spacing 1.800 -set_to_set_distance 43.200 -start_offset 5.0 -area {931.716 223.380 1123.200 1045.458}
+#% Begin addStripe (date=12/19 11:52:51, mem=2543.9M)
 setAddStripeMode -use_exact_spacing true is set by default for this design under 20nm node. 
 Setting -use_cce to 1. ViaGen will call CCE to colorize via and may re-colorize surrounding vias to resolve color conflict within the local range.
 Setting -optimize_cross_via to 1. ViaGen will try to generate vias with the minimum enclosure.
@@ -805,33 +786,33 @@ setViaGenMode -disable_via_merging true is set by default for this design of 12n
 Setting -keep_existing_via to 1. ViaGen will keep the existing vias.
 setViaGenMode -keep_existing_via 1 is set by default for this design of 12nm node or under. 
 
-Initialize fgc environment(mem: 4576.6M) ...  done(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Loading cell geometries (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Loading wires (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Loading via instances (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
+Initialize fgc environment(mem: 3977.7M) ...  done(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Loading cell geometries (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Loading wires (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Loading via instances (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
 Starting stripe generation ...
 Non-Default Mode Option Settings :
   -use_exact_spacing  1
 Stripe generation is complete.
 vias are now being generated.
-addStripe created 18 wires.
-ViaGen created 50 vias, deleted 0 via to avoid violation.
+addStripe created 15 wires.
+ViaGen created 33 vias, deleted 0 via to avoid violation.
 +--------+----------------+----------------+
 |  Layer |     Created    |     Deleted    |
 +--------+----------------+----------------+
 |   M8   |        1       |       NA       |
-|   V8   |       44       |        0       |
-|   M9   |       14       |       NA       |
-|   V9   |        6       |        0       |
-|   Pad  |        3       |       NA       |
+|   V8   |       31       |        0       |
+|   M9   |       13       |       NA       |
+|   V9   |        2       |        0       |
+|   Pad  |        1       |       NA       |
 +--------+----------------+----------------+
 setAddStripeMode -use_exact_spacing is reset to default value: false.
 setViaGenMode -disable_via_merging is reset to default value: false.
 setViaGenMode -keep_existing_via is reset to default value: 0.
 setViaGenMode -optimize_cross_via is reset to default value: false.
-#% End addStripe (date=12/19 03:06:25, total cpu=0:00:00.2, real=0:00:00.0, peak res=2737.1M, current mem=2737.1M)
-<CMD> addStripe -nets {VDD VSS} -layer M9 -direction vertical -width 1.800 -spacing 1.800 -set_to_set_distance 43.200 -start_offset 5.0 -area {335.880 844.128 931.716 1148.620}
-#% Begin addStripe (date=12/19 03:06:25, mem=2737.1M)
+#% End addStripe (date=12/19 11:52:51, total cpu=0:00:00.1, real=0:00:00.0, peak res=2543.9M, current mem=2543.9M)
+<CMD> addStripe -nets {VDD VSS} -layer M9 -direction vertical -width 1.800 -spacing 1.800 -set_to_set_distance 43.200 -start_offset 5.0 -area {341.280 844.128 926.316 1045.458}
+#% Begin addStripe (date=12/19 11:52:51, mem=2543.9M)
 setAddStripeMode -use_exact_spacing true is set by default for this design under 20nm node. 
 Setting -use_cce to 1. ViaGen will call CCE to colorize via and may re-colorize surrounding vias to resolve color conflict within the local range.
 Setting -optimize_cross_via to 1. ViaGen will try to generate vias with the minimum enclosure.
@@ -841,38 +822,38 @@ setViaGenMode -disable_via_merging true is set by default for this design of 12n
 Setting -keep_existing_via to 1. ViaGen will keep the existing vias.
 setViaGenMode -keep_existing_via 1 is set by default for this design of 12nm node or under. 
 
-Initialize fgc environment(mem: 4576.6M) ...  done(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Loading cell geometries (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Loading wires (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Loading via instances (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
+Initialize fgc environment(mem: 3977.7M) ...  done(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Loading cell geometries (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Loading wires (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Loading via instances (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
 Starting stripe generation ...
 Non-Default Mode Option Settings :
   -use_exact_spacing  1
-Completing 10% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Completing 20% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Completing 30% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Completing 40% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Completing 50% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Completing 60% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Completing 70% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Completing 80% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Completing 90% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Completing 100% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-*** Stripes and vias are being generated (current mem: 4576.578)***
+Completing 10% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Completing 20% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Completing 30% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Completing 40% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Completing 50% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Completing 60% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Completing 70% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Completing 80% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Completing 90% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Completing 100% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+*** Stripes and vias are being generated (current mem: 3977.668)***
 Start to generate stripes.
-Stripe generate is completed (cpu time: 0:00:00.0, peak mem: 4576.578M)
+Stripe generate is completed (cpu time: 0:00:00.0, peak mem: 3977.668M)
 Start to generate vias.
-    Completing 10% (cpu time: 0:00:00.0, peak mem: 4576.578M)
-    Completing 20% (cpu time: 0:00:00.0, peak mem: 4576.578M)
-    Completing 30% (cpu time: 0:00:00.0, peak mem: 4576.578M)
-    Completing 40% (cpu time: 0:00:00.0, peak mem: 4576.578M)
-    Completing 50% (cpu time: 0:00:00.0, peak mem: 4576.578M)
-    Completing 60% (cpu time: 0:00:00.0, peak mem: 4576.578M)
-    Completing 70% (cpu time: 0:00:00.0, peak mem: 4576.578M)
-    Completing 80% (cpu time: 0:00:00.0, peak mem: 4576.578M)
-    Completing 90% (cpu time: 0:00:00.0, peak mem: 4576.578M)
-    Completing 100% (cpu time: 0:00:00.0, peak mem: 4576.578M)
-  stripes and vias are completed(total cpu time: 0:00:00.0, peak mem: 4576.578M)
+    Completing 10% (cpu time: 0:00:00.0, peak mem: 3977.668M)
+    Completing 20% (cpu time: 0:00:00.0, peak mem: 3977.668M)
+    Completing 30% (cpu time: 0:00:00.0, peak mem: 3977.668M)
+    Completing 40% (cpu time: 0:00:00.0, peak mem: 3977.668M)
+    Completing 50% (cpu time: 0:00:00.0, peak mem: 3977.668M)
+    Completing 60% (cpu time: 0:00:00.0, peak mem: 3977.668M)
+    Completing 70% (cpu time: 0:00:00.0, peak mem: 3977.668M)
+    Completing 80% (cpu time: 0:00:00.0, peak mem: 3977.668M)
+    Completing 90% (cpu time: 0:00:00.0, peak mem: 3977.668M)
+    Completing 100% (cpu time: 0:00:00.0, peak mem: 3977.668M)
+  stripes and vias are completed(total cpu time: 0:00:00.0, peak mem: 3977.668M)
 Stripe generation is complete.
 addStripe created 28 wires.
 ViaGen created 112 vias, deleted 0 via to avoid violation.
@@ -886,9 +867,9 @@ setAddStripeMode -use_exact_spacing is reset to default value: false.
 setViaGenMode -disable_via_merging is reset to default value: false.
 setViaGenMode -keep_existing_via is reset to default value: 0.
 setViaGenMode -optimize_cross_via is reset to default value: false.
-#% End addStripe (date=12/19 03:06:25, total cpu=0:00:00.1, real=0:00:00.0, peak res=2737.2M, current mem=2737.2M)
-<CMD> addStripe -nets {VDD VSS} -layer M9 -direction vertical -width 1.800 -spacing 1.800 -set_to_set_distance 43.200 -start_offset 5.0 -area {335.880 121.460 931.716 419.040}
-#% Begin addStripe (date=12/19 03:06:25, mem=2737.2M)
+#% End addStripe (date=12/19 11:52:52, total cpu=0:00:00.2, real=0:00:00.0, peak res=2544.1M, current mem=2544.1M)
+<CMD> addStripe -nets {VDD VSS} -layer M9 -direction vertical -width 1.800 -spacing 1.800 -set_to_set_distance 43.200 -start_offset 5.0 -area {341.280 223.380 926.316 419.040}
+#% Begin addStripe (date=12/19 11:52:52, mem=2544.1M)
 setAddStripeMode -use_exact_spacing true is set by default for this design under 20nm node. 
 Setting -use_cce to 1. ViaGen will call CCE to colorize via and may re-colorize surrounding vias to resolve color conflict within the local range.
 Setting -optimize_cross_via to 1. ViaGen will try to generate vias with the minimum enclosure.
@@ -898,38 +879,38 @@ setViaGenMode -disable_via_merging true is set by default for this design of 12n
 Setting -keep_existing_via to 1. ViaGen will keep the existing vias.
 setViaGenMode -keep_existing_via 1 is set by default for this design of 12nm node or under. 
 
-Initialize fgc environment(mem: 4576.6M) ...  done(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Loading cell geometries (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Loading wires (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Loading via instances (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
+Initialize fgc environment(mem: 3977.7M) ...  done(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Loading cell geometries (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Loading wires (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Loading via instances (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
 Starting stripe generation ...
 Non-Default Mode Option Settings :
   -use_exact_spacing  1
-Completing 10% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Completing 20% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Completing 30% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Completing 40% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Completing 50% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Completing 60% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Completing 70% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Completing 80% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Completing 90% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Completing 100% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-*** Stripes and vias are being generated (current mem: 4576.578)***
+Completing 10% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Completing 20% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Completing 30% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Completing 40% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Completing 50% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Completing 60% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Completing 70% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Completing 80% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Completing 90% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Completing 100% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+*** Stripes and vias are being generated (current mem: 3977.668)***
 Start to generate stripes.
-Stripe generate is completed (cpu time: 0:00:00.0, peak mem: 4576.578M)
+Stripe generate is completed (cpu time: 0:00:00.0, peak mem: 3977.668M)
 Start to generate vias.
-    Completing 10% (cpu time: 0:00:00.0, peak mem: 4576.578M)
-    Completing 20% (cpu time: 0:00:00.0, peak mem: 4576.578M)
-    Completing 30% (cpu time: 0:00:00.0, peak mem: 4576.578M)
-    Completing 40% (cpu time: 0:00:00.0, peak mem: 4576.578M)
-    Completing 50% (cpu time: 0:00:00.0, peak mem: 4576.578M)
-    Completing 60% (cpu time: 0:00:00.0, peak mem: 4576.578M)
-    Completing 70% (cpu time: 0:00:00.0, peak mem: 4576.578M)
-    Completing 80% (cpu time: 0:00:00.0, peak mem: 4576.578M)
-    Completing 90% (cpu time: 0:00:00.0, peak mem: 4576.578M)
-    Completing 100% (cpu time: 0:00:00.0, peak mem: 4576.578M)
-  stripes and vias are completed(total cpu time: 0:00:00.0, peak mem: 4576.578M)
+    Completing 10% (cpu time: 0:00:00.0, peak mem: 3977.668M)
+    Completing 20% (cpu time: 0:00:00.0, peak mem: 3977.668M)
+    Completing 30% (cpu time: 0:00:00.0, peak mem: 3977.668M)
+    Completing 40% (cpu time: 0:00:00.0, peak mem: 3977.668M)
+    Completing 50% (cpu time: 0:00:00.0, peak mem: 3977.668M)
+    Completing 60% (cpu time: 0:00:00.0, peak mem: 3977.668M)
+    Completing 70% (cpu time: 0:00:00.0, peak mem: 3977.668M)
+    Completing 80% (cpu time: 0:00:00.0, peak mem: 3977.668M)
+    Completing 90% (cpu time: 0:00:00.0, peak mem: 3977.668M)
+    Completing 100% (cpu time: 0:00:00.0, peak mem: 3977.668M)
+  stripes and vias are completed(total cpu time: 0:00:00.0, peak mem: 3977.668M)
 Stripe generation is complete.
 addStripe created 28 wires.
 ViaGen created 112 vias, deleted 0 via to avoid violation.
@@ -943,9 +924,9 @@ setAddStripeMode -use_exact_spacing is reset to default value: false.
 setViaGenMode -disable_via_merging is reset to default value: false.
 setViaGenMode -keep_existing_via is reset to default value: 0.
 setViaGenMode -optimize_cross_via is reset to default value: false.
-#% End addStripe (date=12/19 03:06:25, total cpu=0:00:00.1, real=0:00:00.0, peak res=2737.2M, current mem=2737.2M)
-<CMD> addStripe -nets {VDD VSS} -layer M8 -direction horizontal -width 1.800 -spacing 1.800 -set_to_set_distance 43.200 -start_offset 5.0 -area {121.460 849.528 1148.620 1123.200}
-#% Begin addStripe (date=12/19 03:06:25, mem=2737.2M)
+#% End addStripe (date=12/19 11:52:52, total cpu=0:00:00.1, real=0:00:00.0, peak res=2544.1M, current mem=2544.1M)
+<CMD> addStripe -nets {VDD VSS} -layer M8 -direction horizontal -width 1.800 -spacing 1.800 -set_to_set_distance 43.200 -start_offset 5.0 -area {223.380 849.528 1045.458 1123.200}
+#% Begin addStripe (date=12/19 11:52:52, mem=2544.1M)
 setAddStripeMode -use_exact_spacing true is set by default for this design under 20nm node. 
 Setting -use_cce to 1. ViaGen will call CCE to colorize via and may re-colorize surrounding vias to resolve color conflict within the local range.
 Setting -optimize_cross_via to 1. ViaGen will try to generate vias with the minimum enclosure.
@@ -955,33 +936,78 @@ setViaGenMode -disable_via_merging true is set by default for this design of 12n
 Setting -keep_existing_via to 1. ViaGen will keep the existing vias.
 setViaGenMode -keep_existing_via 1 is set by default for this design of 12nm node or under. 
 
-Initialize fgc environment(mem: 4576.6M) ...  done(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Loading cell geometries (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Loading wires (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Loading via instances (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
+Initialize fgc environment(mem: 3977.7M) ...  done(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Loading cell geometries (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Loading wires (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Loading via instances (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Starting stripe generation ...
+Non-Default Mode Option Settings :
+  -use_exact_spacing  1
+*** Stripes and vias are being generated (current mem: 3977.668)***
+Start to generate stripes.
+Stripe generate is completed (cpu time: 0:00:00.0, peak mem: 3977.668M)
+Start to generate vias.
+    Completing 10% (cpu time: 0:00:00.0, peak mem: 3977.668M)
+    Completing 20% (cpu time: 0:00:00.0, peak mem: 3977.668M)
+    Completing 30% (cpu time: 0:00:00.0, peak mem: 3977.668M)
+    Completing 40% (cpu time: 0:00:00.0, peak mem: 3977.668M)
+    Completing 50% (cpu time: 0:00:00.0, peak mem: 3977.668M)
+    Completing 60% (cpu time: 0:00:00.0, peak mem: 3977.668M)
+    Completing 70% (cpu time: 0:00:00.0, peak mem: 3977.668M)
+    Completing 80% (cpu time: 0:00:00.0, peak mem: 3977.668M)
+    Completing 90% (cpu time: 0:00:00.0, peak mem: 3977.668M)
+    Completing 100% (cpu time: 0:00:00.0, peak mem: 3977.668M)
+  stripes and vias are completed(total cpu time: 0:00:00.0, peak mem: 3977.668M)
+Stripe generation is complete.
+addStripe created 14 wires.
+ViaGen created 244 vias, deleted 0 via to avoid violation.
++--------+----------------+----------------+
+|  Layer |     Created    |     Deleted    |
++--------+----------------+----------------+
+|   M8   |       14       |       NA       |
+|   V8   |       244      |        0       |
++--------+----------------+----------------+
+setAddStripeMode -use_exact_spacing is reset to default value: false.
+setViaGenMode -disable_via_merging is reset to default value: false.
+setViaGenMode -keep_existing_via is reset to default value: 0.
+setViaGenMode -optimize_cross_via is reset to default value: false.
+#% End addStripe (date=12/19 11:52:52, total cpu=0:00:00.2, real=0:00:00.0, peak res=2544.4M, current mem=2544.4M)
+<CMD> addStripe -nets {VDD VSS} -layer M8 -direction horizontal -width 1.800 -spacing 1.800 -set_to_set_distance 43.200 -start_offset 5.0 -area {223.380 146.880 1045.458 413.640}
+#% Begin addStripe (date=12/19 11:52:52, mem=2544.4M)
+setAddStripeMode -use_exact_spacing true is set by default for this design under 20nm node. 
+Setting -use_cce to 1. ViaGen will call CCE to colorize via and may re-colorize surrounding vias to resolve color conflict within the local range.
+Setting -optimize_cross_via to 1. ViaGen will try to generate vias with the minimum enclosure.
+setViaGenMode -optimize_cross_via true is set by default for this design of 12nm node or under. 
+Setting -disable_via_merging to 1. ViaGen disables via merging with the via created earlier.
+setViaGenMode -disable_via_merging true is set by default for this design of 12nm node or under. 
+Setting -keep_existing_via to 1. ViaGen will keep the existing vias.
+setViaGenMode -keep_existing_via 1 is set by default for this design of 12nm node or under. 
+
+Initialize fgc environment(mem: 3977.7M) ...  done(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Loading cell geometries (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Loading wires (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Loading via instances (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
 Starting stripe generation ...
 Non-Default Mode Option Settings :
   -use_exact_spacing  1
 Stripe generation is complete.
 vias are now being generated.
-addStripe created 22 wires.
-ViaGen created 339 vias, deleted 0 via to avoid violation.
+**WARN: (IMPPP-532):	ViaGen Warning: The top layer and bottom layer have same direction but only orthogonal via is allowed between layer M8 & M9 at (1041.86, 280.26) (1041.86, 283.28).
+addStripe created 18 wires.
+ViaGen created 179 vias, deleted 0 via to avoid violation.
 +--------+----------------+----------------+
 |  Layer |     Created    |     Deleted    |
 +--------+----------------+----------------+
-|   M7   |        2       |       NA       |
-|   V7   |        4       |        0       |
 |   M8   |       18       |       NA       |
-|   V8   |       335      |        0       |
-|   M9   |        2       |       NA       |
+|   V8   |       179      |        0       |
 +--------+----------------+----------------+
 setAddStripeMode -use_exact_spacing is reset to default value: false.
 setViaGenMode -disable_via_merging is reset to default value: false.
 setViaGenMode -keep_existing_via is reset to default value: 0.
 setViaGenMode -optimize_cross_via is reset to default value: false.
-#% End addStripe (date=12/19 03:06:26, total cpu=0:00:00.3, real=0:00:01.0, peak res=2737.4M, current mem=2737.4M)
-<CMD> addStripe -nets {VDD VSS} -layer M8 -direction horizontal -width 1.800 -spacing 1.800 -set_to_set_distance 43.200 -start_offset 5.0 -area {121.460 146.880 1148.620 413.640}
-#% Begin addStripe (date=12/19 03:06:26, mem=2737.4M)
+#% End addStripe (date=12/19 11:52:52, total cpu=0:00:00.4, real=0:00:00.0, peak res=2544.5M, current mem=2544.5M)
+<CMD> addStripe -nets {VDD VSS} -layer M8 -direction horizontal -width 1.800 -spacing 1.800 -set_to_set_distance 43.200 -start_offset 5.0 -area {223.380 419.040 341.280 844.128}
+#% Begin addStripe (date=12/19 11:52:53, mem=2544.5M)
 setAddStripeMode -use_exact_spacing true is set by default for this design under 20nm node. 
 Setting -use_cce to 1. ViaGen will call CCE to colorize via and may re-colorize surrounding vias to resolve color conflict within the local range.
 Setting -optimize_cross_via to 1. ViaGen will try to generate vias with the minimum enclosure.
@@ -991,89 +1017,54 @@ setViaGenMode -disable_via_merging true is set by default for this design of 12n
 Setting -keep_existing_via to 1. ViaGen will keep the existing vias.
 setViaGenMode -keep_existing_via 1 is set by default for this design of 12nm node or under. 
 
-Initialize fgc environment(mem: 4576.6M) ...  done(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Loading cell geometries (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Loading wires (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Loading via instances (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
+Initialize fgc environment(mem: 3977.7M) ...  done(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Loading cell geometries (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Loading wires (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Loading via instances (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
 Starting stripe generation ...
 Non-Default Mode Option Settings :
   -use_exact_spacing  1
-Stripe generation is complete.
-vias are now being generated.
-**WARN: (IMPPP-532):	ViaGen Warning: The top layer and bottom layer have same direction but only orthogonal via is allowed between layer M8 & M9 at (1081.98, 195.08) (1081.98, 197.10).
-**WARN: (IMPPP-532):	ViaGen Warning: The top layer and bottom layer have same direction but only orthogonal via is allowed between layer M8 & M9 at (1085.58, 198.68) (1085.58, 200.70).
-addStripe created 22 wires.
-ViaGen created 290 vias, deleted 0 via to avoid violation.
-+--------+----------------+----------------+
-|  Layer |     Created    |     Deleted    |
-+--------+----------------+----------------+
-|   M8   |       22       |       NA       |
-|   V8   |       290      |        0       |
-+--------+----------------+----------------+
-setAddStripeMode -use_exact_spacing is reset to default value: false.
-setViaGenMode -disable_via_merging is reset to default value: false.
-setViaGenMode -keep_existing_via is reset to default value: 0.
-setViaGenMode -optimize_cross_via is reset to default value: false.
-#% End addStripe (date=12/19 03:06:27, total cpu=0:00:01.0, real=0:00:01.0, peak res=2737.4M, current mem=2737.4M)
-<CMD> addStripe -nets {VDD VSS} -layer M8 -direction horizontal -width 1.800 -spacing 1.800 -set_to_set_distance 43.200 -start_offset 5.0 -area {121.460 413.640 341.280 849.528}
-#% Begin addStripe (date=12/19 03:06:27, mem=2737.4M)
-setAddStripeMode -use_exact_spacing true is set by default for this design under 20nm node. 
-Setting -use_cce to 1. ViaGen will call CCE to colorize via and may re-colorize surrounding vias to resolve color conflict within the local range.
-Setting -optimize_cross_via to 1. ViaGen will try to generate vias with the minimum enclosure.
-setViaGenMode -optimize_cross_via true is set by default for this design of 12nm node or under. 
-Setting -disable_via_merging to 1. ViaGen disables via merging with the via created earlier.
-setViaGenMode -disable_via_merging true is set by default for this design of 12nm node or under. 
-Setting -keep_existing_via to 1. ViaGen will keep the existing vias.
-setViaGenMode -keep_existing_via 1 is set by default for this design of 12nm node or under. 
-
-Initialize fgc environment(mem: 4576.6M) ...  done(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Loading cell geometries (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Loading wires (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Loading via instances (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Starting stripe generation ...
-Non-Default Mode Option Settings :
-  -use_exact_spacing  1
-Completing 10% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Completing 20% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Completing 30% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Completing 40% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Completing 50% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Completing 60% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Completing 70% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Completing 80% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Completing 90% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Completing 100% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-*** Stripes and vias are being generated (current mem: 4576.578)***
+Completing 10% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Completing 20% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Completing 30% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Completing 40% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Completing 50% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Completing 60% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Completing 70% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Completing 80% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Completing 90% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Completing 100% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+*** Stripes and vias are being generated (current mem: 3977.668)***
 Start to generate stripes.
-Stripe generate is completed (cpu time: 0:00:00.0, peak mem: 4576.578M)
+Stripe generate is completed (cpu time: 0:00:00.0, peak mem: 3977.668M)
 Start to generate vias.
-    Completing 10% (cpu time: 0:00:00.0, peak mem: 4576.578M)
-    Completing 20% (cpu time: 0:00:00.0, peak mem: 4576.578M)
-    Completing 30% (cpu time: 0:00:00.0, peak mem: 4576.578M)
-    Completing 40% (cpu time: 0:00:00.0, peak mem: 4576.578M)
-    Completing 50% (cpu time: 0:00:00.0, peak mem: 4576.578M)
-    Completing 60% (cpu time: 0:00:00.0, peak mem: 4576.578M)
-    Completing 70% (cpu time: 0:00:00.0, peak mem: 4576.578M)
-    Completing 80% (cpu time: 0:00:00.0, peak mem: 4576.578M)
-    Completing 90% (cpu time: 0:00:00.0, peak mem: 4576.578M)
-    Completing 100% (cpu time: 0:00:00.0, peak mem: 4576.578M)
-  stripes and vias are completed(total cpu time: 0:00:00.0, peak mem: 4576.578M)
+    Completing 10% (cpu time: 0:00:00.0, peak mem: 3977.668M)
+    Completing 20% (cpu time: 0:00:00.0, peak mem: 3977.668M)
+    Completing 30% (cpu time: 0:00:00.0, peak mem: 3977.668M)
+    Completing 40% (cpu time: 0:00:00.0, peak mem: 3977.668M)
+    Completing 50% (cpu time: 0:00:00.0, peak mem: 3977.668M)
+    Completing 60% (cpu time: 0:00:00.0, peak mem: 3977.668M)
+    Completing 70% (cpu time: 0:00:00.0, peak mem: 3977.668M)
+    Completing 80% (cpu time: 0:00:00.0, peak mem: 3977.668M)
+    Completing 90% (cpu time: 0:00:00.0, peak mem: 3977.668M)
+    Completing 100% (cpu time: 0:00:00.0, peak mem: 3977.668M)
+  stripes and vias are completed(total cpu time: 0:00:00.0, peak mem: 3977.668M)
 Stripe generation is complete.
 addStripe created 20 wires.
-ViaGen created 160 vias, deleted 0 via to avoid violation.
+ViaGen created 140 vias, deleted 0 via to avoid violation.
 +--------+----------------+----------------+
 |  Layer |     Created    |     Deleted    |
 +--------+----------------+----------------+
 |   M8   |       20       |       NA       |
-|   V8   |       160      |        0       |
+|   V8   |       140      |        0       |
 +--------+----------------+----------------+
 setAddStripeMode -use_exact_spacing is reset to default value: false.
 setViaGenMode -disable_via_merging is reset to default value: false.
 setViaGenMode -keep_existing_via is reset to default value: 0.
 setViaGenMode -optimize_cross_via is reset to default value: false.
-#% End addStripe (date=12/19 03:06:27, total cpu=0:00:00.1, real=0:00:00.0, peak res=2737.4M, current mem=2737.4M)
-<CMD> addStripe -nets {VDD VSS} -layer M8 -direction horizontal -width 1.800 -spacing 1.800 -set_to_set_distance 43.200 -start_offset 5.0 -area {926.316 413.640 1148.620 849.528}
-#% Begin addStripe (date=12/19 03:06:27, mem=2737.4M)
+#% End addStripe (date=12/19 11:52:53, total cpu=0:00:00.1, real=0:00:00.0, peak res=2544.5M, current mem=2544.5M)
+<CMD> addStripe -nets {VDD VSS} -layer M8 -direction horizontal -width 1.800 -spacing 1.800 -set_to_set_distance 43.200 -start_offset 5.0 -area {926.316 419.040 1045.458 844.128}
+#% Begin addStripe (date=12/19 11:52:53, mem=2544.5M)
 setAddStripeMode -use_exact_spacing true is set by default for this design under 20nm node. 
 Setting -use_cce to 1. ViaGen will call CCE to colorize via and may re-colorize surrounding vias to resolve color conflict within the local range.
 Setting -optimize_cross_via to 1. ViaGen will try to generate vias with the minimum enclosure.
@@ -1083,54 +1074,54 @@ setViaGenMode -disable_via_merging true is set by default for this design of 12n
 Setting -keep_existing_via to 1. ViaGen will keep the existing vias.
 setViaGenMode -keep_existing_via 1 is set by default for this design of 12nm node or under. 
 
-Initialize fgc environment(mem: 4576.6M) ...  done(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Loading cell geometries (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Loading wires (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Loading via instances (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
+Initialize fgc environment(mem: 3977.7M) ...  done(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Loading cell geometries (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Loading wires (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Loading via instances (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
 Starting stripe generation ...
 Non-Default Mode Option Settings :
   -use_exact_spacing  1
-Completing 10% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Completing 20% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Completing 30% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Completing 40% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Completing 50% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Completing 60% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Completing 70% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Completing 80% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Completing 90% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-Completing 100% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 4576.6M)
-*** Stripes and vias are being generated (current mem: 4576.578)***
+Completing 10% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Completing 20% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Completing 30% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Completing 40% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Completing 50% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Completing 60% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Completing 70% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Completing 80% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Completing 90% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+Completing 100% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 3977.7M)
+*** Stripes and vias are being generated (current mem: 3977.668)***
 Start to generate stripes.
-Stripe generate is completed (cpu time: 0:00:00.0, peak mem: 4576.578M)
+Stripe generate is completed (cpu time: 0:00:00.0, peak mem: 3977.668M)
 Start to generate vias.
-    Completing 10% (cpu time: 0:00:00.0, peak mem: 4576.578M)
-    Completing 20% (cpu time: 0:00:00.0, peak mem: 4576.578M)
-    Completing 30% (cpu time: 0:00:00.0, peak mem: 4576.578M)
-    Completing 40% (cpu time: 0:00:00.0, peak mem: 4576.578M)
-    Completing 50% (cpu time: 0:00:00.0, peak mem: 4576.578M)
-    Completing 60% (cpu time: 0:00:00.0, peak mem: 4576.578M)
-    Completing 70% (cpu time: 0:00:00.0, peak mem: 4576.578M)
-    Completing 80% (cpu time: 0:00:00.0, peak mem: 4576.578M)
-    Completing 90% (cpu time: 0:00:00.0, peak mem: 4576.578M)
-    Completing 100% (cpu time: 0:00:00.0, peak mem: 4576.578M)
-  stripes and vias are completed(total cpu time: 0:00:00.0, peak mem: 4576.578M)
+    Completing 10% (cpu time: 0:00:00.0, peak mem: 3977.668M)
+    Completing 20% (cpu time: 0:00:00.0, peak mem: 3977.668M)
+    Completing 30% (cpu time: 0:00:00.0, peak mem: 3977.668M)
+    Completing 40% (cpu time: 0:00:00.0, peak mem: 3977.668M)
+    Completing 50% (cpu time: 0:00:00.0, peak mem: 3977.668M)
+    Completing 60% (cpu time: 0:00:00.0, peak mem: 3977.668M)
+    Completing 70% (cpu time: 0:00:00.0, peak mem: 3977.668M)
+    Completing 80% (cpu time: 0:00:00.0, peak mem: 3977.668M)
+    Completing 90% (cpu time: 0:00:00.0, peak mem: 3977.668M)
+    Completing 100% (cpu time: 0:00:00.0, peak mem: 3977.668M)
+  stripes and vias are completed(total cpu time: 0:00:00.0, peak mem: 3977.668M)
 Stripe generation is complete.
 addStripe created 20 wires.
-ViaGen created 160 vias, deleted 0 via to avoid violation.
+ViaGen created 130 vias, deleted 0 via to avoid violation.
 +--------+----------------+----------------+
 |  Layer |     Created    |     Deleted    |
 +--------+----------------+----------------+
 |   M8   |       20       |       NA       |
-|   V8   |       160      |        0       |
+|   V8   |       130      |        0       |
 +--------+----------------+----------------+
 setAddStripeMode -use_exact_spacing is reset to default value: false.
 setViaGenMode -disable_via_merging is reset to default value: false.
 setViaGenMode -keep_existing_via is reset to default value: 0.
 setViaGenMode -optimize_cross_via is reset to default value: false.
-#% End addStripe (date=12/19 03:06:27, total cpu=0:00:00.1, real=0:00:00.0, peak res=2737.5M, current mem=2737.5M)
+#% End addStripe (date=12/19 11:52:53, total cpu=0:00:00.1, real=0:00:00.0, peak res=2544.5M, current mem=2544.5M)
 <CMD> sroute -connect blockPin -nets {VDD VSS} -blockPin useLef -blockPinTarget nearestTarget -layerChangeRange {M8 M9} -allowLayerChange 1 -allowJogging 1
-#% Begin sroute (date=12/19 03:06:27, mem=2737.5M)
+#% Begin sroute (date=12/19 11:52:53, mem=2544.5M)
 Setting -use_cce to 1. ViaGen will call CCE to colorize via and may re-colorize surrounding vias to resolve color conflict within the local range.
 Setting -optimize_cross_via to 1. ViaGen will try to generate vias with the minimum enclosure.
 setViaGenMode -optimize_cross_via true is set by default for this design of 12nm node or under. 
@@ -1139,9 +1130,9 @@ setViaGenMode -disable_via_merging true is set by default for this design of 12n
 Setting -keep_existing_via to 1. ViaGen will keep the existing vias.
 setViaGenMode -keep_existing_via 1 is set by default for this design of 12nm node or under. 
 setAddStripeMode -use_exact_spacing true is set by default for this design under 20nm node. 
-*** Begin SPECIAL ROUTE on Sat Dec 19 03:06:27 2026 ***
+*** Begin SPECIAL ROUTE on Sat Dec 19 11:52:53 2026 ***
 SPECIAL ROUTE ran on directory: /home/user1/Desktop/Script_Backend/Asap7/run_workspace/chip_v2/innovus
-SPECIAL ROUTE ran on machine: user1-EliteMini (Linux 7.0.0-48-generic x86_64 2.82Ghz)
+SPECIAL ROUTE ran on machine: user1-EliteMini (Linux 7.0.0-48-generic x86_64 2.80Ghz)
 
 Begin option processing ...
 srouteConnectPowerBump set to false
@@ -1161,7 +1152,7 @@ sroutePreserveExistingRoutes set to true
 srouteRoutePowerBarPortOnBothDir set to true
 srouteStopBlockPin set to "nearestTarget"
 srouteTopLayerLimit set to 9
-End option processing: cpu: 0:00:00, real: 0:00:00, peak: 2007.00 megs.
+End option processing: cpu: 0:00:00, real: 0:00:00, peak: 1408.00 megs.
 
 Reading DB technology information...
 Finished reading DB technology information.
@@ -1169,9 +1160,9 @@ Reading floorplan and netlist information...
 Finished reading floorplan and netlist information.
 Read in 21 layers, 10 routing layers, 1 overlap layer
 Read in 1 nondefault rule, 0 used
-Read in 11 macros, 11 used
-Read in 101 components
-  2 core components: 0 unplaced, 1 placed, 1 fixed
+Read in 13 macros, 13 used
+Read in 103 components
+  4 core components: 0 unplaced, 3 placed, 1 fixed
   94 pad components: 0 unplaced, 28 placed, 66 fixed
   1 block/ring components: 0 unplaced, 0 placed, 1 fixed
   4 other components: 0 unplaced, 0 placed, 4 fixed
@@ -1179,7 +1170,7 @@ Read in 49 logical pins
 Read in 1 blockages
 Read in 49 nets
 Read in 3 special nets, 2 routed
-Read in 300 terminals
+Read in 304 terminals
 2 nets selected.
 
 Begin power routing ...
@@ -1187,7 +1178,7 @@ Begin power routing ...
 **WARN: (IMPSR-555):	The specified Bottom target layer is below bottom routing layer. Set bottom target layer to 8.
   Number of Block ports routed: 8
   Number of Power Bump ports routed: 0
-End power routing: cpu: 0:00:00, real: 0:00:00, peak: 2007.00 megs.
+End power routing: cpu: 0:00:00, real: 0:00:00, peak: 1408.00 megs.
 
 
 
@@ -1206,13 +1197,13 @@ setViaGenMode -disable_via_merging true is set by default for this design of 12n
 Setting -keep_existing_via to 1. ViaGen will keep the existing vias.
 setViaGenMode -keep_existing_via 1 is set by default for this design of 12nm node or under. 
 
-sroute post-processing starts at Sat Dec 19 03:06:27 2026
+sroute post-processing starts at Sat Dec 19 11:52:53 2026
 The viaGen is rebuilding shadow vias for net VSS.
-sroute post-processing ends at Sat Dec 19 03:06:27 2026
+sroute post-processing ends at Sat Dec 19 11:52:53 2026
 
-sroute post-processing starts at Sat Dec 19 03:06:27 2026
+sroute post-processing starts at Sat Dec 19 11:52:53 2026
 The viaGen is rebuilding shadow vias for net VDD.
-sroute post-processing ends at Sat Dec 19 03:06:27 2026
+sroute post-processing ends at Sat Dec 19 11:52:53 2026
 sroute created 12 wires.
 ViaGen created 6 vias, deleted 0 via to avoid violation.
 +--------+----------------+----------------+
@@ -1226,9 +1217,9 @@ setAddStripeMode -use_exact_spacing is reset to default value: false.
 setViaGenMode -disable_via_merging is reset to default value: false.
 setViaGenMode -keep_existing_via is reset to default value: 0.
 setViaGenMode -optimize_cross_via is reset to default value: false.
-#% End sroute (date=12/19 03:06:27, total cpu=0:00:00.3, real=0:00:00.0, peak res=2737.5M, current mem=2494.6M)
+#% End sroute (date=12/19 11:52:53, total cpu=0:00:00.2, real=0:00:00.0, peak res=2544.5M, current mem=2304.5M)
 <CMD> sroute -connect padPin -nets {VDD VSS} -padPinPortConnect {allPort oneGeom} -padPinTarget ring -layerChangeRange {M8 M9} -allowLayerChange 1 -allowJogging 0
-#% Begin sroute (date=12/19 03:06:27, mem=2494.6M)
+#% Begin sroute (date=12/19 11:52:53, mem=2304.5M)
 Setting -use_cce to 1. ViaGen will call CCE to colorize via and may re-colorize surrounding vias to resolve color conflict within the local range.
 Setting -optimize_cross_via to 1. ViaGen will try to generate vias with the minimum enclosure.
 setViaGenMode -optimize_cross_via true is set by default for this design of 12nm node or under. 
@@ -1237,7 +1228,7 @@ setViaGenMode -disable_via_merging true is set by default for this design of 12n
 Setting -keep_existing_via to 1. ViaGen will keep the existing vias.
 setViaGenMode -keep_existing_via 1 is set by default for this design of 12nm node or under. 
 setAddStripeMode -use_exact_spacing true is set by default for this design under 20nm node. 
-*** Begin SPECIAL ROUTE on Sat Dec 19 03:06:27 2026 ***
+*** Begin SPECIAL ROUTE on Sat Dec 19 11:52:53 2026 ***
 SPECIAL ROUTE ran on directory: /home/user1/Desktop/Script_Backend/Asap7/run_workspace/chip_v2/innovus
 SPECIAL ROUTE ran on machine: user1-EliteMini (Linux 7.0.0-48-generic x86_64 2.82Ghz)
 
@@ -1258,7 +1249,7 @@ sroutePreserveExistingRoutes set to true
 srouteRoutePowerBarPortOnBothDir set to true
 srouteStraightConnections set to "straightWithChanges"
 srouteTopLayerLimit set to 9
-End option processing: cpu: 0:00:00, real: 0:00:00, peak: 2007.00 megs.
+End option processing: cpu: 0:00:00, real: 0:00:00, peak: 1408.00 megs.
 
 Reading DB technology information...
 Finished reading DB technology information.
@@ -1266,9 +1257,9 @@ Reading floorplan and netlist information...
 Finished reading floorplan and netlist information.
 Read in 21 layers, 10 routing layers, 1 overlap layer
 Read in 1 nondefault rule, 0 used
-Read in 11 macros, 11 used
-Read in 101 components
-  2 core components: 0 unplaced, 1 placed, 1 fixed
+Read in 13 macros, 13 used
+Read in 103 components
+  4 core components: 0 unplaced, 3 placed, 1 fixed
   94 pad components: 0 unplaced, 28 placed, 66 fixed
   1 block/ring components: 0 unplaced, 0 placed, 1 fixed
   4 other components: 0 unplaced, 0 placed, 4 fixed
@@ -1276,20 +1267,14 @@ Read in 49 logical pins
 Read in 1 blockages
 Read in 49 nets
 Read in 3 special nets, 2 routed
-Read in 300 terminals
+Read in 304 terminals
 2 nets selected.
 
 Begin power routing ...
 **WARN: (IMPSR-554):	The specified top target layer is beyond top routing layer. Set top target layer to 9.
 **WARN: (IMPSR-555):	The specified Bottom target layer is below bottom routing layer. Set bottom target layer to 8.
-**WARN: (IMPSR-1256):	Unable to find any CORE class pad pin of the VDD net due to unavailability of the pin or check netlist in the routing area or layer. Change routing area or layer to include the expected pin or check netlist. Alternatively, change port class in the technology file.
-Type 'man IMPSR-1256' for more detail.
-Cannot find any AREAIO class pad pin of net VDD. Check net list, or change port class in the technology file, or change option to include pin in given range.
-**WARN: (IMPSR-1256):	Unable to find any CORE class pad pin of the VSS net due to unavailability of the pin or check netlist in the routing area or layer. Change routing area or layer to include the expected pin or check netlist. Alternatively, change port class in the technology file.
-Type 'man IMPSR-1256' for more detail.
-Cannot find any AREAIO class pad pin of net VSS. Check net list, or change port class in the technology file, or change option to include pin in given range.
-  Number of IO ports routed: 0
-End power routing: cpu: 0:00:00, real: 0:00:01, peak: 2007.00 megs.
+  Number of IO ports routed: 4  open: 10
+End power routing: cpu: 0:00:03, real: 0:00:03, peak: 1408.00 megs.
 
 
 
@@ -1307,19 +1292,158 @@ Setting -disable_via_merging to 1. ViaGen disables via merging with the via crea
 setViaGenMode -disable_via_merging true is set by default for this design of 12nm node or under. 
 Setting -keep_existing_via to 1. ViaGen will keep the existing vias.
 setViaGenMode -keep_existing_via 1 is set by default for this design of 12nm node or under. 
-sroute created 0 wire.
-ViaGen created 0 via, deleted 0 via to avoid violation.
+sroute created 86 wires.
+ViaGen created 431 vias, deleted 0 via to avoid violation.
++--------+----------------+----------------+
+|  Layer |     Created    |     Deleted    |
++--------+----------------+----------------+
+|   M8   |       48       |       NA       |
+|   V8   |       431      |        0       |
+|   M9   |       38       |       NA       |
++--------+----------------+----------------+
 setAddStripeMode -use_exact_spacing is reset to default value: false.
 setViaGenMode -disable_via_merging is reset to default value: false.
 setViaGenMode -keep_existing_via is reset to default value: 0.
 setViaGenMode -optimize_cross_via is reset to default value: false.
-#% End sroute (date=12/19 03:06:28, total cpu=0:00:00.2, real=0:00:01.0, peak res=2496.2M, current mem=2496.2M)
+#% End sroute (date=12/19 11:52:56, total cpu=0:00:02.8, real=0:00:03.0, peak res=2315.8M, current mem=2315.8M)
+<CMD> sroute -connect corePin -nets {VDD VSS} -area {345.600 852.930 921.996 854.010} -corePinTarget {stripe ring blockring} -crossoverViaLayerRange {M1 M9} -targetViaLayerRange {M1 M9} -allowLayerChange 1 -allowJogging 1
+#% Begin sroute (date=12/19 11:52:56, mem=2315.8M)
+Setting -use_cce to 1. ViaGen will call CCE to colorize via and may re-colorize surrounding vias to resolve color conflict within the local range.
+Setting -optimize_cross_via to 1. ViaGen will try to generate vias with the minimum enclosure.
+setViaGenMode -optimize_cross_via true is set by default for this design of 12nm node or under. 
+Setting -disable_via_merging to 1. ViaGen disables via merging with the via created earlier.
+setViaGenMode -disable_via_merging true is set by default for this design of 12nm node or under. 
+Setting -keep_existing_via to 1. ViaGen will keep the existing vias.
+setViaGenMode -keep_existing_via 1 is set by default for this design of 12nm node or under. 
+setAddStripeMode -use_exact_spacing true is set by default for this design under 20nm node. 
+*** Begin SPECIAL ROUTE on Sat Dec 19 11:52:56 2026 ***
+SPECIAL ROUTE ran on directory: /home/user1/Desktop/Script_Backend/Asap7/run_workspace/chip_v2/innovus
+SPECIAL ROUTE ran on machine: user1-EliteMini (Linux 7.0.0-48-generic x86_64 2.82Ghz)
+
+Begin option processing ...
+srouteConnectPowerBump set to false
+routeSelectNet set to "VDD VSS"
+routeSpecial set to true
+srouteArea set to "[345600, 852930, 921996, 854010]"
+srouteBottomTargetLayerLimit set to 1
+srouteConnectBlockPin set to false
+srouteConnectConverterPin set to false
+srouteConnectPadPin set to false
+srouteConnectStripe set to false
+srouteCorePinTarget set to "stripe ring blockring"
+srouteCrossoverViaBottomLayer set to 1
+srouteCrossoverViaTopLayer set to 9
+srouteFollowCorePinEnd set to 3
+srouteFollowPadPin set to false
+srouteJogControl set to "preferWithChanges differentLayer"
+sroutePadPinAllPorts set to true
+sroutePreserveExistingRoutes set to true
+srouteRoutePowerBarPortOnBothDir set to true
+srouteTopTargetLayerLimit set to 9
+End option processing: cpu: 0:00:00, real: 0:00:00, peak: 1408.00 megs.
+
+Reading DB technology information...
+Finished reading DB technology information.
+Reading floorplan and netlist information...
+Finished reading floorplan and netlist information.
+Read in 21 layers, 10 routing layers, 1 overlap layer
+Read in 1 nondefault rule, 0 used
+Read in 433 macros, 13 used
+Read in 21470 components
+  21371 core components: 0 unplaced, 21319 placed, 52 fixed
+  94 pad components: 0 unplaced, 28 placed, 66 fixed
+  1 block/ring components: 0 unplaced, 0 placed, 1 fixed
+  4 other components: 0 unplaced, 0 placed, 4 fixed
+Read in 49 logical pins
+Read in 1 blockages
+Read in 49 nets
+Read in 3 special nets, 2 routed
+Read in 43038 terminals
+2 nets selected.
+
+Begin power routing ...
+**WARN: (IMPPP-4500):	Extended number of geometries exist around 692.780000, 853.740000 between the M1 and M9 layers. This may increase the run time.
+Type 'man IMPPP-4500' for more detail.
+**WARN: (IMPPP-4500):	Extended number of geometries exist around 649.580000, 853.740000 between the M1 and M9 layers. This may increase the run time.
+Type 'man IMPPP-4500' for more detail.
+**WARN: (IMPPP-4500):	Extended number of geometries exist around 606.380000, 853.740000 between the M1 and M9 layers. This may increase the run time.
+Type 'man IMPPP-4500' for more detail.
+**WARN: (IMPPP-4500):	Extended number of geometries exist around 563.180000, 853.740000 between the M1 and M9 layers. This may increase the run time.
+Type 'man IMPPP-4500' for more detail.
+**WARN: (IMPPP-4500):	Extended number of geometries exist around 519.980000, 853.740000 between the M1 and M9 layers. This may increase the run time.
+Type 'man IMPPP-4500' for more detail.
+**WARN: (IMPPP-4500):	Extended number of geometries exist around 735.980000, 853.740000 between the M1 and M9 layers. This may increase the run time.
+Type 'man IMPPP-4500' for more detail.
+**WARN: (IMPPP-4500):	Extended number of geometries exist around 779.180000, 853.740000 between the M1 and M9 layers. This may increase the run time.
+Type 'man IMPPP-4500' for more detail.
+**WARN: (IMPPP-4500):	Extended number of geometries exist around 822.380000, 853.740000 between the M1 and M9 layers. This may increase the run time.
+Type 'man IMPPP-4500' for more detail.
+**WARN: (IMPPP-4500):	Extended number of geometries exist around 865.580000, 853.740000 between the M1 and M9 layers. This may increase the run time.
+Type 'man IMPPP-4500' for more detail.
+**WARN: (IMPPP-4500):	Extended number of geometries exist around 908.780000, 853.740000 between the M1 and M9 layers. This may increase the run time.
+Type 'man IMPPP-4500' for more detail.
+**WARN: (IMPPP-4500):	Extended number of geometries exist around 347.180000, 853.740000 between the M1 and M9 layers. This may increase the run time.
+Type 'man IMPPP-4500' for more detail.
+**WARN: (IMPPP-4500):	Extended number of geometries exist around 390.380000, 853.740000 between the M1 and M9 layers. This may increase the run time.
+Type 'man IMPPP-4500' for more detail.
+**WARN: (IMPPP-4500):	Extended number of geometries exist around 433.580000, 853.740000 between the M1 and M9 layers. This may increase the run time.
+Type 'man IMPPP-4500' for more detail.
+**WARN: (IMPPP-4500):	Extended number of geometries exist around 476.780000, 853.740000 between the M1 and M9 layers. This may increase the run time.
+Type 'man IMPPP-4500' for more detail.
+**WARN: (IMPPP-4500):	Extended number of geometries exist around 692.780000, 853.200000 between the M1 and M9 layers. This may increase the run time.
+Type 'man IMPPP-4500' for more detail.
+**WARN: (IMPPP-4500):	Extended number of geometries exist around 649.580000, 853.200000 between the M1 and M9 layers. This may increase the run time.
+Type 'man IMPPP-4500' for more detail.
+**WARN: (IMPPP-4500):	Extended number of geometries exist around 606.380000, 853.200000 between the M1 and M9 layers. This may increase the run time.
+Type 'man IMPPP-4500' for more detail.
+**WARN: (IMPPP-4500):	Extended number of geometries exist around 563.180000, 853.200000 between the M1 and M9 layers. This may increase the run time.
+Type 'man IMPPP-4500' for more detail.
+**WARN: (IMPPP-4500):	Extended number of geometries exist around 519.980000, 853.200000 between the M1 and M9 layers. This may increase the run time.
+Type 'man IMPPP-4500' for more detail.
+**WARN: (IMPPP-4500):	Extended number of geometries exist around 735.980000, 853.200000 between the M1 and M9 layers. This may increase the run time.
+Type 'man IMPPP-4500' for more detail.
+**WARN: (EMS-27):	Message (IMPPP-4500) has exceeded the current message display limit of 20.
+To increase the message display limit, refer to the product command reference manual.
+CPU time for VDD FollowPin 0 seconds
+CPU time for VSS FollowPin 0 seconds
+  Number of Core ports routed: 0
+  Number of Followpin connections: 5
+End power routing: cpu: 0:00:00, real: 0:00:00, peak: 1416.00 megs.
+
+
+
+ Begin updating DB with routing results ...
+ Updating DB with 0 via definition ...
+setAddStripeMode -use_exact_spacing is reset to default value: false.
+setViaGenMode -disable_via_merging is reset to default value: false.
+setViaGenMode -keep_existing_via is reset to default value: 0.
+setViaGenMode -optimize_cross_via is reset to default value: false.
+setAddStripeMode -use_exact_spacing true is set by default for this design under 20nm node. 
+Setting -use_cce to 1. ViaGen will call CCE to colorize via and may re-colorize surrounding vias to resolve color conflict within the local range.
+Setting -optimize_cross_via to 1. ViaGen will try to generate vias with the minimum enclosure.
+setViaGenMode -optimize_cross_via true is set by default for this design of 12nm node or under. 
+Setting -disable_via_merging to 1. ViaGen disables via merging with the via created earlier.
+setViaGenMode -disable_via_merging true is set by default for this design of 12nm node or under. 
+Setting -keep_existing_via to 1. ViaGen will keep the existing vias.
+setViaGenMode -keep_existing_via 1 is set by default for this design of 12nm node or under. 
+sroute created 5 wires.
+ViaGen created 0 via, deleted 0 via to avoid violation.
++--------+----------------+----------------+
+|  Layer |     Created    |     Deleted    |
++--------+----------------+----------------+
+|   M1   |        5       |       NA       |
++--------+----------------+----------------+
+setAddStripeMode -use_exact_spacing is reset to default value: false.
+setViaGenMode -disable_via_merging is reset to default value: false.
+setViaGenMode -keep_existing_via is reset to default value: 0.
+setViaGenMode -optimize_cross_via is reset to default value: false.
+#% End sroute (date=12/19 11:52:56, total cpu=0:00:00.6, real=0:00:00.0, peak res=2325.2M, current mem=2325.2M)
 <CMD> setNanoRouteMode -routeBottomRoutingLayer 2 -routeTopRoutingLayer 7 -routeWithTimingDriven false -routeWithSiDriven false
 #WARNING (NRIF-90) Option setNanoRouteMode -route_bottom_routing_layer is obsolete. It will continue to work for the current release. To ensure compatibility with future releases, use option setDesignMode -bottomRoutingLayer instead.
 #WARNING (NRIF-91) Option setNanoRouteMode -route_top_routing_layer is obsolete. It will continue to work for the current release. To ensure compatibility with future releases, use option setDesignMode -topRoutingLayer instead.
 <CMD> routeDesign -globalDetail
-#% Begin routeDesign (date=12/19 03:06:28, mem=2496.2M)
-#routeDesign: cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2496.31 (MB), peak = 3877.83 (MB)
+#% Begin routeDesign (date=12/19 11:52:56, mem=2325.3M)
+#routeDesign: cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2325.35 (MB), peak = 3673.68 (MB)
 AAE_INFO: Pre Route call back at the beginning of routeDesign
 #**INFO: setDesignMode -flowEffort standard
 #**INFO: setDesignMode -powerEffort none
@@ -1341,21 +1465,21 @@ setDelayCalMode -ignoreNetLoad                          false
 
 #**INFO: multi-cut via swapping will not be performed after routing.
 #**INFO: All auto set options tuned by routeDesign will be restored to their original settings on command completion.
-Begin checking placement ... (start mem=4576.6M, init mem=4576.6M)
-*info: Placed = 25493          (Fixed = 25492)
+Begin checking placement ... (start mem=3985.7M, init mem=3985.9M)
+*info: Placed = 21372          (Fixed = 53)
 *info: Unplaced = 0           
-Placement Density:0.00%(0/272057)
-Placement Density (including fixed std cells):0.27%(743/272800)
-Finished checkPlace (total: cpu=0:00:00.6, real=0:00:00.0; vio checks: cpu=0:00:00.2, real=0:00:00.0; mem=4576.6M)
+Placement Density:100.00%(620/620)
+Placement Density (including fixed std cells):100.00%(622/622)
+Finished checkPlace (total: cpu=0:00:00.1, real=0:00:00.0; vio checks: cpu=0:00:00.1, real=0:00:00.0; mem=3985.9M)
 
 changeUseClockNetStatus Option :  -ignoreSkipRoutingNets -noFixedNetWires 
 *** Changed status on (0) nets in Clock.
-*** End changeUseClockNetStatus (cpu=0:00:00.0, real=0:00:00.0, mem=4576.6M) ***
-% Begin globalDetailRoute (date=12/19 03:06:28, mem=2492.0M)
+*** End changeUseClockNetStatus (cpu=0:00:00.0, real=0:00:00.0, mem=3985.9M) ***
+% Begin globalDetailRoute (date=12/19 11:52:57, mem=2311.6M)
 
 globalDetailRoute
 
-#Start globalDetailRoute on Sat Dec 19 03:06:28 2026
+#Start globalDetailRoute on Sat Dec 19 11:52:57 2026
 #
 #NanoRoute Version 23.14-s088_1 NR250219-0822/23_14-UB
 #Total number of trivial nets (e.g. < 2 pins) = 49 (skipped).
@@ -1363,7 +1487,7 @@ globalDetailRoute
 #Total number of nets in the design = 168.
 #119 routable nets do not have any wires.
 #119 nets will be global routed.
-#Start routing data preparation on Sat Dec 19 03:06:28 2026
+#Start routing data preparation on Sat Dec 19 11:52:57 2026
 #
 #Rebuild pin access data for design.
 #Initial pin access analysis.
@@ -1385,42 +1509,42 @@ globalDetailRoute
 #enable_trim_layer_shield=F enable_dpt_layer_shield=F has_line_end_grid=F
 #enable_dpt_layer_shield=F
 #has_line_end_grid=F
-#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2531.89 (MB), peak = 3877.83 (MB)
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2351.52 (MB), peak = 3673.68 (MB)
 #Regenerating Ggrids automatically.
 #Auto generating G-grids with size=15 tracks, using layer M3's pitch = 0.03600.
 #Using automatically generated G-grids.
 #Done routing data preparation.
-#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2543.12 (MB), peak = 3877.83 (MB)
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2362.71 (MB), peak = 3673.68 (MB)
 #Start instance access analysis using 1 thread...
 #Set layer M1 to be advanced pin access layer.
 #Instance access analysis statistics:
 #Cpu time = 00:00:00
 #Elapsed time = 00:00:00
-#Increased memory = 0.26 (MB)
-#Total memory = 2543.55 (MB)
-#Peak memory = 3877.83 (MB)
+#Increased memory = 0.23 (MB)
+#Total memory = 2363.12 (MB)
+#Peak memory = 3673.68 (MB)
 #
-#Finished routing data preparation on Sat Dec 19 03:06:29 2026
+#Finished routing data preparation on Sat Dec 19 11:52:57 2026
 #
 #Cpu time = 00:00:00
 #Elapsed time = 00:00:00
-#Increased memory = 48.03 (MB)
-#Total memory = 2543.61 (MB)
-#Peak memory = 3877.83 (MB)
+#Increased memory = 48.20 (MB)
+#Total memory = 2363.18 (MB)
+#Peak memory = 3673.68 (MB)
 #
 #
-#Start global routing on Sat Dec 19 03:06:29 2026
+#Start global routing on Sat Dec 19 11:52:57 2026
 #
 #
-#Start global routing initialization on Sat Dec 19 03:06:29 2026
+#Start global routing initialization on Sat Dec 19 11:52:57 2026
 #
 #Number of eco nets is 0
 #
-#Start global routing data preparation on Sat Dec 19 03:06:29 2026
+#Start global routing data preparation on Sat Dec 19 11:52:57 2026
 #
-#Start routing resource analysis on Sat Dec 19 03:06:29 2026
+#Start routing resource analysis on Sat Dec 19 11:52:57 2026
 #
-#Routing resource analysis is done on Sat Dec 19 03:06:33 2026
+#Routing resource analysis is done on Sat Dec 19 11:53:02 2026
 #
 #  Resource Analysis:
 #
@@ -1434,28 +1558,28 @@ globalDetailRoute
 #  M6             H       16015        2802     5531904    14.87%
 #  M7             V       15974        2844     5531904    15.05%
 #  --------------------------------------------------------------
-#  Total                 133990      14.98%    33191424    14.94%
+#  Total                 133991      14.98%    33191424    14.94%
 #
 #
 #
 #
-#Global routing data preparation is done on Sat Dec 19 03:06:33 2026
+#Global routing data preparation is done on Sat Dec 19 11:53:02 2026
 #
-#cpu time = 00:00:05, elapsed time = 00:00:05, memory = 3039.53 (MB), peak = 3877.83 (MB)
+#cpu time = 00:00:05, elapsed time = 00:00:05, memory = 2859.50 (MB), peak = 3673.68 (MB)
 #
 #
-#Global routing initialization is done on Sat Dec 19 03:06:34 2026
+#Global routing initialization is done on Sat Dec 19 11:53:02 2026
 #
-#cpu time = 00:00:05, elapsed time = 00:00:05, memory = 3137.73 (MB), peak = 3877.83 (MB)
+#cpu time = 00:00:05, elapsed time = 00:00:05, memory = 2957.70 (MB), peak = 3673.68 (MB)
 #
 #start global routing iteration 1...
-#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 3138.14 (MB), peak = 3877.83 (MB)
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2958.11 (MB), peak = 3673.68 (MB)
 #
 #start global routing iteration 2...
-#cpu time = 00:00:03, elapsed time = 00:00:03, memory = 3156.16 (MB), peak = 3877.83 (MB)
+#cpu time = 00:00:03, elapsed time = 00:00:03, memory = 2971.74 (MB), peak = 3673.68 (MB)
 #
 #start global routing iteration 3...
-#cpu time = 00:00:03, elapsed time = 00:00:03, memory = 3198.01 (MB), peak = 3877.83 (MB)
+#cpu time = 00:00:03, elapsed time = 00:00:03, memory = 3014.04 (MB), peak = 3673.68 (MB)
 #
 #
 #Total number of trivial nets (e.g. < 2 pins) = 49 (skipped).
@@ -1547,14 +1671,14 @@ Local HotSpot Analysis (blockage included) (3d): normalized congestion max/total
 #Global routing statistics:
 #Cpu time = 00:00:15
 #Elapsed time = 00:00:15
-#Increased memory = 651.24 (MB)
-#Total memory = 3194.91 (MB)
-#Peak memory = 3877.83 (MB)
+#Increased memory = 648.46 (MB)
+#Total memory = 3011.70 (MB)
+#Peak memory = 3673.68 (MB)
 #
-#Finished global routing on Sat Dec 19 03:06:43 2026
+#Finished global routing on Sat Dec 19 11:53:12 2026
 #
 #
-#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2698.16 (MB), peak = 3877.83 (MB)
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2514.72 (MB), peak = 3673.68 (MB)
 #Start Track Assignment.
 #Done with 261 horizontal wires in 74 hboxes and 358 vertical wires in 74 hboxes.
 #Done with 31 horizontal wires in 74 hboxes and 0 vertical wires in 74 hboxes.
@@ -1565,12 +1689,12 @@ Local HotSpot Analysis (blockage included) (3d): normalized congestion max/total
 #------------------------------------------------------------------------
 # M2             0.00 	  0.00%  	  0.00% 	  0.00%
 # M3          2679.56 	  0.00%  	  0.00% 	  0.00%
-# M4         47590.67 	  0.00%  	  0.00% 	  0.00%
+# M4         47590.78 	  0.00%  	  0.00% 	  0.00%
 # M5         43676.66 	  0.00%  	  0.00% 	  0.00%
 # M6          2105.43 	  0.00%  	  0.00% 	  0.00%
 # M7           598.44 	  7.26%  	  0.00% 	  7.26%
 #------------------------------------------------------------------------
-# All       96650.76  	  0.05% 	  0.00% 	  7.26%
+# All       96650.86  	  0.05% 	  0.00% 	  7.26%
 #Complete Track Assignment.
 #
 #  Routing Statistics
@@ -1594,37 +1718,37 @@ Local HotSpot Analysis (blockage included) (3d): normalized congestion max/total
 #---------------+-----------+-----+
 #
 # Total half perimeter of net bounding box: 94676 um.
-#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2701.30 (MB), peak = 3877.83 (MB)
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2517.27 (MB), peak = 3673.68 (MB)
 #
 #Routing data preparation, pin analysis, global routing and track assignment statistics:
 #Cpu time = 00:00:15
 #Elapsed time = 00:00:15
-#Increased memory = 206.03 (MB)
-#Total memory = 2701.30 (MB)
-#Peak memory = 3877.83 (MB)
+#Increased memory = 202.61 (MB)
+#Total memory = 2517.27 (MB)
+#Peak memory = 3673.68 (MB)
 #
 #Start Detail Routing..
 #start initial detail routing ...
 #    completing 10% with 15 violations
-#    elapsed time = 00:00:01, memory = 2735.23 (MB)
+#    elapsed time = 00:00:01, memory = 2549.14 (MB)
 #    completing 20% with 15 violations
-#    elapsed time = 00:00:03, memory = 2728.92 (MB)
+#    elapsed time = 00:00:03, memory = 2540.35 (MB)
 #    completing 30% with 56 violations
-#    elapsed time = 00:00:04, memory = 2732.53 (MB)
+#    elapsed time = 00:00:04, memory = 2551.24 (MB)
 #    completing 40% with 56 violations
-#    elapsed time = 00:00:05, memory = 2739.68 (MB)
+#    elapsed time = 00:00:05, memory = 2561.91 (MB)
 #    completing 50% with 95 violations
-#    elapsed time = 00:00:07, memory = 2737.04 (MB)
+#    elapsed time = 00:00:06, memory = 2560.54 (MB)
 #    completing 60% with 120 violations
-#    elapsed time = 00:00:08, memory = 2736.26 (MB)
+#    elapsed time = 00:00:07, memory = 2557.00 (MB)
 #    completing 70% with 122 violations
-#    elapsed time = 00:00:09, memory = 2729.70 (MB)
+#    elapsed time = 00:00:09, memory = 2547.55 (MB)
 #    completing 80% with 138 violations
-#    elapsed time = 00:00:10, memory = 2730.55 (MB)
+#    elapsed time = 00:00:10, memory = 2552.63 (MB)
 #    completing 90% with 138 violations
-#    elapsed time = 00:00:11, memory = 2731.49 (MB)
+#    elapsed time = 00:00:11, memory = 2552.46 (MB)
 #    completing 100% with 138 violations
-#    elapsed time = 00:00:12, memory = 2731.21 (MB)
+#    elapsed time = 00:00:12, memory = 2550.35 (MB)
 #   number of violations = 138
 #
 #  By Layer and Type:
@@ -1640,7 +1764,7 @@ Local HotSpot Analysis (blockage included) (3d): normalized congestion max/total
 #  Totals |      2|  136|    138|
 #---------+-------+-----+-------+
 #
-#cpu time = 00:00:12, elapsed time = 00:00:12, memory = 2700.91 (MB), peak = 3877.83 (MB)
+#cpu time = 00:00:12, elapsed time = 00:00:12, memory = 2519.69 (MB), peak = 3673.68 (MB)
 #start 1st optimization iteration ...
 #   number of violations = 136
 #
@@ -1657,7 +1781,7 @@ Local HotSpot Analysis (blockage included) (3d): normalized congestion max/total
 #  Totals |  136|    136|
 #---------+-----+-------+
 #
-#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2720.12 (MB), peak = 3877.83 (MB)
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2539.44 (MB), peak = 3673.68 (MB)
 #start 2nd optimization iteration ...
 #   number of violations = 136
 #
@@ -1674,7 +1798,7 @@ Local HotSpot Analysis (blockage included) (3d): normalized congestion max/total
 #  Totals |  136|    136|
 #---------+-----+-------+
 #
-#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2725.04 (MB), peak = 3877.83 (MB)
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2533.53 (MB), peak = 3673.68 (MB)
 #start 3rd optimization iteration ...
 #   number of violations = 136
 #
@@ -1691,7 +1815,7 @@ Local HotSpot Analysis (blockage included) (3d): normalized congestion max/total
 #  Totals |  136|    136|
 #---------+-----+-------+
 #
-#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2723.73 (MB), peak = 3877.83 (MB)
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2543.19 (MB), peak = 3673.68 (MB)
 #start 4th optimization iteration ...
 #   number of violations = 136
 #
@@ -1708,7 +1832,7 @@ Local HotSpot Analysis (blockage included) (3d): normalized congestion max/total
 #  Totals |  136|    136|
 #---------+-----+-------+
 #
-#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2723.47 (MB), peak = 3877.83 (MB)
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2543.16 (MB), peak = 3673.68 (MB)
 #start 5th optimization iteration ...
 #   number of violations = 136
 #
@@ -1725,7 +1849,7 @@ Local HotSpot Analysis (blockage included) (3d): normalized congestion max/total
 #  Totals |  136|    136|
 #---------+-----+-------+
 #
-#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2733.88 (MB), peak = 3877.83 (MB)
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2552.77 (MB), peak = 3673.68 (MB)
 #start 6th optimization iteration ...
 #   number of violations = 136
 #
@@ -1742,7 +1866,7 @@ Local HotSpot Analysis (blockage included) (3d): normalized congestion max/total
 #  Totals |  136|    136|
 #---------+-----+-------+
 #
-#cpu time = 00:00:01, elapsed time = 00:00:01, memory = 2757.94 (MB), peak = 3877.83 (MB)
+#cpu time = 00:00:01, elapsed time = 00:00:01, memory = 2575.79 (MB), peak = 3673.68 (MB)
 #start 7th optimization iteration ...
 #   number of violations = 136
 #
@@ -1759,7 +1883,7 @@ Local HotSpot Analysis (blockage included) (3d): normalized congestion max/total
 #  Totals |  136|    136|
 #---------+-----+-------+
 #
-#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2758.33 (MB), peak = 3877.83 (MB)
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2576.03 (MB), peak = 3673.68 (MB)
 #start 8th optimization iteration ...
 #   number of violations = 136
 #
@@ -1776,7 +1900,7 @@ Local HotSpot Analysis (blockage included) (3d): normalized congestion max/total
 #  Totals |  136|    136|
 #---------+-----+-------+
 #
-#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2758.24 (MB), peak = 3877.83 (MB)
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2575.85 (MB), peak = 3673.68 (MB)
 #start 9th optimization iteration ...
 #   number of violations = 136
 #
@@ -1793,7 +1917,7 @@ Local HotSpot Analysis (blockage included) (3d): normalized congestion max/total
 #  Totals |  136|    136|
 #---------+-----+-------+
 #
-#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2757.19 (MB), peak = 3877.83 (MB)
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2576.42 (MB), peak = 3673.68 (MB)
 #start 10th optimization iteration ...
 #   number of violations = 136
 #
@@ -1810,7 +1934,7 @@ Local HotSpot Analysis (blockage included) (3d): normalized congestion max/total
 #  Totals |  136|    136|
 #---------+-----+-------+
 #
-#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2757.33 (MB), peak = 3877.83 (MB)
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2574.96 (MB), peak = 3673.68 (MB)
 #start 11th optimization iteration ...
 #   number of violations = 136
 #
@@ -1827,7 +1951,7 @@ Local HotSpot Analysis (blockage included) (3d): normalized congestion max/total
 #  Totals |  136|    136|
 #---------+-----+-------+
 #
-#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2756.89 (MB), peak = 3877.83 (MB)
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2575.94 (MB), peak = 3673.68 (MB)
 #start 12th optimization iteration ...
 #   number of violations = 136
 #
@@ -1844,7 +1968,7 @@ Local HotSpot Analysis (blockage included) (3d): normalized congestion max/total
 #  Totals |  136|    136|
 #---------+-----+-------+
 #
-#cpu time = 00:00:01, elapsed time = 00:00:01, memory = 2756.48 (MB), peak = 3877.83 (MB)
+#cpu time = 00:00:01, elapsed time = 00:00:01, memory = 2574.69 (MB), peak = 3673.68 (MB)
 #start 13th optimization iteration ...
 #   number of violations = 136
 #
@@ -1861,7 +1985,7 @@ Local HotSpot Analysis (blockage included) (3d): normalized congestion max/total
 #  Totals |  136|    136|
 #---------+-----+-------+
 #
-#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2756.77 (MB), peak = 3877.83 (MB)
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2574.72 (MB), peak = 3673.68 (MB)
 #start 14th optimization iteration ...
 #   number of violations = 136
 #
@@ -1878,7 +2002,7 @@ Local HotSpot Analysis (blockage included) (3d): normalized congestion max/total
 #  Totals |  136|    136|
 #---------+-----+-------+
 #
-#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2756.76 (MB), peak = 3877.83 (MB)
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2574.61 (MB), peak = 3673.68 (MB)
 #start 15th optimization iteration ...
 #   number of violations = 136
 #
@@ -1895,7 +2019,7 @@ Local HotSpot Analysis (blockage included) (3d): normalized congestion max/total
 #  Totals |  136|    136|
 #---------+-----+-------+
 #
-#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2755.89 (MB), peak = 3877.83 (MB)
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2575.48 (MB), peak = 3673.68 (MB)
 #start 16th optimization iteration ...
 #   number of violations = 136
 #
@@ -1912,7 +2036,7 @@ Local HotSpot Analysis (blockage included) (3d): normalized congestion max/total
 #  Totals |  136|    136|
 #---------+-----+-------+
 #
-#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2756.03 (MB), peak = 3877.83 (MB)
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2574.00 (MB), peak = 3673.68 (MB)
 #start 17th optimization iteration ...
 #   number of violations = 136
 #
@@ -1929,7 +2053,7 @@ Local HotSpot Analysis (blockage included) (3d): normalized congestion max/total
 #  Totals |  136|    136|
 #---------+-----+-------+
 #
-#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2755.55 (MB), peak = 3877.83 (MB)
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2575.19 (MB), peak = 3673.68 (MB)
 #start 18th optimization iteration ...
 #   number of violations = 136
 #
@@ -1946,7 +2070,7 @@ Local HotSpot Analysis (blockage included) (3d): normalized congestion max/total
 #  Totals |  136|    136|
 #---------+-----+-------+
 #
-#cpu time = 00:00:01, elapsed time = 00:00:01, memory = 2755.43 (MB), peak = 3877.83 (MB)
+#cpu time = 00:00:01, elapsed time = 00:00:01, memory = 2574.24 (MB), peak = 3673.68 (MB)
 #Complete Detail Routing.
 #
 #  Routing Statistics
@@ -1971,11 +2095,11 @@ Local HotSpot Analysis (blockage included) (3d): normalized congestion max/total
 #
 # Total half perimeter of net bounding box: 94676 um.
 #Total number of DRC violations = 136
-#Cpu time = 00:00:18
-#Elapsed time = 00:00:18
-#Increased memory = 42.92 (MB)
-#Total memory = 2744.22 (MB)
-#Peak memory = 3877.83 (MB)
+#Cpu time = 00:00:17
+#Elapsed time = 00:00:17
+#Increased memory = 45.76 (MB)
+#Total memory = 2563.04 (MB)
+#Peak memory = 3673.68 (MB)
 #
 #Start Post Route wire spreading..
 #
@@ -1995,13 +2119,13 @@ Local HotSpot Analysis (blockage included) (3d): normalized congestion max/total
 #  Totals |  136|    136|
 #---------+-----+-------+
 #
-#cpu time = 00:00:08, elapsed time = 00:00:08, memory = 2738.55 (MB), peak = 3877.83 (MB)
+#cpu time = 00:00:07, elapsed time = 00:00:07, memory = 2557.28 (MB), peak = 3673.68 (MB)
 #CELL_VIEW chip_top,init has 136 DRC violations
 #Total number of DRC violations = 136
 #
 #Start data preparation for wire spreading...
 #
-#Data preparation is done on Sat Dec 19 03:07:10 2026
+#Data preparation is done on Sat Dec 19 11:53:37 2026
 #
 #
 #Start Post Route Wire Spread.
@@ -2047,7 +2171,7 @@ Local HotSpot Analysis (blockage included) (3d): normalized congestion max/total
 #  Totals |  136|    136|
 #---------+-----+-------+
 #
-#cpu time = 00:00:08, elapsed time = 00:00:08, memory = 2735.67 (MB), peak = 3877.83 (MB)
+#cpu time = 00:00:08, elapsed time = 00:00:08, memory = 2556.05 (MB), peak = 3673.68 (MB)
 #CELL_VIEW chip_top,init has 136 DRC violations
 #Total number of DRC violations = 136
 #   number of violations = 136
@@ -2065,7 +2189,7 @@ Local HotSpot Analysis (blockage included) (3d): normalized congestion max/total
 #  Totals |  136|    136|
 #---------+-----+-------+
 #
-#cpu time = 00:00:08, elapsed time = 00:00:08, memory = 2732.48 (MB), peak = 3877.83 (MB)
+#cpu time = 00:00:08, elapsed time = 00:00:08, memory = 2553.14 (MB), peak = 3673.68 (MB)
 #CELL_VIEW chip_top,init has 136 DRC violations
 #Total number of DRC violations = 136
 #Post Route wire spread is done.
@@ -2092,29 +2216,29 @@ Local HotSpot Analysis (blockage included) (3d): normalized congestion max/total
 #
 # Total half perimeter of net bounding box: 94676 um.
 #detailRoute Statistics:
-#Cpu time = 00:00:35
-#Elapsed time = 00:00:35
-#Increased memory = 31.18 (MB)
-#Total memory = 2732.48 (MB)
-#Peak memory = 3877.83 (MB)
+#Cpu time = 00:00:32
+#Elapsed time = 00:00:32
+#Increased memory = 35.87 (MB)
+#Total memory = 2553.14 (MB)
+#Peak memory = 3673.68 (MB)
 Extracting standard cell pins and blockage ...... 
 Pin and blockage extraction finished
 #
 #globalDetailRoute statistics:
-#Cpu time = 00:00:50
-#Elapsed time = 00:00:50
-#Increased memory = 200.31 (MB)
-#Total memory = 2692.79 (MB)
-#Peak memory = 3877.83 (MB)
+#Cpu time = 00:00:48
+#Elapsed time = 00:00:48
+#Increased memory = 202.92 (MB)
+#Total memory = 2515.05 (MB)
+#Peak memory = 3673.68 (MB)
 #Number of warnings = 0
-#Total number of warnings = 46
+#Total number of warnings = 50
 #Number of fails = 0
 #Total number of fails = 0
-#Complete globalDetailRoute on Sat Dec 19 03:07:18 2026
+#Complete globalDetailRoute on Sat Dec 19 11:53:44 2026
 #
-% End globalDetailRoute (date=12/19 03:07:18, total cpu=0:00:50.0, real=0:00:50.0, peak res=2823.2M, current mem=2691.4M)
+% End globalDetailRoute (date=12/19 11:53:44, total cpu=0:00:47.6, real=0:00:47.0, peak res=2586.9M, current mem=2511.1M)
 AAE_INFO: Post Route call back at the end of routeDesign
-#routeDesign: cpu time = 00:00:51, elapsed time = 00:00:51, memory = 2691.44 (MB), peak = 3877.83 (MB)
+#routeDesign: cpu time = 00:00:48, elapsed time = 00:00:48, memory = 2511.11 (MB), peak = 3673.68 (MB)
 #
 #  Scalability Statistics
 #
@@ -2131,59 +2255,19 @@ AAE_INFO: Post Route call back at the end of routeDesign
 #  Data Preparation          | 00:00:00|     00:00:00|         1.0|
 #  Global Routing            | 00:00:15|     00:00:15|         1.0|
 #  Track Assignment          | 00:00:00|     00:00:00|         1.0|
-#  Detail Routing            | 00:00:18|     00:00:18|         1.0|
-#  Post Route Wire Spreading | 00:00:16|     00:00:16|         1.0|
-#  Entire Command            | 00:00:51|     00:00:51|         1.0|
+#  Detail Routing            | 00:00:17|     00:00:17|         1.0|
+#  Post Route Wire Spreading | 00:00:15|     00:00:15|         1.0|
+#  Entire Command            | 00:00:48|     00:00:48|         1.0|
 #----------------------------+---------+-------------+------------+
 #
 *** Message Summary: 0 warning(s), 0 error(s)
 
-#% End routeDesign (date=12/19 03:07:18, total cpu=0:00:50.7, real=0:00:50.0, peak res=2823.2M, current mem=2691.4M)
-**WARN: (IMPMF-5045):	addMetalFill command is obsolete and should not be used any more. It still works in this release but will be removed in future release. Recommend to use add_metal_fill_signoff which is the replacement tool for addMetalFill.
-**WARN: (IMPMF-5045):	addMetalFill command is obsolete and should not be used any more. It still works in this release but will be removed in future release. Recommend to use add_metal_fill_signoff which is the replacement tool for addMetalFill.
-**WARN: (from .metalfill_461274.conf) Unknown option 'srouteLayerFillMaxUnionDensityToAboveLayer.2'!
-**WARN: (from .metalfill_461274.conf) Unknown option '2'!
-**WARN: (from .metalfill_461274.conf) Unknown option 'srouteLayerFillMinUnionDensityToAboveLayer.2'!
-**WARN: (from .metalfill_461274.conf) Unknown option '0'!
-**WARN: (from .metalfill_461274.conf) Unknown option 'srouteLayerFillMaxUnionDensityToAboveLayer.3'!
-**WARN: (from .metalfill_461274.conf) Unknown option '2'!
-**WARN: (from .metalfill_461274.conf) Unknown option 'srouteLayerFillMinUnionDensityToAboveLayer.3'!
-**WARN: (from .metalfill_461274.conf) Unknown option '0'!
-**WARN: (from .metalfill_461274.conf) Unknown option 'srouteLayerFillMaxUnionDensityToAboveLayer.4'!
-**WARN: (from .metalfill_461274.conf) Unknown option '2'!
-**WARN: (from .metalfill_461274.conf) Unknown option 'srouteLayerFillMinUnionDensityToAboveLayer.4'!
-**WARN: (from .metalfill_461274.conf) Unknown option '0'!
-**WARN: (from .metalfill_461274.conf) Unknown option 'srouteLayerFillMaxUnionDensityToAboveLayer.5'!
-**WARN: (from .metalfill_461274.conf) Unknown option '2'!
-**WARN: (from .metalfill_461274.conf) Unknown option 'srouteLayerFillMinUnionDensityToAboveLayer.5'!
-**WARN: (from .metalfill_461274.conf) Unknown option '0'!
-**WARN: (from .metalfill_461274.conf) Unknown option 'srouteLayerFillMaxUnionDensityToAboveLayer.6'!
-**WARN: (from .metalfill_461274.conf) Unknown option '2'!
-**WARN: (from .metalfill_461274.conf) Unknown option 'srouteLayerFillMinUnionDensityToAboveLayer.6'!
-**WARN: (from .metalfill_461274.conf) Unknown option '0'!
-**WARN: (from .metalfill_461274.conf) Unknown option 'srouteLayerFillMaxUnionDensityToAboveLayer.7'!
-**WARN: (from .metalfill_461274.conf) Unknown option '2'!
-**WARN: (from .metalfill_461274.conf) Unknown option 'srouteLayerFillMinUnionDensityToAboveLayer.7'!
-**WARN: (from .metalfill_461274.conf) Unknown option '0'!
-************************
-Timing Aware off 
-************************
-Macro (top_soc) use DENSITY TABLE.
-Density calculation ...... Slot :   1 of   2
-Density calculation ...... Slot :   2 of   2
-Density calculation ...... Slot :   1 of   2
-Density calculation ...... Slot :   2 of   2
-End of Density Calculation : cpu time : 0:00:00.3, real time : 0:00:01.0, peak mem : 4576.59 megs
-Process data during iteration   1 in region   0 of 4.
-Process data during iteration   1 in region   1 of 4.
-Process data during iteration   1 in region   2 of 4.
-Process data during iteration   1 in region   3 of 4.
-End metal filling: cpu:  0:00:01.3,  real:  0:00:02.0,  peak mem:  4576.59  megs.
+#% End routeDesign (date=12/19 11:53:44, total cpu=0:00:47.9, real=0:00:47.0, peak res=2586.9M, current mem=2511.1M)
 <CMD> verify_drc -limit 100000 -report reports/drc.rpt
 #-limit 100000                           # int, default=100000, user setting
 #-check_same_via_cell true               # bool, default=false, user setting
 #-report reports/drc.rpt                 # string, default="", user setting
- *** Starting Verify DRC (MEM: 4576.6) ***
+ *** Starting Verify DRC (MEM: 4001.9) ***
 
   VERIFY DRC ...... Starting Verification
   VERIFY DRC ...... Initializing
@@ -2191,30 +2275,26 @@ End metal filling: cpu:  0:00:01.3,  real:  0:00:02.0,  peak mem:  4576.59  megs
   VERIFY DRC ...... Creating Sub-Areas
  VERIFY_DRC: checking all layers except Pad to Pad ...
   VERIFY DRC ...... Using new threading
-**WARN: (IMPVFG-1103):	VERIFY DRC did not complete: Number of violations hits the Error Limit [100000]
+ VERIFY_DRC: checking layers from Pad to Pad ...
+  VERIFY DRC ...... Using new threading
 
-  Verification Complete : 100000 Viols.
+  Verification Complete : 243 Viols.
 
  Violation Summary By Layer and Type:
 
-	         OffGrd   WidTbl     Rect    Short   MinStp   Totals
-	M2        14432        0        0        0        0    14432
-	M3        16726        0        0        0        0    16726
-	M4        18262        0        0        0        0    18262
-	M5        17768      892       94        0        0    18754
-	M6        17017       92        0        0        0    17109
-	M7        14667       38        0        0        0    14705
-	M8            0        0        0        4        1        5
-	M9            0        0        0        4        3        7
-	Totals    98872     1022       94        8        4   100000
+	           Rect   MinStp    Short   Totals
+	M5          136        0        0      136
+	M8            0       28        4       32
+	M9            0       71        4       75
+	Totals      136       99        8      243
 
- *** End Verify DRC (CPU TIME: 0:00:10.4  ELAPSED TIME: 0:00:10.0  MEM: 0.0M) ***
+ *** End Verify DRC (CPU TIME: 0:00:03.5  ELAPSED TIME: 0:00:04.0  MEM: 0.0M) ***
 
 <CMD> verifyConnectivity -type regular -error 100000 -report reports/conn_signal.rpt
 VERIFY_CONNECTIVITY use new engine.
 
 ******** Start: VERIFY CONNECTIVITY ********
-Start Time: Sat Dec 19 03:07:30 2026
+Start Time: Sat Dec 19 11:53:48 2026
 
 Design Name: chip_top
 Database Units: 1000
@@ -2229,18 +2309,18 @@ Begin Summary
   Found no problems or warnings.
 End Summary
 
-End Time: Sat Dec 19 03:07:30 2026
+End Time: Sat Dec 19 11:53:48 2026
 Time Elapsed: 0:00:00.0
 
 ******** End: VERIFY CONNECTIVITY ********
   Verification Complete : 0 Viols.  0 Wrngs.
-  (CPU Time: 0:00:00.2  MEM: 0.000M)
+  (CPU Time: 0:00:00.0  MEM: 0.000M)
 
 <CMD> verifyConnectivity -nets {VDD VDDIO VSS} -type special -error 100000 -report reports/conn_pg.rpt
 VERIFY_CONNECTIVITY use new engine.
 
 ******** Start: VERIFY CONNECTIVITY ********
-Start Time: Sat Dec 19 03:07:30 2026
+Start Time: Sat Dec 19 11:53:48 2026
 
 Design Name: chip_top
 Database Units: 1000
@@ -2249,35 +2329,34 @@ Error Limit = 100000; Warning Limit = 50
 Check specified nets
 *** Checking Net VDD
 **WARN: (IMPVFC-97):	IO pin VDD of net VDD has not been assigned. Please make sure it is assigned and rerun verifyConnectivity.
-Net VDD: has an unconnected terminal, has special routes with opens, has regular routing with opens, dangling Wire.
+Net VDD: has special routes with opens, dangling Wire.
 *** Checking Net VDDIO
 **WARN: (IMPVFC-97):	IO pin VDDIO of net VDDIO has not been assigned. Please make sure it is assigned and rerun verifyConnectivity.
 *** Checking Net VSS
 **WARN: (IMPVFC-97):	IO pin VSS of net VSS has not been assigned. Please make sure it is assigned and rerun verifyConnectivity.
-Net VSS: has an unconnected terminal, has special routes with opens, has regular routing with opens, dangling Wire.
+Net VSS: has special routes with opens, has regular routing with opens, dangling Wire.
 
 Begin Summary 
-    60 Problem(s) (IMPVFC-96): Terminal(s) are not connected.
-    2 Problem(s) (IMPVFC-200): Special Wires: Pieces of the net are not connected together.
-    25464 Problem(s) (IMPVFC-92): Pieces of the net are not connected together.
-    238 Problem(s) (IMPVFC-94): The net has dangling wire(s).
-    25764 total info(s) created.
+    15 Problem(s) (IMPVFC-200): Special Wires: Pieces of the net are not connected together.
+    1 Problem(s) (IMPVFC-92): Pieces of the net are not connected together.
+    206 Problem(s) (IMPVFC-94): The net has dangling wire(s).
+    222 total info(s) created.
 End Summary
 
-End Time: Sat Dec 19 03:07:31 2026
-Time Elapsed: 0:00:01.0
+End Time: Sat Dec 19 11:53:48 2026
+Time Elapsed: 0:00:00.0
 
 ******** End: VERIFY CONNECTIVITY ********
-  Verification Complete : 25764 Viols.  0 Wrngs.
-  (CPU Time: 0:00:00.3  MEM: 0.000M)
+  Verification Complete : 222 Viols.  0 Wrngs.
+  (CPU Time: 0:00:00.0  MEM: 0.000M)
 
 <CMD> checkPlace reports/check_place.rpt
-Begin checking placement ... (start mem=4576.6M, init mem=4576.6M)
-*info: Placed = 25493          (Fixed = 25492)
+Begin checking placement ... (start mem=4001.9M, init mem=4001.9M)
+*info: Placed = 21372          (Fixed = 53)
 *info: Unplaced = 0           
-Placement Density:0.00%(0/272057)
-Placement Density (including fixed std cells):0.27%(743/272800)
-Finished checkPlace (total: cpu=0:00:00.8, real=0:00:01.0; vio checks: cpu=0:00:00.3, real=0:00:01.0; mem=4576.6M)
+Placement Density:100.00%(620/620)
+Placement Density (including fixed std cells):100.00%(622/622)
+Finished checkPlace (total: cpu=0:00:00.3, real=0:00:00.0; vio checks: cpu=0:00:00.3, real=0:00:00.0; mem=4001.9M)
 <CMD> saveNetlist outputs/chip_top_pnr.v -excludeLeafCell
 Writing Netlist "outputs/chip_top_pnr.v" ...
 <CMD> saveNetlist outputs/chip_top_pnr_pg.v -includePowerGround -includePhysicalInst -excludeLeafCell
@@ -2287,9 +2366,9 @@ Pwr name (VDDIO).
 Gnd name (VSS).
 2 Pwr names and 1 Gnd names.
 <CMD> defOut -floorplan -netlist -routing outputs/chip_top_pnr.def
-Writing DEF file 'outputs/chip_top_pnr.def', current time is Sat Dec 19 03:07:32 2026 ...
+Writing DEF file 'outputs/chip_top_pnr.def', current time is Sat Dec 19 11:53:49 2026 ...
 unitPerMicron=1000, dbgMicronPerDBU=0.001000, unitPerDBU=1.000000
-DEF file 'outputs/chip_top_pnr.def' is written, current time is Sat Dec 19 03:07:32 2026 ...
+DEF file 'outputs/chip_top_pnr.def' is written, current time is Sat Dec 19 11:53:49 2026 ...
 <CMD> setStreamOutMode -labelAllPinShape true -pinTextOrientation automatic -virtualConnection false -textSize 1
 <CMD> streamOut outputs/chip_top.gds -mapFile outputs/chip_top_gds.map -merge {/home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/outputs/top_soc.gds /home/user1/Desktop/Script_Backend/Asap7/asap7/iolib/asap7_iolib.gds /home/user1/Desktop/asap7/asap7sc7p5t_28/GDS/asap7sc7p5t_28_R_220121a.gds /home/user1/Desktop/asap7/asap7sc7p5t_28/GDS/asap7sc7p5t_28_L_220121a.gds} -units 20000 -dieAreaAsBoundary
 Merge file: /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/outputs/top_soc.gds has version number: 600
@@ -2308,7 +2387,7 @@ Output for logical terminals
 Output for regular nets
 Output for special nets and metal fills
 Convert 0 swires and 0 svias from compressed groups
-Output for via structure generation total number 17
+Output for via structure generation total number 20
 Statistics for GDS generated (version 600)
 ----------------------------------------
 Stream Out Layer Mapping Information:
@@ -2340,35 +2419,29 @@ Units: 20000 DBU
 
 Object                             Count
 ----------------------------------------
-Instances                          25591
+Instances                          21470
 
 Ports/Pins                             0
 
 Nets                                 956
     metal layer M2                     1
     metal layer M3                    41
-    metal layer M4                   269
+    metal layer M4                   268
     metal layer M5                   329
-    metal layer M6                   178
+    metal layer M6                   179
     metal layer M7                   138
 
     Via Instances                    830
 
-Special Nets                         220
-    metal layer M7                     2
-    metal layer M8                   104
-    metal layer M9                   108
-    metal layer Pad                    6
+Special Nets                         296
+    metal layer M1                     5
+    metal layer M8                   145
+    metal layer M9                   143
+    metal layer Pad                    3
 
-    Via Instances                   1360
+    Via Instances                   1510
 
-Metal Fills                       168318
-    metal layer M2                 24157
-    metal layer M3                 27480
-    metal layer M4                 31516
-    metal layer M5                 30521
-    metal layer M6                 29950
-    metal layer M7                 24694
+Metal Fills                            0
 
     Via Instances                      0
 
@@ -2454,74 +2527,58 @@ Merging GDS file /home/user1/Desktop/asap7/asap7sc7p5t_28/GDS/asap7sc7p5t_28_L_2
     There are 101 structures ignored in file /home/user1/Desktop/asap7/asap7sc7p5t_28/GDS/asap7sc7p5t_28_L_220121a.gds
 ######Streamout is finished!
 <CMD> saveDesign saved/chip_top_final.enc
-#% Begin save design ... (date=12/19 03:07:56, mem=3028.6M)
+#% Begin save design ... (date=12/19 11:54:13, mem=2549.9M)
 INFO: Current data have to be saved into a temporary db: 'chip_top_final.enc.dat.tmp' first. It will be renamed to the correct name 'chip_top_final.enc.dat' after the old db was deleted.
-% Begin Save ccopt configuration ... (date=12/19 03:07:57, mem=3028.7M)
-% End Save ccopt configuration ... (date=12/19 03:07:57, total cpu=0:00:00.1, real=0:00:00.0, peak res=3030.0M, current mem=3030.0M)
-% Begin Save netlist data ... (date=12/19 03:07:57, mem=3047.4M)
+% Begin Save ccopt configuration ... (date=12/19 11:54:13, mem=2550.0M)
+% End Save ccopt configuration ... (date=12/19 11:54:13, total cpu=0:00:00.0, real=0:00:00.0, peak res=2551.3M, current mem=2551.3M)
+% Begin Save netlist data ... (date=12/19 11:54:13, mem=2568.8M)
 Writing Binary DB to saved/chip_top_final.enc.dat.tmp/chip_top.v.bin in single-threaded mode...
-% End Save netlist data ... (date=12/19 03:07:57, total cpu=0:00:00.1, real=0:00:00.0, peak res=3047.5M, current mem=3047.5M)
+% End Save netlist data ... (date=12/19 11:54:13, total cpu=0:00:00.0, real=0:00:00.0, peak res=2568.8M, current mem=2568.8M)
 Saving symbol-table file ...
 Saving congestion map file saved/chip_top_final.enc.dat.tmp/chip_top.route.congmap.gz ...
-% Begin Save AAE data ... (date=12/19 03:07:57, mem=3048.2M)
+% Begin Save AAE data ... (date=12/19 11:54:13, mem=2569.3M)
 Saving AAE Data ...
-% End Save AAE data ... (date=12/19 03:07:57, total cpu=0:00:00.1, real=0:00:00.0, peak res=3049.5M, current mem=3049.5M)
+% End Save AAE data ... (date=12/19 11:54:13, total cpu=0:00:00.0, real=0:00:00.0, peak res=2569.9M, current mem=2569.9M)
 Saving preference file saved/chip_top_final.enc.dat.tmp/gui.pref.tcl ...
 Saving mode setting ...
 **WARN: (IMPMF-5054):	fill_setting_save command is obsolete and should not be used any more. It still works in this release but will be removed in future release. Recommend to use Pegasus metal fill flow which is the replacement.
 Saving global file ...
-% Begin Save floorplan data ... (date=12/19 03:07:57, mem=3051.1M)
+% Begin Save floorplan data ... (date=12/19 11:54:13, mem=2571.7M)
 Saving floorplan file ...
-% End Save floorplan data ... (date=12/19 03:07:57, total cpu=0:00:00.1, real=0:00:00.0, peak res=3051.6M, current mem=3051.6M)
-Saving PG file saved/chip_top_final.enc.dat.tmp/chip_top.pg.gz, version#2, (Created by Innovus v23.14-s088_1 on Sat Dec 19 03:07:57 2026)
-*** Completed savePGFile (cpu=0:00:00.0 real=0:00:01.0 mem=4576.6M) ***
+% End Save floorplan data ... (date=12/19 11:54:13, total cpu=0:00:00.0, real=0:00:00.0, peak res=2571.7M, current mem=2571.7M)
+Saving PG file saved/chip_top_final.enc.dat.tmp/chip_top.pg.gz, version#2, (Created by Innovus v23.14-s088_1 on Sat Dec 19 11:54:13 2026)
+*** Completed savePGFile (cpu=0:00:00.0 real=0:00:00.0 mem=3985.9M) ***
 *info - save blackBox cells to lef file saved/chip_top_final.enc.dat.tmp/chip_top.bbox.lef
 Saving Drc markers ...
-... 125900 markers are saved ...
-... 100136 geometry drc markers are saved ...
+... 601 markers are saved ...
+... 379 geometry drc markers are saved ...
 ... 0 antenna drc markers are saved ...
-% Begin Save placement data ... (date=12/19 03:07:58, mem=3052.1M)
+% Begin Save placement data ... (date=12/19 11:54:13, mem=2572.2M)
 ** Saving stdCellPlacement_binary (version# 2) ...
 Save Adaptive View Pruning View Names to Binary file
-% End Save placement data ... (date=12/19 03:07:58, total cpu=0:00:00.1, real=0:00:00.0, peak res=3052.2M, current mem=3052.2M)
-% Begin Save routing data ... (date=12/19 03:07:58, mem=3052.2M)
+% End Save placement data ... (date=12/19 11:54:13, total cpu=0:00:00.1, real=0:00:01.0, peak res=2572.3M, current mem=2572.3M)
+% Begin Save routing data ... (date=12/19 11:54:14, mem=2572.3M)
 Saving route file ...
-*** Completed saveRoute (cpu=0:00:00.0 real=0:00:00.0 mem=4576.6M) ***
-% End Save routing data ... (date=12/19 03:07:58, total cpu=0:00:00.0, real=0:00:00.0, peak res=3052.4M, current mem=3052.4M)
+*** Completed saveRoute (cpu=0:00:00.0 real=0:00:00.0 mem=3985.9M) ***
+% End Save routing data ... (date=12/19 11:54:14, total cpu=0:00:00.1, real=0:00:00.0, peak res=2572.6M, current mem=2572.6M)
 Saving property file saved/chip_top_final.enc.dat.tmp/chip_top.prop
-*** Completed saveProperty (cpu=0:00:00.0 real=0:00:00.0 mem=4576.6M) ***
+*** Completed saveProperty (cpu=0:00:00.0 real=0:00:00.0 mem=3985.9M) ***
 #Saving pin access data to file saved/chip_top_final.enc.dat.tmp/chip_top.apa ...
 #
-% Begin Save power constraints data ... (date=12/19 03:07:58, mem=3053.5M)
-% End Save power constraints data ... (date=12/19 03:07:58, total cpu=0:00:00.1, real=0:00:00.0, peak res=3053.9M, current mem=3053.9M)
+% Begin Save power constraints data ... (date=12/19 11:54:14, mem=2573.7M)
+% End Save power constraints data ... (date=12/19 11:54:14, total cpu=0:00:00.1, real=0:00:00.0, peak res=2574.1M, current mem=2574.1M)
 Generated self-contained design chip_top_final.enc.dat.tmp
-#% End save design ... (date=12/19 03:07:58, total cpu=0:00:01.5, real=0:00:01.0, peak res=3055.4M, current mem=3055.4M)
+#% End save design ... (date=12/19 11:54:14, total cpu=0:00:01.0, real=0:00:01.0, peak res=2575.7M, current mem=2575.7M)
 
 *** Summary of all messages that are not suppressed in this session:
 Severity  ID               Count  Summary                                  
 WARNING   IMPMF-5054           1  fill_setting_save command is obsolete an...
 *** Message Summary: 1 warning(s), 0 error(s)
 
-<CMD> setLayerPreference violation -isVisible 0
-<CMD> zoomBox 14.43300 34.04500 2970.55700 1558.44100
-<CMD> zoomBox 115.90500 119.53100 2628.61000 1415.26800
-<CMD> zoomBox 204.51700 192.78500 2340.31800 1294.16200
-<CMD> zoomBox 279.83800 255.05100 2095.27000 1191.22200
-<CMD> zoomBox 343.86100 307.97700 1886.97900 1103.72300
-<CMD> zoomBox 599.91800 395.90200 1714.82000 970.82800
-<CMD> zoomBox 699.91800 430.24000 1647.58500 918.92700
-<CMD> zoomBox 857.16800 484.23600 1541.85800 837.31300
-<CMD> zoomBox 918.58000 505.32400 1500.56800 805.44000
-<CMD> zoomBox 1052.86600 551.43500 1410.28000 735.74400
-<CMD> zoomBox 861.52600 483.46500 1546.21800 836.54300
-<CMD> zoomBox 790.88400 458.37100 1596.40500 873.75700
-<CMD> zoomBox 610.00300 394.11600 1724.91300 969.04600
-<CMD> zoomBox 200.44300 248.07900 2015.88800 1184.25700
-<CMD> zoomBox 323.79700 307.62200 1866.92500 1103.37300
-<CMD> zoomBox 428.64600 358.23300 1740.30600 1034.62200
-<CMD> zoomBox 517.92300 402.17700 1632.83400 977.10800
-
-*** Memory Usage v#2 (Current mem = 4664.621M, initial mem = 847.699M) ***
-*** Message Summary: 352 warning(s), 0 error(s)
-
---- Ending "Innovus" (totcpu=0:16:02, real=7:48:06, mem=4664.6M) ---
+<CMD> zoomBox 33.24000 57.34700 1291.21400 1301.42100
+<CMD> zoomBox 149.30700 164.03100 1218.58500 1221.49400
+<CMD> zoomBox 406.90100 401.86900 1063.57200 1051.28400
+<CMD> zoomBox 468.39500 458.64700 1026.56600 1010.65000
+<CMD> zoomBox 535.16000 506.44600 1009.60500 975.64900
+<CMD> zoomBox 591.90900 547.07500 995.18800 945.89800
+<CMD> zoomBox 640.14600 581.61000 982.93400 920.61000
