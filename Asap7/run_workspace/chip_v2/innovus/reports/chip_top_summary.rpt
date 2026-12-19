@@ -1,16 +1,27 @@
-chip_top (chip_v2) - 2026-12-19 01:37
+chip_top (chip_v2) - 2026-12-19 03:07
 core: /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/outputs/top_soc.lef
 top_soc 576.396 x 416.448 um tu top_soc.lef
 pad + corner: 70 instance, 70 fixed (doi 70)
 u_core tai (345.600, 423.360) - (921.996, 839.808)
 IO filler: 28 (doi 28)
-dai TIELO (341.280, 841.050) - (926.316, 842.130), 4 row
-well tap: 96 ()
-TIELO: placed tai {727.218 841.05}
+row: 4359 (cat trong (332.640, 410.400) - (934.956, 852.930))
+well tap: 25491 ()
+TIELO: placed tai {727.218 852.93}
+core ring: OK (addRing -nets {VDD VSS} -type core_rings -follow core -center 1 -layer {top M8 bottom M8 left M9 right M9} -width 1.800 -spacing 1.800 -use_wire_group 1 -use_wire_group_bits 3 -use_interleaving_wire_group 1)
+stripe M9 146.880,121.460: OK (addStripe -nets {VDD VSS} -layer M9 -direction vertical -width 1.800 -spacing 1.800 -set_to_set_distance 43.200 -start_offset 5.0 -area {146.880 121.460 335.880 1148.620})
+stripe M9 931.716,121.460: OK (addStripe -nets {VDD VSS} -layer M9 -direction vertical -width 1.800 -spacing 1.800 -set_to_set_distance 43.200 -start_offset 5.0 -area {931.716 121.460 1123.200 1148.620})
+stripe M9 335.880,844.128: OK (addStripe -nets {VDD VSS} -layer M9 -direction vertical -width 1.800 -spacing 1.800 -set_to_set_distance 43.200 -start_offset 5.0 -area {335.880 844.128 931.716 1148.620})
+stripe M9 335.880,121.460: OK (addStripe -nets {VDD VSS} -layer M9 -direction vertical -width 1.800 -spacing 1.800 -set_to_set_distance 43.200 -start_offset 5.0 -area {335.880 121.460 931.716 419.040})
+stripe M8 121.460,849.528: OK (addStripe -nets {VDD VSS} -layer M8 -direction horizontal -width 1.800 -spacing 1.800 -set_to_set_distance 43.200 -start_offset 5.0 -area {121.460 849.528 1148.620 1123.200})
+stripe M8 121.460,146.880: OK (addStripe -nets {VDD VSS} -layer M8 -direction horizontal -width 1.800 -spacing 1.800 -set_to_set_distance 43.200 -start_offset 5.0 -area {121.460 146.880 1148.620 413.640})
+stripe M8 121.460,413.640: OK (addStripe -nets {VDD VSS} -layer M8 -direction horizontal -width 1.800 -spacing 1.800 -set_to_set_distance 43.200 -start_offset 5.0 -area {121.460 413.640 341.280 849.528})
+stripe M8 926.316,413.640: OK (addStripe -nets {VDD VSS} -layer M8 -direction horizontal -width 1.800 -spacing 1.800 -set_to_set_distance 43.200 -start_offset 5.0 -area {926.316 413.640 1148.620 849.528})
+stripe: special wire VDD 16 -> 105
 sroute blockPin: OK (sroute -connect {blockPin} -nets {VDD VSS} -blockPin useLef  -blockPinTarget {nearestTarget} -layerChangeRange {M8 M9}  -allowLayerChange 1 -allowJogging 1)
-sroute padPin: OK (sroute -connect {padPin} -nets {VDD VSS} -padPinPortConnect {allPort oneGeom}  -padPinTarget {blockring} -layerChangeRange {M8 M9}  -allowLayerChange 1 -allowJogging 1)
-sroute corePin: OK (sroute -connect {corePin} -nets {VDD VSS} -corePinTarget {blockring}  -layerChangeRange {M1 M9} -allowLayerChange 1 -allowJogging 1)
-special wire VDD/VSS: 4 4 -> 14 17
-verify_drc: 144 vi pham (reports/drc.rpt)
+sroute padPin: OK (sroute -connect {padPin} -nets {VDD VSS} -padPinPortConnect {allPort oneGeom}  -padPinTarget {ring} -layerChangeRange {M8 M9}  -allowLayerChange 1 -allowJogging 0)
+sroute corePin: BO QUA (CHIP_RAILS=1 de bat)
+special wire VDD/VSS: 105 103 -> 113 107
+addMetalFill: OK (addMetalFill -layer {M2 M3 M4 M5 M6 M7} -timingAware off)
+verify_drc: 100000 vi pham (reports/drc.rpt)
 connectivity: reports/conn_signal.rpt, reports/conn_pg.rpt
 outputs/chip_top_lvs.v ghep tu top_soc_pnr_pg.v
