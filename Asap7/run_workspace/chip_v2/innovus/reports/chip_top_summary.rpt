@@ -1,4 +1,4 @@
-chip_top (chip_v2) - 2026-12-19 12:12
+chip_top (chip_v2) - 2026-12-19 13:20
 core: /home/user1/Desktop/Script_Backend/Asap7/run_workspace/mcu_v2/innovus/outputs/top_soc.lef
 top_soc 576.396 x 416.448 um tu top_soc.lef
 pad + corner: 70 instance, 70 fixed (doi 70)
@@ -41,7 +41,7 @@ addStripe -nets {VDD VSS} -layer M5 -direction vertical -width 0.024 -spacing 0.
 stripe M5 std cell: 4 vung, via VIA12_PG VIA23_PG VIA34_PG VIA45_PG VIA56
 special wire VDD/VSS: 88 87 -> 2414 2330
 decap: 871119 (DECAPx10_ASAP7_75t_R DECAPx6_ASAP7_75t_R DECAPx4_ASAP7_75t_R DECAPx2_ASAP7_75t_R DECAPx1_ASAP7_75t_R), filler: 36822
-verify_drc: 243 vi pham (reports/drc.rpt)
+verify_drc: 247 vi pham (reports/drc.rpt)
 connectivity: reports/conn_signal.rpt, reports/conn_pg.rpt
 metal fill: BO QUA (CHIP_METAL_FILL=1 de bat)
 outputs/chip_top_lvs.v ghep tu top_soc_pnr_pg.v
