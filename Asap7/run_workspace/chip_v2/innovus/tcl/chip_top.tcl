@@ -255,8 +255,23 @@ chip_step "init_design" {
 # ----------------------------------------------------------------- FLOORPLAN + PAD
 chip_step "floorplan + pad" {
     # Vung core = trong hang IO, chua khe CORE_GAP cho core ring.
-    set m [um $CORE_MARGIN_NM]
+    # Co cell PAD trong netlist thi le cua floorPlan -d tinh tu mep trong hang IO,
+    # KHONG tu mep die: run 2026-12-19 13:20 dat CORE_MARGIN 146.88 -> bien core
+    # 267.84 (= 120.96 + 146.88), ring o 245..1025, khe 120 um khong row.  Dat
+    # CORE_GAP roi doc lai coreBox; neu Innovus tinh tu mep die thi lam lai.
+    set m [um $CORE_GAP_NM]
     floorPlan -site $SITE -d [um $DIE_NM] [um $DIE_NM] $m $m $m $m
+    set cb_x0 [nm [lindex [lindex [dbGet top.fPlan.coreBox] 0] 0]]
+    if {abs($cb_x0 - $CORE_GAP_NM) < 10} {
+        set m [um $CORE_MARGIN_NM]
+        floorPlan -site $SITE -d [um $DIE_NM] [um $DIE_NM] $m $m $m $m
+        set cb_x0 [nm [lindex [lindex [dbGet top.fPlan.coreBox] 0] 0]]
+    }
+    if {abs($cb_x0 - $CORE_MARGIN_NM) < 10} {
+        chip_note "core box: [dbGet top.fPlan.coreBox] (bien [um $CORE_MARGIN_NM] dung)"
+    } else {
+        chip_note "core box: LOI [dbGet top.fPlan.coreBox] - doi bien [um $CORE_MARGIN_NM]"
+    }
     loadIoFile $CHIP_IO
     set n_io [llength [dbGet -e top.insts.cell.name IO_*]]
     set n_fixed 0
