@@ -32,6 +32,11 @@ CLASS = {"IO_IN": "PAD INPUT", "IO_OUT": "PAD OUTPUT", "IO_BIDIR": "PAD INOUT",
          "IO_CORNER": "ENDCAP BOTTOMLEFT", "IO_FILL1": "PAD SPACER",
          "IO_FILL2": "PAD SPACER", "IO_FILL4": "PAD SPACER"}
 PAD_DIR = {"IO_IN": "INPUT", "IO_OUT": "OUTPUT", "IO_BIDIR": "INOUT"}
+# Pad nguon cap cho core: hinh M8 (soc ring) cua net do la PORT CLASS CORE -
+# 'sroute -connect padPin' chi noi chan pad co PORT CLASS CORE vao core ring
+# (IMPSR-1256; run chip_v2 2026-12-19 tao 0 day).  VDDIO khong vao core.
+CORE_PORT = {"IO_VDD": "VDD", "IO_VSS": "VSS"}
+CORE_PORT_LAYER = "M8"
 SITE_IO = ("IOSite", cells.GRID, cells.H_IO)
 SITE_CORNER = ("CornerSite", cells.W_CORNER, cells.W_CORNER)
 
@@ -164,9 +169,21 @@ def macro_text(models, name, shapes):
         out += [f"  PIN {port}", f"    DIRECTION {direction} ;", f"    USE {use} ;"]
         if use != "SIGNAL":
             out.append("    SHAPE ABUTMENT ;")
-        out.append("    PORT")
-        out += _rect_lines(shapes["pins"][port], "      ")
-        out += ["    END", f"  END {port}"]
+        pin_shapes = shapes["pins"][port]
+        if CORE_PORT.get(name) == port:
+            core = [s for s in pin_shapes if s[0] == CORE_PORT_LAYER]
+            rest = [s for s in pin_shapes if s[0] != CORE_PORT_LAYER]
+            if not core:
+                raise ValueError(f"{name}.{port}: khong co hinh {CORE_PORT_LAYER} cho PORT CLASS CORE")
+            out += ["    PORT", "      CLASS CORE ;"]
+            out += _rect_lines(core, "      ")
+            out.append("    END")
+            pin_shapes = rest
+        if pin_shapes:
+            out.append("    PORT")
+            out += _rect_lines(pin_shapes, "      ")
+            out.append("    END")
+        out.append(f"  END {port}")
     if shapes["obs"]:
         out.append("  OBS")
         out += _rect_lines(shapes["obs"], "    ")

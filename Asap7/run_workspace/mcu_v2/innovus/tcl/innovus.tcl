@@ -1094,7 +1094,11 @@ soc_block "KHOI 16: xuat netlist, SDF, SPEF, DEF, SDC, GDS, LEF" {
     streamOut ./outputs/${TOP}.gds -mapFile ./outputs/${TOP}_gds.map \
         -merge [concat $STD_GDS_FILES $SRAM_BB_GDS_FILES] -units $SOC_GDS_UNITS \
         -dieAreaAsBoundary
-    write_lef_abstract -noCutObs ./outputs/${TOP}.lef
+    # KHONG dung -noCutObs: no ghi MOT OBS phu kin moi lop, de len ca chan PG
+    # M8/M9 (ring loi) -> chip_v2 sroute blockPin bao 8 SHORT "Special Wire VDD/VSS
+    # & Blockage of Cell u_core" (run 2026-12-19).  -cutObsMinSpacing khoet OBS
+    # quanh moi chan (PG + tin hieu) voi khoang cach toi thieu cua lop.
+    write_lef_abstract -cutObsMinSpacing ./outputs/${TOP}.lef
     # mcu/voltus rai nguon ap theo hinh chan PG trong LEF nay: dem lai.
     soc_check_pg_pin_lef ./outputs/${TOP}.lef
 }

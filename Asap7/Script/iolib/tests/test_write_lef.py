@@ -184,3 +184,45 @@ def test_lef_is_deterministic():
                                {n: write_lef.macro_shapes(models, n, std_gds("R"))
                                 for n in names})
     assert again == _lef()
+
+
+def _pin_ports(text, macro, pin):
+    """[(class hoac None, [lop])] cua tung PORT cua MACRO.PIN trong LEF."""
+    lines = text.splitlines()
+    i = lines.index(f"MACRO {macro}")
+    i = lines.index(f"  PIN {pin}", i)
+    ports, cur = [], None
+    for raw in lines[i + 1:]:
+        w = raw.split()
+        if w[:2] == ["END", pin]:
+            break
+        if w == ["PORT"]:
+            cur = [None, []]
+        elif w[:1] == ["CLASS"] and cur is not None:
+            cur[0] = w[1]
+        elif w[:1] == ["LAYER"] and cur is not None:
+            cur[1].append(w[1])
+        elif w == ["END"] and cur is not None:
+            ports.append((cur[0], cur[1]))
+            cur = None
+    return ports
+
+
+def test_power_pad_core_supply_has_class_core_port_on_m8_ring():
+    # sroute -connect padPin chi noi chan pad co PORT CLASS CORE (IMPSR-1256,
+    # run chip_v2 2026-12-19: 0 day pad -> core ring).
+    text = _lef()
+    for macro, pin in (("IO_VDD", "VDD"), ("IO_VSS", "VSS")):
+        ports = _pin_ports(text, macro, pin)
+        core = [p for p in ports if p[0] == "CORE"]
+        assert len(core) == 1, (macro, ports)
+        assert core[0][1] == ["M8"]
+        # hinh M9 / Pad (bond pad) van la chan, o PORT khac
+        assert any("Pad" in p[1] for p in ports if p[0] is None)
+    # VDDIO khong noi vao core ring; cell tin hieu khong co CLASS CORE
+    for macro, pin in (("IO_VDDIO", "VDDIO"), ("IO_BIDIR", "VDD"), ("IO_VDD", "VSS")):
+        assert all(p[0] is None for p in _pin_ports(text, macro, pin)), (macro, pin)
+    # parse_lef van lay CLASS cua MACRO, khong bi CLASS CORE cua PORT de len
+    lef = parse_lef(text)
+    assert lef["macros"]["IO_VDD"]["class"] == "PAD POWER"
+    assert {s[0] for s in lef["macros"]["IO_VSS"]["pins"]["VSS"]} >= {"M8", "M9", "Pad"}

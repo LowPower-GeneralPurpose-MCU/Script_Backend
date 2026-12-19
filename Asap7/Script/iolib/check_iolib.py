@@ -63,10 +63,13 @@ def parse_lef(text):
         if key == "MACRO":
             cur = macros.setdefault(w[1], {"class": None, "size": None,
                                            "pins": {}, "obs": []})
+            pin = None
         elif cur is None:
             continue
         elif key == "CLASS":
-            cur["class"] = " ".join(t for t in w[1:] if t != ";")
+            # CLASS cua MACRO; "CLASS CORE" trong PORT cua chan thi bo qua
+            if pin is None:
+                cur["class"] = " ".join(t for t in w[1:] if t != ";")
         elif key == "SIZE":
             cur["size"] = (Decimal(w[1]), Decimal(w[3]))
         elif key == "PIN":

@@ -94,6 +94,10 @@ set STRIPE_S_NM    1800
 set STRIPE_PITCH_NM 43200
 # Khoang trong quanh top_soc khong co row (ring cua core + 3.24 um).
 set CORE_KEEPOUT_NM [expr {$RING_SPAN_NM + 3240}]
+# Row CHI con mot dai TIE_ROWS hang ngay tren keepout, rong bang top_soc (cho
+# TIELO + tap + filler).  Run 2026-12-19 de row phu ca chip: 25491 well tap
+# khong co rail -> conn_pg.rpt 25464 IMPVFC-92, va sroute corePin ket > 60 phut.
+set TIE_ROWS       4
 set IO_FILLERS     {IO_FILL4 IO_FILL2 IO_FILL1}
 set IO_FILL_EXPECT 28       ;# 14 + 14 (canh E, W) theo gen_chip_top.py
 set TIE_INST       u_tie_sdram_dq
@@ -143,6 +147,24 @@ proc chip_swire_count {net} {
     set n [dbGet -e -p top.nets.name $net]
     if {$n eq "" || $n eq "0x0"} { return 0 }
     return [llength [dbGet -e $n.sWires]]
+}
+# Hop bao (nm) cac doan core ring (shape "ring") cua VDD/VSS; "" neu khong co.
+proc chip_ring_bbox {} {
+    set bb {}
+    foreach net {VDD VSS} {
+        set n [dbGet -e -p top.nets.name $net]
+        if {$n eq "" || $n eq "0x0"} { continue }
+        foreach w [dbGet -e -p $n.sWires.shape ring] {
+            lassign [lindex [dbGet $w.box] 0] x0 y0 x1 y1
+            set b [list [nm $x0] [nm $y0] [nm $x1] [nm $y1]]
+            if {$bb eq ""} { set bb $b; continue }
+            set bb [list [expr {min([lindex $bb 0], [lindex $b 0])}] \
+                         [expr {min([lindex $bb 1], [lindex $b 1])}] \
+                         [expr {max([lindex $bb 2], [lindex $b 2])}] \
+                         [expr {max([lindex $bb 3], [lindex $b 3])}]]
+        }
+    }
+    return $bb
 }
 
 # Kich thuoc top_soc doc thang tu LEF (khong phu thuoc thuoc tinh dbGet).
@@ -252,21 +274,37 @@ chip_step "IO filler" {
 
 # ----------------------------------------------------------------- NGUON
 chip_step "row + TIELO" {
-    # Row phu ca vung core (floorPlan), cat trong quanh top_soc + ring cua no.
-    set KO_X0 [snap_dn [expr {$CORE_X0 - $CORE_KEEPOUT_NM}] $SITE_W_NM]
-    set KO_Y0 [snap_dn [expr {$CORE_Y0 - $CORE_KEEPOUT_NM}] $ROW_H_NM]
-    set KO_X1 [snap_up [expr {$CORE_X1 + $CORE_KEEPOUT_NM}] $SITE_W_NM]
+    # floorPlan tao row phu ca vung core; cat het, chi chua dai TIE_ROWS hang
+    # [TS_X0, TS_X1] x [TS_Y0, TS_Y1] ngay tren keepout cua top_soc.  Moc row
+    # (CORE_MARGIN 146.88) la boi cua 0.054 va 0.27 nen snap tu 0 van trung row.
     set KO_Y1 [snap_up [expr {$CORE_Y1 + $CORE_KEEPOUT_NM}] $ROW_H_NM]
-    cutRow -area [list [um $KO_X0] [um $KO_Y0] [um $KO_X1] [um $KO_Y1]]
-    chip_note "row: [llength [dbGet -e top.fPlan.rows]] (cat trong ([um $KO_X0], [um $KO_Y0]) - ([um $KO_X1], [um $KO_Y1]))"
+    set TS_X0 [snap_up $CORE_X0 $SITE_W_NM]
+    set TS_X1 [snap_dn $CORE_X1 $SITE_W_NM]
+    set TS_Y0 $KO_Y1
+    set TS_Y1 [expr {$TS_Y0 + $TIE_ROWS * $ROW_H_NM}]
+    set CB0 $CORE_MARGIN_NM
+    set CB1 [expr {$DIE_NM - $CORE_MARGIN_NM}]
+    foreach a [list \
+            [list $CB0 $CB0 $CB1 $TS_Y0] [list $CB0 $TS_Y1 $CB1 $CB1] \
+            [list $CB0 $TS_Y0 $TS_X0 $TS_Y1] [list $TS_X1 $TS_Y0 $CB1 $TS_Y1]] {
+        lassign $a x0 y0 x1 y1
+        if {$x1 > $x0 && $y1 > $y0} {
+            cutRow -area [list [um $x0] [um $y0] [um $x1] [um $y1]]
+        }
+    }
+    chip_note "row: [llength [dbGet -e top.fPlan.rows]] (doi $TIE_ROWS, dai ([um $TS_X0], [um $TS_Y0]) - ([um $TS_X1], [um $TS_Y1]))"
     catch {addWellTap -cell $TAP_CELL -cellInterval 50 -prefix CHIP_WELLTAP} tap_err
     chip_note "well tap: [llength [dbGet -e top.insts.name CHIP_WELLTAP*]] ($tap_err)"
     if {[catch {placeDesign} perr]} {
-        chip_note "placeDesign loi ($perr) - dat TIELO bang tay tren top_soc"
+        chip_note "placeDesign loi ($perr) - dat TIELO bang tay trong dai row"
         placeInstance $TIE_INST [um [snap_dn [expr {($CORE_X0 + $CORE_X1) / 2}] $SITE_W_NM]] \
-            [um $KO_Y1] R0 -placed
+            [um $TS_Y0] R0 -placed
         catch {refinePlace}
     }
+    if {[catch {addFiller -cell $STD_FILLERS -prefix CHIP_FILLER} ferr]} {
+        chip_note "addFiller loi: $ferr"
+    }
+    chip_note "std filler: [llength [dbGet -e top.insts.name CHIP_FILLER*]]"
     chip_note "TIELO: [dbGet [dbGet -p top.insts.name $TIE_INST].pStatus]\
  tai [dbGet [dbGet -p top.insts.name $TIE_INST].pt]"
     foreach net {VDD VSS} {
@@ -291,9 +329,20 @@ chip_step "core ring + block ring + stripe" {
 
     # Stripe chi o M8/M9, via chi giua M8 <-> M9 (khong khoan xuong M1).
     catch {setAddStripeMode -stacked_via_bottom_layer M8 -stacked_via_top_layer M9}
-    # Bien: Y/X phu ca core ring (de stripe cat qua ring -> co via), khong cham pad.
-    set lo [expr {$IO_H_NM + 500}]
-    set hi [expr {$DIE_NM - $IO_H_NM - 500}]
+    # Bien: dung mep NGOAI core ring (stripe phu het ring -> co via, khong thua
+    # dau).  Run 2026-12-19 dung IO_H + 0.5 um: 238 dau stripe M8/M9 treo
+    # (IMPVFC-94) trong khe giua ring va pad.
+    set rb [chip_ring_bbox]
+    if {[llength $rb] == 4} {
+        set lo [expr {min([lindex $rb 0], [lindex $rb 1])}]
+        set hi [expr {max([lindex $rb 2], [lindex $rb 3])}]
+    } else {
+        set rw [expr {(4 * $CORE_RING_BITS - 1) * $RING_W_NM}]  ;# W = S
+        set lo [expr {$IO_H_NM + ($CORE_GAP_NM - $rw) / 2}]
+        set hi [expr {$DIE_NM - $lo}]
+        chip_note "CANH BAO: khong doc duoc hop core ring - uoc tinh [um $lo]..[um $hi]"
+    }
+    chip_note "stripe tu mep ngoai core ring: [um $lo] .. [um $hi]"
     # Hop cua top_soc + block ring (stripe khong di vao).
     set BX0 [expr {$CORE_X0 - $RING_SPAN_NM}]
     set BY0 [expr {$CORE_Y0 - $RING_SPAN_NM}]
@@ -306,14 +355,18 @@ chip_step "core ring + block ring + stripe" {
     set IY1 [expr {$CORE_Y1 + $RING_OFFSET_NM}]
     set CB0 $CORE_MARGIN_NM
     set CB1 [expr {$DIE_NM - $CORE_MARGIN_NM}]
-    # M9 doc: trai / phai top_soc (cao het), tren / duoi top_soc.
+    # M9 doc: trai / phai top_soc (cao het), tren / duoi top_soc.  Tren / duoi
+    # chi trong [IX0, IX1] (giua hai canh doc cua block ring): run 2026-12-19
+    # lay [BX0, BX1] -> cap stripe dau de mot phan len canh M9 cua block ring,
+    # MINSTEP M9 o (342.68, 844.13) / (342.68, 419.04).
     set v_areas [list \
         [list $CB0 $lo $BX0 $hi] [list $BX1 $lo $CB1 $hi] \
-        [list $BX0 $IY1 $BX1 $hi] [list $BX0 $lo $BX1 $IY0]]
-    # M8 ngang: tren / duoi top_soc (rong het), trai / phai top_soc.
+        [list $IX0 $IY1 $IX1 $hi] [list $IX0 $lo $IX1 $IY0]]
+    # M8 ngang: tren / duoi top_soc (rong het), trai / phai top_soc chi trong
+    # [IY0, IY1] (cung ly do, MINSTEP M8 o (341.28, 424.04)).
     set h_areas [list \
         [list $lo $BY1 $hi $CB1] [list $lo $CB0 $hi $BY0] \
-        [list $lo $BY0 $IX0 $BY1] [list $IX1 $BY0 $hi $BY1]]
+        [list $lo $IY0 $IX0 $IY1] [list $IX1 $IY0 $hi $IY1]]
     set n0 [chip_swire_count VDD]
     foreach a $v_areas {
         lassign $a x0 y0 x1 y1
@@ -337,40 +390,57 @@ chip_step "core ring + block ring + stripe" {
 chip_step "sroute" {
     set before [list [chip_swire_count VDD] [chip_swire_count VSS]]
     # Chan PG M8/M9 cua top_soc -> block ring.  (8 short voi OBS cua u_core
-    # o run 2026-12-19 01:37: LEF abstract cua top_soc co OBS de len chan PG -
-    # sua o write_lef_abstract cua mcu_v2, chua lam.)
+    # o run 2026-12-19: top_soc.lef xuat bang -noCutObs, OBS phu kin ca chan PG.
+    # Da doi sang -cutObsMinSpacing o KHOI 16 mcu_v2 - can xuat lai top_soc.lef.)
     chip_try "sroute blockPin" {
         {sroute -connect {blockPin} -nets {VDD VSS} -blockPin useLef \
              -blockPinTarget {nearestTarget} -layerChangeRange {M8 M9} \
              -allowLayerChange 1 -allowJogging 1}
         {sroute -connect {blockPin} -nets {VDD VSS} -layerChangeRange {M8 M9}}
     }
-    # Pad nguon -> core ring ngay sat pad: doan ngan thang.
-    chip_try "sroute padPin" {
+    # Pad nguon -> core ring ngay sat pad: doan ngan thang.  Can PORT CLASS CORE
+    # tren chan M8 cua IO_VDD / IO_VSS (asap7_iolib.lef, write_lef.CORE_PORT):
+    # run 2026-12-19 lef cu khong co -> IMPSR-1256, "sroute created 0 wire" ma
+    # van ghi OK.  Nay dem day: bo tham so nao khong tao day thi thu bo sau.
+    set n_pad0 [expr {[chip_swire_count VDD] + [chip_swire_count VSS]}]
+    set pad_ok ""
+    foreach v {
         {sroute -connect {padPin} -nets {VDD VSS} -padPinPortConnect {allPort oneGeom} \
              -padPinTarget {ring} -layerChangeRange {M8 M9} \
              -allowLayerChange 1 -allowJogging 0}
-        {sroute -connect {padPin} -nets {VDD VSS} -padPinPortConnect {allPort oneGeom} \
+        {sroute -connect {padPin} -nets {VDD VSS} -padPinPortConnect {allPort allGeom} \
              -padPinTarget {nearestTarget} -layerChangeRange {M8 M9} \
              -allowLayerChange 1 -allowJogging 1}
         {sroute -connect {padPin} -nets {VDD VSS}}
-    }
-    # Rail M1 cua moi row -> ring.  MAC DINH TAT (CHIP_RAILS=1 de bat): run
-    # 2026-12-19 ket > 60 phut, 7 GB RAM o day (~3600 row phu ca chip, moi
-    # rail thu via M1->M9 that bai IMPPP-610).
-    if {[info exists ::env(CHIP_RAILS)] && $::env(CHIP_RAILS) eq "1"} {
-        # Rail M1 cua moi row -> core ring / block ring o hai dau; khong khoan via
-        # M1->M9 o moi cho cat stripe (hang chuc nghin via, IMPPP-610).
-        chip_try "sroute corePin" {
-            {sroute -connect {corePin} -nets {VDD VSS} -corePinTarget {ring blockring} \
-                 -crossoverViaLayerRange {M1 M1} -targetViaLayerRange {M1 M9} \
-                 -allowLayerChange 1 -allowJogging 1}
-            {sroute -connect {corePin} -nets {VDD VSS} -corePinTarget {ring blockring} \
-                 -layerChangeRange {M1 M9} -allowLayerChange 1}
-            {sroute -connect {corePin} -nets {VDD VSS}}
+    } {
+        if {[catch {uplevel #0 $v} err]} {
+            puts "CHIP: sroute padPin thu '$v' loi: $err"
+            continue
         }
+        set n_pad [expr {[chip_swire_count VDD] + [chip_swire_count VSS] - $n_pad0}]
+        if {$n_pad > 0} { set pad_ok $v; break }
+        puts "CHIP: sroute padPin '$v' tao 0 day"
+    }
+    if {$pad_ok ne ""} {
+        chip_note "sroute padPin: OK, $n_pad day ($pad_ok)"
     } else {
-        chip_note "sroute corePin: BO QUA (CHIP_RAILS=1 de bat)"
+        chip_note "sroute padPin: LOI - 0 day tu pad nguon toi core ring (lef pad co PORT CLASS CORE chua? sinh lai: python -I Asap7/Script/iolib/gen_iolib.py)"
+    }
+    # Rail M1 cua dai row TIELO -> stripe M9 cat ngang dai (va block ring).
+    # -area gioi han trong dai nen chi vai chuc via M1->M9 (run cu ~3600 row
+    # phu ca chip ket > 60 phut, IMPPP-610).  Tat: CHIP_RAILS=0.
+    if {![info exists ::env(CHIP_RAILS)] || $::env(CHIP_RAILS) ne "0"} {
+        set tie_area [list [um $TS_X0] [um $TS_Y0] [um $TS_X1] [um $TS_Y1]]
+        chip_try "sroute corePin" [list \
+            [list sroute -connect {corePin} -nets {VDD VSS} -area $tie_area \
+                 -corePinTarget {stripe ring blockring} \
+                 -crossoverViaLayerRange {M1 M9} -targetViaLayerRange {M1 M9} \
+                 -allowLayerChange 1 -allowJogging 1] \
+            [list sroute -connect {corePin} -nets {VDD VSS} -area $tie_area \
+                 -layerChangeRange {M1 M9} -allowLayerChange 1] \
+            [list sroute -connect {corePin} -nets {VDD VSS} -area $tie_area]]
+    } else {
+        chip_note "sroute corePin: BO QUA (CHIP_RAILS=0)"
     }
     chip_note "special wire VDD/VSS: $before -> [chip_swire_count VDD] [chip_swire_count VSS]"
 }
@@ -383,24 +453,11 @@ chip_step "route tin hieu" {
     routeDesign -globalDetail
 }
 
-# ----------------------------------------------------------------- METAL FILL
-# Phu kim loai vung trong quanh top_soc (mat do kim loai - buoc that cua chip
-# cong nghiep, va lam vung trong khong con den).  Tat: export CHIP_METAL_FILL=0.
-# Chi M2..M7 (M8/M9 da co stripe); bo qua tren top_soc (macro co san fill).
-if {![info exists ::env(CHIP_METAL_FILL)] || $::env(CHIP_METAL_FILL) ne "0"} {
-    chip_step "metal fill" {
-        chip_try "addMetalFill" {
-            {addMetalFill -layer {M2 M3 M4 M5 M6 M7} -timingAware off}
-            {addMetalFill -layer {M2 M3 M4 M5 M6 M7}}
-        }
-    }
-}
-
 # ----------------------------------------------------------------- KIEM (chi bao cao)
-chip_step "kiem tra (khong chan)" {
+proc chip_drc {rpt} {
     set drc_n "?"
-    if {![catch {verify_drc -limit 100000 -report reports/drc.rpt}]} {
-        if {![catch {open reports/drc.rpt r} f]} {
+    if {![catch {verify_drc -limit 100000 -report $rpt}]} {
+        if {![catch {open $rpt r} f]} {
             set t [read $f]
             close $f
             if {[regexp {(\d+)\s+[Vv]iol} $t -> n]} {
@@ -410,12 +467,34 @@ chip_step "kiem tra (khong chan)" {
             }
         }
     }
-    chip_note "verify_drc: $drc_n vi pham (reports/drc.rpt)"
+    return $drc_n
+}
+chip_step "kiem tra (khong chan)" {
+    # DRC TRUOC metal fill: chi loi that cua thiet ke.
+    chip_note "verify_drc: [chip_drc reports/drc.rpt] vi pham (reports/drc.rpt)"
     catch {verifyConnectivity -type regular -error 100000 -report reports/conn_signal.rpt}
     catch {verifyConnectivity -nets {VDD VDDIO VSS} -type special -error 100000 \
                -report reports/conn_pg.rpt}
     chip_note "connectivity: reports/conn_signal.rpt, reports/conn_pg.rpt"
     catch {checkPlace reports/check_place.rpt}
+}
+
+# ----------------------------------------------------------------- METAL FILL
+# MAC DINH TAT (CHIP_METAL_FILL=1 de bat).  Run 2026-12-19: addMetalFill (lenh
+# cu, IMPMF-5045) voi tham so mac dinh ve hinh 2 x 10 um lech track / sai rong
+# tren lop RIGHTWAYONGRIDONLY + WIDTHTABLE cua ASAP7, ca trong hang pad ->
+# 98872 OFFGRID + 1022 WIDTH (chiem 99.9% drc.rpt, che mat loi that).  Fill cho
+# tape-out lam bang deck fill cua Calibre / PVS.  Bat thi DRC sau fill ghi rieng.
+if {[info exists ::env(CHIP_METAL_FILL)] && $::env(CHIP_METAL_FILL) eq "1"} {
+    chip_step "metal fill" {
+        chip_try "addMetalFill" {
+            {addMetalFill -layer {M2 M3 M4 M5 M6 M7} -timingAware off}
+            {addMetalFill -layer {M2 M3 M4 M5 M6 M7}}
+        }
+        chip_note "verify_drc sau fill: [chip_drc reports/drc_fill.rpt] vi pham (reports/drc_fill.rpt)"
+    }
+} else {
+    chip_note "metal fill: BO QUA (CHIP_METAL_FILL=1 de bat)"
 }
 
 # ----------------------------------------------------------------- XUAT
