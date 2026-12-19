@@ -468,10 +468,11 @@ chip_step "sroute" {
             {sroute -connect {corePin} -nets {VDD VSS} -allowJogging 0 -allowLayerChange 0}
         }
         setSrouteMode -reset
-        # Stripe M5 trong core ring [lo, hi], tranh keepout quanh top_soc.
+        # Stripe M5 chi trong vung row [CB0, CB1] (run 19:07 lay [lo, hi] cua
+        # core ring -> 212 dau M5 treo o y 124.02), tranh keepout quanh top_soc.
         set m5_areas [list \
-            [list $lo $lo $KO_X0 $hi] [list $KO_X1 $lo $hi $hi] \
-            [list $KO_X0 $KO_Y1 $KO_X1 $hi] [list $KO_X0 $lo $KO_X1 $KO_Y0]]
+            [list $CB0 $CB0 $KO_X0 $CB1] [list $KO_X1 $CB0 $CB1 $CB1] \
+            [list $KO_X0 $KO_Y1 $KO_X1 $CB1] [list $KO_X0 $CB0 $KO_X1 $KO_Y0]]
         set pg_vias {}
         foreach v $STD_PG_STACK_VIAS {
             if {[llength [dbGet -e head.vias.name $v]] > 0} { lappend pg_vias $v }
@@ -567,21 +568,46 @@ chip_step "kiem tra (khong chan)" {
 }
 
 # ----------------------------------------------------------------- METAL FILL
-# MAC DINH TAT (CHIP_METAL_FILL=1 de bat).  Run 2026-12-19: addMetalFill (lenh
-# cu, IMPMF-5045) voi tham so mac dinh ve hinh 2 x 10 um lech track / sai rong
-# tren lop RIGHTWAYONGRIDONLY + WIDTHTABLE cua ASAP7, ca trong hang pad ->
-# 98872 OFFGRID + 1022 WIDTH (chiem 99.9% drc.rpt, che mat loi that).  Fill cho
-# tape-out lam bang deck fill cua Calibre / PVS.  Bat thi DRC sau fill ghi rieng.
-if {[info exists ::env(CHIP_METAL_FILL)] && $::env(CHIP_METAL_FILL) eq "1"} {
+# MAC DINH BAT (CHIP_METAL_FILL=0 de tat).  Run 2026-12-19 03:07 goi
+# addMetalFill voi tham so MAC DINH -> hinh 2 x 10 um lech track / sai rong tren
+# lop RIGHTWAYONGRIDONLY + WIDTHTABLE cua ASAP7, ca trong hang pad: 98872
+# OFFGRID + 1022 WIDTH.  Nay dung bo so setMetalFill cua mcu_v2
+# (soc_fp_config.tcl SOC_FILL_LAYERS_1X, lay tu sram_axi: cung PDK / Innovus
+# 23.14, drc_after_fill = "No DRC violations"), -snap -squareShape, va chi fill
+# trong hang pad (-area).  DRC truoc fill: drc.rpt; sau fill: drc_fill.rpt.
+#   layer wmin  wmax  decr  lmin  lmax gap   active minD maxD prefD
+set CHIP_FILL_LAYERS {
+    M1    0.018 0.234 0.072 0.037 1.25 0.036 0.036  25   60   40
+    M2    0.018 0.234 0.072 0.037 1.25 0.036 0.036  25   60   40
+    M3    0.018 0.234 0.072 0.037 1.25 0.036 0.036  25   60   40
+    M4    0.024 0.312 0.096 0.096 1.25 0.048 0.048  10   35   25
+    M5    0.024 0.312 0.096 0.096 1.25 0.048 0.048  15   90   25
+    M6    0.032 0.416 0.128 0.128 1.25 0.075 0.075  25   55   40
+    M7    0.032 0.416 0.128 0.128 1.25 0.075 0.075  25   55   40
+    M8    0.040 0.625 0.040 0.240 1.25 0.160 0.160  25   55   40
+    M9    0.040 0.625 0.040 0.240 1.25 0.160 0.160  25   55   40
+}
+if {![info exists ::env(CHIP_METAL_FILL)] || $::env(CHIP_METAL_FILL) ne "0"} {
     chip_step "metal fill" {
-        chip_try "addMetalFill" {
-            {addMetalFill -layer {M2 M3 M4 M5 M6 M7} -timingAware off}
-            {addMetalFill -layer {M2 M3 M4 M5 M6 M7}}
+        catch {setMetalFill -reset}
+        set fill_layers {}
+        foreach {layer wmin wmax decr lmin lmax gap active dmin dmax dpref} $CHIP_FILL_LAYERS {
+            setMetalFill -layer $layer \
+                -minWidth $wmin -maxWidth $wmax -decrement $decr \
+                -minLength $lmin -maxLength $lmax \
+                -activeSpacing $active -gapSpacing $gap \
+                -minDensity $dmin -maxDensity $dmax -preferredDensity $dpref
+            lappend fill_layers $layer
         }
+        set fa [list [um $IO_H_NM] [um $IO_H_NM] [um [expr {$DIE_NM - $IO_H_NM}]] \
+                     [um [expr {$DIE_NM - $IO_H_NM}]]]
+        chip_try "addMetalFill" [list \
+            [list addMetalFill -layer $fill_layers -area $fa -snap -squareShape] \
+            [list addMetalFill -layer $fill_layers -snap -squareShape]]
         chip_note "verify_drc sau fill: [chip_drc reports/drc_fill.rpt] vi pham (reports/drc_fill.rpt)"
     }
 } else {
-    chip_note "metal fill: BO QUA (CHIP_METAL_FILL=1 de bat)"
+    chip_note "metal fill: BO QUA (CHIP_METAL_FILL=0)"
 }
 
 # ----------------------------------------------------------------- XUAT
